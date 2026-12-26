@@ -988,6 +988,43 @@ static_resources:
                 route:
                   cluster: catalog_service
                   timeout: 25s
+              - name: ai-create-session
+                match:
+                  path: /api/v1/chat/sessions
+                  headers:
+                  - name: :method
+                    string_match:
+                      exact: POST
+                route:
+                  cluster: ai_service
+                  prefix_rewrite: /chat/sessions
+                  timeout: 15s
+              - name: ai-send-message
+                match:
+                  safe_regex:
+                    regex: '/api/v1/chat/sessions/[^/]+/messages'
+                  headers:
+                  - name: :method
+                    string_match:
+                      exact: POST
+                route:
+                  cluster: ai_service
+                  regex_rewrite:
+                    pattern:
+                      regex: '^/api/v1/chat/'
+                    substitution: /chat/
+                  timeout: 15s
+              - name: ai-feedback
+                match:
+                  path: /api/v1/chat/feedback
+                  headers:
+                  - name: :method
+                    string_match:
+                      exact: POST
+                route:
+                  cluster: ai_service
+                  prefix_rewrite: /chat/feedback
+                  timeout: 15s
               - match:
                   prefix: /
                 direct_response:
@@ -1090,6 +1127,19 @@ static_resources:
           generate_request_id: true
           preserve_external_request_id: false
   clusters:
+  - name: ai_service
+    connect_timeout: 2s
+    type: STRICT_DNS
+    lb_policy: ROUND_ROBIN
+    load_assignment:
+      cluster_name: ai_service
+      endpoints:
+      - lb_endpoints:
+        - endpoint:
+            address:
+              socket_address:
+                address: ai
+                port_value: 8010
   - name: identity_service
     connect_timeout: 2s
     type: STRICT_DNS

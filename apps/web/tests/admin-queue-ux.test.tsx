@@ -1,4 +1,5 @@
 import {
+  act,
   cleanup,
   fireEvent,
   render,
@@ -193,6 +194,7 @@ it('loads only visible patients once per page and cancels outstanding reads on n
       .mockResolvedValueOnce({ items: [prescription], total: 21 }),
   });
   let reveal!: (nodes: Element[]) => void;
+  const observe = vi.fn();
   const disconnect = vi.fn();
   vi.stubGlobal(
     'IntersectionObserver',
@@ -201,7 +203,7 @@ it('loads only visible patients once per page and cancels outstanding reads on n
         reveal = (nodes) =>
           callback(nodes.map((target) => ({ target, isIntersecting: true })));
       }
-      observe() {}
+      observe = observe;
       disconnect = disconnect;
     },
   );
@@ -224,17 +226,23 @@ it('loads only visible patients once per page and cancels outstanding reads on n
     expect(getById).not.toHaveBeenCalled();
     const cards = Array.from(document.querySelectorAll('.prescription-option'));
     expect(cards).toHaveLength(20);
-    reveal(cards.slice(0, 3));
+    // The queue can paint before the effect registers its observer.
+    await waitFor(() =>
+      expect(observe.mock.calls.map(([node]) => node)).toEqual(cards),
+    );
+    act(() => reveal(cards.slice(0, 3)));
     await waitFor(() =>
       expect(screen.getAllByText('Tên trùng hồ sơ')).toHaveLength(2),
     );
     expect(getById).toHaveBeenCalledTimes(2);
-    reveal(cards);
+    act(() => reveal(cards));
     expect(getById).toHaveBeenCalledTimes(4);
     fireEvent.click(screen.getByRole('button', { name: 'Trang toa sau' }));
     await screen.findByText('21–21 / 21');
-    expect(getById.mock.calls[1][1].aborted).toBe(true);
-    expect(disconnect).toHaveBeenCalled();
+    await waitFor(() => {
+      expect(getById.mock.calls[1][1].aborted).toBe(true);
+      expect(disconnect).toHaveBeenCalled();
+    });
     expect(screen.queryByText('Tên trùng hồ sơ')).toBeNull();
   } finally {
     vi.unstubAllGlobals();

@@ -1,0 +1,33 @@
+id,faq_id,query,source,status
+HNG-T01,HNG-F01,"Lần đầu tới khám, ngoài mã hẹn em phải đem theo giấy tờ nào?",ai_draft_hung,needs_review
+HNG-T02,HNG-F01,Đưa ba đi khám thì cần mang theo giấy tờ gì của ba?,ai_draft_hung,needs_review
+HNG-T03,HNG-F02,"Trên vé chỉ thấy mấy ký tự đầu, làm sao hiện hết mã đặt lịch vậy?",ai_draft_hung,needs_review
+HNG-T04,HNG-F02,muon copy nguyen ma hen tren web thi bam vao dau,ai_draft_hung,needs_review
+HNG-T05,HNG-F03,Chưa nhớ số thẻ bảo hiểm y tế của má thì có lập hồ sơ được ko?,ai_draft_hung,needs_review
+HNG-T06,HNG-F03,Mục BHYT trên hồ sơ người khám có bắt buộc điền không ạ?,ai_draft_hung,needs_review
+HNG-T07,HNG-F04,"Em trả phí online rồi, đến nơi có cần cầm biên lai giấy không?",ai_draft_hung,needs_review
+HNG-T08,HNG-F04,"Không có máy in ở nhà, em thanh toán qua mạng rồi thì có phải in biên nhận để trình quầy không?",ai_draft_hung,needs_review
+HNG-T09,HNG-F05,"Mai mới khám, chiều nay ghé xác nhận có mặt trước được chứ?",ai_draft_hung,needs_review
+HNG-T10,HNG-F05,lam thu tuc tiep nhan som hon ngay ghi tren ve co dc ko,ai_draft_hung,needs_review
+HNG-T11,HNG-F06,"Tôi còn thiếu một phần tiền khám, quầy có cho check-in luôn được không?",ai_draft_hung,needs_review
+HNG-T12,HNG-F06,Phí khám vẫn chưa thanh toán đủ thì làm thủ tục vào khám được chưa ạ?,ai_draft_hung,needs_review
+HNG-T13,HNG-F07,"Lỡ hủy mất cuộc hẹn, em vẫn dùng lịch cũ để báo có mặt được chứ?",ai_draft_hung,needs_review
+HNG-T14,HNG-F07,Lịch khám đã báo hết hạn thì quầy còn nhận mình ko?,ai_draft_hung,needs_review
+HNG-T15,HNG-F08,"Vừa bấm giữ suất trên web, vậy đã đủ điều kiện báo có mặt ở quầy chưa?",ai_draft_hung,needs_review
+HNG-T16,HNG-F08,Mới giữ chỗ mà chưa xác nhận đặt lịch thì đến check-in luôn được không?,ai_draft_hung,needs_review
+HNG-T17,HNG-F09,Bước vào sảnh em rẽ hướng nào để tới bàn lễ tân?,ai_draft_hung,needs_review
+HNG-T18,HNG-F09,quay lam thu tuc tiep nhan nam ben nao cua chinh vay,ai_draft_hung,needs_review
+HNG-T19,HNG-F10,Chỗ nộp tiền khám nằm phía nào so với bàn lễ tân?,ai_draft_hung,needs_review
+HNG-T20,HNG-F10,Tìm quầy thu ngân thì từ cửa vào mình rẽ trái hay phải ạ?,ai_draft_hung,needs_review
+HNG-T21,HNG-F11,Lên tầng mấy mới tới chỗ lấy mẫu xét nghiệm?,ai_draft_hung,needs_review
+HNG-T22,HNG-F11,Chỉ giúp má em lối từ sảnh tới phòng lấy mẫu với.,ai_draft_hung,needs_review
+HNG-T23,HNG-F12,Lấy thuốc ở khu nào trong tòa nhà vậy bạn?,ai_draft_hung,needs_review
+HNG-T24,HNG-F12,tu cho dong tien di sao ra nha thuoc,ai_draft_hung,needs_review
+HNG-T25,HNG-F13,Lễ tân lỡ bấm nhận bệnh hai lần thì mình có hai số đợi khám à?,ai_draft_hung,needs_review
+HNG-T26,HNG-F13,Nếu làm lại check-in cho cùng cuộc hẹn thì vé chờ ban đầu còn dùng được không?,ai_draft_hung,needs_review
+HNG-T27,HNG-F14,Người gọi mình vào phòng khám là bác sĩ hay lễ tân vậy?,ai_draft_hung,needs_review
+HNG-T28,HNG-F14,"Em có vé xếp hàng rồi, ai phụ trách gọi tới số của em?",ai_draft_hung,needs_review
+HNG-T29,HNG-F15,"Lúc gọi vào khám lần đầu ba em không có ở đó, lịch sẽ bị ghi nhận thế nào?",ai_draft_hung,needs_review
+HNG-T30,HNG-F15,"Em chưa gặp bác sĩ mà đã bị đánh dấu vắng ở lượt đầu, giờ phải làm sao?",ai_draft_hung,needs_review
+HNG-T31,HNG-F16,"Có kết quả xét nghiệm rồi, quay lại bác sĩ trong lần khám này có mất thêm phí khám ko?",ai_draft_hung,needs_review
+HNG-T32,HNG-F16,Làm xét nghiệm xong muốn gặp lại bác sĩ đọc kết quả thì chờ gọi tiếp hay phải đặt một hẹn khác?,ai_draft_hung,needs_review

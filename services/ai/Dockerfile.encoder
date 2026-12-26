@@ -1,0 +1,31 @@
+# Separate encoder test image. The service Dockerfile remains owned by Huy.
+FROM python:3.13-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    OMP_NUM_THREADS=1 \
+    OPENBLAS_NUM_THREADS=1 \
+    MKL_NUM_THREADS=1 \
+    TOKENIZERS_PARALLELISM=false \
+    HF_HUB_OFFLINE=1 \
+    TRANSFORMERS_OFFLINE=1
+
+WORKDIR /srv/ai
+
+COPY requirements.txt requirements-training.txt requirements-dev.txt requirements-encoder.txt ./
+RUN python -m pip install --no-cache-dir uv==0.12.9 \
+    && uv pip install --system --no-cache --torch-backend cpu \
+       -r requirements-dev.txt -r requirements-encoder.txt \
+    && uv pip check --system
+
+COPY app/ app/
+COPY training/ training/
+COPY tests/ tests/
+COPY data/encoder_samples.json data/encoder_samples.json
+
+RUN mkdir -p artifacts/benchmarks/encoder \
+    && chown -R 10001:10001 artifacts
+
+USER 10001:10001
+
+CMD ["python", "-m", "training.benchmark_encoder", "--help"]

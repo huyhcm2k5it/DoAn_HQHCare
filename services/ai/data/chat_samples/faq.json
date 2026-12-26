@@ -1,0 +1,62 @@
+[
+  {
+    "id": "SAMPLE-PAPERS",
+    "group": "preparation",
+    "intent": "ASK_PROCEDURE",
+    "question": "Cần mang giấy tờ gì?",
+    "answer": "Tại cơ sở mô phỏng, bạn mang giấy tờ tùy thân của người đi khám và chuẩn bị mã lịch hẹn để lễ tân đối chiếu.",
+    "source_type": "simulated",
+    "source_ref": "Mô phỏng HQH Care MP-01",
+    "facility": "Cơ sở mô phỏng",
+    "version": 1,
+    "valid_from": "2027-01-01T00:00:00+07:00",
+    "valid_to": "2028-01-01T00:00:00+07:00",
+    "source": "ai_draft_hung",
+    "status": "needs_review"
+  },
+  {
+    "id": "SAMPLE-CHECKIN",
+    "group": "check_in",
+    "intent": "ASK_PROCEDURE",
+    "question": "Tôi đến trước ngày hẹn để check-in được không?",
+    "answer": "Bạn chỉ có thể check-in đúng ngày hẹn. Lễ tân sẽ kiểm tra lịch chưa bị hủy, chưa hết hạn và đã đủ phí.",
+    "source_type": "project",
+    "source_ref": "BRD RL-08",
+    "facility": "Cơ sở mô phỏng",
+    "version": 1,
+    "valid_from": "2027-01-01T00:00:00+07:00",
+    "valid_to": "2028-01-01T00:00:00+07:00",
+    "source": "ai_draft_hung",
+    "status": "needs_review"
+  },
+  {
+    "id": "SAMPLE-LOCATION",
+    "group": "location",
+    "intent": "ASK_LOCATION",
+    "question": "Quầy tiếp nhận nằm ở đâu?",
+    "answer": "Tại cơ sở mô phỏng, quầy tiếp nhận nằm ở tầng trệt, bên phải cửa chính.",
+    "source_type": "simulated",
+    "source_ref": "Mô phỏng HQH Care MP-02",
+    "facility": "Cơ sở mô phỏng",
+    "version": 1,
+    "valid_from": "2027-01-01T00:00:00+07:00",
+    "valid_to": "2028-01-01T00:00:00+07:00",
+    "source": "ai_draft_hung",
+    "status": "needs_review"
+  },
+  {
+    "id": "SAMPLE-QUEUE",
+    "group": "queue",
+    "intent": "ASK_PROCEDURE",
+    "question": "Một lịch hẹn được cấp mấy vé chờ khám lần đầu?",
+    "answer": "Mỗi lịch hẹn được cấp tối đa một vé chờ khám lần đầu. Sau khi check-in, bạn theo dõi số vé để biết khi nào đến lượt.",
+    "source_type": "project",
+    "source_ref": "BRD BR-13 và RL-08",
+    "facility": "Cơ sở mô phỏng",
+    "version": 1,
+    "valid_from": "2027-01-01T00:00:00+07:00",
+    "valid_to": "2028-01-01T00:00:00+07:00",
+    "source": "ai_draft_hung",
+    "status": "needs_review"
+  }
+]

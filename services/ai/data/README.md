@@ -37,7 +37,7 @@ Chạy từ `services/ai/` bằng Python trong môi trường ảo. Chế độ 
 python -m training.prepare --demo
 ```
 
-Khi nhóm có đủ các tệp đã rà soát, dùng `python -m training.prepare --inputs huy.csv quan.csv hung.csv` với đường dẫn thực. Giữ đúng nguồn, không đổi nhãn nguồn mẫu để vượt kiểm tra. Nếu thiếu dữ liệu, chương trình dừng thay vì tự thêm mẫu. Đầu ra cục bộ là `artifacts/demo/intents.csv` hoặc `artifacts/team/intents.csv`.
+Khi nhóm có đủ các tệp đã rà soát, dùng `python -m training.prepare --inputs data/drafts/huy.csv data/drafts/quan/quan.csv data/drafts/hung/intent_examples.csv` với đường dẫn thực. Giữ đúng nguồn, không đổi nhãn nguồn mẫu để vượt kiểm tra. Nếu thiếu dữ liệu, chương trình dừng thay vì tự thêm mẫu. Đầu ra cục bộ là `artifacts/demo/intents.csv` hoặc `artifacts/team/intents.csv`.
 
 Chuẩn hóa Unicode NFC, chữ thường và khoảng trắng. Nếu trùng mã, trùng câu, sai nhãn hoặc hai biến thể chỉ khác dấu bị xếp vào hai họ khác nhau, chương trình báo lỗi để nhóm rà soát và sửa tại nguồn. Việc phát hiện các câu đồng nghĩa hoặc chỉ khác một vài từ vẫn cần người kiểm tra.
 

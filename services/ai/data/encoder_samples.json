@@ -1,0 +1,12 @@
+{
+  "source": "ai_authored_interface_examples",
+  "purpose": "encoder_interface_check_only",
+  "samples": [
+    {"id": "ENC-001", "text": "  TÔI   MUỐN TÌM LỊCH KHÁM "},
+    {"id": "ENC-002", "text": "Tìm lịch sau 16 giờ, chi phí dưới 400 nghìn."},
+    {"id": "ENC-003", "text": "Không chọn buổi chiều, tìm giúp tôi vào buổi sáng."},
+    {"id": "ENC-004", "text": "Kiểm tra thính lực"},
+    {"id": "ENC-005", "text": "Mình cần hỏi về thủ tục trước khi đến."},
+    {"id": "ENC-006", "text": "toi muon doi ngay kham"}
+  ]
+}
