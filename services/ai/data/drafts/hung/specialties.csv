@@ -1,0 +1,53 @@
+group_id,department_code,text
+HNG-S01,DEMO-DEP-04,Lấy ráy tai
+HNG-S01,DEMO-DEP-04,dịch vụ lấy ráy tai
+HNG-S01,DEMO-DEP-04,lay ray tai
+HNG-S01,DEMO-DEP-04,em muốn lấy ráy tai ở khoa TMH
+HNG-S02,DEMO-DEP-04,Khám amidan
+HNG-S02,DEMO-DEP-04,kiểm tra a-mi-đan
+HNG-S02,DEMO-DEP-04,kham amidan
+HNG-S02,DEMO-DEP-04,cho mình khám amidan bên tai mũi họng
+HNG-S03,DEMO-DEP-04,Khám tai mũi họng trẻ em
+HNG-S03,DEMO-DEP-04,khám TMH nhi
+HNG-S03,DEMO-DEP-04,kham tai mui hong cho be
+HNG-S03,DEMO-DEP-04,mình muốn cho con khám tai mũi họng
+HNG-S04,DEMO-DEP-05,Khám mi mắt
+HNG-S04,DEMO-DEP-05,kiểm tra mí mắt
+HNG-S04,DEMO-DEP-05,kham mi mat
+HNG-S04,DEMO-DEP-05,cho em khám phần mí mắt
+HNG-S05,DEMO-DEP-05,Đo thị trường mắt
+HNG-S05,DEMO-DEP-05,kiểm tra trường nhìn
+HNG-S05,DEMO-DEP-05,do thi truong mat
+HNG-S05,DEMO-DEP-05,mình muốn đo thị trường ở khoa mắt
+HNG-S06,DEMO-DEP-05,Kiểm tra sắc giác
+HNG-S06,DEMO-DEP-05,khám khả năng phân biệt màu của mắt
+HNG-S06,DEMO-DEP-05,kiem tra sac giac
+HNG-S06,DEMO-DEP-05,cho em làm test sắc giác
+HNG-S07,DEMO-DEP-06,Khám nốt ruồi
+HNG-S07,DEMO-DEP-06,kiểm tra nốt ruồi trên da
+HNG-S07,DEMO-DEP-06,kham not ruoi
+HNG-S07,DEMO-DEP-06,mình muốn khám nốt ruồi bên da liễu
+HNG-S08,DEMO-DEP-06,Khám sẹo trên da
+HNG-S08,DEMO-DEP-06,kiểm tra sẹo ở khoa da liễu
+HNG-S08,DEMO-DEP-06,kham seo da lieu
+HNG-S08,DEMO-DEP-06,cho em khám vết sẹo trên da
+HNG-S09,DEMO-DEP-06,Khám da liễu trẻ em
+HNG-S09,DEMO-DEP-06,khám da liễu nhi
+HNG-S09,DEMO-DEP-06,kham da lieu cho be
+HNG-S09,DEMO-DEP-06,cho con mình khám chuyên khoa da liễu
+HNG-S10,DEMO-DEP-07,Kiểm tra máy tạo nhịp tim
+HNG-S10,DEMO-DEP-07,kiểm tra hoạt động của máy tạo nhịp tim
+HNG-S10,DEMO-DEP-07,kiem tra may tao nhip tim
+HNG-S10,DEMO-DEP-07,ba mình muốn kiểm tra lại máy tạo nhịp tim
+HNG-S11,DEMO-DEP-07,Khám mạch vành
+HNG-S11,DEMO-DEP-07,kiểm tra động mạch vành
+HNG-S11,DEMO-DEP-07,kham mach vanh
+HNG-S11,DEMO-DEP-07,tôi muốn khám mạch vành ở khoa tim mạch
+HNG-S12,DEMO-DEP-07,Tái khám tim mạch
+HNG-S12,DEMO-DEP-07,khám lại chuyên khoa tim
+HNG-S12,DEMO-DEP-07,tai kham tim mach
+HNG-S12,DEMO-DEP-07,má em cần khám lại bên tim mạch
+HNG-S13,DEMO-DEP-07,Đo Holter huyết áp 24 giờ
+HNG-S13,DEMO-DEP-07,đeo máy đo huyết áp 24h
+HNG-S13,DEMO-DEP-07,do holter huyet ap 24 gio
+HNG-S13,DEMO-DEP-07,theo dõi huyết áp 24 giờ ở khoa tim mạch

@@ -4,6 +4,11 @@
 | ------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
 | [Kiến trúc hệ thống (.docx)](HQH_Care_AI_Kien_truc.docx)                        | Luồng hội thoại, mô hình, 14 bảng PostgreSQL trên Neon, API, triển khai và khôi phục    |
 | [Phân công lập trình và nghiệm thu (.docx)](HQH_Care_AI_Phan_cong_cuoi_ky.docx) | Chủ sở hữu từng tệp, dữ liệu chung, lịch 5 tuần, thứ tự tích hợp và tiêu chí bàn giao   |
+| [Kế hoạch phần việc của Hưng](HUNG_AI.md)                                       | MiniLM, FAQ, dữ liệu, xác thực, phản hồi, Envoy, giao diện chat và nghiệm thu           |
+| [Bàn giao phần riêng của Hưng](HUNG_HANDOFF.md)                                 | Cách chạy, kết quả kiểm thử, dữ liệu chờ duyệt, điểm ghép nhóm và phiếu H3             |
+| [So sánh truy xuất FAQ trên bản nháp](HUNG_FAQ_VALIDATION.md)                    | BM25, MiniLM và Hybrid trên 60 câu hiệu chỉnh, phân tích ca trả lời sai và hỏi lại      |
+| [Thiết kế 3NF cho FAQ và phản hồi](HUNG_DB_3NF.md)                              | Khóa ứng viên, phụ thuộc hàm, ràng buộc và ca kiểm thử trên Neon test                  |
+| [Cách chạy và đối chiếu encoder của Hưng](HUNG_ENCODER.md)                      | Chuẩn bị trọng số PyTorch CPU, gọi encode và so sánh vector tham chiếu                 |
 | [Checklist nghiệm thu và phản biện](NGHIEM_THU.md)                              | Minh chứng cho từng kết luận, ca biên cần thử và các điểm cần thống nhất trước khi demo |
 
 Hai bản Word giữ nguyên nội dung gốc, đối chiếu hệ thống tại `7f15558`. Các tên nhánh trong tài liệu phân công là đề xuất. Nhóm tích hợp qua PR vào `develop`.

@@ -11,7 +11,7 @@ Từ `services/ai/`, dùng Python 3.13 trong [môi trường ảo](../README.md#
 .\.venv\Scripts\python.exe -m training.train_intent --demo
 ```
 
-Ở chế độ nhóm, thay bước gộp bằng `python -m training.prepare --inputs huy.csv quan.csv hung.csv` trong môi trường đã kích hoạt, sau đó bỏ `--demo` khỏi hai lệnh còn lại. Xem [quy tắc dữ liệu](../data/). Mỗi lần chạy ghi vào `artifacts/demo/` hoặc `artifacts/team/` và thay thế kết quả trước trong cùng chế độ. Lưu riêng các phiên bản cần đối chiếu.
+Ở chế độ nhóm, thay bước gộp bằng `python -m training.prepare --inputs data/drafts/huy.csv data/drafts/quan/quan.csv data/drafts/hung/intent_examples.csv` trong môi trường đã kích hoạt, sau đó bỏ `--demo` khỏi hai lệnh còn lại. Xem [quy tắc dữ liệu](../data/). Mỗi lần chạy ghi vào `artifacts/demo/` hoặc `artifacts/team/` và thay thế kết quả trước trong cùng chế độ. Lưu riêng các phiên bản cần đối chiếu.
 
 - `split.json` ghi mã mẫu và dấu kiểm tra dữ liệu. Bước huấn luyện kiểm tra SHA-256 của dữ liệu đầu vào, tập học và tập hiệu chỉnh. Không dùng `test.csv` để chấm hay chọn mô hình trong PR 2.
 - `M1.joblib` và `M2.joblib` lưu cả bộ biến đổi và bộ phân loại. M0 là luật cố định. Các tệp sinh ra chỉ lưu cục bộ. Dùng lại mô hình do nhóm tự tạo từ nguồn tin cậy.

@@ -1,12 +1,30 @@
 # Lược đồ PostgreSQL của AI Service
 
-Chuỗi Alembic hiện tại có một đầu cuối `001 → 001a → 003_models` và chín bảng nghiệp vụ.
+Chuỗi Alembic có một đầu cuối `001 → 001a → 003_models → 002_content`. Khi nâng đến `002_content`, lược đồ có 14 bảng nghiệp vụ, chưa tính `alembic_version`.
 
 1. Quân · `001_chat.py` tạo `chat_sessions`, `chat_session_slots`, `chat_messages` và `chat_suggestions`.
 2. Quân · `001a_dialogue.py` thêm cột JSONB `dialogue_context` vào `chat_session_slots`. Hạ về `001` sẽ mất dữ liệu trong cột này.
 3. Huy · `003_models.py` tạo `dataset_versions`, `dataset_samples`, `model_versions`, `model_parameters` và `model_metrics`. Các khóa ngoại chỉ tham chiếu bảng của nhóm này.
 
-Phần nội dung của Hưng chưa có trên develop. Khi bổ sung `002_content` cho `faq_entries`, `faq_versions`, `faq_variants`, `chat_feedback` và `feedback_reviews`, đặt `down_revision` theo đầu cuối hiện hành (`003_models` nếu chưa có bản mới). Alembic đi theo quan hệ này, không theo số thứ tự tên tệp. Giữ nguyên lịch sử của các bản đã áp dụng.
+4. Hưng · [002_content.py](002_content.py) tạo `faq_entries`, `faq_versions`, `faq_variants`, `chat_feedback` và `feedback_reviews`. Alembic đi theo `down_revision = "003_models"`. Xem [thiết kế 3NF](../../docs/HUNG_DB_3NF.md) để đối chiếu khóa và phụ thuộc hàm.
+
+## Phạm vi của 002_content
+
+Migration chỉ tạo lược đồ, không nhập dữ liệu nháp. Nếu chưa cài `btree_gist`, lệnh nâng phiên bản tạo tiện ích trong schema `public` của database đích để tránh phụ thuộc vào schema thử tạm thời. Kiểm tra quyền tạo tiện ích, quyền trên schema và mức độ tin cậy của schema trước khi chạy. Nếu đã cài, migration dùng lại tiện ích. Hạ về `003_models` xóa dữ liệu của năm bảng mới, giữ nguyên chín bảng cũ và không gỡ tiện ích dùng chung.
+
+Ràng buộc loại trừ ngăn hai bản `APPROVED` cùng FAQ và cơ sở có thời gian giao nhau. Việc đóng bản cũ, kiểm tra quyền của chủ tin, ghi lịch sử theo thứ tự và lọc mẫu trước khi xuất thuộc luồng nghiệp vụ ở các bước sau.
+
+## Kiểm thử phần nội dung
+
+Từ `services/ai`, chạy bằng Git Bash trong môi trường của Hưng.
+
+```bash
+./.venv/Scripts/python.exe -m alembic heads
+./.venv/Scripts/python.exe -m alembic history
+./.venv/Scripts/python.exe -m pytest tests/test_content_migration.py -q -rs
+```
+
+Ca đầu kiểm tra chuỗi và SQL do Alembic sinh mà không cần kết nối. Các ca tích hợp của Hưng chỉ dùng `AI_TEST_DATABASE_URL` trong môi trường tiến trình, trỏ tới **Neon test riêng** qua TLS, hostname trực tiếp kết thúc bằng `.neon.tech`. Không dùng URL ứng dụng hay endpoint có `-pooler`. Tên miền chỉ nhận diện nhà cung cấp, cần kiểm tra đúng nhánh thử trước khi đặt biến. Mỗi ca dùng schema riêng do `isolated_db` tạo và dọn. Các ca bị bỏ qua chưa xác nhận ràng buộc trên PostgreSQL.
 
 ## Kiểm thử
 

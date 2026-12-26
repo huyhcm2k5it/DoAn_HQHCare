@@ -1,0 +1,321 @@
+id,text,intent,group_id,source
+HNG-ASK_SERVICE-01-1,Đo nhãn áp có trong danh mục của khoa Mắt không ạ?,ASK_SERVICE,HNG-ASK_SERVICE-01,ai_draft_hung
+HNG-ASK_SERVICE-01-2,"Má em muốn đo nhãn áp, bên mình có làm không ạ?",ASK_SERVICE,HNG-ASK_SERVICE-01,ai_draft_hung
+HNG-ASK_SERVICE-02-1,Bác sĩ nào ở khoa Mắt chuyên khám võng mạc vậy?,ASK_SERVICE,HNG-ASK_SERVICE-02,ai_draft_hung
+HNG-ASK_SERVICE-02-2,Bố mình muốn khám võng mạc thì có những bác sĩ nào nhỉ?,ASK_SERVICE,HNG-ASK_SERVICE-02,ai_draft_hung
+HNG-ASK_SERVICE-03-1,"Em tìm dịch vụ đo nhĩ lượng, ở đây có làm không ạ?",ASK_SERVICE,HNG-ASK_SERVICE-03,ai_draft_hung
+HNG-ASK_SERVICE-03-2,ben tai mui hong co do nhi luong ko,ASK_SERVICE,HNG-ASK_SERVICE-03,ai_draft_hung
+HNG-ASK_SERVICE-04-1,Ở đây có nhận khám mũi xoang không ạ?,ASK_SERVICE,HNG-ASK_SERVICE-04,ai_draft_hung
+HNG-ASK_SERVICE-04-2,"Ba em muốn khám mũi xoang, bên mình có nhận hông?",ASK_SERVICE,HNG-ASK_SERVICE-04,ai_draft_hung
+HNG-ASK_SERVICE-05-1,Khoa Da liễu có khám cả da đầu không ạ?,ASK_SERVICE,HNG-ASK_SERVICE-05,ai_draft_hung
+HNG-ASK_SERVICE-05-2,Bên mình có dịch vụ khám da đầu chứ?,ASK_SERVICE,HNG-ASK_SERVICE-05,ai_draft_hung
+HNG-ASK_SERVICE-06-1,"Tôi muốn kiểm tra móng tay, phòng khám có nhận không?",ASK_SERVICE,HNG-ASK_SERVICE-06,ai_draft_hung
+HNG-ASK_SERVICE-06-2,Bên da liễu có khám móng tay ko bạn,ASK_SERVICE,HNG-ASK_SERVICE-06,ai_draft_hung
+HNG-ASK_SERVICE-07-1,Ở đây có dịch vụ kiểm tra van tim không?,ASK_SERVICE,HNG-ASK_SERVICE-07,ai_draft_hung
+HNG-ASK_SERVICE-07-2,"Mẹ em cần kiểm tra van tim, bên mình có làm được không ạ?",ASK_SERVICE,HNG-ASK_SERVICE-07,ai_draft_hung
+HNG-ASK_SERVICE-08-1,Cho mình hỏi có bác sĩ chuyên khám về mạch máu ở đây không?,ASK_SERVICE,HNG-ASK_SERVICE-08,ai_draft_hung
+HNG-ASK_SERVICE-08-2,Bên bạn có BS chuyên về mạch máu ko?,ASK_SERVICE,HNG-ASK_SERVICE-08,ai_draft_hung
+HNG-ASK_SERVICE-09-1,Trong các khoa ở đây có khoa Tiêu hóa không em?,ASK_SERVICE,HNG-ASK_SERVICE-09,ai_draft_hung
+HNG-ASK_SERVICE-09-2,minh muon hoi o day co chuyen khoa tieu hoa ko,ASK_SERVICE,HNG-ASK_SERVICE-09,ai_draft_hung
+HNG-ASK_SERVICE-10-1,Cho tôi xem danh sách bác sĩ khoa Ngoại tổng quát.,ASK_SERVICE,HNG-ASK_SERVICE-10,ai_draft_hung
+HNG-ASK_SERVICE-10-2,Bên ngoại tổng quát có những bác sĩ nào vậy em?,ASK_SERVICE,HNG-ASK_SERVICE-10,ai_draft_hung
+HNG-ASK_SERVICE-11-1,Khoa Mắt có những dịch vụ gì ạ?,ASK_SERVICE,HNG-ASK_SERVICE-11,ai_draft_hung
+HNG-ASK_SERVICE-11-2,Tôi muốn xem danh mục dịch vụ của khoa Mắt.,ASK_SERVICE,HNG-ASK_SERVICE-11,ai_draft_hung
+HNG-ASK_SERVICE-11-3,Ngoài đo thị lực thì khoa Mắt còn khám j nữa ạ?,ASK_SERVICE,HNG-ASK_SERVICE-11,ai_draft_hung
+HNG-ASK_SERVICE-11-4,gui minh danh sach dich vu ben nhan khoa voi,ASK_SERVICE,HNG-ASK_SERVICE-11,ai_draft_hung
+HNG-ASK_SERVICE-12-1,Bên mình có nội soi tai mũi họng không?,ASK_SERVICE,HNG-ASK_SERVICE-12,ai_draft_hung
+HNG-ASK_SERVICE-12-2,Ở đây khám TMH có làm nội soi luôn không ạ?,ASK_SERVICE,HNG-ASK_SERVICE-12,ai_draft_hung
+HNG-ASK_SERVICE-12-3,"Em tìm dịch vụ nội soi tai mũi họng mà chưa thấy, chỗ mình có làm chứ?",ASK_SERVICE,HNG-ASK_SERVICE-12,ai_draft_hung
+HNG-ASK_SERVICE-12-4,co noi soi tmh ko ban,ASK_SERVICE,HNG-ASK_SERVICE-12,ai_draft_hung
+HNG-ASK_SERVICE-13-1,Khoa Da liễu có dịch vụ tái khám riêng không ạ?,ASK_SERVICE,HNG-ASK_SERVICE-13,ai_draft_hung
+HNG-ASK_SERVICE-13-2,"Em khám da ở đây rồi, bên mình có mục khám lại không?",ASK_SERVICE,HNG-ASK_SERVICE-13,ai_draft_hung
+HNG-ASK_SERVICE-13-3,Trong danh sách dịch vụ có tái khám da liễu ko bạn?,ASK_SERVICE,HNG-ASK_SERVICE-13,ai_draft_hung
+HNG-ASK_SERVICE-13-4,Mình thấy có khám da liễu lần đầu. Còn khám lại thì có không?,ASK_SERVICE,HNG-ASK_SERVICE-13,ai_draft_hung
+HNG-ASK_SERVICE-14-1,Ai phụ trách khám bên khoa Tim mạch vậy ạ?,ASK_SERVICE,HNG-ASK_SERVICE-14,ai_draft_hung
+HNG-ASK_SERVICE-14-2,Cho em xin danh sách bác sĩ khám tim ở đây với.,ASK_SERVICE,HNG-ASK_SERVICE-14,ai_draft_hung
+HNG-ASK_SERVICE-14-3,Cho mình xin tên các BS bên tim mạch đc ko?,ASK_SERVICE,HNG-ASK_SERVICE-14,ai_draft_hung
+HNG-ASK_SERVICE-14-4,ben tim mach co bac si nao vay ban,ASK_SERVICE,HNG-ASK_SERVICE-14,ai_draft_hung
+HNG-ASK_SERVICE-15-1,Khoa Hô hấp khám những gì vậy bạn?,ASK_SERVICE,HNG-ASK_SERVICE-15,ai_draft_hung
+HNG-ASK_SERVICE-15-2,Cho tôi xem các dịch vụ bên hô hấp đang có.,ASK_SERVICE,HNG-ASK_SERVICE-15,ai_draft_hung
+HNG-ASK_SERVICE-15-3,Em muốn biết khoa Hô hấp có những loại khám nào ạ.,ASK_SERVICE,HNG-ASK_SERVICE-15,ai_draft_hung
+HNG-ASK_SERVICE-15-4,Bên hô hấp có những dịch vụ j vậy bạn?,ASK_SERVICE,HNG-ASK_SERVICE-15,ai_draft_hung
+HNG-ASK_PRICE-01-1,Đo nhãn áp một lần hết bao nhiêu tiền ạ?,ASK_PRICE,HNG-ASK_PRICE-01,ai_draft_hung
+HNG-ASK_PRICE-01-2,"Má tui muốn đo nhãn áp, bên mình lấy nhiêu một lần vậy?",ASK_PRICE,HNG-ASK_PRICE-01,ai_draft_hung
+HNG-ASK_PRICE-02-1,Phí soi đáy mắt có dưới 200 nghìn không?,ASK_PRICE,HNG-ASK_PRICE-02,ai_draft_hung
+HNG-ASK_PRICE-02-2,soi day mat gia duoi 200k ko ban,ASK_PRICE,HNG-ASK_PRICE-02,ai_draft_hung
+HNG-ASK_PRICE-03-1,Cho mình xin giá đo thính lực với.,ASK_PRICE,HNG-ASK_PRICE-03,ai_draft_hung
+HNG-ASK_PRICE-03-2,"Em tính đưa ba đi kiểm tra thính lực, khoản này tốn chừng bao nhiêu?",ASK_PRICE,HNG-ASK_PRICE-03,ai_draft_hung
+HNG-ASK_PRICE-04-1,Phí đo nhĩ lượng đã tính trong tiền khám tai chưa ạ?,ASK_PRICE,HNG-ASK_PRICE-04,ai_draft_hung
+HNG-ASK_PRICE-04-2,Đo nhĩ lượng có phải trả riêng ngoài tiền khám tai ko?,ASK_PRICE,HNG-ASK_PRICE-04,ai_draft_hung
+HNG-ASK_PRICE-05-1,Khám da đầu bên mình thu bao nhiêu một lượt?,ASK_PRICE,HNG-ASK_PRICE-05,ai_draft_hung
+HNG-ASK_PRICE-05-2,kham da dau het bn tien a,ASK_PRICE,HNG-ASK_PRICE-05,ai_draft_hung
+HNG-ASK_PRICE-06-1,Tôi muốn hỏi giá khám móng tay ở khoa Da liễu.,ASK_PRICE,HNG-ASK_PRICE-06,ai_draft_hung
+HNG-ASK_PRICE-06-2,Khám móng tay thì tốn khoảng nhiêu vậy chị?,ASK_PRICE,HNG-ASK_PRICE-06,ai_draft_hung
+HNG-ASK_PRICE-07-1,"Bố cháu cần làm điện tâm đồ, cho cháu hỏi phí là bao nhiêu ạ?",ASK_PRICE,HNG-ASK_PRICE-07,ai_draft_hung
+HNG-ASK_PRICE-07-2,Đo ECG ở đây bao tiền một lần?,ASK_PRICE,HNG-ASK_PRICE-07,ai_draft_hung
+HNG-ASK_PRICE-08-1,Một lần khám chuyên khoa mạch máu giá bao nhiêu?,ASK_PRICE,HNG-ASK_PRICE-08,ai_draft_hung
+HNG-ASK_PRICE-08-2,Cho em xin mức phí khám mạch máu đc ko ạ?,ASK_PRICE,HNG-ASK_PRICE-08,ai_draft_hung
+HNG-ASK_PRICE-09-1,Khoa Ngoại tổng quát thu bao nhiêu tiền khám?,ASK_PRICE,HNG-ASK_PRICE-09,ai_draft_hung
+HNG-ASK_PRICE-09-2,Bên ngoại tổng quát khám một lượt hết mấy tiền vậy bác?,ASK_PRICE,HNG-ASK_PRICE-09,ai_draft_hung
+HNG-ASK_PRICE-10-1,Tái khám da liễu có rẻ hơn lần đầu không ạ?,ASK_PRICE,HNG-ASK_PRICE-10,ai_draft_hung
+HNG-ASK_PRICE-10-2,Em quay lại khám da thì có được tính phí thấp hơn lần đầu ko?,ASK_PRICE,HNG-ASK_PRICE-10,ai_draft_hung
+HNG-ASK_PRICE-11-1,Tiền khám tai mũi họng đã bao gồm nội soi chưa?,ASK_PRICE,HNG-ASK_PRICE-11,ai_draft_hung
+HNG-ASK_PRICE-11-2,Khám TMH mà nội soi nữa thì có tính tiền riêng hông?,ASK_PRICE,HNG-ASK_PRICE-11,ai_draft_hung
+HNG-ASK_PRICE-11-3,noi soi tai mui hong tinh chung voi phi kham hay tinh rieng vay,ASK_PRICE,HNG-ASK_PRICE-11,ai_draft_hung
+HNG-ASK_PRICE-11-4,"Em hỏi chút, tiền nội soi đã nằm trong giá khám tai mũi họng chưa ạ?",ASK_PRICE,HNG-ASK_PRICE-11,ai_draft_hung
+HNG-ASK_PRICE-12-1,Siêu âm tim một lần có hơn 300 nghìn không?,ASK_PRICE,HNG-ASK_PRICE-12,ai_draft_hung
+HNG-ASK_PRICE-12-2,"Mẹ mình định đi siêu âm tim, 300k có đủ trả riêng tiền siêu âm ko?",ASK_PRICE,HNG-ASK_PRICE-12,ai_draft_hung
+HNG-ASK_PRICE-12-3,Giá siêu âm tim có vượt quá 300 ngàn hông bạn?,ASK_PRICE,HNG-ASK_PRICE-12,ai_draft_hung
+HNG-ASK_PRICE-12-4,em có 300k thì đủ tiền siêu âm tim chưa ạ,ASK_PRICE,HNG-ASK_PRICE-12,ai_draft_hung
+HNG-ASK_PRICE-13-1,Khám khúc xạ mắt ở đây giá bao nhiêu ạ?,ASK_PRICE,HNG-ASK_PRICE-13,ai_draft_hung
+HNG-ASK_PRICE-13-2,Báo giúp tôi phí kiểm tra khúc xạ với.,ASK_PRICE,HNG-ASK_PRICE-13,ai_draft_hung
+HNG-ASK_PRICE-13-3,đo khúc xạ bn tiền vậy,ASK_PRICE,HNG-ASK_PRICE-13,ai_draft_hung
+HNG-ASK_PRICE-13-4,"Cô muốn cho cháu đi khám khúc xạ, mỗi lần như vậy hết chừng bao nhiêu con?",ASK_PRICE,HNG-ASK_PRICE-13,ai_draft_hung
+HNG-ASK_PRICE-14-1,Phí khám hô hấp của trẻ em và người lớn có khác nhau không?,ASK_PRICE,HNG-ASK_PRICE-14,ai_draft_hung
+HNG-ASK_PRICE-14-2,"Bên hô hấp, bé với người lớn tính tiền khám như nhau hả em?",ASK_PRICE,HNG-ASK_PRICE-14,ai_draft_hung
+HNG-ASK_PRICE-14-3,Khoa Hô hấp có bảng giá riêng cho trẻ em hay tính chung giá với người lớn ạ?,ASK_PRICE,HNG-ASK_PRICE-14,ai_draft_hung
+HNG-ASK_PRICE-14-4,kham ho hap cho tre con gia co khac nguoi lon ko,ASK_PRICE,HNG-ASK_PRICE-14,ai_draft_hung
+HNG-ASK_PRICE-15-1,Khám nhi vào ngày lễ có phụ thu không ạ?,ASK_PRICE,HNG-ASK_PRICE-15,ai_draft_hung
+HNG-ASK_PRICE-15-2,Đưa con đi khám đúng dịp lễ thì có tốn thêm tiền hông?,ASK_PRICE,HNG-ASK_PRICE-15,ai_draft_hung
+HNG-ASK_PRICE-15-3,Ngày lễ bên khoa Nhi có thu thêm phí j ko bạn?,ASK_PRICE,HNG-ASK_PRICE-15,ai_draft_hung
+HNG-ASK_PRICE-15-4,Cho mình hỏi tiền khám cho bé ngày lễ có cao hơn ngày thường không?,ASK_PRICE,HNG-ASK_PRICE-15,ai_draft_hung
+HNG-ASK_LOCATION-01-1,Đo nhãn áp ở phòng số mấy ạ?,ASK_LOCATION,HNG-ASK_LOCATION-01,ai_draft_hung
+HNG-ASK_LOCATION-01-2,"Má em đi đo nhãn áp, em đưa má vô phòng số mấy vậy chị?",ASK_LOCATION,HNG-ASK_LOCATION-01,ai_draft_hung
+HNG-ASK_LOCATION-02-1,Phòng đo thính lực nằm ở tầng nào?,ASK_LOCATION,HNG-ASK_LOCATION-02,ai_draft_hung
+HNG-ASK_LOCATION-02-2,Bên TMH đo thính lực ở lầu mấy bạn ơi?,ASK_LOCATION,HNG-ASK_LOCATION-02,ai_draft_hung
+HNG-ASK_LOCATION-03-1,Khu chờ khám nhi có ở tầng trệt không?,ASK_LOCATION,HNG-ASK_LOCATION-03,ai_draft_hung
+HNG-ASK_LOCATION-03-2,Chỗ ngồi đợi khám cho bé nằm ngay tầng trệt hả em?,ASK_LOCATION,HNG-ASK_LOCATION-03,ai_draft_hung
+HNG-ASK_LOCATION-04-1,Phòng soi da nằm ở dãy nào vậy?,ASK_LOCATION,HNG-ASK_LOCATION-04,ai_draft_hung
+HNG-ASK_LOCATION-04-2,em muon toi phong soi da thi di qua day nao a,ASK_LOCATION,HNG-ASK_LOCATION-04,ai_draft_hung
+HNG-ASK_LOCATION-05-1,Bảng điện tử gọi số bên khoa Tim mạch đặt ở đâu?,ASK_LOCATION,HNG-ASK_LOCATION-05,ai_draft_hung
+HNG-ASK_LOCATION-05-2,"Ba tui ngồi chờ khám tim mà chưa thấy màn hình gọi số, nó ở chỗ nào vậy?",ASK_LOCATION,HNG-ASK_LOCATION-05,ai_draft_hung
+HNG-ASK_LOCATION-06-1,Nhà vệ sinh gần khoa Mắt nhất ở đâu ạ?,ASK_LOCATION,HNG-ASK_LOCATION-06,ai_draft_hung
+HNG-ASK_LOCATION-06-2,"Mình đang ở khoa Mắt, chỉ mình tới WC gần nhất đc ko?",ASK_LOCATION,HNG-ASK_LOCATION-06,ai_draft_hung
+HNG-ASK_LOCATION-07-1,Ra cổng nào để đón taxi sau khi khám vậy bạn?,ASK_LOCATION,HNG-ASK_LOCATION-07,ai_draft_hung
+HNG-ASK_LOCATION-07-2,Khám xong bố cháu muốn bắt taxi về thì nên ra cổng nào ạ?,ASK_LOCATION,HNG-ASK_LOCATION-07,ai_draft_hung
+HNG-ASK_LOCATION-08-1,Muốn nhận lại tiền khám thì đến quầy số mấy?,ASK_LOCATION,HNG-ASK_LOCATION-08,ai_draft_hung
+HNG-ASK_LOCATION-08-2,quay hoan phi kham la quay so may vay,ASK_LOCATION,HNG-ASK_LOCATION-08,ai_draft_hung
+HNG-ASK_LOCATION-09-1,Khoa Cơ xương khớp nằm ở tòa nhà nào?,ASK_LOCATION,HNG-ASK_LOCATION-09,ai_draft_hung
+HNG-ASK_LOCATION-09-2,"Mình đưa mẹ đi khám xương khớp, cho hỏi tên tòa nhà là j vậy ạ?",ASK_LOCATION,HNG-ASK_LOCATION-09,ai_draft_hung
+HNG-ASK_LOCATION-10-1,Từ nhà xe máy đi bộ qua sảnh chính đường nào gần nhất?,ASK_LOCATION,HNG-ASK_LOCATION-10,ai_draft_hung
+HNG-ASK_LOCATION-10-2,"Tui mới gửi xe máy xong, chỉ tui lối ngắn nhất vô sảnh chính với.",ASK_LOCATION,HNG-ASK_LOCATION-10,ai_draft_hung
+HNG-ASK_LOCATION-11-1,Từ quầy tiếp nhận sang khoa Tiêu hóa đi đường nào ạ?,ASK_LOCATION,HNG-ASK_LOCATION-11,ai_draft_hung
+HNG-ASK_LOCATION-11-2,"Em đang đứng ở bàn đón tiếp, muốn qua bên tiêu hóa thì rẽ hướng nào?",ASK_LOCATION,HNG-ASK_LOCATION-11,ai_draft_hung
+HNG-ASK_LOCATION-11-3,tu quay tiep nhan di sao toi khoa tieu hoa,ASK_LOCATION,HNG-ASK_LOCATION-11,ai_draft_hung
+HNG-ASK_LOCATION-11-4,Chỉ giúp cô đường từ chỗ tiếp nhận bệnh nhân tới khoa Tiêu hóa với con.,ASK_LOCATION,HNG-ASK_LOCATION-11,ai_draft_hung
+HNG-ASK_LOCATION-12-1,Lối vào khu khám hô hấp nằm phía nào?,ASK_LOCATION,HNG-ASK_LOCATION-12,ai_draft_hung
+HNG-ASK_LOCATION-12-2,Muốn vô khám hô hấp thì đi cửa nào vậy chị?,ASK_LOCATION,HNG-ASK_LOCATION-12,ai_draft_hung
+HNG-ASK_LOCATION-12-3,"Mình đang ở ngoài khu khám hô hấp mà chưa tìm thấy lối vào, chỉ giúp mình với.",ASK_LOCATION,HNG-ASK_LOCATION-12,ai_draft_hung
+HNG-ASK_LOCATION-12-4,loi vo khu kham ho hap o dau v ban,ASK_LOCATION,HNG-ASK_LOCATION-12,ai_draft_hung
+HNG-ASK_LOCATION-13-1,Kiểm tra khúc xạ mắt ở phòng nào vậy?,ASK_LOCATION,HNG-ASK_LOCATION-13,ai_draft_hung
+HNG-ASK_LOCATION-13-2,"Bé nhà em cần đo khúc xạ, em đưa bé tới phòng nào ạ?",ASK_LOCATION,HNG-ASK_LOCATION-13,ai_draft_hung
+HNG-ASK_LOCATION-13-3,Cho mình xin số phòng khám khúc xạ bên khoa Mắt với.,ASK_LOCATION,HNG-ASK_LOCATION-13,ai_draft_hung
+HNG-ASK_LOCATION-13-4,do khuc xa phong so may a,ASK_LOCATION,HNG-ASK_LOCATION-13,ai_draft_hung
+HNG-ASK_LOCATION-14-1,Nhận thuốc theo đơn thì ngồi chờ ở đâu?,ASK_LOCATION,HNG-ASK_LOCATION-14,ai_draft_hung
+HNG-ASK_LOCATION-14-2,"Tôi đã nộp đơn ở nhà thuốc rồi, khu chờ lấy thuốc nằm phía nào?",ASK_LOCATION,HNG-ASK_LOCATION-14,ai_draft_hung
+HNG-ASK_LOCATION-14-3,Khu ngồi đợi đến lượt lấy thuốc ở chỗ nào bạn ơi?,ASK_LOCATION,HNG-ASK_LOCATION-14,ai_draft_hung
+HNG-ASK_LOCATION-14-4,"Má tui đang đợi phát thuốc, chỉ tui chỗ ngồi chờ với.",ASK_LOCATION,HNG-ASK_LOCATION-14,ai_draft_hung
+HNG-ASK_LOCATION-15-1,Sơ đồ bệnh viện treo ở đâu trong sảnh chính vậy?,ASK_LOCATION,HNG-ASK_LOCATION-15,ai_draft_hung
+HNG-ASK_LOCATION-15-2,"Mình đang ở sảnh chính, tìm bảng sơ đồ các khoa ở chỗ nào nhỉ?",ASK_LOCATION,HNG-ASK_LOCATION-15,ai_draft_hung
+HNG-ASK_LOCATION-15-3,Bảng chỉ vị trí các khoa đặt ở góc nào của sảnh chính ạ?,ASK_LOCATION,HNG-ASK_LOCATION-15,ai_draft_hung
+HNG-ASK_LOCATION-15-4,o sanh chinh thi xem so do benh vien o dau,ASK_LOCATION,HNG-ASK_LOCATION-15,ai_draft_hung
+HNG-ASK_PROCEDURE-01-1,"Mã xác nhận đăng ký hết hạn rồi, làm sao để xin mã mới ạ?",ASK_PROCEDURE,HNG-ASK_PROCEDURE-01,ai_draft_hung
+HNG-ASK_PROCEDURE-01-2,otp tao tai khoan het han thi bam gi de gui lai vay,ASK_PROCEDURE,HNG-ASK_PROCEDURE-01,ai_draft_hung
+HNG-ASK_PROCEDURE-02-1,Khi lập hồ sơ khám có bắt buộc nhập mã thẻ BHYT không?,ASK_PROCEDURE,HNG-ASK_PROCEDURE-02,ai_draft_hung
+HNG-ASK_PROCEDURE-02-2,"Em tạo hồ sơ cho má mà chưa có số bảo hiểm y tế, để trống mục đó đc ko?",ASK_PROCEDURE,HNG-ASK_PROCEDURE-02,ai_draft_hung
+HNG-ASK_PROCEDURE-03-1,Tài khoản chưa xác minh thì lễ tân có tạo hồ sơ khám cho tôi được không?,ASK_PROCEDURE,HNG-ASK_PROCEDURE-03,ai_draft_hung
+HNG-ASK_PROCEDURE-03-2,"Ba em chưa xác nhận tài khoản, ra quầy nhờ làm hồ sơ trước được hông?",ASK_PROCEDURE,HNG-ASK_PROCEDURE-03,ai_draft_hung
+HNG-ASK_PROCEDURE-04-1,Sau khi bấm giữ chỗ thì tôi có bao lâu để thanh toán?,ASK_PROCEDURE,HNG-ASK_PROCEDURE-04,ai_draft_hung
+HNG-ASK_PROCEDURE-04-2,web giu cho may phut de minh dong tien kham vay,ASK_PROCEDURE,HNG-ASK_PROCEDURE-04,ai_draft_hung
+HNG-ASK_PROCEDURE-05-1,Một hồ sơ có được đặt khám hai khoa trùng giờ không ạ?,ASK_PROCEDURE,HNG-ASK_PROCEDURE-05,ai_draft_hung
+HNG-ASK_PROCEDURE-05-2,Cùng một người đi khám thì đặt hai lịch cùng giờ ở hai khoa khác nhau đc ko?,ASK_PROCEDURE,HNG-ASK_PROCEDURE-05,ai_draft_hung
+HNG-ASK_PROCEDURE-06-1,"Lịch đã xác nhận rồi, muốn đổi bác sĩ thì có phải hủy và đặt lại không?",ASK_PROCEDURE,HNG-ASK_PROCEDURE-06,ai_draft_hung
+HNG-ASK_PROCEDURE-06-2,"Em đặt trên web rồi mà muốn khám bác sĩ khác, đổi trực tiếp được hay phải đặt mới ạ?",ASK_PROCEDURE,HNG-ASK_PROCEDURE-06,ai_draft_hung
+HNG-ASK_PROCEDURE-07-1,Khi hủy cuộc hẹn trên web có bắt buộc ghi lý do không?,ASK_PROCEDURE,HNG-ASK_PROCEDURE-07,ai_draft_hung
+HNG-ASK_PROCEDURE-07-2,Mục lý do hủy lịch khám để trống có đc ko bạn?,ASK_PROCEDURE,HNG-ASK_PROCEDURE-07,ai_draft_hung
+HNG-ASK_PROCEDURE-08-1,Muốn dời lịch đặt online thì phải báo trước giờ khám ít nhất bao lâu?,ASK_PROCEDURE,HNG-ASK_PROCEDURE-08,ai_draft_hung
+HNG-ASK_PROCEDURE-08-2,Trên web cho đổi lịch muộn nhất là mấy tiếng trước giờ hẹn vậy em?,ASK_PROCEDURE,HNG-ASK_PROCEDURE-08,ai_draft_hung
+HNG-ASK_PROCEDURE-09-1,Có thể đến làm thủ tục tiếp nhận trước ngày hẹn một ngày không?,ASK_PROCEDURE,HNG-ASK_PROCEDURE-09,ai_draft_hung
+HNG-ASK_PROCEDURE-09-2,"Mai mới tới lịch khám của bố mình, hôm nay làm check-in trước được ko?",ASK_PROCEDURE,HNG-ASK_PROCEDURE-09,ai_draft_hung
+HNG-ASK_PROCEDURE-10-1,Nếu lễ tân xác nhận có mặt hai lần thì em dùng số thứ tự cũ hay lấy số mới?,ASK_PROCEDURE,HNG-ASK_PROCEDURE-10,ai_draft_hung
+HNG-ASK_PROCEDURE-10-2,check in lai cung mot lich hen thi van dung so cu hay doi so khac a,ASK_PROCEDURE,HNG-ASK_PROCEDURE-10,ai_draft_hung
+HNG-ASK_PROCEDURE-11-1,Đã thanh toán tiền khám trên web thì lúc check-in có phải đưa biên nhận cho lễ tân xem không?,ASK_PROCEDURE,HNG-ASK_PROCEDURE-11,ai_draft_hung
+HNG-ASK_PROCEDURE-11-2,"Em đóng tiền online rồi, tới quầy có cần trình giấy biên nhận nữa ko?",ASK_PROCEDURE,HNG-ASK_PROCEDURE-11,ai_draft_hung
+HNG-ASK_PROCEDURE-11-3,"Lúc làm thủ tục cho mẹ, mình có cần cho lễ tân xem biên lai đóng tiền khám online không?",ASK_PROCEDURE,HNG-ASK_PROCEDURE-11,ai_draft_hung
+HNG-ASK_PROCEDURE-11-4,dong tien kham tren web roi luc toi co can dua bien lai cho le tan xem k,ASK_PROCEDURE,HNG-ASK_PROCEDURE-11,ai_draft_hung
+HNG-ASK_PROCEDURE-12-1,Lỡ mất lượt gọi đầu tiên thì tôi phải làm gì để được khám?,ASK_PROCEDURE,HNG-ASK_PROCEDURE-12,ai_draft_hung
+HNG-ASK_PROCEDURE-12-2,"Chưa vào khám mà đã qua số của ba em rồi, giờ phải làm sao ạ?",ASK_PROCEDURE,HNG-ASK_PROCEDURE-12,ai_draft_hung
+HNG-ASK_PROCEDURE-12-3,Tui ra ngoài lúc họ gọi số vô khám lần đầu. Giờ phải làm sao để được gọi lại?,ASK_PROCEDURE,HNG-ASK_PROCEDURE-12,ai_draft_hung
+HNG-ASK_PROCEDURE-12-4,Em lỡ lượt gọi vào khám lần đầu thì cần làm thủ tục j để được gọi lại?,ASK_PROCEDURE,HNG-ASK_PROCEDURE-12,ai_draft_hung
+HNG-ASK_PROCEDURE-13-1,Tôi phải thanh toán phí xét nghiệm trước khi lấy mẫu hay lấy mẫu xong mới đóng?,ASK_PROCEDURE,HNG-ASK_PROCEDURE-13,ai_draft_hung
+HNG-ASK_PROCEDURE-13-2,Mình chưa nộp tiền xét nghiệm thì có được lấy mẫu trước ko?,ASK_PROCEDURE,HNG-ASK_PROCEDURE-13,ai_draft_hung
+HNG-ASK_PROCEDURE-13-3,Có phải đóng tiền xét nghiệm xong mới tới lượt lấy mẫu không chị?,ASK_PROCEDURE,HNG-ASK_PROCEDURE-13,ai_draft_hung
+HNG-ASK_PROCEDURE-13-4,lay mau truoc roi dong tien xet nghiem sau dc ko,ASK_PROCEDURE,HNG-ASK_PROCEDURE-13,ai_draft_hung
+HNG-ASK_PROCEDURE-14-1,Mẫu xét nghiệm không đạt thì có cần xin bác sĩ chỉ định lại không?,ASK_PROCEDURE,HNG-ASK_PROCEDURE-14,ai_draft_hung
+HNG-ASK_PROCEDURE-14-2,"Bên xét nghiệm báo phải lấy mẫu lại, em dùng phiếu chỉ định cũ đc ko?",ASK_PROCEDURE,HNG-ASK_PROCEDURE-14,ai_draft_hung
+HNG-ASK_PROCEDURE-14-3,"Lần lấy mẫu đầu không đạt, tôi có phải quay lại xin phiếu xét nghiệm mới không ạ?",ASK_PROCEDURE,HNG-ASK_PROCEDURE-14,ai_draft_hung
+HNG-ASK_PROCEDURE-14-4,Má tui được báo lấy mẫu lại vì mẫu cũ không đạt. Vậy có cần xin lại chỉ định hông?,ASK_PROCEDURE,HNG-ASK_PROCEDURE-14,ai_draft_hung
+HNG-ASK_PROCEDURE-15-1,Có đủ kết quả xét nghiệm rồi thì tôi chờ gọi lại hay phải đăng ký một lượt khám mới?,ASK_PROCEDURE,HNG-ASK_PROCEDURE-15,ai_draft_hung
+HNG-ASK_PROCEDURE-15-2,"Bố cháu vừa nhận đủ kết quả xét nghiệm, giờ đợi gọi vào gặp lại bác sĩ hay phải lấy số khám từ đầu ạ?",ASK_PROCEDURE,HNG-ASK_PROCEDURE-15,ai_draft_hung
+HNG-ASK_PROCEDURE-15-3,co du ket qua xet nghiem roi thi cho goi lai hay dang ky kham lai vay,ASK_PROCEDURE,HNG-ASK_PROCEDURE-15,ai_draft_hung
+HNG-ASK_PROCEDURE-15-4,"Làm xong hết xét nghiệm và có kết quả rồi, em có cần đặt lịch mới để quay lại gặp bác sĩ ko?",ASK_PROCEDURE,HNG-ASK_PROCEDURE-15,ai_draft_hung
+HNG-FIND_SLOT-01-1,Sau 17 giờ hôm nay khoa Nhi còn chỗ cho bé không ạ?,FIND_SLOT,HNG-FIND_SLOT-01,ai_draft_hung
+HNG-FIND_SLOT-01-2,Tui muốn tìm lịch khám nhi hôm nay sau 5h chiều.,FIND_SLOT,HNG-FIND_SLOT-01,ai_draft_hung
+HNG-FIND_SLOT-02-1,Ngày mai cho tôi xem lịch khoa Nội từ 17h trở đi.,FIND_SLOT,HNG-FIND_SLOT-02,ai_draft_hung
+HNG-FIND_SLOT-02-2,mai khoa noi con gio nao tu 5 gio chieu ko,FIND_SLOT,HNG-FIND_SLOT-02,ai_draft_hung
+HNG-FIND_SLOT-03-1,Ngày mốt khám da liễu thì sớm nhất mấy giờ còn chỗ?,FIND_SLOT,HNG-FIND_SLOT-03,ai_draft_hung
+HNG-FIND_SLOT-03-2,Tìm cho má em suất khám da liễu sớm nhất ngày mốt với.,FIND_SLOT,HNG-FIND_SLOT-03,ai_draft_hung
+HNG-FIND_SLOT-04-1,Ngày 24/5 bên khoa Ngoại còn khung nào rẻ nhất vậy bạn?,FIND_SLOT,HNG-FIND_SLOT-04,ai_draft_hung
+HNG-FIND_SLOT-04-2,"Tìm lịch khoa Ngoại ngày 24/05, ưu tiên phí thấp nhất.",FIND_SLOT,HNG-FIND_SLOT-04,ai_draft_hung
+HNG-FIND_SLOT-05-1,Tôi muốn đặt lịch đo thính lực cho bố ngày 25/5.,FIND_SLOT,HNG-FIND_SLOT-05,ai_draft_hung
+HNG-FIND_SLOT-05-2,25/5 bên mình còn giờ nào đo thính lực ko ạ?,FIND_SLOT,HNG-FIND_SLOT-05,ai_draft_hung
+HNG-FIND_SLOT-06-1,Thứ ba tuần sau còn suất đo nhãn áp nào không?,FIND_SLOT,HNG-FIND_SLOT-06,ai_draft_hung
+HNG-FIND_SLOT-06-2,tim lich do nhan ap thu 3 tuan toi giup minh,FIND_SLOT,HNG-FIND_SLOT-06,ai_draft_hung
+HNG-FIND_SLOT-07-1,Khoa Tim mạch còn lịch sau 9h30 thứ hai tuần tới không em?,FIND_SLOT,HNG-FIND_SLOT-07,ai_draft_hung
+HNG-FIND_SLOT-07-2,"Thứ 2 tuần sau ba mình đi khám tim mạch được sau 9 giờ 30, có giờ nào trống vậy?",FIND_SLOT,HNG-FIND_SLOT-07,ai_draft_hung
+HNG-FIND_SLOT-08-1,Ngày mốt có suất khám tai mũi họng nào dưới 300 nghìn không ạ?,FIND_SLOT,HNG-FIND_SLOT-08,ai_draft_hung
+HNG-FIND_SLOT-08-2,tim lich tmh ngay mot phi duoi 300k,FIND_SLOT,HNG-FIND_SLOT-08,ai_draft_hung
+HNG-FIND_SLOT-09-1,Hôm nay còn giờ khám mắt nào giá không quá 300 ngàn hông?,FIND_SLOT,HNG-FIND_SLOT-09,ai_draft_hung
+HNG-FIND_SLOT-09-2,"Cho mình xem lịch khám mắt hôm nay, ngân sách 300k.",FIND_SLOT,HNG-FIND_SLOT-09,ai_draft_hung
+HNG-FIND_SLOT-10-1,Ngày 26/5 có suất khám nhi nào đúng 9h15 ko?,FIND_SLOT,HNG-FIND_SLOT-10,ai_draft_hung
+HNG-FIND_SLOT-10-2,Tra giúp tôi xem đúng 9 giờ 15 ngày 26/05 khoa Nhi còn nhận bé không.,FIND_SLOT,HNG-FIND_SLOT-10,ai_draft_hung
+HNG-FIND_SLOT-11-1,"Tìm lịch khám tai mũi họng ngày 28/5 sau 17h, dưới 350k, ưu tiên sớm nhất.",FIND_SLOT,HNG-FIND_SLOT-11,ai_draft_hung
+HNG-FIND_SLOT-11-2,"Em tan ca muộn ngày 28/5, sau 17h còn suất TMH nào dưới 350 ngàn ko? Cho em giờ sớm nhất.",FIND_SLOT,HNG-FIND_SLOT-11,ai_draft_hung
+HNG-FIND_SLOT-11-3,Mình cần khám tai mũi họng sau 5h chiều ngày 28/05. Phí dưới 350 nghìn thì giờ nào còn trống sớm nhất?,FIND_SLOT,HNG-FIND_SLOT-11,ai_draft_hung
+HNG-FIND_SLOT-11-4,tra lich tmh 28/5 sau 17h duoi 350k uu tien som,FIND_SLOT,HNG-FIND_SLOT-11,ai_draft_hung
+HNG-FIND_SLOT-12-1,Thứ bảy tuần này từ 14h30 có lịch khám da liễu nào tối đa 250 nghìn không?,FIND_SLOT,HNG-FIND_SLOT-12,ai_draft_hung
+HNG-FIND_SLOT-12-2,"Mình đi khám da liễu được từ 2 giờ 30 chiều thứ bảy tuần này, tìm giúp giờ trống giá không quá 250k.",FIND_SLOT,HNG-FIND_SLOT-12,ai_draft_hung
+HNG-FIND_SLOT-12-3,thu 7 tuan nay tu 14:30 khoa da lieu con cho nao phi toi da 250 ngan ko,FIND_SLOT,HNG-FIND_SLOT-12,ai_draft_hung
+HNG-FIND_SLOT-12-4,"Xem giúp cô lịch khoa Da liễu thứ bảy tuần này. Từ 14 giờ 30 trở đi, tiền khám không vượt quá 250.000 đồng nhé.",FIND_SLOT,HNG-FIND_SLOT-12,ai_draft_hung
+HNG-FIND_SLOT-13-1,Mai khoa Nhi còn suất nào rẻ nhất?,FIND_SLOT,HNG-FIND_SLOT-13,ai_draft_hung
+HNG-FIND_SLOT-13-2,"Tìm cho con mình lịch khám nhi ngày mai, ưu tiên giá thấp nhất.",FIND_SLOT,HNG-FIND_SLOT-13,ai_draft_hung
+HNG-FIND_SLOT-13-3,Xem giùm tui giờ khám nhi nào ngày mai còn chỗ mà rẻ nhất với.,FIND_SLOT,HNG-FIND_SLOT-13,ai_draft_hung
+HNG-FIND_SLOT-13-4,mai co lich kham nhi nao con trong gia thap nhat vay,FIND_SLOT,HNG-FIND_SLOT-13,ai_draft_hung
+HNG-FIND_SLOT-14-1,"Từ 17 giờ ngày 27/5, giờ khám tim mạch nào còn trống sớm nhất mà không quá 300 nghìn?",FIND_SLOT,HNG-FIND_SLOT-14,ai_draft_hung
+HNG-FIND_SLOT-14-2,"Ba tui muốn khám tim mạch ngày 27/5 từ 5h chiều, ngân sách 300k. Tìm giờ sớm nhất giùm tui.",FIND_SLOT,HNG-FIND_SLOT-14,ai_draft_hung
+HNG-FIND_SLOT-14-3,"Cho em xin lịch khoa Tim mạch từ 17:00 ngày 27/05, phí tối đa 300 ngàn, ưu tiên sớm.",FIND_SLOT,HNG-FIND_SLOT-14,ai_draft_hung
+HNG-FIND_SLOT-14-4,tim lich tim mach 27/5 tu 17h toi da 300k som nhat co the,FIND_SLOT,HNG-FIND_SLOT-14,ai_draft_hung
+HNG-FIND_SLOT-15-1,Ngày 26/5 bác sĩ Minh còn khám giờ nào vậy?,FIND_SLOT,HNG-FIND_SLOT-15,ai_draft_hung
+HNG-FIND_SLOT-15-2,Cho mẹ em đặt lịch với BS Minh hôm 26/05 đc ko?,FIND_SLOT,HNG-FIND_SLOT-15,ai_draft_hung
+HNG-FIND_SLOT-15-3,Mình muốn xem các khung giờ còn trống của bác sĩ Minh ngày 26/5.,FIND_SLOT,HNG-FIND_SLOT-15,ai_draft_hung
+HNG-FIND_SLOT-15-4,bac si Minh con suat kham nao ngay 26/5 ko a,FIND_SLOT,HNG-FIND_SLOT-15,ai_draft_hung
+HNG-UPDATE_REQUEST-01-1,"Giờ thì tính từ 8h30 trở đi nhé, mấy mục khác giữ nguyên.",UPDATE_REQUEST,HNG-UPDATE_REQUEST-01,ai_draft_hung
+HNG-UPDATE_REQUEST-01-2,sua moc gio thanh tu 8 gio 30 giup minh,UPDATE_REQUEST,HNG-UPDATE_REQUEST-01,ai_draft_hung
+HNG-UPDATE_REQUEST-02-1,Lọc lại cho mình lấy cả đúng 250 nghìn luôn nha.,UPDATE_REQUEST,HNG-UPDATE_REQUEST-02,ai_draft_hung
+HNG-UPDATE_REQUEST-02-2,"Sửa thành tối đa 250k, bằng mức đó cũng được.",UPDATE_REQUEST,HNG-UPDATE_REQUEST-02,ai_draft_hung
+HNG-UPDATE_REQUEST-03-1,"Chỉnh lại giúp tôi, phải dưới 350 nghìn mới được.",UPDATE_REQUEST,HNG-UPDATE_REQUEST-03,ai_draft_hung
+HNG-UPDATE_REQUEST-03-2,Lọc lại chỉ lấy suất rẻ hơn 350k thôi nha.,UPDATE_REQUEST,HNG-UPDATE_REQUEST-03,ai_draft_hung
+HNG-UPDATE_REQUEST-04-1,"Bỏ cả giới hạn giờ lẫn giới hạn phí, giữ ngày em đã chọn.",UPDATE_REQUEST,HNG-UPDATE_REQUEST-04,ai_draft_hung
+HNG-UPDATE_REQUEST-04-2,"Ngày khám cứ để vậy, gỡ điều kiện về giờ và giá giùm tui.",UPDATE_REQUEST,HNG-UPDATE_REQUEST-04,ai_draft_hung
+HNG-UPDATE_REQUEST-05-1,"Mình muốn bỏ riêng thứ tự ưu tiên, còn bộ lọc để nguyên.",UPDATE_REQUEST,HNG-UPDATE_REQUEST-05,ai_draft_hung
+HNG-UPDATE_REQUEST-05-2,xoa yeu cau uu tien thoi dung doi cac dieu kien khac,UPDATE_REQUEST,HNG-UPDATE_REQUEST-05,ai_draft_hung
+HNG-UPDATE_REQUEST-06-1,Đổi khoa đang tìm sang Tim mạch giúp ba em.,UPDATE_REQUEST,HNG-UPDATE_REQUEST-06,ai_draft_hung
+HNG-UPDATE_REQUEST-06-2,"Không phải khoa lúc nãy đâu, sửa lại thành khoa Tim mạch nhé.",UPDATE_REQUEST,HNG-UPDATE_REQUEST-06,ai_draft_hung
+HNG-UPDATE_REQUEST-07-1,"Trong mấy lịch vừa tìm, chỉ giữ lịch của bác sĩ Minh thôi.",UPDATE_REQUEST,HNG-UPDATE_REQUEST-07,ai_draft_hung
+HNG-UPDATE_REQUEST-07-2,"Lọc lại giúp mình theo bác sĩ Minh, các điều kiện khác vẫn vậy.",UPDATE_REQUEST,HNG-UPDATE_REQUEST-07,ai_draft_hung
+HNG-UPDATE_REQUEST-08-1,"Mình gõ sai ngày rồi, sửa thành 02/06/2027 nhé.",UPDATE_REQUEST,HNG-UPDATE_REQUEST-08,ai_draft_hung
+HNG-UPDATE_REQUEST-08-2,Chỉnh mỗi ngày khám sang 2/6/2027 cho cô với con.,UPDATE_REQUEST,HNG-UPDATE_REQUEST-08,ai_draft_hung
+HNG-UPDATE_REQUEST-09-1,Thay dịch vụ đang tìm bằng đo thính lực giúp tôi.,UPDATE_REQUEST,HNG-UPDATE_REQUEST-09,ai_draft_hung
+HNG-UPDATE_REQUEST-09-2,Vẫn khoa đó nhưng chuyển qua dịch vụ kiểm tra thính lực nha.,UPDATE_REQUEST,HNG-UPDATE_REQUEST-09,ai_draft_hung
+HNG-UPDATE_REQUEST-10-1,"Giữ bác sĩ cũ, dời ngày đang tìm sang ngày mốt được hông?",UPDATE_REQUEST,HNG-UPDATE_REQUEST-10,ai_draft_hung
+HNG-UPDATE_REQUEST-10-2,"Chuyển qua ngày mốt nha, vẫn tìm lịch của bác sĩ hồi nãy.",UPDATE_REQUEST,HNG-UPDATE_REQUEST-10,ai_draft_hung
+HNG-UPDATE_REQUEST-11-1,Lọc lại từ 17h30 và tối đa 320 nghìn giúp em.,UPDATE_REQUEST,HNG-UPDATE_REQUEST-11,ai_draft_hung
+HNG-UPDATE_REQUEST-11-2,"Sửa giúp tui hai chỗ, từ 5 giờ 30 chiều với giá không quá 320 ngàn.",UPDATE_REQUEST,HNG-UPDATE_REQUEST-11,ai_draft_hung
+HNG-UPDATE_REQUEST-11-3,doi gio thanh tu 17:30 va tran phi thanh 320k nha,UPDATE_REQUEST,HNG-UPDATE_REQUEST-11,ai_draft_hung
+HNG-UPDATE_REQUEST-11-4,"Mấy lịch vừa rồi lọc lại giùm mình, từ 17h30 trở đi, ngân sách 320k.",UPDATE_REQUEST,HNG-UPDATE_REQUEST-11,ai_draft_hung
+HNG-UPDATE_REQUEST-12-1,"Giữ ngày cũ, bỏ giới hạn giờ rồi ưu tiên lịch rẻ nhất.",UPDATE_REQUEST,HNG-UPDATE_REQUEST-12,ai_draft_hung
+HNG-UPDATE_REQUEST-12-2,"Vẫn hôm đó, giờ nào cũng được, xếp giá thấp nhất lên trước nha.",UPDATE_REQUEST,HNG-UPDATE_REQUEST-12,ai_draft_hung
+HNG-UPDATE_REQUEST-12-3,"Cứ để nguyên ngày cho mẹ mình, gỡ điều kiện về giờ và ưu tiên chi phí thấp nhất.",UPDATE_REQUEST,HNG-UPDATE_REQUEST-12,ai_draft_hung
+HNG-UPDATE_REQUEST-12-4,giu ngay cu bo loc gio di xep re truoc giup em,UPDATE_REQUEST,HNG-UPDATE_REQUEST-12,ai_draft_hung
+HNG-UPDATE_REQUEST-13-1,"Chuyển ngày sang 29/5, những giờ sau 15h mới lấy nhé.",UPDATE_REQUEST,HNG-UPDATE_REQUEST-13,ai_draft_hung
+HNG-UPDATE_REQUEST-13-2,Sửa lại thành ngày 29/05 sau 3 giờ chiều giùm mình.,UPDATE_REQUEST,HNG-UPDATE_REQUEST-13,ai_draft_hung
+HNG-UPDATE_REQUEST-13-3,"Ngày cũ em bận rồi, lọc lại lịch ngày 29/5 sau 15 giờ đc ko?",UPDATE_REQUEST,HNG-UPDATE_REQUEST-13,ai_draft_hung
+HNG-UPDATE_REQUEST-13-4,doi sang 29/5 va chi lay gio tre hon 15h,UPDATE_REQUEST,HNG-UPDATE_REQUEST-13,ai_draft_hung
+HNG-UPDATE_REQUEST-14-1,"Bỏ trần phí, chỉ cần xếp giờ sớm nhất lên đầu.",UPDATE_REQUEST,HNG-UPDATE_REQUEST-14,ai_draft_hung
+HNG-UPDATE_REQUEST-14-2,"Tiền khám bao nhiêu cũng được, lọc lại và ưu tiên sớm nhất giúp em.",UPDATE_REQUEST,HNG-UPDATE_REQUEST-14,ai_draft_hung
+HNG-UPDATE_REQUEST-14-3,"Không cần giới hạn giá nữa nha, cho mấy giờ sớm lên đầu danh sách.",UPDATE_REQUEST,HNG-UPDATE_REQUEST-14,ai_draft_hung
+HNG-UPDATE_REQUEST-14-4,go gioi han phi roi xep som truoc nha ban,UPDATE_REQUEST,HNG-UPDATE_REQUEST-14,ai_draft_hung
+HNG-UPDATE_REQUEST-15-1,Vẫn giờ như cũ nhưng chuyển qua khoa Nhi và hạ ngân sách còn 280k.,UPDATE_REQUEST,HNG-UPDATE_REQUEST-15,ai_draft_hung
+HNG-UPDATE_REQUEST-15-2,"Chỉnh khoa thành Nhi, trần phí 280 nghìn, giữ nguyên giờ nhé.",UPDATE_REQUEST,HNG-UPDATE_REQUEST-15,ai_draft_hung
+HNG-UPDATE_REQUEST-15-3,"Mốc giờ đừng đổi, kiếm lại bên khoa Nhi cho bé với phí tối đa 280 ngàn.",UPDATE_REQUEST,HNG-UPDATE_REQUEST-15,ai_draft_hung
+HNG-UPDATE_REQUEST-15-4,giu gio cu doi sang khoa nhi gia khong qua 280k,UPDATE_REQUEST,HNG-UPDATE_REQUEST-15,ai_draft_hung
+HNG-SELECT_OPTION-01-1,"Trong mấy thẻ vừa gửi, mình lấy suất 300 nghìn.",SELECT_OPTION,HNG-SELECT_OPTION-01,ai_draft_hung
+HNG-SELECT_OPTION-01-2,Chốt cho tui cái ghi 300k đó nha.,SELECT_OPTION,HNG-SELECT_OPTION-01,ai_draft_hung
+HNG-SELECT_OPTION-02-1,Chọn giùm tôi giờ khám lúc 18:00 trong danh sách trên.,SELECT_OPTION,HNG-SELECT_OPTION-02,ai_draft_hung
+HNG-SELECT_OPTION-02-2,"Má em đi được lúc 6 giờ tối, em lấy đúng suất đó ạ.",SELECT_OPTION,HNG-SELECT_OPTION-02,ai_draft_hung
+HNG-SELECT_OPTION-03-1,Hai lịch cùng giá 280k ở trên thì tôi lấy giờ muộn hơn.,SELECT_OPTION,HNG-SELECT_OPTION-03,ai_draft_hung
+HNG-SELECT_OPTION-03-2,"Trong hai suất đều 280 ngàn đó, chốt cho mình suất trễ hơn đi.",SELECT_OPTION,HNG-SELECT_OPTION-03,ai_draft_hung
+HNG-SELECT_OPTION-04-1,Tôi lấy thẻ ghi tên bác sĩ Minh vừa hiện ra.,SELECT_OPTION,HNG-SELECT_OPTION-04,ai_draft_hung
+HNG-SELECT_OPTION-04-2,Chọn giùm mẹ em cái có BS Minh trong mấy lịch trên nha.,SELECT_OPTION,HNG-SELECT_OPTION-04,ai_draft_hung
+HNG-SELECT_OPTION-05-1,Mình chọn suất ngay sau khung 17h15 trong danh sách vừa rồi.,SELECT_OPTION,HNG-SELECT_OPTION-05,ai_draft_hung
+HNG-SELECT_OPTION-05-2,Lấy cho em cái kế tiếp ngay bên dưới lịch 17:15 ấy ạ.,SELECT_OPTION,HNG-SELECT_OPTION-05,ai_draft_hung
+HNG-SELECT_OPTION-06-1,Em lấy khung 10h30 của bác sĩ Lan trong danh sách trên.,SELECT_OPTION,HNG-SELECT_OPTION-06,ai_draft_hung
+HNG-SELECT_OPTION-06-2,Chốt lịch của BS Lan lúc 10 giờ 30 vừa gợi ý cho bố mình nhé.,SELECT_OPTION,HNG-SELECT_OPTION-06,ai_draft_hung
+HNG-SELECT_OPTION-07-1,"Trong hai lịch sáng vừa hiện, tôi chọn giờ gần trưa hơn.",SELECT_OPTION,HNG-SELECT_OPTION-07,ai_draft_hung
+HNG-SELECT_OPTION-07-2,Hai suất buổi sáng đó cho mình lấy cái sát giờ trưa hơn nha.,SELECT_OPTION,HNG-SELECT_OPTION-07,ai_draft_hung
+HNG-SELECT_OPTION-08-1,Mình chọn thẻ ghi ngày 28/5 trong mấy thẻ vừa gửi.,SELECT_OPTION,HNG-SELECT_OPTION-08,ai_draft_hung
+HNG-SELECT_OPTION-08-2,lay giup tui lich ngay 28/05 o tren nhe,SELECT_OPTION,HNG-SELECT_OPTION-08,ai_draft_hung
+HNG-SELECT_OPTION-09-1,"Mấy lịch trên có đúng một suất dưới 250k, em lấy suất đó.",SELECT_OPTION,HNG-SELECT_OPTION-09,ai_draft_hung
+HNG-SELECT_OPTION-09-2,Chọn cái duy nhất có giá dưới 250 nghìn trong danh sách đó giúp mình.,SELECT_OPTION,HNG-SELECT_OPTION-09,ai_draft_hung
+HNG-SELECT_OPTION-10-1,Chốt cho tôi suất lúc 16h45 của khoa Mắt vừa gợi ý.,SELECT_OPTION,HNG-SELECT_OPTION-10,ai_draft_hung
+HNG-SELECT_OPTION-10-2,Em lấy cái khám mắt 4 giờ 45 chiều trên màn hình nha.,SELECT_OPTION,HNG-SELECT_OPTION-10,ai_draft_hung
+HNG-SELECT_OPTION-11-1,Em chọn thẻ thứ hai trong danh sách mới sau khi bỏ giới hạn phí.,SELECT_OPTION,HNG-SELECT_OPTION-11,ai_draft_hung
+HNG-SELECT_OPTION-11-2,Lấy số 2 ở kết quả vừa lọc lại không giới hạn giá nha.,SELECT_OPTION,HNG-SELECT_OPTION-11,ai_draft_hung
+HNG-SELECT_OPTION-11-3,minh chon lich thu 2 trong ds moi ko gioi han gia nha,SELECT_OPTION,HNG-SELECT_OPTION-11,ai_draft_hung
+HNG-SELECT_OPTION-11-4,"Trong mấy suất mới hiện sau khi gỡ mức phí tối đa, cho cô cái thứ hai.",SELECT_OPTION,HNG-SELECT_OPTION-11,ai_draft_hung
+HNG-SELECT_OPTION-12-1,"Em chốt thẻ đầu tiên, cái lúc 13h45 ấy.",SELECT_OPTION,HNG-SELECT_OPTION-12,ai_draft_hung
+HNG-SELECT_OPTION-12-2,Mình lấy lịch 13:45 ở dòng số 1 nha.,SELECT_OPTION,HNG-SELECT_OPTION-12,ai_draft_hung
+HNG-SELECT_OPTION-12-3,chon giup minh suat dau luc 13h45,SELECT_OPTION,HNG-SELECT_OPTION-12,ai_draft_hung
+HNG-SELECT_OPTION-12-4,"Lịch đầu danh sách lúc 1 giờ 45 chiều hợp với mẹ mình, lấy lịch đó nhé.",SELECT_OPTION,HNG-SELECT_OPTION-12,ai_draft_hung
+HNG-SELECT_OPTION-13-1,Tôi chọn lịch 14h30 mà bạn vừa gợi ý.,SELECT_OPTION,HNG-SELECT_OPTION-13,ai_draft_hung
+HNG-SELECT_OPTION-13-2,Lấy giùm tui suất 2 giờ 30 chiều ở trên với.,SELECT_OPTION,HNG-SELECT_OPTION-13,ai_draft_hung
+HNG-SELECT_OPTION-13-3,chot cai 14:30 vua hien cho minh nhe,SELECT_OPTION,HNG-SELECT_OPTION-13,ai_draft_hung
+HNG-SELECT_OPTION-13-4,Trong các giờ bạn gửi thì em lấy khung hai giờ rưỡi chiều ạ.,SELECT_OPTION,HNG-SELECT_OPTION-13,ai_draft_hung
+HNG-SELECT_OPTION-14-1,"Chốt thẻ thứ ba, lịch 18h nhé.",SELECT_OPTION,HNG-SELECT_OPTION-14,ai_draft_hung
+HNG-SELECT_OPTION-14-2,Mình chọn khung 6 giờ tối ở dòng số 3.,SELECT_OPTION,HNG-SELECT_OPTION-14,ai_draft_hung
+HNG-SELECT_OPTION-14-3,lay lich thu ba luc 18 gio cho em,SELECT_OPTION,HNG-SELECT_OPTION-14,ai_draft_hung
+HNG-SELECT_OPTION-14-4,"Cho má tui cái 18:00, thẻ thứ ba ở trên đó.",SELECT_OPTION,HNG-SELECT_OPTION-14,ai_draft_hung
+HNG-SELECT_OPTION-15-1,"Trong các lịch sau 17 giờ vừa hiện, mình lấy suất rẻ nhất.",SELECT_OPTION,HNG-SELECT_OPTION-15,ai_draft_hung
+HNG-SELECT_OPTION-15-2,Chọn giúp tôi thẻ có phí thấp nhất trong mấy giờ sau 5 giờ chiều ở trên.,SELECT_OPTION,HNG-SELECT_OPTION-15,ai_draft_hung
+HNG-SELECT_OPTION-15-3,may lich sau 17h vua gui thi lay cai re nhat nha,SELECT_OPTION,HNG-SELECT_OPTION-15,ai_draft_hung
+HNG-SELECT_OPTION-15-4,"Mấy suất trễ hơn 17:00 trên màn hình đó, chốt cho em suất ít tiền nhất.",SELECT_OPTION,HNG-SELECT_OPTION-15,ai_draft_hung
+HNG-STOP_OR_RESET-01-1,"Chị mình đặt được lịch cho má rồi, bạn dừng tìm giúp mình nha.",STOP_OR_RESET,HNG-STOP_OR_RESET-01,ai_draft_hung
+HNG-STOP_OR_RESET-01-2,"Nhà em có người đặt cho mẹ rồi ạ, ko cần tra lịch thêm đâu.",STOP_OR_RESET,HNG-STOP_OR_RESET-01,ai_draft_hung
+HNG-STOP_OR_RESET-02-1,Tạm ngưng tìm cho tới khi tôi biết lịch làm việc tuần sau nhé.,STOP_OR_RESET,HNG-STOP_OR_RESET-02,ai_draft_hung
+HNG-STOP_OR_RESET-02-2,"Tui chưa có lịch trực tuần tới, khoan kiếm giờ khám nữa nha.",STOP_OR_RESET,HNG-STOP_OR_RESET-02,ai_draft_hung
+HNG-STOP_OR_RESET-03-1,"Chỉ dừng tìm giờ khác thôi, lịch đã đặt của tôi vẫn giữ nguyên nhé.",STOP_OR_RESET,HNG-STOP_OR_RESET-03,ai_draft_hung
+HNG-STOP_OR_RESET-03-2,"Giữ cuộc hẹn cũ cho em, ngưng tra mấy suất thay thế đi ạ.",STOP_OR_RESET,HNG-STOP_OR_RESET-03,ai_draft_hung
+HNG-STOP_OR_RESET-04-1,"Suất nào cũng vượt ngân sách của em, dừng tìm ở đây nhé.",STOP_OR_RESET,HNG-STOP_OR_RESET-04,ai_draft_hung
+HNG-STOP_OR_RESET-04-2,"Mấy giờ đó mắc quá, tui nghỉ tìm luôn nha.",STOP_OR_RESET,HNG-STOP_OR_RESET-04,ai_draft_hung
+HNG-STOP_OR_RESET-05-1,"Các giờ vừa rồi đều trùng giờ học của bé, thôi khỏi tìm tiếp bạn ơi.",STOP_OR_RESET,HNG-STOP_OR_RESET-05,ai_draft_hung
+HNG-STOP_OR_RESET-05-2,"Con mình bận học hết mấy khung đó rồi, ngưng kiếm lịch cho bé nhé.",STOP_OR_RESET,HNG-STOP_OR_RESET-05,ai_draft_hung
+HNG-STOP_OR_RESET-06-1,"Tôi chỉ cần biết giá thôi, dừng phần tìm giờ khám ở đây được rồi.",STOP_OR_RESET,HNG-STOP_OR_RESET-06,ai_draft_hung
+HNG-STOP_OR_RESET-06-2,"Biết phí rồi là đủ, khỏi tra lịch nữa nha.",STOP_OR_RESET,HNG-STOP_OR_RESET-06,ai_draft_hung
+HNG-STOP_OR_RESET-07-1,"Tôi nhập nhầm thông tin của con, xóa hết điều kiện tìm để tôi nhập lại cho mình.",STOP_OR_RESET,HNG-STOP_OR_RESET-07,ai_draft_hung
+HNG-STOP_OR_RESET-07-2,"Nãy tìm cho bé mà giờ tới lượt tui, cho tui tìm lại từ đầu với bộ lọc trống nha.",STOP_OR_RESET,HNG-STOP_OR_RESET-07,ai_draft_hung
+HNG-STOP_OR_RESET-08-1,"Mình đang tra nhầm khoa lẫn dịch vụ, xóa hết để mình làm lại từ đầu.",STOP_OR_RESET,HNG-STOP_OR_RESET-08,ai_draft_hung
+HNG-STOP_OR_RESET-08-2,chon sai ca khoa va dich vu roi reset toan bo phan tim lich giup em,STOP_OR_RESET,HNG-STOP_OR_RESET-08,ai_draft_hung
+HNG-STOP_OR_RESET-09-1,"Tôi chưa sắp xếp được xe đưa bố đi, tạm dừng tìm lịch đã.",STOP_OR_RESET,HNG-STOP_OR_RESET-09,ai_draft_hung
+HNG-STOP_OR_RESET-09-2,"Để em lo xe cho ba trước, giờ ngưng kiếm lịch khám nha.",STOP_OR_RESET,HNG-STOP_OR_RESET-09,ai_draft_hung
+HNG-STOP_OR_RESET-10-1,"Mình không cần tìm lịch dự phòng nữa, dừng nhé.",STOP_OR_RESET,HNG-STOP_OR_RESET-10,ai_draft_hung
+HNG-STOP_OR_RESET-10-2,thoi khoi kiem them suat du phong cho tui,STOP_OR_RESET,HNG-STOP_OR_RESET-10,ai_draft_hung
+HNG-STOP_OR_RESET-11-1,Dừng tìm ở đây nhưng giữ lại các điều kiện để lát tôi xem tiếp.,STOP_OR_RESET,HNG-STOP_OR_RESET-11,ai_draft_hung
+HNG-STOP_OR_RESET-11-2,"Tạm ngưng tra lịch, đừng xóa mấy mục mình vừa lọc nha.",STOP_OR_RESET,HNG-STOP_OR_RESET-11,ai_draft_hung
+HNG-STOP_OR_RESET-11-3,khoan tim tiep nhe de nguyen bo loc do cho minh,STOP_OR_RESET,HNG-STOP_OR_RESET-11,ai_draft_hung
+HNG-STOP_OR_RESET-11-4,"Giờ em muốn dừng một chút, lát tìm tiếp với mấy điều kiện cũ.",STOP_OR_RESET,HNG-STOP_OR_RESET-11,ai_draft_hung
+HNG-STOP_OR_RESET-12-1,"Nãy nhập sai cả ngày lẫn ngân sách, cho tôi xóa hết rồi tìm từ đầu.",STOP_OR_RESET,HNG-STOP_OR_RESET-12,ai_draft_hung
+HNG-STOP_OR_RESET-12-2,"Em gõ nhầm ngày với số tiền, reset hết bộ lọc giùm em nha.",STOP_OR_RESET,HNG-STOP_OR_RESET-12,ai_draft_hung
+HNG-STOP_OR_RESET-12-3,sai ngay sai gia luon roi xoa het de minh tim lai tu dau,STOP_OR_RESET,HNG-STOP_OR_RESET-12,ai_draft_hung
+HNG-STOP_OR_RESET-12-4,Ngày khám với mức phí lúc nãy đều sai. Bỏ toàn bộ yêu cầu cũ cho cô nhập lại nhé.,STOP_OR_RESET,HNG-STOP_OR_RESET-12,ai_draft_hung
+HNG-STOP_OR_RESET-13-1,"Mình cần hỏi ý ba trước, tạm dừng tìm lịch nhé.",STOP_OR_RESET,HNG-STOP_OR_RESET-13,ai_draft_hung
+HNG-STOP_OR_RESET-13-2,"Khoan kiếm thêm giờ khám, để tui bàn với ba đã.",STOP_OR_RESET,HNG-STOP_OR_RESET-13,ai_draft_hung
+HNG-STOP_OR_RESET-13-3,de em hoi bo truoc da dung tim lich o day nha,STOP_OR_RESET,HNG-STOP_OR_RESET-13,ai_draft_hung
+HNG-STOP_OR_RESET-13-4,"Bố mình chưa quyết được, bạn ngưng tra lịch giùm mình được ko?",STOP_OR_RESET,HNG-STOP_OR_RESET-13,ai_draft_hung
+HNG-STOP_OR_RESET-14-1,"Hệ thống cứ báo lỗi, dừng tra giúp tôi, đừng thử lại nữa.",STOP_OR_RESET,HNG-STOP_OR_RESET-14,ai_draft_hung
+HNG-STOP_OR_RESET-14-2,"Chưa tải được lịch thì thôi nha, khỏi tra lại giùm em.",STOP_OR_RESET,HNG-STOP_OR_RESET-14,ai_draft_hung
+HNG-STOP_OR_RESET-14-3,"Lỗi mấy lần rồi, cho mình kết thúc lượt tìm này luôn.",STOP_OR_RESET,HNG-STOP_OR_RESET-14,ai_draft_hung
+HNG-STOP_OR_RESET-14-4,web bao loi hoai thoi dung tim nua nha,STOP_OR_RESET,HNG-STOP_OR_RESET-14,ai_draft_hung
+HNG-STOP_OR_RESET-15-1,"Em muốn bắt đầu lại, bỏ hết điều kiện tìm từ trước khi em hỏi về giấy tờ.",STOP_OR_RESET,HNG-STOP_OR_RESET-15,ai_draft_hung
+HNG-STOP_OR_RESET-15-2,"Cảm ơn bạn đã giải thích thủ tục, giờ xóa hết bộ lọc để mình tìm từ đầu nhé.",STOP_OR_RESET,HNG-STOP_OR_RESET-15,ai_draft_hung
+HNG-STOP_OR_RESET-15-3,hoi xong vu giay to roi gio reset het de tui tim lich moi,STOP_OR_RESET,HNG-STOP_OR_RESET-15,ai_draft_hung
+HNG-STOP_OR_RESET-15-4,"Phần giấy tờ mình rõ rồi. Cho mình tra từ đầu, đừng dùng lại bộ lọc cũ nhé.",STOP_OR_RESET,HNG-STOP_OR_RESET-15,ai_draft_hung

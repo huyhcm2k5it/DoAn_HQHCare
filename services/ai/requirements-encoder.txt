@@ -1,0 +1,7 @@
+# Install with uv pip install --torch-backend cpu -r requirements-encoder.txt
+-r requirements.txt
+
+sentence-transformers==6.3.0
+torch==2.16.0
+onnxruntime==1.32.0
+huggingface-hub==2.8.0

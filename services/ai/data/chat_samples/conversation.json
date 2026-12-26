@@ -1,0 +1,304 @@
+[
+  {
+    "name": "create-session",
+    "method": "POST",
+    "path": "/chat/sessions",
+    "body": {
+      "locale": "vi-VN"
+    },
+    "status": 201,
+    "response": {
+      "session_id": "10000000-0000-4000-8000-000000000001",
+      "expires_at": "2027-05-20T12:30:00+07:00",
+      "context_version": 0,
+      "meta": {
+        "correlationId": "hung-sample-0"
+      }
+    }
+  },
+  {
+    "name": "find",
+    "method": "POST",
+    "path": "/chat/sessions/10000000-0000-4000-8000-000000000001/messages",
+    "body": {
+      "text": "Tìm lịch khám mắt ngày 21/05/2027 sau 17 giờ, dưới 300 nghìn, ưu tiên giờ sớm nhất.",
+      "locale": "vi-VN",
+      "request_id": "10000000-0000-4000-8000-000000000021",
+      "context_version": 0
+    },
+    "status": 200,
+    "response": {
+      "session_id": "10000000-0000-4000-8000-000000000001",
+      "message_id": "10000000-0000-4000-8000-000000000031",
+      "context_version": 1,
+      "intent": "FIND_SLOT",
+      "action": "PRESENT_OPTIONS",
+      "message": "Có hai giờ phù hợp. Chưa giữ chỗ.",
+      "slots": {
+        "department_id": "10000000-0000-4000-8000-000000000002",
+        "service_id": "10000000-0000-4000-8000-000000000003",
+        "date": "2027-05-21",
+        "time_after": {
+          "operator": ">",
+          "value": "17:00"
+        },
+        "priority": "earliest",
+        "max_price": {
+          "operator": "<",
+          "value": 300000
+        }
+      },
+      "cards": [
+        {
+          "suggestion_id": "10000000-0000-4000-8000-000000000010",
+          "slot_id": "10000000-0000-4000-8000-000000000167",
+          "department_id": "10000000-0000-4000-8000-000000000002",
+          "service_id": "10000000-0000-4000-8000-000000000003",
+          "doctor_id": "10000000-0000-4000-8000-000000000267",
+          "doctor_name": "Bác sĩ mẫu C",
+          "facility": "Cơ sở mô phỏng",
+          "start_at": "2027-05-21T17:30:00+07:00",
+          "price": 280000,
+          "reason": "Đây là giờ sớm nhất sau 17:00 có phí dưới 300.000 đồng.",
+          "source": "CA-003+AP-004"
+        },
+        {
+          "suggestion_id": "10000000-0000-4000-8000-000000000011",
+          "slot_id": "10000000-0000-4000-8000-000000000168",
+          "department_id": "10000000-0000-4000-8000-000000000002",
+          "service_id": "10000000-0000-4000-8000-000000000003",
+          "doctor_id": "10000000-0000-4000-8000-000000000268",
+          "doctor_name": "Bác sĩ mẫu D",
+          "facility": "Cơ sở mô phỏng",
+          "start_at": "2027-05-21T18:00:00+07:00",
+          "price": 250000,
+          "reason": "Giờ này cũng dưới 300.000 đồng và muộn hơn 17:30.",
+          "source": "CA-003+AP-004"
+        }
+      ],
+      "model_version": "demo-fixture",
+      "meta": {
+        "correlationId": "hung-sample-1"
+      }
+    }
+  },
+  {
+    "name": "ask-papers",
+    "method": "POST",
+    "path": "/chat/sessions/10000000-0000-4000-8000-000000000001/messages",
+    "body": {
+      "text": "Cần mang giấy tờ gì?",
+      "locale": "vi-VN",
+      "request_id": "10000000-0000-4000-8000-000000000022",
+      "context_version": 1
+    },
+    "status": 200,
+    "response": {
+      "session_id": "10000000-0000-4000-8000-000000000001",
+      "message_id": "10000000-0000-4000-8000-000000000032",
+      "context_version": 2,
+      "intent": "ASK_PROCEDURE",
+      "action": "RETRIEVE_FAQ",
+      "message": "Tại cơ sở mô phỏng, bạn mang giấy tờ tùy thân của người đi khám và chuẩn bị mã lịch hẹn để lễ tân đối chiếu. (Nguồn: Mô phỏng HQH Care MP-01.) Bạn có thể tiếp tục chọn trong các thẻ còn hiệu lực.",
+      "slots": {
+        "department_id": "10000000-0000-4000-8000-000000000002",
+        "service_id": "10000000-0000-4000-8000-000000000003",
+        "date": "2027-05-21",
+        "time_after": {
+          "operator": ">",
+          "value": "17:00"
+        },
+        "priority": "earliest",
+        "max_price": {
+          "operator": "<",
+          "value": 300000
+        }
+      },
+      "cards": [],
+      "model_version": "demo-fixture",
+      "meta": {
+        "correlationId": "hung-sample-2"
+      }
+    }
+  },
+  {
+    "name": "remove-price",
+    "method": "POST",
+    "path": "/chat/sessions/10000000-0000-4000-8000-000000000001/messages",
+    "body": {
+      "text": "Bỏ giới hạn phí đi.",
+      "locale": "vi-VN",
+      "request_id": "10000000-0000-4000-8000-000000000023",
+      "context_version": 2
+    },
+    "status": 200,
+    "response": {
+      "session_id": "10000000-0000-4000-8000-000000000001",
+      "message_id": "10000000-0000-4000-8000-000000000033",
+      "context_version": 3,
+      "intent": "UPDATE_REQUEST",
+      "action": "PRESENT_OPTIONS",
+      "message": "Đã bỏ giới hạn phí. Có ba giờ sau 17:00, xếp từ sớm đến muộn. Chưa giữ chỗ.",
+      "slots": {
+        "department_id": "10000000-0000-4000-8000-000000000002",
+        "service_id": "10000000-0000-4000-8000-000000000003",
+        "date": "2027-05-21",
+        "time_after": {
+          "operator": ">",
+          "value": "17:00"
+        },
+        "priority": "earliest"
+      },
+      "cards": [
+        {
+          "suggestion_id": "10000000-0000-4000-8000-000000000012",
+          "slot_id": "10000000-0000-4000-8000-000000000166",
+          "department_id": "10000000-0000-4000-8000-000000000002",
+          "service_id": "10000000-0000-4000-8000-000000000003",
+          "doctor_id": "10000000-0000-4000-8000-000000000266",
+          "doctor_name": "Bác sĩ mẫu B",
+          "facility": "Cơ sở mô phỏng",
+          "start_at": "2027-05-21T17:15:00+07:00",
+          "price": 300000,
+          "reason": "Đây là giờ sớm nhất sau 17:00 khi bỏ giới hạn phí.",
+          "source": "CA-003+AP-004"
+        },
+        {
+          "suggestion_id": "10000000-0000-4000-8000-000000000013",
+          "slot_id": "10000000-0000-4000-8000-000000000167",
+          "department_id": "10000000-0000-4000-8000-000000000002",
+          "service_id": "10000000-0000-4000-8000-000000000003",
+          "doctor_id": "10000000-0000-4000-8000-000000000267",
+          "doctor_name": "Bác sĩ mẫu C",
+          "facility": "Cơ sở mô phỏng",
+          "start_at": "2027-05-21T17:30:00+07:00",
+          "price": 280000,
+          "reason": "Đây là giờ thứ hai sau 17:00, sau lịch 17:15.",
+          "source": "CA-003+AP-004"
+        },
+        {
+          "suggestion_id": "10000000-0000-4000-8000-000000000014",
+          "slot_id": "10000000-0000-4000-8000-000000000168",
+          "department_id": "10000000-0000-4000-8000-000000000002",
+          "service_id": "10000000-0000-4000-8000-000000000003",
+          "doctor_id": "10000000-0000-4000-8000-000000000268",
+          "doctor_name": "Bác sĩ mẫu D",
+          "facility": "Cơ sở mô phỏng",
+          "start_at": "2027-05-21T18:00:00+07:00",
+          "price": 250000,
+          "reason": "Đây là giờ muộn nhất trong ba lịch phù hợp.",
+          "source": "CA-003+AP-004"
+        }
+      ],
+      "model_version": "demo-fixture",
+      "meta": {
+        "correlationId": "hung-sample-3"
+      }
+    }
+  },
+  {
+    "name": "explain",
+    "method": "POST",
+    "path": "/chat/sessions/10000000-0000-4000-8000-000000000001/messages",
+    "body": {
+      "text": "Vì sao gợi ý lịch 17:15?",
+      "locale": "vi-VN",
+      "request_id": "10000000-0000-4000-8000-000000000024",
+      "context_version": 3
+    },
+    "status": 200,
+    "response": {
+      "session_id": "10000000-0000-4000-8000-000000000001",
+      "message_id": "10000000-0000-4000-8000-000000000034",
+      "context_version": 4,
+      "intent": null,
+      "action": "RESPOND",
+      "message": "Thẻ 1 lúc 17:15 của Bác sĩ mẫu B. Đây là giờ sớm nhất sau 17:00 khi bỏ giới hạn phí. Chưa giữ chỗ.",
+      "slots": {
+        "department_id": "10000000-0000-4000-8000-000000000002",
+        "service_id": "10000000-0000-4000-8000-000000000003",
+        "date": "2027-05-21",
+        "time_after": {
+          "operator": ">",
+          "value": "17:00"
+        },
+        "priority": "earliest"
+      },
+      "cards": [],
+      "model_version": "demo-fixture",
+      "meta": {
+        "correlationId": "hung-sample-4"
+      }
+    }
+  },
+  {
+    "name": "select",
+    "method": "POST",
+    "path": "/chat/sessions/10000000-0000-4000-8000-000000000001/messages",
+    "body": {
+      "text": "Chọn lịch thứ hai",
+      "locale": "vi-VN",
+      "request_id": "10000000-0000-4000-8000-000000000025",
+      "context_version": 4,
+      "suggestion_id": "10000000-0000-4000-8000-000000000013"
+    },
+    "status": 200,
+    "response": {
+      "session_id": "10000000-0000-4000-8000-000000000001",
+      "message_id": "10000000-0000-4000-8000-000000000035",
+      "context_version": 5,
+      "intent": "SELECT_OPTION",
+      "action": "HANDOFF",
+      "message": "Giờ khám còn trống. Tiếp tục chọn hồ sơ trên Web. Chưa giữ chỗ.",
+      "slots": {
+        "department_id": "10000000-0000-4000-8000-000000000002",
+        "service_id": "10000000-0000-4000-8000-000000000003",
+        "date": "2027-05-21",
+        "time_after": {
+          "operator": ">",
+          "value": "17:00"
+        },
+        "priority": "earliest",
+        "selection_index": 2
+      },
+      "cards": [
+        {
+          "suggestion_id": "10000000-0000-4000-8000-000000000013",
+          "slot_id": "10000000-0000-4000-8000-000000000167",
+          "department_id": "10000000-0000-4000-8000-000000000002",
+          "service_id": "10000000-0000-4000-8000-000000000003",
+          "doctor_id": "10000000-0000-4000-8000-000000000267",
+          "doctor_name": "Bác sĩ mẫu C",
+          "facility": "Cơ sở mô phỏng",
+          "start_at": "2027-05-21T17:30:00+07:00",
+          "price": 280000,
+          "reason": "Đây là giờ thứ hai sau 17:00, sau lịch 17:15.",
+          "source": "CA-003+AP-004"
+        }
+      ],
+      "model_version": "demo-fixture",
+      "meta": {
+        "correlationId": "hung-sample-5"
+      }
+    }
+  },
+  {
+    "name": "review-only",
+    "method": "POST",
+    "path": "/chat/feedback",
+    "body": {
+      "message_id": "10000000-0000-4000-8000-000000000032",
+      "rating": "NOT_HELPFUL",
+      "correction": "Phần giấy tờ chưa nói rõ có cần mang bản gốc không.",
+      "consent_to_review": true,
+      "consent_to_train": false
+    },
+    "status": 201,
+    "response": {
+      "status": "PENDING_REVIEW",
+      "meta": {
+        "correlationId": "hung-sample-6"
+      }
+    }
+  }
+]
