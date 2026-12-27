@@ -4,7 +4,7 @@
 
 **Tài liệu cuối kỳ** · [Kiến trúc và phân công](docs/) · [Chia dữ liệu](data/) · [Thực nghiệm](training/) · [Kiểm thử](tests/) · [Checklist bảo vệ](docs/NGHIEM_THU.md)
 
-**Bắt đầu** · [Phiên, tìm lịch và demo của Quân](docs/QUAN_AI.md) · [Lộ trình 5 PR của Huy](#lo-trinh-huy) · [Chạy FastAPI trên máy cá nhân](#chay-fastapi)
+**Bắt đầu** · [Thỏa thuận tích hợp giữa Huy, Quân và Hưng](docs/THONG_NHAT_TICH_HOP.md) · [Phiên, tìm lịch và demo của Quân](docs/QUAN_AI.md) · [Lộ trình của Huy](#lo-trinh-huy) · [Chạy FastAPI trên máy cá nhân](#chay-fastapi)
 
 ## Phân công
 
@@ -33,7 +33,7 @@ Xem thêm [các mô-đun FastAPI](app/), [lược đồ PostgreSQL trên Neon](a
 
 <a id="lo-trinh-huy"></a>
 
-## Lộ trình 5 PR của Huy
+## Lộ trình của Huy
 
 24 commit dưới đây dành cho phần lập trình của Huy, sau [PR tài liệu #73](https://github.com/huyhcm2k5it/DoAn_PTPMHDV_Nhom5_PTITHCM/pull/73). Các số PR 1–5 là thứ tự trong kế hoạch cá nhân. Mỗi PR đi từ `huy_ai` vào `develop`. Xem [kế hoạch chung](docs/) để phối hợp thứ tự ghép mã với Quân và Hưng.
 
@@ -64,7 +64,7 @@ Mỗi ô đã đánh dấu biểu thị phần việc được triển khai và 
 
 ### PR 3 · Tuần 3 · M3, đánh giá và suy luận
 
-- [x] 12 · Nối M3 với `encode(texts)`, kiểm tra vector 384 chiều và chỉ huấn luyện LinearSVC. Đã thử giao diện bằng vector giả trong kiểm thử. Chờ encoder của Hưng để đo M3 thật.
+- [x] 12 · Nối M3 với `encode(texts)`, kiểm tra vector 384 chiều và chỉ huấn luyện LinearSVC. Đã thử giao diện bằng vector giả trong kiểm thử. Đã có mã encoder của Hưng. Còn thiếu lần đo M3 với trọng số thật.
 - [x] 13 · Tính Accuracy, Precision, Recall, Macro-F1 và ma trận nhầm lẫn.
 - [x] 14 · Tạo biểu đồ, ma trận, đo thời gian và RAM trên cùng CPU cho các mô hình đã chạy. Còn thiếu số đo M3.
 - [x] 15 · Thử tham số, ngưỡng hỏi lại và viết bước khóa cấu hình. Chưa khóa mô hình chính thức khi thiếu M3, dữ liệu nhóm và kiểm thử toàn dịch vụ.
@@ -92,14 +92,11 @@ Mỗi ô đã đánh dấu biểu thị phần việc được triển khai và 
 
 **Bàn giao** — Đối chiếu [checklist bảo vệ](docs/NGHIEM_THU.md), tách kết quả kiểm thử hồi quy khỏi bằng chứng cải thiện trên bộ độc lập. Công bố cả ca chưa đạt.
 
-| Việc cần ghép tiếp                                                                             | Người phụ trách |
-| ---------------------------------------------------------------------------------------------- | --------------- |
-| Ghép migration nội dung sau đầu cuối Alembic hiện hành                             | Quân và Hưng    |
-| Cấp đầu vào cho M3, xác minh quyền quản trị và khôi phục phiên bản FAQ                         | Hưng            |
-| Ghép FSM, tìm lịch, xếp hạng và ghi đáp án 100 hội thoại                                       | Quân            |
-| Chạy đủ M0–M3 trên dữ liệu đã duyệt, đo API và RAM, khóa lựa chọn, thử phát hành rồi khôi phục | Huy và nhóm     |
+### PR 6 · Nhận diện và ghép FastAPI
 
-Chưa áp dụng migration vào Neon, phát hành mô hình thực tế hoặc công bố kết quả nghiệm thu. Giữ nguyên đường đặt lịch thủ công cho đến khi xác minh được cả luồng tích hợp.
+- Kiểm tra phủ định, thứ tự, số lượng và so sánh hai thẻ. Nếu vị trí không khớp mã gợi ý, hỏi lại. Nếu giá đã đổi hoặc thẻ hết hiệu lực, trả lỗi 409.
+- [FastAPI](app/main.py) ghép phiên, mô hình đang hoạt động, Identity, Catalog, Appointment, FAQ và phản hồi theo [thỏa thuận chung](docs/THONG_NHAT_TICH_HOP.md). Chuỗi migration có một đầu là `002_content`.
+- [Kiểm thử tích hợp](tests/test_runtime.py) dùng PostgreSQL tạm, gói mô hình huấn luyện từ mẫu kiểm thử và HTTP giả lập. Cần kiểm tra với dịch vụ thật, Neon riêng và bộ đã duyệt trước khi nghiệm thu. Chưa công bố số đo M3 hoặc kết quả 100 hội thoại độc lập.
 
 <a id="docker-ai"></a>
 
@@ -114,9 +111,9 @@ curl.exe -i http://127.0.0.1:8010/admin/models
 docker compose -f infra/compose/compose.ai.yaml --profile ai down
 ```
 
-Trong lần thử chưa ghép, mong đợi `503 AI_NOT_READY` cho health và 401 cho yêu cầu quản trị thiếu token. Docker sẽ đánh dấu container chưa sẵn sàng. Kiểm tra chức năng tìm lịch trên Web ở `/patient/appointments/new`. Dừng riêng AI không làm dừng Web.
+Khi chưa cấu hình bản phát hành, mong đợi `503 AI_NOT_READY` cho health và 401 cho yêu cầu quản trị thiếu token. Docker sẽ đánh dấu container chưa sẵn sàng. Kiểm tra chức năng tìm lịch trên Web ở `/patient/appointments/new`. Dừng riêng AI không làm dừng Web.
 
-Khi đã có bản phát hành của nhóm, thêm `--env-file services/ai/.env` sau `docker compose`. Dùng `DATABASE_URL` của `ai_db` cho ứng dụng và các mã [luật, FAQ, encoder](app/ml/) khớp với gói đã chọn. Compose chỉ gắn thư mục `services/ai/artifacts/releases` để đọc. Không truyền `DATABASE_URL_UNPOOLED` cho tiến trình Web hoặc FastAPI. Biến này dành cho Alembic ngoài container. Không tự chạy migration khi khởi động.
+Khi đã có bản phát hành của nhóm, dùng Compose chung để phân giải tên các dịch vụ nội bộ. Nếu bản phát hành cần MiniLM, đặt `AI_WITH_ENCODER=true` khi dựng ảnh và chuẩn bị trọng số đúng revision. Xem [quy ước gói FAQ và encoder](docs/THONG_NHAT_TICH_HOP.md). Thêm `--env-file services/ai/.env` sau `docker compose`. Dùng `DATABASE_URL` của `ai_db` cho ứng dụng và các mã [luật, FAQ, encoder](app/ml/) khớp với gói đã chọn. Compose chỉ gắn thư mục `services/ai/artifacts/releases` để đọc. Không truyền `DATABASE_URL_UNPOOLED` cho tiến trình Web hoặc FastAPI. Biến này dành cho Alembic ngoài container. Không tự chạy migration khi khởi động.
 
 <a id="chay-fastapi"></a>
 
@@ -132,7 +129,7 @@ python -m venv .venv
 
 Trên Linux hoặc macOS dùng `.venv/bin/python`. Mở [Swagger UI](http://127.0.0.1:8010/docs) để xem các tuyến đã đăng ký. Đặt `AI_DOCS_ENABLED=false` để tắt trang tài liệu và OpenAPI do FastAPI sinh.
 
-Ứng dụng có hai tuyến nội bộ `GET /ai/health` và `GET /admin/models`. Mặc định kiểm tra sẵn sàng trả `503 AI_NOT_READY` khi chưa có đủ mô hình và dịch vụ phụ thuộc. Có thể [phát lại các mẫu POST](../../contracts/http/ai-examples/) ở cổng 8011 để thử giao diện. Máy chủ mẫu chạy riêng, không cần token, MiniLM hoặc Neon.
+Ứng dụng nhận ba POST của bệnh nhân qua Envoy và có hai tuyến nội bộ `GET /ai/health` và `GET /admin/models`. Mặc định kiểm tra sẵn sàng trả `503 AI_NOT_READY` khi chưa có đủ mô hình và dịch vụ phụ thuộc. Có thể [phát lại các mẫu POST](../../contracts/http/ai-examples/) ở cổng 8011 để thử giao diện. Máy chủ mẫu chạy riêng, không cần token, MiniLM hoặc Neon.
 
 ### Kiểm tra trước khi mở PR
 
