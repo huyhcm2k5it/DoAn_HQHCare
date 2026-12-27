@@ -1,0 +1,22 @@
+{
+  "selected": "M3",
+  "validation_sha256": "35a3dd5c099c33274e470ef872730fd1f7585bc07eb0da67ce10153abefee1e6",
+  "models": {
+    "M1": {
+      "safety_passed": true,
+      "api_p95_ms": 46.0853,
+      "peak_ram_bytes": 202096640
+    },
+    "M2": {
+      "safety_passed": true,
+      "api_p95_ms": 36.7213,
+      "peak_ram_bytes": 203558912
+    },
+    "M3": {
+      "safety_passed": true,
+      "api_p95_ms": 204.6202,
+      "peak_ram_bytes": 1143349248
+    }
+  },
+  "split_sha256": "0ac85b198db6a901154701abcc57c55901c429dcd7e29478e32770963ecccf10"
+}

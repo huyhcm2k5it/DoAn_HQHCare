@@ -257,7 +257,7 @@ def upstream(monkeypatch, service_item):
 
 
 @pytest.mark.skipif(
-    not os.getenv("AI_DEMO_CANDIDATE"),
+    not (os.getenv("AI_DEMO_CANDIDATE") or os.getenv("AI_TEAM_CANDIDATE")),
     reason="Run one synthetic API benchmark in a fresh process",
 )
 @pytest.mark.parametrize("isolated_db", ["local_pool"], indirect=True)
@@ -269,22 +269,31 @@ def test_benchmark_chat(isolated_db, upstream, tmp_path, monkeypatch):
     from training.eval_conversations import evaluate
     from training.prepare import digest
 
-    name = os.environ["AI_DEMO_CANDIDATE"]
+    team = os.getenv("AI_TEAM_CANDIDATE")
+    if team:
+        from training.split import development_data
+
+        assert not os.getenv("AI_DEMO_CANDIDATE")
+        root = Path(os.getenv("AI_TEAM_MODEL_DIR", "artifacts/team"))
+        development_data(root, demo=False)
+    else:
+        root = Path(os.getenv("AI_DEMO_MODEL_DIR", "artifacts/intent-v1"))
+    name = team or os.environ["AI_DEMO_CANDIDATE"]
     assert name in ("M1", "M2", "M3")
-    root = Path(os.getenv("AI_DEMO_MODEL_DIR", "artifacts/intent-v1"))
     dest = root / "api"
     dest.mkdir(exist_ok=True)
     revision = EncoderSpec.local().revision if name == "M3" else None
     validation = root / "tuned/validation.json"
-    version = f"demo-{name}-{digest(validation)[:10]}"
+    source = "team" if team else "demo"
+    version = f"{source}-{name}-{digest(validation)[:10]}"
     model = replace(
-        load_intent(root, candidate=name, demo=True, encoder_version=revision),
+        load_intent(root, candidate=name, demo=not team, encoder_version=revision),
         version=version,
     )
     registry = Registry(isolated_db, tmp_path / "releases")
     migrate(isolated_db)
     prepare_faq(registry)
-    # Inject the demo in this test only. No publication or change to the real registry.
+    # Inject the candidate in this test only. Never publish to the real registry.
     monkeypatch.setattr(registry, "load", lambda deps: model)
     counters = Counter()
 
@@ -324,6 +333,7 @@ def test_benchmark_chat(isolated_db, upstream, tmp_path, monkeypatch):
     details.update(
         validation_sha256=digest(validation),
         mode="synthetic-validation",
+        model_source=source,
         api_p95_ms=sorted(durations)[189],
         peak_ram_bytes=peak,
         completed=replay["completed"],
