@@ -1,6 +1,6 @@
 # Bàn giao phần AI của Huy
 
-**Trạng thái** — Đã chạy các mô hình và FastAPI với dữ liệu mô phỏng trên máy. Chưa phát hành lên Neon. Bản M3 hiện tại vẫn vượt mục tiêu RAM trong tiến trình kiểm thử Windows. Chưa có cơ sở thay phiên bản triển khai.
+**Trạng thái** — Huy đã [duyệt bộ ý định v1](../data/intents/v1/approval.json) và đã chạy lại M0–M3 ở chế độ nhóm. FastAPI được đo riêng bằng dữ liệu mô phỏng trên máy. Chưa phát hành lên Neon. Bản M3 hiện tại vẫn vượt mục tiêu RAM trong tiến trình kiểm thử Windows. Chưa có cơ sở thay phiên bản triển khai.
 
 ## Các phần đã ghép
 
@@ -13,7 +13,7 @@
 | Lưu và khôi phục phiên bản | [Migration](../alembic/versions/003_models.py), [quy trình](../app/ml/), [kiểm thử V1 → V2 → V1](../tests/test_registry.py) | Gắn đúng dữ liệu, luật, FAQ và mô hình. Chỉ ghi điểm kiểm tra cho lần đã khóa |
 | Đóng gói | [Dockerfile](../Dockerfile), [Compose AI](../../../infra/compose/compose.ai.yaml) | Dựng ảnh có encoder nếu cần M3. Không đặt mật khẩu trong ảnh, không chạy migration khi khởi động |
 
-Phần dữ liệu dự thảo của Huy gồm 320 câu ý định, 52 câu chuyên khoa, 16 FAQ, 32 truy vấn và 34 kịch bản hội thoại. Xem [phân bổ dữ liệu](../data/drafts/) và [trách nhiệm khi ghép](THONG_NHAT_TICH_HOP.md). Việc rà soát của con người và quyền dùng phản hồi phải hoàn tất trước khi lập bộ nhóm.
+Phần dữ liệu dự thảo của Huy gồm 320 câu ý định, 52 câu chuyên khoa, 16 FAQ, 32 truy vấn và 34 kịch bản hội thoại. Xem [phân bổ dữ liệu](../data/drafts/) và [trách nhiệm khi ghép](THONG_NHAT_TICH_HOP.md). Phê duyệt v1 chỉ áp dụng cho câu ý định đã gộp. Các loại dữ liệu còn lại và quyền dùng phản hồi được duyệt riêng.
 
 ## Kết quả trên bộ v1
 
@@ -56,6 +56,8 @@ Cả ba dưới ngưỡng 2 giây trong lần đo này. **M3 vượt ngưỡng 1
 
 ## Cách tái lập
 
+Để huấn luyện bản nhóm, dùng [quy trình đã duyệt](../data/intents/v1/#dùng-chung). Phần dưới tái lập kết quả mô phỏng riêng của FastAPI.
+
 Từ `services/ai`, dùng môi trường Python 3.13 đã cài thư viện kiểm thử và [MiniLM CPU](HUNG_ENCODER.md). Giữ bản sao kết quả trước nếu cần so sánh. Các lệnh ghi vào `artifacts/intent-v1/`. Chỉ dùng mô hình do chính nhóm huấn luyện.
 
 ```powershell
@@ -84,7 +86,7 @@ Mở `tuned/comparison.html` để xem ma trận nhầm lẫn. Mỗi tệp `api/
 
 ## Điều kiện trước khi nghiệm thu
 
-1. Huy và nhóm duyệt dữ liệu, chốt mã khoa, quyền dùng FAQ và các trường hợp bất đồng nhãn. Hưng chuẩn bị chỉ mục, ngưỡng và bản encoder tương ứng. Quân giữ bộ 100 ca độc lập.
+1. Nhóm chốt mã khoa, quyền dùng FAQ và các trường hợp bất đồng nhãn còn lại. Hưng chuẩn bị chỉ mục, ngưỡng và bản encoder tương ứng. Quân giữ bộ 100 ca độc lập.
 2. Huy đo lại p95 và RAM trên môi trường tích hợp, gồm cả lỗi, ghi riêng độ trễ Neon và dịch vụ nghiệp vụ. Kiểm tra Envoy, xác thực thật, widget và khả năng đặt lịch thủ công khi AI dừng. Không khóa M3 nếu vẫn vượt RAM.
 3. Khóa mô hình bằng số đo của bộ nhóm. Đánh dấu H2 trước khi xem dự đoán. Chạy [H1 và H2](../training/#đánh-giá-sau-khi-khóa-lựa-chọn) với 64 câu mới từ 8 người ngoài nhóm và 144 câu kiểm tra. Ghi chỉ số qua `record-test` sau khi đăng ký phiên bản.
 4. Đối chiếu hai phiên bản trên cùng [100 ca độc lập](NGHIEM_THU.md#so-sanh-v1-v2). Giữ V1 nếu V2 không cải thiện số ca hoàn thành hoặc còn lỗi an toàn. Tách kết quả H3 thử với người dùng khỏi điểm phân loại.

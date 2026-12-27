@@ -12,7 +12,7 @@ from sqlalchemy import Engine, text
 from app.nlu.intent import IntentModel, load_intent
 from app.schemas import Intent, ModelInfo
 from training.lock_intent import choose
-from training.prepare import digest, read_rows
+from training.prepare import approved_v1, digest, read_rows
 from training.split import development_data
 
 METRICS = ("accuracy", "macro_f1", "macro_precision", "macro_recall")
@@ -42,6 +42,7 @@ def check_bundle(folder: Path, dependencies: Dependencies):
     split = read_json(folder / "split.json")
     if report["mode"] != "team" or split["mode"] != "team":
         raise ValueError("Only team data may be released")
+    approved_v1(split)
     if (
         lock["validation_sha256"] != digest(tuned / "validation.json")
         or lock["split_sha256"] != digest(folder / "split.json")
@@ -225,6 +226,12 @@ class Registry:
 
 
 def store_dataset(conn, folder, dataset, split, split_hash):
+    approved = approved_v1(split)
+    if (
+        digest(folder / "intents.csv") != split["dataset_sha256"]
+        or digest(folder / "split.json") != split_hash
+    ):
+        raise ValueError("Dataset or manifest changed before registration")
     info = {"v": dataset, "sha": split["dataset_sha256"], "split": split_hash}
     existing = conn.execute(
         text(
@@ -249,7 +256,10 @@ def store_dataset(conn, folder, dataset, split, split_hash):
     if (
         len(samples) != len(partitions)
         or {row["id"] for row in samples} != set(partitions)
-        or any(row["source"].casefold().startswith("ai_") for row in samples)
+        or (
+            not approved
+            and any(row["source"].casefold().startswith("ai_") for row in samples)
+        )
     ):
         raise ValueError("Do not publish drafts or inconsistent dataset metadata")
     conn.execute(

@@ -1,5 +1,9 @@
 # Huấn luyện và đánh giá ngoại tuyến
 
+## Bộ ý định đã chốt
+
+Huy đã duyệt [bản v1](../data/intents/v1/) cho thí nghiệm ý định của nhóm. Chạy `python -m training.intent_v1 --team` để khôi phục 672 / 144 / 144 câu. Các lệnh huấn luyện chế độ nhóm đọc `artifacts/team/`. Không dùng cờ `--intent-v1` hoặc `--demo` khi huấn luyện bản nhóm. Giữ riêng kết quả cũ và 144 câu kiểm tra cho đến khi khóa lựa chọn.
+
 ## Đánh giá sau khi khóa lựa chọn
 
 Chỉ dùng với bộ nhóm đã được duyệt và khóa bằng `training.lock_intent`. [Công cụ đánh giá](evaluate_locked.py) xác minh lựa chọn, phiên bản MiniLM, mã kiểm tra tệp và cách chia, rồi chấm M0–M3 trước và sau hỏi lại. Không dùng lệnh này để điều chỉnh mô hình. Chuẩn bị cờ H2 trước khi xem dự đoán.
@@ -132,8 +136,8 @@ Lệnh chọn theo tiêu chí bên dưới, dùng Macro-F1 **sau khi áp dụng 
 
 ### Việc còn lại trước khi đánh giá chính thức
 
-- [ ] Nhóm rà soát nhãn, nguồn, trùng họ và thay dữ liệu mô phỏng bằng các phần đóng góp thật.
-- [ ] Chạy lại cách chia đã thống nhất, lưu phiên bản bộ dữ liệu nhóm và so sánh với M3 ở giai đoạn 3.
+- [x] Huy duyệt bản v1 gồm 960 câu ý định tổng hợp của ba phần. Ghi rõ nguồn AI trong báo cáo.
+- [x] Khôi phục cách chia đã chốt và chạy lại M0–M3 ở chế độ nhóm. Dự đoán trên 144 câu hiệu chỉnh trùng với bản thử v1.
 - [ ] Hiệu chỉnh cấu hình, khóa lựa chọn rồi mới đo kết quả kiểm tra độc lập.
 
 ## Huy · Nhận diện ý định (SVM 1)

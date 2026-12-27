@@ -1,6 +1,6 @@
 # HQH Care AI · Trợ lý tìm lịch khám
 
-**Dữ liệu ý định v1** · [960 câu của ba phần, danh sách chia tập và số đo M0–M3](data/intents/v1/). Bản v1 dùng cho thực nghiệm trên dữ liệu tổng hợp. Các kết quả PR 2 và PR 3 bên dưới là mốc demo cũ.
+**Dữ liệu ý định v1** · [960 câu của ba phần, danh sách chia tập và số đo M0–M3](data/intents/v1/). Huy đã duyệt bản tổng hợp v1 cho SVM 1. Dùng `python -m training.intent_v1 --team` để khôi phục đúng bản chia.
 
 Đồ án môn Phát triển các hệ thống thông minh. Nhóm xây dựng trợ lý tiếng Việt cho bệnh nhân đã đăng nhập trên Web HQH Care. Thư mục này mô tả thiết kế và kế hoạch thực nghiệm. Các ngưỡng đánh giá là mục tiêu dự kiến.
 
@@ -53,10 +53,10 @@ Mỗi ô đã đánh dấu biểu thị phần việc được triển khai và 
 
 ### PR 2 · Tuần 2 · Dataset và mô hình đối chứng
 
-**Trạng thái dữ liệu** — [Chạy thử M0–M2](training/) bằng 320 câu nháp cho Huy và 640 câu bổ sung do AI soạn. Các mục dưới đây theo dõi mã và lần chạy mô phỏng. Nhóm vẫn cần [rà soát chéo và gộp phần đóng góp thật](data/) trước khi báo cáo điểm.
+**Trạng thái dữ liệu** — [Bản chốt ý định v1](data/intents/v1/) gồm 320 câu mỗi phần, giữ nguồn AI. Bản demo trước đây dùng 640 câu bổ sung riêng. Kết quả từ hai bộ phải báo cáo riêng.
 
 - [x] 06 · Chốt hướng dẫn gán nhãn, chuẩn bị phần dữ liệu Huy theo [bảng phân bổ](data/).
-- [x] 07 · Gộp và kiểm tra 960 câu ý định ở chế độ mô phỏng. Bộ chính thức chờ đủ dữ liệu của nhóm đã rà soát.
+- [x] 07 · Chốt 960 câu ý định, 265 họ câu và [xác nhận của Huy](data/intents/v1/approval.json).
 - [x] 08 · Tách theo họ câu, lưu mã chia tập để chạy lại. Mục tiêu 672 / 144 / 144.
 - [x] 09 · Xây M0 bằng bộ luật từ khóa, ghi riêng trường hợp không khớp.
 - [x] 10 · Huấn luyện M1 với TF-IDF từ và MultinomialNB.
@@ -69,7 +69,7 @@ Mỗi ô đã đánh dấu biểu thị phần việc được triển khai và 
 - [x] 12 · Nối M3 với `encode(texts)`, kiểm tra vector 384 chiều và chỉ huấn luyện LinearSVC. Đã chạy với trọng số MiniLM thật. Kiểm tra revision và độ dài sau khi bổ sung ngữ cảnh.
 - [x] 13 · Tính Accuracy, Precision, Recall, Macro-F1 và ma trận nhầm lẫn.
 - [x] 14 · Tạo biểu đồ, ma trận, đo thời gian và RAM trên cùng CPU cho M0–M3 bằng `training.benchmark`.
-- [x] 15 · Thử tham số, ngưỡng hỏi lại và viết bước khóa cấu hình. Chưa khóa mô hình chính thức vì còn chờ dữ liệu đã duyệt và kiểm thử toàn dịch vụ.
+- [x] 15 · Thử tham số, ngưỡng hỏi lại và viết bước khóa cấu hình. Đã huấn luyện lại với bản v1 được duyệt. Chưa khóa mô hình vì còn chờ kiểm thử toàn dịch vụ.
 - [x] 16 · Bàn giao [`predict_intent` và cờ hỏi lại](app/nlu/) để Quân ghép vào FSM.
 
 [M3 trên bộ v1](training/#m3-trên-bộ-ý-định-v1) đúng 124/144 câu hiệu chỉnh trước hỏi lại. Macro-F1 đạt 0,8629 trước và 0,8734 sau hỏi lại. Xem [bàn giao và giới hạn đo của Huy](docs/HUY_AI.md). Tập kiểm tra 144 câu vẫn được giữ riêng.
@@ -98,7 +98,7 @@ Mỗi ô đã đánh dấu biểu thị phần việc được triển khai và 
 
 - Kiểm tra phủ định, thứ tự, số lượng và so sánh hai thẻ. Nếu vị trí không khớp mã gợi ý, hỏi lại. Nếu giá đã đổi hoặc thẻ hết hiệu lực, trả lỗi 409.
 - [FastAPI](app/main.py) ghép phiên, mô hình đang hoạt động, Identity, Catalog, Appointment, FAQ và phản hồi theo [thỏa thuận chung](docs/THONG_NHAT_TICH_HOP.md). Chuỗi migration có một đầu là `002_content`.
-- [Kiểm thử tích hợp](tests/test_runtime.py) dùng PostgreSQL tạm, gói mô hình huấn luyện từ mẫu kiểm thử và HTTP giả lập. Cần kiểm tra với dịch vụ thật, Neon riêng và bộ đã duyệt trước khi nghiệm thu. M0 và M3 đã hoàn thành 100/100 hội thoại mô phỏng. Cần bộ độc lập để nghiệm thu.
+- [Kiểm thử tích hợp](tests/test_runtime.py) dùng PostgreSQL tạm, gói mô hình huấn luyện từ mẫu kiểm thử và HTTP giả lập. Cần kiểm tra với dịch vụ thật, Neon riêng và FAQ đã duyệt trước khi nghiệm thu. M0 và M3 đã hoàn thành 100/100 hội thoại mô phỏng. Cần bộ độc lập để nghiệm thu.
 
 <a id="docker-ai"></a>
 

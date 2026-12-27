@@ -1,0 +1,9 @@
+{
+  "approved_by": "Huy",
+  "dataset_sha256": "8c37f23aab5c49bc4bb12b11da853f19dd5cdb3228010f3968434a3de17f3ff2",
+  "origin": "ai_generated",
+  "original_split_sha256": "9663b7996016b4f59fbdb5eedf760dee015f13b1da61d6a508f90024cf528c59",
+  "scope": "intent_classification",
+  "status": "approved",
+  "version": "intent-v1"
+}

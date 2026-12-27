@@ -47,7 +47,7 @@ def _holdout(folder):
     seen = {r["group_id"] for r in train + validation}
     if seen.intersection(r["group_id"] for r in rows):
         raise ValueError("Test families overlap development data")
-    return train + validation + rows, rows, meta["sha256"]
+    return train + validation + rows, rows, meta["sha256"], split
 
 
 def _check_external(external, team):
@@ -118,10 +118,12 @@ def evaluate(
     folder: Path, *, external: Path | None = None, annotations: Path | None = None
 ):
     selected, models, report = _locked_models(folder)
-    team, rows, test_sha = _holdout(folder)
+    team, rows, test_sha, split = _holdout(folder)
     source = folder / "intents.csv"
     # Check for exact and accent-only duplicates across both sources.
-    prepared = prepare([source] + ([external] if external else []), demo=False)
+    prepared = prepare(
+        [source] + ([external] if external else []), demo=False, team_split=split
+    )
     team_ids = {r["id"] for r in team}
     if sorted(team, key=lambda r: r["id"]) != [
         r for r in prepared if r["id"] in team_ids
