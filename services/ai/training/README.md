@@ -40,9 +40,22 @@ Chạy sau hai bước `training.prepare` và `training.split` ở trên. Hai l�
 .\.venv\Scripts\python.exe -m training.benchmark --demo --tuned
 ```
 
-**M3 chờ [encoder của Hưng](../app/ml/)**. Khi có mã và thư viện dùng chung, truyền thêm `--encoder-version` kèm mã phiên bản thực tế cho cả hai lệnh. Đây là mã do người chạy cung cấp. Huy kiểm tra `encode(texts)` trả đúng số hàng, 384 cột, giá trị hữu hạn và chuẩn L2 bằng 1. Chỉ huấn luyện LinearSVC, dùng lại cùng ma trận vector cho các giá trị C. Bộ kiểm thử dùng vector giả để thử giao diện. Không đưa kết quả từ vector giả vào báo cáo.
+M3 dùng [encoder của Hưng](../app/ml/) với trọng số cố định. Khi đã [chuẩn bị MiniLM](../docs/HUNG_ENCODER.md), truyền thêm `--encoder-version` kèm mã phiên bản thực tế cho cả hai lệnh. Đầu ra của `encode(texts)` phải có một vector 384 chiều cho mỗi câu, giá trị hữu hạn và chuẩn L2 bằng 1. Chỉ huấn luyện LinearSVC, dùng lại cùng ma trận vector cho các giá trị C.
 
-### 144 câu hiệu chỉnh mô phỏng trước khi hỏi lại
+### M3 trên bộ ý định v1
+
+Dùng [lệnh khôi phục và huấn luyện v1](../data/intents/v1/#dùng-chung) để chạy lại. [Bước khôi phục dấu](../app/nlu/accents.py) học cách viết các cụm dài 1–3 từ trong câu có dấu của tập học, không dùng nhãn. Với câu chỉ gồm ký tự ASCII, ưu tiên cụm dài nhất có cách viết phổ biến duy nhất. Giữ nguyên số tiền, giờ và dấu câu. Từ điển được lưu trong `M3.joblib`. Câu gốc vẫn đi vào bộ trích điều kiện. Encoder dùng chung, M1 và M2 giữ nguyên.
+
+| M3 trên cùng 144 câu hiệu chỉnh v1 | C | Đúng | Đúng trên 18 câu ASCII | Macro-F1 | Macro-F1 sau hỏi lại | Hỏi lại câu mơ hồ |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Trước khi khôi phục dấu | 0,25 | 108 | 8 | 0,7396 | 0,7270 | 10/12 |
+| Có khôi phục dấu | 1 | 115 | 16 | 0,7981 | 0,7868 | 8/12 |
+
+Khi giữ C = 1 cho cả hai và chia riêng 672 câu học bằng `StratifiedGroupKFold(n_splits=4, shuffle=True, random_state=42)` theo `group_id`, Macro-F1 tính gộp trên dự đoán của 4 phần được giữ lại tăng từ 0,6773 lên 0,7303. Mỗi lần chia đều học lại từ điển. Phép thử dùng MiniLM PyTorch `e8f8c211226b894fcb81acc59f3b34ba3efd5f42`.
+
+Cả hai bản hoàn thành 98/100 hội thoại mô phỏng. Hai câu “Bỏ cái đó đi” và “Bỏ điều kiện đó” vẫn bị hiểu là dừng tìm lịch dù cần hỏi rõ. Bản mới cũng hỏi lại ít hơn trên 12 câu mơ hồ. Đây là kết quả phát triển trên dữ liệu mô phỏng, chưa chấm 144 câu kiểm tra hoặc chọn bản triển khai.
+
+### 144 câu hiệu chỉnh mô phỏng trước khi hỏi lại trên bộ demo cũ
 
 Cùng bộ dữ liệu và cách chia của PR 2. Với mỗi mô hình, giữ cấu hình có Macro-F1 cao nhất. Nếu bằng nhau, giữ cấu hình thử trước. M1 thử n-gram từ 1–2 và 1 với α lần lượt 1, 0,1, 0,5 và 2. M2 và M3 thử C lần lượt 1, 0,25 và 4. Các điểm dưới đây được tính ngay trên tập dùng để chọn tham số nên có thể lạc quan.
 

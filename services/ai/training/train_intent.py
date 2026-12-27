@@ -13,6 +13,7 @@ from sklearn.pipeline import FeatureUnion, Pipeline
 from sklearn.preprocessing import FunctionTransformer
 from sklearn.svm import LinearSVC
 
+from app.nlu.accents import RestoreAccents
 from app.nlu.features import minilm_features, normalize
 
 from .eval_intent import ABSTAIN, validation_scores
@@ -34,7 +35,13 @@ def build_model(name: str) -> Pipeline:
             [("features", word_features()), ("classifier", MultinomialNB(alpha=1.0))]
         )
     if name == "M3":
-        features = FunctionTransformer(minilm_features)
+        # Learn the accent dictionary only on train. Keep the shared encoder frozen.
+        features = Pipeline(
+            [
+                ("accents", RestoreAccents()),
+                ("minilm", FunctionTransformer(minilm_features)),
+            ]
+        )
     elif name == "SVC_WORD":
         features = word_features()
     elif name == "M2":
