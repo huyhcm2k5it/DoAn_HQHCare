@@ -32,19 +32,24 @@ function createPatientsRepository(Patient) {
       return patientDto(patient);
     },
 
-    async search(query, { skip, limit }) {
-      const pattern = new RegExp(
-        query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'),
-        'i',
-      );
-      const filter = {
-        active: { $ne: false },
-        $or: [
-          { id: pattern },
-          { fullName: pattern },
-          { contactPhone: pattern },
-        ],
-      };
+    async search({ q, name, phoneDigits }, { skip, limit }) {
+      const literal = (query) =>
+        new RegExp(query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i');
+      const filter = { active: { $ne: false } };
+      // Stored numbers may include Vietnamese country codes and formatting.
+      const phone =
+        phoneDigits &&
+        new RegExp(
+          phoneDigits.split('').join('[\\s.()-]*').replace(/^0/, '(?:0|\\+84)'),
+        );
+      if (q) {
+        const pattern = literal(q);
+        filter.$or = [{ id: pattern }, { fullName: pattern }];
+        if (phone) filter.$or.push({ contactPhone: phone });
+      } else {
+        if (name) filter.fullName = literal(name);
+        if (phone) filter.contactPhone = phone;
+      }
       const [items, total] = await Promise.all([
         Patient.find(filter)
           .sort({ fullName: 1, id: 1 })

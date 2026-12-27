@@ -561,6 +561,8 @@ async function searchPatients({
   authContext,
   projection,
   query,
+  name,
+  phone,
   page = 1,
   limit = 20,
 }) {
@@ -570,12 +572,31 @@ async function searchPatients({
     !projection.capabilities?.includes('RECEPTION')
   )
     throw new ApiError(403, 'FORBIDDEN', 'RECEPTION capability is required.');
-  const q = String(query || '').trim();
-  if (q.length < 2)
+  const filters = [query, name, phone].filter((value) => value !== undefined);
+  if (
+    !filters.length ||
+    (query !== undefined && filters.length > 1) ||
+    filters.some(
+      (value) =>
+        typeof value !== 'string' ||
+        value.trim().length < 2 ||
+        value.trim().length > 128,
+    )
+  )
     throw new ApiError(
       400,
       'VALIDATION_ERROR',
-      'q must contain at least 2 characters.',
+      'Use q alone or name and/or phone (2 to 128 characters each).',
+    );
+  const q = query?.trim();
+  const rawPhone = phone?.trim() ?? q;
+  const digits = rawPhone?.replace(/[\s.()-]/g, '').replace(/^\+84/, '0');
+  const phoneDigits = /^\d{2,15}$/.test(digits || '') ? digits : undefined;
+  if (phone !== undefined && !phoneDigits)
+    throw new ApiError(
+      400,
+      'VALIDATION_ERROR',
+      'phone must contain 2 to 15 digits.',
     );
   const parsedPage = Number(page);
   const parsedLimit = Number(limit);
@@ -587,10 +608,13 @@ async function searchPatients({
     parsedLimit > 100
   )
     throw new ApiError(400, 'VALIDATION_ERROR', 'page/limit is invalid.');
-  return repository.search(q, {
-    skip: (parsedPage - 1) * parsedLimit,
-    limit: parsedLimit,
-  });
+  return repository.search(
+    { q, name: name?.trim(), phoneDigits },
+    {
+      skip: (parsedPage - 1) * parsedLimit,
+      limit: parsedLimit,
+    },
+  );
 }
 
 module.exports = {

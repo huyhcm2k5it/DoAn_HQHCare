@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import type { PatientApi, PatientProfile } from '../patient/types';
+import type { PatientApi, PatientRead } from '../patient/types';
 import { formatBirthDate, sexLabel } from '../patient/display';
 import type { useAppointmentCatalog } from './useAppointmentCatalog';
 import { ErrorPanel } from '../../shared/ui/ErrorPanel';
@@ -20,7 +20,7 @@ export function AppointmentIdentity({
   const [retry, setRetry] = useState(0);
   const [state, setState] = useState<{
     id: string;
-    patient?: PatientProfile;
+    patient?: PatientRead;
     error?: unknown;
   }>();
   useEffect(() => {
