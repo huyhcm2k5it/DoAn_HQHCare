@@ -1,5 +1,6 @@
 import re
 
+from app.nlu.departments import fold
 from app.nlu.slots import extract_slots, local_time
 from app.schemas import Intent
 
@@ -22,8 +23,9 @@ def explain(text, cards, now):
             return None
         index = ids[0]
     else:
+        reference = re.sub(r"^(?:vi sao|tai sao|sao|giai thich) ", "", fold(text))
         index = extract_slots(
-            text, now=now, intent=Intent.SELECT_OPTION
+            reference, now=now, intent=Intent.SELECT_OPTION
         ).values.selection_index
         if not index and len(cards) == 1 and not re.search(r"\d", text):
             index = 1

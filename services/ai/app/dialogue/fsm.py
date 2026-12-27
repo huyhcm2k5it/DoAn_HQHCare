@@ -11,7 +11,15 @@ from app.clients.catalog import CatalogClient, CatalogUnavailable
 from app.db.sessions import ChatError, Context, Decision, Snapshot
 from app.dialogue.dst import FAQ, update_state
 from app.dialogue.interrupt import information
-from app.dialogue.requests import interpret, requested_doctors
+from app.dialogue.requests import (
+    declined_choice,
+    interpret,
+    pair_choice,
+    requested_doctors,
+    search_prefix,
+    should_reset,
+    stop_request,
+)
 from app.dialogue.resolution import named, resolve
 from app.dialogue.safety import sensitive
 from app.dialogue.scope import ambiguous, outside
@@ -102,10 +110,12 @@ class Dialogue:
             return respond(
                 Answer(Action.OUT_OF_SCOPE, "Mình hỗ trợ tra cứu dịch vụ và lịch khám.")
             )
-        if ambiguous(text):
+        if ambiguous(text) or declined_choice(words):
             return respond(CLARIFY)
         cid = meta.correlationId
-        if words.startswith(("vi sao ", "tai sao ", "sao ", "giai thich ")):
+        if words.startswith(
+            ("vi sao ", "tai sao ", "sao ", "giai thich ")
+        ) and not words.startswith("sao chep "):
             explanation = explain(text, state.cards, now)
             return respond(
                 Answer(Action.RESPOND, explanation) if explanation else CLARIFY,
@@ -162,7 +172,7 @@ class Dialogue:
         accepting = state.pending_department and yes
         doctor_accept = state.context.doctor if yes else None
         multiple = "bao nhieu" in words and ("con gio" in words or "tim lich" in words)
-        if stop:
+        if stop or stop_request(words):
             intent = Intent.STOP_OR_RESET
         elif accepting or doctor_accept:
             intent = Intent.FIND_SLOT
@@ -192,18 +202,20 @@ class Dialogue:
                     "neu duoc",
                     "toi chi kham",
                     "thu hai",
-                    "sau ",
-                    "tu ",
                     "doi sang sau",
                     "bo tran",
                     "bo gioi han",
                     "uu tien ",
                 )
             )
+            or search_prefix(words)
             or (
                 wants_search(text)
                 and "chon lich" not in fold(text)
-                and not fold(text).startswith(("dung", "ngung", "huy", "khong", "cach"))
+                and "ma dat lich" not in words
+                and not words.startswith(
+                    ("dung", "ngung", "huy", "khong", "cach", "sau khi ")
+                )
             )
             or service_phrases(text, self.specialty.phrases)
             and not any(
@@ -224,10 +236,7 @@ class Dialogue:
         if intent is None:
             return respond(CLARIFY)
         if intent == Intent.STOP_OR_RESET:
-            reset = any(
-                s in words
-                for s in ("tu dau", "xoa", "bo het", "reset", "dat lai", "lam moi")
-            )
+            reset = should_reset(words)
             return respond(
                 Answer(
                     Action.CANCEL, "Đã dừng tìm lịch. Lịch đã đặt vẫn được giữ nguyên."
@@ -251,13 +260,25 @@ class Dialogue:
         if question and not patch:
             return respond(Answer(Action.ASK_CLARIFICATION, question))
         if intent == Intent.SELECT_OPTION:
-            if not selection:
+            # Only a follow-up confirmation can omit the ordinal. A click
+            # carries both the display position and the original suggestion ID.
+            if not selection or turn.suggestion_id:
+                if turn.suggestion_id and not any(
+                    c.suggestion_id == selection for c in state.cards
+                ):
+                    raise ChatError(409, "STALE_SUGGESTION")
+                patch = pair_choice(words, state.cards) or patch
                 update = update_state(
                     state.slots, intent, patch, offered_count=len(state.cards)
                 )
                 if update.ask_again:
                     return respond(CLARIFY)
-                selection = state.cards[update.slots.selection_index - 1].suggestion_id
+                by_position = state.cards[
+                    update.slots.selection_index - 1
+                ].suggestion_id
+                if selection and selection != by_position:
+                    return respond(CLARIFY)
+                selection = by_position
             card = next((c for c in state.cards if c.suggestion_id == selection), None)
             if card is None:
                 raise ChatError(409, "STALE_SUGGESTION")
