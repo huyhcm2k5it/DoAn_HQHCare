@@ -25,7 +25,7 @@ from app.dialogue.safety import sensitive
 from app.dialogue.scope import ambiguous, outside
 from app.nlu.departments import canonical, fold
 from app.nlu.service_phrase import service_phrases, wants_search
-from app.nlu.slots import SlotPatch
+from app.nlu.slots import SlotPatch, needs_clarification
 from app.nlu.specialty import Specialty, affirmative, confirm
 from app.reco.explanation import explain
 from app.schemas import Action, Intent, Meta, Reply, SlotCard, Slots, Turn
@@ -109,6 +109,14 @@ class Dialogue:
         if outside(text):
             return respond(
                 Answer(Action.OUT_OF_SCOPE, "Mình hỗ trợ tra cứu dịch vụ và lịch khám.")
+            )
+        # A vague or negated edit must never become a stop/reset via prediction.
+        if needs_clarification(text):
+            return respond(
+                CLARIFY,
+                pending=state.pending_department,
+                selection=state.pending_suggestion,
+                context=state.context,
             )
         if ambiguous(text) or declined_choice(words):
             return respond(CLARIFY)

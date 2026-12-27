@@ -68,8 +68,11 @@ def build_model(name: str) -> Pipeline:
 def train(
     folder: Path, *, demo: bool, encoder_version: str | None = None, tune: bool = False
 ) -> dict:
-    if encoder_version is not None and not encoder_version.strip():
-        raise ValueError("Provide the shared encoder revision for M3")
+    if encoder_version is not None:
+        from app.retrieval.minilm import EncoderSpec
+
+        if encoder_version != EncoderSpec.local().revision:
+            raise ValueError("M3 requires the configured MiniLM revision")
     ensure_unlocked(folder)
     learning, validation, split = development_data(folder, demo=demo)
     dest = folder / "tuned" if tune else folder

@@ -4,6 +4,7 @@ import sys
 import numpy as np
 import pytest
 
+from app.retrieval.minilm import EncoderSpec
 from training.lock_intent import MODELS, choose, lock
 from training.prepare import DEMO_FILES, LABELS, prepare, write_csv
 from training.report import clarification_table
@@ -51,8 +52,10 @@ def test_tuning_preserves_holdout_and_prevents_partial_m3_update(tuned, monkeypa
         lock(tuned, {})
     monkeypatch.setitem(sys.modules, "app.ml.encoder", None)
     old = {p: p.read_bytes() for p in path.parent.iterdir()}
+    with pytest.raises(ValueError, match="revision"):
+        train(tuned, demo=True, tune=True, encoder_version="wrong")
     with pytest.raises(ValueError, match="encoder.py"):
-        train(tuned, demo=True, tune=True, encoder_version="missing")
+        train(tuned, demo=True, tune=True, encoder_version=EncoderSpec.local().revision)
     assert all(p.read_bytes() == content for p, content in old.items())
 
 

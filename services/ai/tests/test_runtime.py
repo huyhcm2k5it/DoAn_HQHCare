@@ -283,7 +283,11 @@ def test_release_to_handoff_and_feedback(deployed, upstream):
         card = first["cards"][0]
         assert card["slot_id"] == upstream.slot and card["facility"] == "Cơ sở A"
         assert turn(1, "Ko chọn lịch thứ nhất")["action"] == "ASK_CLARIFICATION"
-        picked = turn(2, "Chọn lịch thứ nhất", suggestion_id=card["suggestion_id"])
+        for i, question in enumerate(("Bỏ cái đó đi", "Đừng xóa điều kiện giờ"), 2):
+            clarification = turn(i, question)
+            assert clarification["action"] == "ASK_CLARIFICATION"
+            assert clarification["slots"] == first["slots"]
+        picked = turn(4, "Chọn lịch thứ nhất", suggestion_id=card["suggestion_id"])
         assert picked["action"] == "HANDOFF" and picked["cards"] == [card]
         assert upstream.calls.count(("appointment", "/api/v1/slots/available")) == 2
         feedback = {

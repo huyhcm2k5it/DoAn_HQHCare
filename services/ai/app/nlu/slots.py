@@ -58,6 +58,30 @@ def local_time(value: datetime) -> datetime:
     return value.astimezone(VIETNAM)
 
 
+def needs_clarification(text: str) -> bool:
+    """Reject unclear edits before a predicted stop or reset can discard state."""
+    # 'đúng' and 'dùng' also fold to 'dung', but neither negates an edit.
+    original = re.sub(r"\b(?:đúng|dùng)\b", "_", normalize(text))
+    words = " ".join(re.findall(r"\w+", fold_accents(original)))
+    if re.search(
+        r"\b(?:bo|xoa|go)(?: (?:cai|muc|dieu kien|gioi han|bo loc|yeu cau))?"
+        r" (?:do|day|nay|kia|ay|no|vua roi)\b",
+        words,
+    ):
+        return True
+    negation = r"\b(?:khong|ko|k|dung)(?: muon| duoc)? "
+    if re.search(
+        negation + r"(?:dung|ngung|huy|thoi|ket thuc|duoi|sau|tu|doi|chuyen)\b",
+        words,
+    ):
+        return True
+    # An explicit pause may include a request to retain the current filters.
+    pause = re.search(r"\b(?:dung|ngung|thoi) (?:tim|tra)\b", words)
+    return not pause and bool(
+        re.search(negation + r"(?:bo|xoa|go|reset|dat lai)\b", words)
+    )
+
+
 def calendar_dates(text: str, today: date):
     for match in DAY.finditer(text):
         day, month, year = match.groups()
@@ -205,9 +229,22 @@ def extract_slots(
     except (ValueError, OverflowError):
         unclear.add("date")
 
-    rest = DAY.sub(" ", text)
+    # Keep the pronoun "tôi" distinct from "tối" in time expressions.
+    time_text = fold_accents(re.sub(r"\btôi\b", "_", original))
+    rest = DAY.sub(" ", time_text)
     rest = WEEK.sub(" ", rest)
-    if re.search(r"\b(?:sáng|tối) (?:nay|mai|thứ|ngày)\b", original):
+    # A period attached to a clock (e.g. "sau 5h sáng mai") is already
+    # represented. A standalone morning/evening would require an upper bound.
+    without_clocks = CLOCK.sub(" ", time_text)
+    periods = re.sub(
+        r"\b(?:(?:doi|chuyen|doi lich|chuyen lich) sang|(?:cho|giup) toi)\b",
+        " ",
+        without_clocks,
+    )
+    if re.search(
+        r"\b(?:sang|toi) (?:nay|mai|thu|ngay)\b",
+        periods,
+    ):
         unclear.add("time_after")
     if re.search(r"\btuan (?:toi|nay|sau)\b|\d[/-]\d|\b(?:hom qua|ngay kia)\b", rest):
         unclear.add("date")
@@ -218,7 +255,7 @@ def extract_slots(
             unclear.add("time_after")
     rest = CLOCK.sub(" ", rest)
     if re.search(
-        r"\b(?:buoi (?:sang|chieu|toi)|truoc trua|truoc \d+|sau \d+\b|chieu|trua)\b",
+        r"\b(?:buoi (?:sang|chieu|toi)|truoc trua|(?:truoc|sau|luc) \d+|chieu|trua)\b",
         rest,
     ):
         unclear.add("time_after")
@@ -230,10 +267,7 @@ def extract_slots(
                 set_value("max_price", limit)
         except ValueError:
             unclear.add("max_price")
-    if re.search(
-        r"\b(?:khong duoi|khong phai|khong sau|khong tu|bo cai do|bo dieu kien do|(?:khong|dung) (?:bo|xoa|go))\b",
-        text,
-    ):
+    if needs_clarification(original) or re.search(r"\bkhong phai\b", text):
         unclear.add("request")
     if intent == Intent.UPDATE_REQUEST and not (clear or values or unclear):
         unclear.add("request")
