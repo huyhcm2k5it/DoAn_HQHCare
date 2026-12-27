@@ -1,6 +1,6 @@
 # Giai đoạn 4 · Thiết kế 3NF cho FAQ và phản hồi
 
-**Phạm vi.** Năm bảng của Hưng trong AI Service. [Migration 002_content](../alembic/versions/002_content.py) và [kiểm thử](../tests/test_content_migration.py) đã có trong repo, chưa áp dụng lên Neon. Theo [kiến trúc](HQH_Care_AI_Kien_truc.docx), [phân công](HQH_Care_AI_Phan_cong_cuoi_ky.docx) và [kế hoạch mục 4](HUNG_AI.md#giai-doan-4), thêm `002_content` sau `003_models`. Chín bảng hiện có giữ nguyên. Kết luận 3NF dưới đây chỉ áp dụng cho năm quan hệ mới với các quy tắc nghiệp vụ đã nêu.
+**Phạm vi.** Năm bảng của Hưng trong AI Service. [Migration 002_content](../alembic/versions/002_content.py) và [kiểm thử](../tests/test_content_migration.py) đã có trong repo. Khi thiếu quyền cài `btree_gist`, xem [cách dùng hai kiểu khoảng](../alembic/versions/#phạm-vi-của-002_content). Theo [kiến trúc](HQH_Care_AI_Kien_truc.docx), [phân công](HQH_Care_AI_Phan_cong_cuoi_ky.docx) và [kế hoạch mục 4](HUNG_AI.md#giai-doan-4), thêm `002_content` sau `003_models`. Chín bảng hiện có giữ nguyên. Kết luận 3NF dưới đây chỉ áp dụng cho năm quan hệ mới với các quy tắc nghiệp vụ đã nêu.
 
 ## 1. Mỗi dòng biểu diễn điều gì?
 

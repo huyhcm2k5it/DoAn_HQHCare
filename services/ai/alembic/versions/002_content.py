@@ -8,9 +8,35 @@ branch_labels = None
 depends_on = None
 
 
+def _can_use_btree_gist():
+    return (
+        op.get_context().as_sql
+        or op.get_bind()
+        .exec_driver_sql(
+            """SELECT EXISTS (SELECT FROM pg_extension WHERE extname='btree_gist')
+            OR has_database_privilege(current_database(), 'CREATE')"""
+        )
+        .scalar_one()
+    )
+
+
+def _approved_keys():
+    # A service role may create tables and types in its schema but cannot
+    # install extensions. A closed singleton [key,key] overlaps only itself.
+    if _can_use_btree_gist():
+        op.execute("CREATE EXTENSION IF NOT EXISTS btree_gist WITH SCHEMA public")
+        return "faq_id WITH =, facility_code WITH ="
+
+    op.execute("CREATE TYPE hqh_faq_uuid_range AS RANGE (subtype = uuid)")
+    op.execute("CREATE TYPE hqh_facility_range AS RANGE (subtype = text)")
+    return """
+        hqh_faq_uuid_range(faq_id, faq_id, '[]') WITH &&,
+        hqh_facility_range(facility_code, facility_code, '[]') WITH &&
+    """
+
+
 def upgrade():
-    # Keep the shared operator classes outside the temporary test schema.
-    op.execute("CREATE EXTENSION IF NOT EXISTS btree_gist WITH SCHEMA public")
+    keys = _approved_keys()
     op.execute(r"""
     CREATE TABLE faq_entries (
         faq_id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -18,7 +44,7 @@ def upgrade():
         group_code text NOT NULL CHECK (group_code ~ '\S'),
         created_at timestamptz NOT NULL DEFAULT now()
     )""")
-    op.execute(r"""
+    op.execute(rf"""
     CREATE TABLE faq_versions (
         version_id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
         faq_id uuid NOT NULL REFERENCES faq_entries(faq_id) ON DELETE RESTRICT,
@@ -44,8 +70,7 @@ def upgrade():
                 AND approved_by IS NOT NULL AND approved_at IS NOT NULL)
         ),
         CONSTRAINT ex_faq_approved_period EXCLUDE USING gist (
-            faq_id WITH =,
-            facility_code WITH =,
+            {keys},
             tstzrange(valid_from, valid_to, '[)') WITH &&
         ) WHERE (status = 'APPROVED')
     )""")
@@ -90,8 +115,22 @@ def upgrade():
 
 
 def downgrade():
+    # Only remove helper types when this constraint was built with them.
+    native = (
+        not op.get_context().as_sql
+        and op.get_bind()
+        .exec_driver_sql(
+            """SELECT position('hqh_faq_uuid_range' in pg_get_constraintdef(oid)) > 0
+             FROM pg_constraint WHERE conrelid = 'faq_versions'::regclass
+             AND conname = 'ex_faq_approved_period'"""
+        )
+        .scalar_one()
+    )
     op.drop_table("feedback_reviews")
     op.drop_table("chat_feedback")
     op.drop_table("faq_variants")
     op.drop_table("faq_versions")
     op.drop_table("faq_entries")
+    if native:
+        op.execute("DROP TYPE hqh_facility_range")
+        op.execute("DROP TYPE hqh_faq_uuid_range")

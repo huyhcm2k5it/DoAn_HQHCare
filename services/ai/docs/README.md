@@ -41,7 +41,7 @@ AI chỉ tra cứu qua API nghiệp vụ. [Web](../../../apps/web/src/features/c
 | Tuần         | Huy                                            | Quân                                                          | Hưng                                                                |
 | ------------ | ---------------------------------------------- | ------------------------------------------------------------- | ------------------------------------------------------------------- |
 | 1 · Khung    | OpenAPI, mẫu thẻ, FastAPI, quy tắc gán 8 nhãn  | Nhãn khoa, phiên và kết quả mẫu của `run_turn`, migration 001 | Giao diện `encode`, vector và FAQ mẫu, ChatWidget, sự kiện chọn thẻ |
-| 2 · Dữ liệu  | Khóa cách chia, chạy M1 và M2, tạo 003 sau 002 | SVM 2 và từ điển, API phiên, kiểm tra gửi lại                 | MiniLM, BM25, Identity, migration 002 và encoder dùng chung         |
+| 2 · Dữ liệu  | Khóa cách chia, chạy M1 và M2, tạo 003_models sau 001a | SVM 2 và từ điển, API phiên, kiểm tra gửi lại                 | MiniLM, BM25, Identity, migration 002_content sau 003_models và encoder dùng chung         |
 | 3 · AI       | M3, nhận diện, DST, Catalog, lọc lịch          | FSM, Appointment, xếp hạng và xác nhận khoa                   | Đánh giá FAQ, lời giải thích, thẻ lịch và phản hồi                  |
 | 4 · Tích hợp | Đóng gói V1, Compose, đo tài nguyên            | Gắn widget, mở bước 2, xử lý thẻ cũ và lỗi nguồn              | Envoy, phân quyền, giao diện và duyệt phản hồi                      |
 | 5 · Đánh giá | So sánh V1/V2, lưu phiên bản và thử khôi phục  | Chạy 100 hội thoại, đối chiếu trạng thái và lỗi từng lượt     | Thử với người dùng, phân tích lỗi FAQ và kiểm tra quyền dùng mẫu    |
