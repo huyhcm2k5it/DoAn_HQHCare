@@ -66,13 +66,13 @@ Mỗi ô đã đánh dấu biểu thị phần việc được triển khai và 
 
 ### PR 3 · Tuần 3 · M3, đánh giá và suy luận
 
-- [x] 12 · Nối M3 với `encode(texts)`, kiểm tra vector 384 chiều và chỉ huấn luyện LinearSVC. Đã thử giao diện bằng vector giả trong kiểm thử. Đã có mã encoder của Hưng. Còn thiếu lần đo M3 với trọng số thật.
+- [x] 12 · Nối M3 với `encode(texts)`, kiểm tra vector 384 chiều và chỉ huấn luyện LinearSVC. Đã chạy với trọng số MiniLM thật. Kiểm tra revision và độ dài sau khi bổ sung ngữ cảnh.
 - [x] 13 · Tính Accuracy, Precision, Recall, Macro-F1 và ma trận nhầm lẫn.
-- [x] 14 · Tạo biểu đồ, ma trận, đo thời gian và RAM trên cùng CPU cho các mô hình đã chạy. Còn thiếu số đo M3.
-- [x] 15 · Thử tham số, ngưỡng hỏi lại và viết bước khóa cấu hình. Chưa khóa mô hình chính thức khi thiếu M3, dữ liệu nhóm và kiểm thử toàn dịch vụ.
+- [x] 14 · Tạo biểu đồ, ma trận, đo thời gian và RAM trên cùng CPU cho M0–M3 bằng `training.benchmark`.
+- [x] 15 · Thử tham số, ngưỡng hỏi lại và viết bước khóa cấu hình. Chưa khóa mô hình chính thức vì còn chờ dữ liệu đã duyệt và kiểm thử toàn dịch vụ.
 - [x] 16 · Bàn giao [`predict_intent` và cờ hỏi lại](app/nlu/) để Quân ghép vào FSM.
 
-**Còn chờ tích hợp** — [Kết quả PR 3](training/#pr-3) mới đo M0–M2 trên tập hiệu chỉnh mô phỏng. Cần chạy M3 với encoder thật của Hưng, thử trên dữ liệu đã duyệt và đo toàn dịch vụ trước khi khóa lựa chọn. Tập kiểm tra 144 câu vẫn được giữ riêng.
+[M3 trên bộ v1](training/#m3-trên-bộ-ý-định-v1) đúng 123/144 câu hiệu chỉnh, đạt Macro-F1 0,8563. Tập kiểm tra 144 câu vẫn được giữ riêng.
 
 **Bàn giao** — Giải thích lựa chọn bằng [kết quả đo](training/), phân tích lỗi gõ và câu mới. Điểm quyết định của LinearSVC không phải xác suất.
 
@@ -87,9 +87,9 @@ Mỗi ô đã đánh dấu biểu thị phần việc được triển khai và 
 
 ### PR 5 · Tuần 4–5 · Triển khai và nghiệm thu
 
-- [x] 21 · Viết [migration 003](alembic/versions/) cho 5 bảng và thử nâng cấp, hoàn tác độc lập. Bản 003_models nối sau 001a. Chờ kiểm tra quyền và tích hợp nội dung trước khi áp dụng lên Neon.
+- [x] 21 · Viết [migration 003](alembic/versions/) cho 5 bảng và thử nâng cấp, hoàn tác độc lập. Bản 003_models nối sau 001a. Đã kiểm tra `ai_db` trên Neon ở `002_content` với 14 bảng nghiệp vụ.
 - [x] 22 · Đăng ký và khôi phục [phiên bản mô hình](app/ml/), kiểm tra quyền [API quản trị](app/api/). Chờ bộ xác thực Identity thật.
-- [x] 23 · Đóng gói Docker, ghép [profile Compose](#docker-ai) và kiểm tra trang đặt lịch thủ công riêng. Còn chờ kiểm tra Neon sau migration và lối chuyển từ widget khi mất kết nối.
+- [x] 23 · Đóng gói Docker, ghép [profile Compose](#docker-ai) và kiểm tra trang đặt lịch thủ công riêng. Còn chờ kiểm tra toàn luồng từ widget với các dịch vụ thật.
 - [ ] 24 · Đã chuẩn bị [công cụ so sánh V1/V2](docs/NGHIEM_THU.md#so-sanh-v1-v2). Còn chờ nhóm chạy 100 hội thoại độc lập, đối chiếu số liệu và hoàn thiện báo cáo.
 
 **Bàn giao** — Đối chiếu [checklist bảo vệ](docs/NGHIEM_THU.md), tách kết quả kiểm thử hồi quy khỏi bằng chứng cải thiện trên bộ độc lập. Công bố cả ca chưa đạt.
@@ -98,7 +98,7 @@ Mỗi ô đã đánh dấu biểu thị phần việc được triển khai và 
 
 - Kiểm tra phủ định, thứ tự, số lượng và so sánh hai thẻ. Nếu vị trí không khớp mã gợi ý, hỏi lại. Nếu giá đã đổi hoặc thẻ hết hiệu lực, trả lỗi 409.
 - [FastAPI](app/main.py) ghép phiên, mô hình đang hoạt động, Identity, Catalog, Appointment, FAQ và phản hồi theo [thỏa thuận chung](docs/THONG_NHAT_TICH_HOP.md). Chuỗi migration có một đầu là `002_content`.
-- [Kiểm thử tích hợp](tests/test_runtime.py) dùng PostgreSQL tạm, gói mô hình huấn luyện từ mẫu kiểm thử và HTTP giả lập. Cần kiểm tra với dịch vụ thật, Neon riêng và bộ đã duyệt trước khi nghiệm thu. Chưa công bố số đo M3 hoặc kết quả 100 hội thoại độc lập.
+- [Kiểm thử tích hợp](tests/test_runtime.py) dùng PostgreSQL tạm, gói mô hình huấn luyện từ mẫu kiểm thử và HTTP giả lập. Cần kiểm tra với dịch vụ thật, Neon riêng và bộ đã duyệt trước khi nghiệm thu. M0 và M3 đã hoàn thành 100/100 hội thoại mô phỏng. Cần bộ độc lập để nghiệm thu.
 
 <a id="docker-ai"></a>
 

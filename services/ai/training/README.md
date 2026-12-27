@@ -1,5 +1,17 @@
 # Huấn luyện và đánh giá ngoại tuyến
 
+## Đánh giá sau khi khóa lựa chọn
+
+Chỉ dùng với bộ nhóm đã được duyệt và khóa bằng `training.lock_intent`. [Công cụ đánh giá](evaluate_locked.py) xác minh lựa chọn, phiên bản MiniLM, mã kiểm tra tệp và cách chia, rồi chấm M0–M3 trước và sau hỏi lại. Không dùng lệnh này để điều chỉnh mô hình. Chuẩn bị cờ H2 trước khi xem dự đoán.
+
+```powershell
+python -m training.evaluate_locked --out artifacts/team/evaluation.json --external artifacts/h1.csv --annotations artifacts/h2.csv
+```
+
+- H1 dùng CSV `id,text,intent,group_id,source` với 64 họ câu mới, mỗi người ngoài nhóm viết một câu cho mỗi nhãn. Dùng mã ẩn danh cho tám người ở cột `source`.
+- H2 dùng CSV `id,no_accents,typo` với đủ 144 ID kiểm tra, hai cờ nhận 0 hoặc 1. Câu có cả hai cờ chỉ tính một lần trong nhóm chung.
+- Hai tệp bổ sung là tùy chọn. Báo cáo chỉ lưu số liệu, mã kiểm tra và ID bất đồng, không ghi nội dung câu. Không ghi đè báo cáo cũ.
+
 ## Chạy lại PR 2 trên CPU
 
 Từ `services/ai/`, dùng Python 3.13 trong [môi trường ảo](../README.md#chay-fastapi). Nếu đã tạo môi trường từ PR 1, cài lại các thư viện dev để có scikit-learn. Chưa cần tải MiniLM hay kết nối Neon.
@@ -58,7 +70,20 @@ Dùng [lệnh huấn luyện v1](../data/intents/v1/#dùng-chung) để chạy l
 
 **Kiểm tra chéo trên 672 câu học.** Giữ C = 1, chia theo `group_id` bằng `StratifiedGroupKFold(n_splits=4, shuffle=True, random_state=42)`. Học lại từ điển, trung bình và bộ phân loại trong từng lần chia. Macro-F1 tính trên các dự đoán gộp tăng từ 0,7303 khi chỉ khôi phục dấu lên 0,9075 khi thêm ngữ cảnh và trừ trung bình. Bộ từ khóa đã được điều chỉnh sau khi xem lỗi trên tập học. Điểm này dùng để phát triển phương pháp. Phiên bản MiniLM PyTorch là `e8f8c211226b894fcb81acc59f3b34ba3efd5f42`.
 
-**Đánh đổi trên tập hiệu chỉnh.** So với bản chỉ khôi phục dấu, số câu đúng tăng ở nhãn vị trí (13 lên 18) và sửa điều kiện (9 lên 12), giảm ở chọn phương án (15 xuống 13) và hỏi dịch vụ (16 xuống 15). Mỗi nhãn có 18 câu. Ngưỡng 0,10174 giúp tránh 11 dự đoán sai và hỏi lại 8 câu vốn đã đúng. Cả hai bản hoàn thành 98/100 hội thoại mô phỏng. “Bỏ cái đó đi” và “Bỏ điều kiện đó” vẫn có thể làm dừng tìm lịch thay vì hỏi rõ.
+**Đánh đổi trên tập hiệu chỉnh.** So với bản chỉ khôi phục dấu, số câu đúng tăng ở nhãn vị trí (13 lên 18) và sửa điều kiện (9 lên 12), giảm ở chọn phương án (15 xuống 13) và hỏi dịch vụ (16 xuống 15). Mỗi nhãn có 18 câu. Ngưỡng 0,10174 giúp tránh 11 dự đoán sai và hỏi lại 8 câu vốn đã đúng. Trước khi sửa, M3 hoàn thành 98/100 hội thoại mô phỏng. Nay tầng hội thoại hỏi rõ khi gặp “Bỏ cái đó đi” và “Bỏ điều kiện đó”, giữ nguyên thẻ và điều kiện. M0 và M3 cùng hoàn thành 100/100 ca hồi quy. Kết quả này không chứng minh mô hình thắng bộ luật.
+
+Sau khi huấn luyện v1, chạy `python -m training.eval_conversations --model-dir artifacts/intent-v1 --candidate M3`. Có thể thay M3 bằng M1 hoặc M2. Báo cáo M3 nằm trong `conversations-M3.json` dưới thư mục đã chọn. Các phụ thuộc nghiệp vụ được mô phỏng.
+
+**Đo trên CPU của máy phát triển.** Dùng `training.benchmark.benchmark` với cùng thư mục v1, `demo=True`, `tuned=True` và revision đã huấn luyện. Mỗi mô hình chạy trong tiến trình riêng. p95 là trung vị của ba lần đo, mỗi lần làm nóng 20 câu rồi dự đoán 200 câu tuần tự.
+
+| Mô hình | p95 phân loại (ms) | RAM đỉnh tiến trình (MiB) |
+| --- | ---: | ---: |
+| M0 | 0,742 | 112,5 |
+| M1 | 1,835 | 114,1 |
+| M2 | 4,620 | 119,4 |
+| M3 | 91,505 | 1101,4 |
+
+RAM đỉnh có tính cả bước huấn luyện và nạp lại. M3 đã vượt 1 GB trong lần đo này. Trước khi khóa, cần đo lại tiến trình phục vụ FastAPI với chỉ mục FAQ, quyền truy cập và nguồn nghiệp vụ. Không lấy bảng này làm đầu vào cho `training.lock_intent`.
 
 Đã thử nhiều cách chuẩn hóa và tham số trên dữ liệu mô phỏng. Đây là số đo phát triển, chưa chấm 144 câu kiểm tra hoặc chọn bản triển khai.
 
