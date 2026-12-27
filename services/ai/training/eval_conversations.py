@@ -211,6 +211,7 @@ async def evaluate(predict):
                     "goal": step.slots.model_dump(mode="json"),
                     "ids": ids,
                     "target": step.ids,
+                    "invalid_cards": bad,
                     "first_error": first == i + 1,
                 }
             )

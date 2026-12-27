@@ -68,12 +68,21 @@ def service_item():
 
 
 @pytest.fixture
-def isolated_db():
+def isolated_db(request):
     url = os.getenv("AI_TEST_DATABASE_URL")
     if not url:
         pytest.skip("Set AI_TEST_DATABASE_URL to run PostgreSQL integration tests")
     schema = "quan_ai_test_" + uuid4().hex
-    engine = database(migration=True, url=url)
+    pooled = getattr(request, "param", None) == "local_pool"
+    if pooled:
+        target = sa.engine.make_url(url)
+        if (
+            target.host not in {"127.0.0.1", "localhost", "::1"}
+            or target.database != "hqh_ai_test"
+            or target.query
+        ):
+            pytest.fail("Measure only on a dedicated local hqh_ai_test database")
+    engine = database(migration=not pooled, url=url)
     with engine.begin() as c:
         c.exec_driver_sql(f'CREATE SCHEMA "{schema}"')
 
