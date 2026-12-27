@@ -3,7 +3,7 @@
 import json
 import re
 import shutil
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -184,7 +184,7 @@ class Registry:
         model, _, _ = check_bundle(folder, deps)
         if model.name != row.classifier:
             raise ValueError("Classifier does not match the registry")
-        return model
+        return replace(model, version=row.version)
 
     def activate(self, version: str, deps: Dependencies):
         """Validate before switching. Rollback is activation of a previous version."""

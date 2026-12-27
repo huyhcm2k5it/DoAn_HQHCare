@@ -2,6 +2,7 @@
 
 | Tài liệu                                                                        | Nội dung                                                                                |
 | ------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| [Thỏa thuận tích hợp chung](THONG_NHAT_TICH_HOP.md) | Hợp đồng giữa ba phần, hành vi khi có lỗi, dữ liệu và phiên bản phải khớp từ PR 6 |
 | [Kiến trúc hệ thống (.docx)](HQH_Care_AI_Kien_truc.docx)                        | Luồng hội thoại, mô hình, 14 bảng PostgreSQL trên Neon, API, triển khai và khôi phục    |
 | [Phân công lập trình và nghiệm thu (.docx)](HQH_Care_AI_Phan_cong_cuoi_ky.docx) | Chủ sở hữu từng tệp, dữ liệu chung, lịch 5 tuần, thứ tự tích hợp và tiêu chí bàn giao   |
 | [Kế hoạch phần việc của Hưng](HUNG_AI.md)                                       | MiniLM, FAQ, dữ liệu, xác thực, phản hồi, Envoy, giao diện chat và nghiệm thu           |

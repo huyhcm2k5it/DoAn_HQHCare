@@ -67,6 +67,10 @@ class FAQAdapter:
     ) -> str | None:
         # cid is a correlation ID, not a conversation key. The FSM owns slots.
         result = await self.lookup(text, cid)
+        return self.render(result)
+
+    @staticmethod
+    def render(result: FAQResult) -> str | None:
         if result.answer is not None:
             return faq_answer(result.answer)
         if result.status == "CLARIFY":

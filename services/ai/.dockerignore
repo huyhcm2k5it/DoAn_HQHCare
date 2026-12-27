@@ -1,8 +1,10 @@
 **
 !requirements.txt
 !requirements-training.txt
+!requirements-encoder.txt
 !app/
 !app/**/*.py
+!app/ml/encoder-config.json
 !training/
 !training/*.py
 !alembic/

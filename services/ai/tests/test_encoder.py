@@ -99,6 +99,7 @@ def test_invalid_vectors(monkeypatch, vectors):
 
 @pytest.fixture
 def model_loader(monkeypatch, tmp_path):
+    monkeypatch.delenv("AI_RELEASE_DIR", raising=False)
     config_path = tmp_path / "encoder-config.json"
     config_path.write_text(
         json.dumps({"revision": "test-revision", "max_sequence_length": 128}),
@@ -139,6 +140,17 @@ def test_model_is_loaded_once(model_loader):
             {"device": "cpu", "local_files_only": True},
         )
     ]
+
+
+def test_encoder_uses_the_same_release_mount_as_registry(
+    monkeypatch, model_loader, tmp_path
+):
+    root = tmp_path / "mounted"
+    folder = root / "encoders/test-revision/pytorch"
+    folder.mkdir(parents=True)
+    monkeypatch.setenv("AI_RELEASE_DIR", str(root))
+    assert encoder._get_model() is model_loader.model
+    assert model_loader.calls[0][0] == str(folder)
 
 
 def test_concurrent_callers_share_one_model(monkeypatch, model_loader):

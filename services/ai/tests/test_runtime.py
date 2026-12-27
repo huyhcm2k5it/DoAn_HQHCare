@@ -1,0 +1,403 @@
+"""Exercise the actual application lifespan, registry, session store and FAQ index."""
+
+from datetime import UTC, datetime, timedelta
+from types import SimpleNamespace
+from uuid import UUID, uuid4
+
+import httpx
+import pytest
+from alembic.config import Config
+from fastapi.testclient import TestClient
+from sqlalchemy import text
+
+from alembic import command
+from app import bootstrap
+from app.main import create_app
+from app.ml.registry import Dependencies, Registry
+from app.nlu.slots import VIETNAM
+from app.retrieval.decision import Thresholds
+from app.retrieval.faq import BM25Index
+from app.retrieval.source import FAQSource
+from app.settings import Settings
+from training.lock_intent import lock
+from training.manage_faq import ApprovedItem, import_approved
+
+
+def settings(**options):
+    return Settings(
+        **(
+            {
+                "rules_version": "rules1",
+                "faq_version": "faq1",
+                "facility_code": "A",
+                "facility_name": "Cơ sở A",
+                "identity_url": "http://identity",
+                "catalog_url": "http://catalog",
+                "appointment_url": "http://appointment",
+                "encoder_version": "",
+            }
+            | options
+        )
+    )
+
+
+def test_routes_and_incomplete_startup(monkeypatch):
+    monkeypatch.delenv("DATABASE_URL", raising=False)
+    app = create_app(settings())
+    assert set(app.openapi()["paths"]) == {
+        "/chat/sessions",
+        "/chat/sessions/{id}/messages",
+        "/chat/feedback",
+        "/ai/health",
+        "/admin/models",
+    }
+    with TestClient(app) as api:
+        assert api.get("/ai/health").status_code == 503
+        body = {
+            "message_id": str(uuid4()),
+            "rating": "HELPFUL",
+            "consent_to_review": False,
+        }
+        assert api.post("/chat/feedback", json=body).status_code == 401
+        api.headers["Authorization"] = "Bearer patient"
+        assert api.post("/chat/feedback", json=body).status_code == 503
+        assert api.post("/chat/sessions", json={"locale": "vi-VN"}).status_code == 503
+
+
+@pytest.mark.parametrize(
+    "origin",
+    [
+        "",
+        "ftp://host",
+        "http://user:secret@host",
+        "http://identity/redirect",
+        "http://x?a=1",
+    ],
+)
+def test_refuse_invalid_http_origins(origin):
+    with pytest.raises(ValueError):
+        bootstrap.http_client(origin)
+
+
+def test_no_implicit_faq_thresholds_or_encoder_fallback(tmp_path):
+    folder = tmp_path / "faq/faq1"
+    folder.mkdir(parents=True)
+    registry = SimpleNamespace(root=tmp_path)
+    model = SimpleNamespace(name="M3", version="V1")
+    with pytest.raises(FileNotFoundError):
+        bootstrap.load_faq(registry, settings(), model)
+    path = folder / "thresholds.json"
+    for name, reason in [("another", "profile"), ("faq1", "revision")]:
+        path.write_text(
+            Thresholds(
+                method="bm25", faq_version=name, min_score=1, min_gap=0.1
+            ).model_dump_json()
+        )
+        with pytest.raises(ValueError, match=reason):
+            bootstrap.load_faq(registry, settings(encoder_version="other"), model)
+
+
+@pytest.fixture
+def deployed(isolated_db, team_run):
+    source, evidence, _ = team_run
+    with isolated_db.begin() as conn:
+        config = Config("alembic.ini")
+        config.attributes["connection"] = conn
+        command.upgrade(config, "head")
+    for name, stats in evidence["models"].items():
+        stats["safety_passed"] = name == "M1"
+    assert lock(source, evidence) == "M1"
+    registry = Registry(isolated_db, source / "releases")
+    deps = Dependencies("rules1", "faq1")
+    registry.publish(source, "release-6", "fixture", deps)
+    registry.activate("release-6", deps)
+    now = datetime.now(UTC) - timedelta(days=1)
+    items = [
+        ApprovedItem(
+            faq_code=f"F{i}",
+            group_code="desk",
+            facility_code="A",
+            version_id=uuid4(),
+            version_no=1,
+            draft_source="fixture",
+            question=q,
+            answer=a,
+            source_ref="simulated:test",
+            status="APPROVED",
+            approved_by=uuid4(),
+            approved_at=now,
+            valid_from=now,
+        )
+        for i, (q, a) in enumerate(
+            [
+                ("Quầy thu phí ở đâu?", "Sảnh đông."),
+                ("Quầy tiếp đón ở đâu?", "Sảnh tây."),
+            ],
+            1,
+        )
+    ]
+    assert import_approved(isolated_db, items) == 2
+    folder = registry.root / "faq/faq1"
+    folder.mkdir(parents=True)
+    index = BM25Index.build("faq1", FAQSource(isolated_db).snapshot("A"))
+    (folder / "bm25.json").write_text(index.model_dump_json(), encoding="utf-8")
+    profile = Thresholds(
+        method="bm25", faq_version="faq1", min_score=0.05, min_gap=0.05
+    )
+    (folder / "thresholds.json").write_text(profile.model_dump_json(), encoding="utf-8")
+    return registry
+
+
+@pytest.fixture
+def upstream(monkeypatch, service_item):
+    clients = []
+    calls = []
+    down = set()
+    owner = {"patient": str(uuid4()), "other": str(uuid4()), "staff": str(uuid4())}
+    doctor, department, service = (str(UUID(int=i)) for i in (6, 5, 7))
+    slot = str(uuid4())
+    price = service_item()
+    price["price"].update(effectiveFrom="2020-01-01T00:00:00Z", effectiveTo=None)
+
+    def handler(request):
+        host, path = request.url.host, request.url.path
+        calls.append((host, path))
+        assert request.method == "GET"
+        if host in down:
+            raise httpx.ReadTimeout("upstream unavailable")
+        if path == "/api/v1/auth/session":
+            assert host == "identity"
+            token = request.headers["authorization"].removeprefix("Bearer ")
+            if token not in owner:
+                return httpx.Response(401)
+            data = {
+                "userId": owner[token],
+                "actorType": "STAFF" if token == "staff" else "PATIENT",
+                "capabilities": [
+                    {"capability": "ADMIN", "scopeKey": "GLOBAL", "enabled": True}
+                ],
+                "expiresAt": "2099-01-01T00:00:00Z",
+            }
+        else:
+            assert "authorization" not in request.headers
+            if path == "/health/ready":
+                return httpx.Response(200)
+            assert request.headers["x-correlation-id"]
+            if host == "catalog":
+                data = {
+                    "/api/v1/departments": {
+                        "items": [
+                            {
+                                "id": department,
+                                "code": "DEMO-DEP-05",
+                                "name": "Mắt",
+                                "status": "ACTIVE",
+                            }
+                        ]
+                    },
+                    "/api/v1/medical-services": {"items": [price]},
+                    "/api/v1/doctors": {
+                        "total": 1,
+                        "items": [
+                            {
+                                "id": doctor,
+                                "departmentId": department,
+                                "displayName": "Bác sĩ A",
+                                "status": "ACTIVE",
+                            }
+                        ],
+                    },
+                }[path]
+            else:
+                assert host == "appointment" and path == "/api/v1/slots/available"
+                day = request.url.params["date"]
+                data = {
+                    "items": [
+                        {
+                            "slotId": slot,
+                            "doctorId": doctor,
+                            "serviceId": service,
+                            "startAt": day + "T17:15:00+07:00",
+                            "endAt": day + "T17:30:00+07:00",
+                            "available": 1,
+                        }
+                    ]
+                }
+        return httpx.Response(
+            200, json={"data": data, "meta": {"correlationId": "test"}}
+        )
+
+    def client(origin):
+        http = httpx.AsyncClient(
+            base_url=origin, transport=httpx.MockTransport(handler)
+        )
+        clients.append(http)
+        return http
+
+    monkeypatch.setattr(bootstrap, "http_client", client)
+    return SimpleNamespace(
+        clients=clients, calls=calls, down=down, price=price, slot=slot
+    )
+
+
+def test_release_to_handoff_and_feedback(deployed, upstream):
+    app = create_app(settings(), registry=deployed)
+    with TestClient(app) as api:
+        assert api.get("/ai/health").status_code == 200
+        assert len(upstream.clients) == 3
+        for host in ("identity", "appointment", "catalog"):
+            upstream.down.add(host)
+            assert api.get("/ai/health").status_code == 503
+            upstream.down.clear()
+        assert api.get("/ai/health").status_code == 200
+        api.headers["Authorization"] = "Bearer staff"
+        assert api.get("/admin/models").json()["items"][0]["version"] == "release-6"
+        assert api.post("/chat/sessions", json={"locale": "vi-VN"}).status_code == 403
+        api.headers["Authorization"] = "Bearer patient"
+        assert api.get("/admin/models").status_code == 403
+        created = api.post("/chat/sessions", json={"locale": "vi-VN"})
+        assert created.status_code == 201
+        path = "/chat/sessions/" + created.json()["session_id"] + "/messages"
+
+        def turn(version, utterance, **extra):
+            body = {
+                "locale": "vi-VN",
+                "text": utterance,
+                "request_id": str(uuid4()),
+                "context_version": version,
+                **extra,
+            }
+            result = api.post(path, json=body)
+            assert result.status_code == 200, result.text
+            assert result.json()["context_version"] == version + 1
+            assert result.json()["model_version"] == "release-6"
+            assert api.post(path, json=body).json() == result.json()
+            return result.json()
+
+        first = turn(0, "Tìm lịch khám mắt ngày mai sau 17h")
+        assert first["action"] == "PRESENT_OPTIONS", first
+        assert (
+            first["slots"]["date"]
+            == (datetime.now(VIETNAM).date() + timedelta(days=1)).isoformat()
+        )
+        card = first["cards"][0]
+        assert card["slot_id"] == upstream.slot and card["facility"] == "Cơ sở A"
+        assert turn(1, "Ko chọn lịch thứ nhất")["action"] == "ASK_CLARIFICATION"
+        picked = turn(2, "Chọn lịch thứ nhất", suggestion_id=card["suggestion_id"])
+        assert picked["action"] == "HANDOFF" and picked["cards"] == [card]
+        assert upstream.calls.count(("appointment", "/api/v1/slots/available")) == 2
+        feedback = {
+            "message_id": picked["message_id"],
+            "rating": "HELPFUL",
+            "consent_to_review": False,
+        }
+        for _ in range(2):
+            assert api.post("/chat/feedback", json=feedback).status_code == 201
+        api.headers["Authorization"] = "Bearer other"
+        assert api.post("/chat/feedback", json=feedback).status_code == 404
+        with deployed.engine.begin() as conn:
+            assert conn.scalar(text("SELECT count(*) FROM chat_feedback")) == 1
+            conn.execute(text("UPDATE model_versions SET active=false"))
+        assert api.get("/ai/health").status_code == 503
+    assert all(c.is_closed for c in upstream.clients)
+    assert (
+        app.state.chat is None
+        and app.state.feedback is None
+        and app.state.intent_model is None
+    )
+    assert deployed.list_models()
+
+
+def test_faq_context_survives_db_roundtrip_and_clears(deployed, upstream):
+    with TestClient(create_app(settings(), registry=deployed)) as api:
+        api.headers["Authorization"] = "Bearer patient"
+        session = api.post("/chat/sessions", json={"locale": "vi-VN"}).json()
+        path = "/chat/sessions/" + session["session_id"] + "/messages"
+        for ver, query in enumerate(("quầy", "thu phí")):
+            response = api.post(
+                path,
+                json={
+                    "locale": "vi-VN",
+                    # The fixture classifier knows ASK_LOCATION, but the second
+                    # turn has no known features and must use the pending topics.
+                    "text": "ASK_LOCATION 12 " + query if ver == 0 else query,
+                    "request_id": str(uuid4()),
+                    "context_version": ver,
+                },
+            )
+            assert response.status_code == 200
+            data = response.json()
+            assert data["action"] == (
+                "ASK_CLARIFICATION" if ver == 0 else "RETRIEVE_FAQ"
+            ), data
+            with deployed.engine.connect() as conn:
+                context = conn.scalar(
+                    text("SELECT dialogue_context FROM chat_session_slots")
+                )
+                assert ("faq" in context) == (ver == 0)
+        assert "Sảnh đông" in data["message"]
+
+
+def test_price_change_prevents_handoff_and_stale_faq_fails_health(deployed, upstream):
+    with TestClient(create_app(settings(), registry=deployed)) as api:
+        api.headers["Authorization"] = "Bearer patient"
+        session = api.post("/chat/sessions", json={"locale": "vi-VN"}).json()
+        path = "/chat/sessions/" + session["session_id"] + "/messages"
+        first = api.post(
+            path,
+            json={
+                "text": "Tìm lịch khám mắt ngày mai",
+                "request_id": str(uuid4()),
+                "locale": "vi-VN",
+                "context_version": 0,
+            },
+        ).json()
+        card = first["cards"][0]
+        upstream.price["price"]["amountVnd"] += 10000
+        result = api.post(
+            path,
+            json={
+                "text": "Chọn lịch thứ nhất",
+                "request_id": str(uuid4()),
+                "locale": "vi-VN",
+                "context_version": 1,
+                "suggestion_id": card["suggestion_id"],
+            },
+        )
+        assert result.status_code == 409
+        assert result.json()["error"]["code"] == "STALE_SUGGESTION"
+        with deployed.engine.begin() as conn:
+            assert conn.scalar(text("SELECT count(*) FROM chat_messages")) == 1
+            conn.execute(text("UPDATE faq_versions SET answer = 'changed'"))
+        assert api.get("/ai/health").status_code == 503
+
+
+def test_partial_startup_closes_owned_resources(monkeypatch):
+    from unittest.mock import Mock
+
+    owned = Mock()
+    owned.load.return_value = SimpleNamespace(version="V1", name="M1")
+    monkeypatch.setattr("app.main.from_environment", lambda: owned)
+    monkeypatch.setattr(bootstrap, "load_faq", lambda *args: Mock())
+    client = bootstrap.http_client("http://identity")
+
+    def fail_second(origin):
+        if origin == "http://identity":
+            return client
+        raise ValueError("invalid origin")
+
+    monkeypatch.setattr(bootstrap, "http_client", fail_second)
+    app = create_app(settings())
+    with TestClient(app) as api:
+        assert client.is_closed
+        assert app.state.chat is None and app.state.registry is None
+        assert api.get("/ai/health").status_code == 503
+        assert (
+            api.post(
+                "/chat/sessions",
+                json={"locale": "vi-VN"},
+                headers={"Authorization": "Bearer patient"},
+            ).status_code
+            == 503
+        )
+    owned.engine.dispose.assert_called_once()

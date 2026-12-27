@@ -143,17 +143,28 @@ def removals(text: str) -> set[str]:
     return fields
 
 
+# Match the whole request. A count, relative, price, time or negation must
+# never become a card number just because the intent classifier says SELECT.
+CARD = r"(?:lich|the|cai|suat|gio|khung(?: gio)?|ca|phuong an|goi y|dong)"
+PICK = r"(?:(?:toi|minh|em|tui) )?(?:chon|lay|chot)(?: giup (?:toi|minh|em))?"
+ORDINAL = re.compile(
+    rf"(?:(?:{PICK}|cho (?:toi|minh|em)) )?(?:{CARD} )?"
+    r"(?:(?:thu |so )?(?P<number>[123])|thu (?P<ordinal>nhat|hai|ba)"
+    r"|so (?P<word>mot|hai|ba)|(?P<first>dau)(?: tien)?)"
+    r"(?: vua goi y| trong danh sach| tren man hinh| o tren)?"
+    r"(?: nhe| nha| a| di)?[.!]*"
+)
+
+
 def selection(text: str) -> SlotPatch:
-    names = {"dau": 1, "nhat": 1, "mot": 1, "hai": 2, "ba": 3}
-    if re.search(r"\b(?:re nhat|som nhat|muon nhat|cuoi|khong chon|dung chon)\b", text):
+    match = ORDINAL.fullmatch(text)
+    # Bare 'thứ hai'/'thứ ba' may be a weekday.
+    if not match or text.startswith("thu "):
         return SlotPatch(Slots(), clarify=frozenset({"selection_index"}))
-    matches = re.findall(r"\b(?:thu |so )?(dau|nhat|mot|hai|ba|\d+)\b", text)
-    if len(matches) == 1:
-        token = matches[0]
-        index = int(token) if token.isdigit() else names[token]
-        if 1 <= index <= 3:
-            return SlotPatch(Slots(selection_index=index))
-    return SlotPatch(Slots(), clarify=frozenset({"selection_index"}))
+    names = {"dau": 1, "nhat": 1, "mot": 1, "hai": 2, "ba": 3}
+    word = match["ordinal"] or match["word"] or match["first"]
+    index = int(match["number"]) if match["number"] else names[word]
+    return SlotPatch(Slots(selection_index=index))
 
 
 def extract_slots(

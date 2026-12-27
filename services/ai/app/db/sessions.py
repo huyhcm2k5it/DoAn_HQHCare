@@ -6,6 +6,7 @@ from uuid import UUID, uuid4
 from pydantic import BaseModel, ConfigDict
 from sqlalchemy import Engine, text
 
+from app.retrieval.faq import FAQContext
 from app.schemas import Action, Meta, Reply, Session, SlotCard, Slots, Turn
 
 
@@ -18,6 +19,7 @@ class ChatError(Exception):
 
 class Context(BaseModel):
     model_config = ConfigDict(frozen=True, extra="forbid")
+    faq: FAQContext | None = None
     phrase: str | None = None
     rejected: UUID | None = None
     doctor: UUID | None = None

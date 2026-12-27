@@ -1,6 +1,7 @@
 """Shared CPU MiniLM encoder with one model per process."""
 
 import json
+import os
 from pathlib import Path
 from threading import Lock
 
@@ -24,9 +25,8 @@ def _get_model():
             from sentence_transformers import SentenceTransformer
 
             config = json.loads(CONFIG_PATH.read_text(encoding="utf-8"))
-            folder = (
-                ROOT / "artifacts/releases/encoders" / config["revision"] / "pytorch"
-            )
+            root = Path(os.environ.get("AI_RELEASE_DIR", ROOT / "artifacts/releases"))
+            folder = root / "encoders" / config["revision"] / "pytorch"
 
             if not folder.is_dir():
                 raise FileNotFoundError(

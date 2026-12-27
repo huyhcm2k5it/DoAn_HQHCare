@@ -632,7 +632,7 @@ def test_faq_interrupt_keeps_search_slots_and_reads_fresh_source(desks):
         priority="earliest",
     )
     before = slots.model_dump()
-    message, action = asyncio.run(
+    message, action, pending = asyncio.run(
         information(
             SimpleNamespace(faq=adapter),
             Snapshot(slots),
@@ -642,7 +642,7 @@ def test_faq_interrupt_keeps_search_slots_and_reads_fresh_source(desks):
             NOW,
         )
     )
-    assert action == Action.RETRIEVE_FAQ
+    assert action == Action.RETRIEVE_FAQ and pending is None
     assert (
         rows[0].answer in message and rows[0].source_ref in message and "F1" in message
     )

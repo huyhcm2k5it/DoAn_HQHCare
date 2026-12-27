@@ -14,11 +14,11 @@ router = APIRouter()
     response_model=Health,
     responses={503: {"model": Error, "description": "AI dependencies not ready"}},
 )
-def health(request: Request) -> Health | JSONResponse:
+async def health(request: Request) -> Health | JSONResponse:
     """Internal readiness. No model or database is loaded at import time."""
     probe = request.app.state.readiness
     try:
-        if probe is not None and probe() is True:
+        if probe is not None and await probe() is True:
             return Health(status="READY")
     except (ConnectionError, TimeoutError):
         # An unavailable dependency cannot make this process ready.
