@@ -58,7 +58,7 @@ def test_confirm_department_then_explicit_refusal():
             return [
                 Department(
                     id=BASE.department_id,
-                    code="DEMO-DEP-05",
+                    code="MAT",
                     name="Mắt",
                     status="ACTIVE",
                 )
@@ -71,7 +71,7 @@ def test_confirm_department_then_explicit_refusal():
         lambda _: src,
         None,
         None,
-        specialty=Specialty(frozenset(["đo thị lực"]), lambda _: "DEMO-DEP-05"),
+        specialty=Specialty(frozenset(["đo thị lực"]), lambda _: "MAT"),
     )
     first = invoke(fsm, Snapshot(Slots()), "đo thị lực")
     assert (

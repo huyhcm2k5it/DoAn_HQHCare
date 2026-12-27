@@ -6,6 +6,7 @@ from datetime import date, datetime, timedelta, timezone
 
 from app.schemas import Intent, MaxPrice, Slots, TimeAfter
 
+from .departments import eye_ambiguity, nhi_ambiguity
 from .features import fold_accents, normalize
 
 VIETNAM = timezone(timedelta(hours=7))
@@ -15,6 +16,9 @@ WEEKDAYS = ("hai", "ba", "tu", "nam", "sau", "bay")
 NAMES = {
     "Mắt": ("kham mat", "khoa mat", "lich mat", "nhan khoa"),
     "Tai Mũi Họng": ("tai mui hong", "tmh"),
+    "Cơ xương khớp": ("co xuong khop",),
+    "Hô hấp": ("ho hap",),
+    "Tiêu hóa": ("tieu hoa",),
     "Da liễu": ("da lieu",),
     "Tim mạch": ("tim mach",),
     "Nhi": ("khoa nhi", "kham nhi", "nhi khoa"),
@@ -188,6 +192,10 @@ def extract_slots(
 
     for specialty, aliases in NAMES.items():
         if any(re.search(rf"\b{alias}\b", text) for alias in aliases):
+            if (specialty == "Mắt" and eye_ambiguity(original)) or (
+                specialty == "Nhi" and nhi_ambiguity(original)
+            ):
+                continue
             set_value("specialty", specialty)
 
     if re.search(r"\b(?:som nhat|uu tien som|som (?:truoc|len dau))\b", text):

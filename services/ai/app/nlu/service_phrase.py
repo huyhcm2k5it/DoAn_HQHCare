@@ -3,7 +3,7 @@
 import re
 from collections.abc import Iterable
 
-from app.nlu.departments import canonical, eye_ambiguity, fold
+from app.nlu.departments import canonical, eye_ambiguity, fold, nhi_ambiguity
 
 
 def service_phrases(text: str, names: Iterable[str]) -> list[str]:
@@ -21,7 +21,9 @@ def service_phrases(text: str, names: Iterable[str]) -> list[str]:
             exact = segment == key
             if not exact and (segment != fold(segment) or fold(segment) != fold(key)):
                 continue
-            if "mắt" in key and eye_ambiguity(source):
+            if ("mắt" in key and eye_ambiguity(source)) or (
+                "nhi" in key.split() and nhi_ambiguity(source)
+            ):
                 continue
             matches.append((i, i + size, exact, name))
     result = []

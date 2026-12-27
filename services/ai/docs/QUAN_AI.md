@@ -94,7 +94,6 @@ Web đọc export ChatWidget từ `apps/web/src/features/chat/index.ts` khi buil
 python -m training.prepare --demo
 python -m training.split --demo
 python -m training.train_intent --demo --tune
-python -m training.prepare_specialty
 python -m training.eval_conversations
 ```
 
@@ -114,18 +113,25 @@ Trước khi sửa, cả hai nhầm câu nêu đồng thời hai khoa với FAQ.
 
 ### SVM 2
 
-[Nháp của Quân](../data/drafts/quan/) có 320 câu ý định, 56 câu khoa, 16 FAQ kèm 32 truy vấn và 33 ca. Chờ rà soát nguồn và nhãn. Chuyên khoa dùng thêm 52 câu nháp của Huy và 52 câu mô phỏng riêng. Chia theo 40 họ thành 112/16/32. Trên 32 câu kiểm tra thuộc 8 họ, từ điển trả đúng 9, hỏi lại 23, sai 0 câu và 0 họ, Macro-F1 0,3333. Trước khi phân biệt “mặt” với “mắt”, từ điển sai 4 câu thuộc một họ. Đây là kết quả hồi quy trên bộ nháp đã xem, cần bộ độc lập trước khi phát hành.
+**Khi nào cần gợi ý khoa?** Với “Tìm lịch khám mắt”, hệ thống ưu tiên dịch vụ đang hoạt động trong Catalog. Với “Tìm lịch khám nhãn khoa ngày mai”, nếu chưa có khoa và đã bật v2, hệ thống có thể hỏi “Bạn muốn xem dịch vụ của khoa Mắt phải không?”. Chỉ khi người dùng xác nhận và mã, tên, trạng thái khoa vẫn hợp lệ mới lưu khoa. Người dùng chọn dịch vụ có thật trước khi tìm lịch. “Khám nội tổng quát” xác định được khoa `NOI`, còn tên dịch vụ tại lần đối chiếu là “Khám tổng quát mẫu”.
 
-Đối chiếu Catalog trước. Khi chưa biết khoa, chỉ xét cụm tên dịch vụ đã duyệt. Thử từ điển rồi mới đến SVM 2 nếu đã bật. Đối chiếu mã và tên khoa 04–07 với Catalog. Chỉ ghi khoa sau xác nhận, chờ chọn lại khi bị từ chối. Không suy khoa từ triệu chứng.
+Bản v2 dùng [9 mã khoa trong Catalog](../data/specialties/v2/) đối chiếu ngày 27/12/2026. Mã `DEMO-DEP-*` chỉ còn trong dữ liệu cũ. Danh sách [13 cách gọi](../data/specialties/v2/approved-phrases.json) giới hạn đầu vào của nhánh gợi ý. Thử từ điển trước rồi mới gọi mô hình. Thiếu dữ liệu, không đủ điểm, mã lạ hoặc khoa ngừng hoạt động thì hỏi lại. Tên kỹ thuật trong dữ liệu mô phỏng không xác nhận cơ sở cung cấp kỹ thuật đó.
 
-Khi Hưng cung cấp `app.ml.encoder.encode`, đặt `ENCODER_VERSION` theo phiên bản MiniLM chung rồi chạy hai lệnh sau. Truyền `specialty=Specialty.from_model(model, encode, version, phrases)` vào hàm ghép dịch vụ ở trên với mô hình chuyên khoa, đúng phiên bản encoder và danh sách cụm dịch vụ đã duyệt. Để mặc định nếu chưa tích hợp.
+**Dữ liệu và cách đo.** Bộ 1.080 câu mô phỏng gồm 270 nhóm, mỗi nhóm có bốn cách diễn đạt. Mỗi khoa có 21 nhóm học, 3 nhóm hiệu chỉnh và 6 nhóm kiểm tra. Tập học có 756 câu, tập hiệu chỉnh có 108 câu, tập kiểm tra có 216 câu. Mô hình chỉ đọc cột `text`. SVM 2 dùng LinearSVC trên 384 đặc trưng chuẩn hóa L2 của MiniLM đa ngữ, cùng phiên bản với SVM 1. Không cập nhật trọng số MiniLM.
 
-```powershell
-python -m training.train_specialty --encoder-version $env:ENCODER_VERSION
-python -m training.eval_specialty --encoder-version $env:ENCODER_VERSION
-```
+**Kết quả ngoại tuyến trên 216 câu mô phỏng** ngày 27/12/2026. Để so sánh ba cách phân loại, lần đo này nhận trực tiếp từng câu, bỏ qua bước đối chiếu Catalog và danh sách 13 cách gọi của chatbot. Cột “Đúng / tổng” tính cả lượt hỏi lại trong mẫu số. Macro-F1 lấy trung bình của chín khoa, mỗi lần hỏi lại là một lần bỏ sót nhãn đúng.
 
-Chưa có điểm MiniLM thật. Kiểm thử vector giả chỉ kiểm tra kích thước, chuẩn hóa, huấn luyện, ngưỡng và báo cáo.
+| Phương pháp | Đúng | Sai | Hỏi lại | Đúng / tổng | Macro-F1 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Từ điển | 76 | 0 | 140 | 35,19% | 0,4683 |
+| MiniLM + LinearSVC | 130 | 10 | 76 | 60,19% | 0,7209 |
+| Từ điển rồi SVM 2 | 151 | 9 | 56 | 69,91% | 0,7900 |
+
+Phương án kết hợp trả đúng 151 trong 160 lượt có gợi ý (94,38%). Vẫn còn 9 gợi ý sai. Không dùng tỷ lệ này thay cho độ chính xác trên cả 216 câu hoặc tỷ lệ đặt lịch thành công.
+
+**Vì sao hỏi lại nhiều hơn?** Lần đầu ưu tiên số câu đúng, SVM 2 riêng trả sai 47 câu và hỏi lại 14 câu trên 216 câu. Sau khi xem kết quả, nhóm đổi cách chấm ngưỡng. Trên 108 câu hiệu chỉnh, chọn cặp ngưỡng cho hiệu số “số đúng trừ số sai” lớn nhất, ưu tiên ít sai hơn rồi đến Macro-F1. Cặp đã chọn yêu cầu điểm cao nhất dương và cách điểm thứ hai ít nhất 0,20. SVM 2 riêng đạt 59 đúng, 3 sai và 46 hỏi lại trên tập hiệu chỉnh. Đây là điểm quyết định của SVM, không phải xác suất. Vì đã dùng kết quả lượt đầu để thay đổi tiêu chí và đã rà từ đồng âm trên bộ nháp, cần thêm tập độc lập trước khi kết luận về người dùng thật.
+
+Xem [lệnh huấn luyện và cách bật thử](../training/README.md#svm2) cùng [ca kiểm tra qua hai dịch vụ](../tests/README.md#specialty-stack).
 
 ### Ca tích hợp
 

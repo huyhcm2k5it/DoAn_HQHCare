@@ -5,7 +5,7 @@
 ## 1. Trước khi ghép mã
 
 - [ ] **Huy, Quân, Hưng** cùng kiểm tra mẫu tạo phiên, gửi tin, chọn thẻ, gửi lại và phản hồi theo [thỏa thuận API](../../../contracts/http/ai-examples/). Chốt cách truyền `context_version` và `suggestion_id` trong cả yêu cầu lẫn dữ liệu Web nhận được.
-- [ ] **Huy** công bố danh sách mã từng tập và kiểm tra giao nhau theo họ câu. **Quân** đối chiếu 4 khoa với Catalog. **Hưng** xác nhận 96 truy vấn kiểm thử không lẫn vào chỉ mục FAQ.
+- [ ] **Huy** công bố danh sách mã từng tập và kiểm tra giao nhau theo họ câu. **Quân** đối chiếu 9 mã và tên khoa v2 với Catalog đang hoạt động. **Hưng** xác nhận 96 truy vấn kiểm thử không lẫn vào chỉ mục FAQ.
 - [ ] **Quân và Hưng** thử đăng xuất, đổi tài khoản, thẻ sai chủ, gửi trùng và phản hồi đến muộn. Một lỗi lộ phiên, tự đặt lịch hoặc trả thẻ sai điều kiện phải được sửa trước khi phát hành.
 - [ ] **Cả nhóm** thống nhất luật cho giá thiếu, cơ sở của FAQ, múi giờ Việt Nam và thời điểm hết hiệu lực của thẻ. Kiểm tra hành vi khi Appointment không phản hồi và khi Neon gián đoạn.
 
@@ -64,7 +64,7 @@ Báo cáo ghi số ca chỉ một bên đạt và lỗi an toàn mới. Công c�
 | ------------- | --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
 | Huy           | Nếu MiniLM không thắng, vì sao nhóm chọn cấu hình hiện tại?           | Bảng M0–M3, tiêu chí chọn trên tập hiệu chỉnh, bộ lỗi gõ và số đo CPU, RAM                                   |
 | Huy           | Nhận đúng ý định nhưng vẫn quên xóa phí thì sửa ở đâu?                | Một lượt có nhãn đúng, trạng thái trước và sau DST, phép so sánh cùng kết quả lọc                            |
-| Quân          | SVM 2 đóng góp gì khi mặc định tắt?                                   | So từ điển và mô hình trên 32 câu kiểm tra, số lần hỏi lại, gợi ý sai. Demo từ chối khoa và tiếp tục khi tắt |
+| Quân          | SVM 2 đóng góp gì khi mặc định tắt?                                   | So từ điển, mô hình và phương án kết hợp trên 216 câu v2. Báo số lần hỏi lại và gợi ý sai. Thử từ chối và tắt mô hình |
 | Quân          | Làm sao chứng minh lịch đầu tiên vừa đúng điều kiện vừa đúng ưu tiên? | Danh sách trước và sau lọc, khóa sắp xếp, Hit Rate@3 và tỷ lệ thẻ đầu đúng                                   |
 | Hưng          | Nếu FAQ gần nghĩa nhưng sai cơ sở hoặc hết hạn thì sao?               | Lọc nguồn trước truy xuất, ví dụ BM25 và MiniLM xếp khác nhau, Recall@3 và MRR                               |
 | Hưng          | Góp ý của người dùng có tự động đi vào dữ liệu học không?             | Một phản hồi cho phép rà soát nhưng không cho học, bằng chứng mẫu bị loại khỏi bản xuất                      |

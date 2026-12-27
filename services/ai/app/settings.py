@@ -8,6 +8,7 @@ class Settings(BaseSettings):
     rules_version: str = ""
     faq_version: str = ""
     encoder_version: str = ""
+    specialty_version: str = ""
     facility_code: str = ""
     facility_name: str = ""
     identity_url: str = ""

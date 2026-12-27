@@ -10,7 +10,7 @@ from training.eval_conversations import NOW
 
 
 def test_precedence(service_item):
-    dept = Department(id=UUID(int=5), code="DEMO-DEP-05", name="Mắt", status="ACTIVE")
+    dept = Department(id=UUID(int=5), code="MAT", name="Mắt", status="ACTIVE")
     catalog = AsyncMock()
     catalog.services.return_value = [MedicalService.model_validate(service_item())]
     predict = Mock(return_value=dept.code)
