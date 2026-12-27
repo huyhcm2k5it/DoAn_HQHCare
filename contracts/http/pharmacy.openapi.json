@@ -459,6 +459,7 @@
         "tags": [
           "Pharmacy"
         ],
+        "description": "An explicit holdId must belong to the selected prescription and revision or the response is 404. NOT_HELD applies when no holdId is supplied and no hold exists.",
         "security": [
           {
             "bearerAuth": [],
@@ -948,6 +949,7 @@
         "tags": [
           "Pharmacy"
         ],
+        "description": "A new reconciliation returns DISPENSED if a dispense record exists. The persisted hold stays COMMITTED. Reusing an idempotency key replays its original response.",
         "security": [
           {
             "bearerAuth": [],

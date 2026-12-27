@@ -518,7 +518,16 @@ async function reconcileMedicationHold(args) {
       if (['RELEASED', 'EXPIRED'].includes(hold.status))
         throw failure(409, 'HOLD_EXPIRED', 'Hold is no longer active.');
       const updated = await maybeCommit(connection, session, hold);
-      return pending(updated);
+      const result = pending(updated);
+      // Dispensing is a separate record. The settled hold stays COMMITTED.
+      if (
+        updated.status === 'COMMITTED' &&
+        (await connection
+          .collection('dispenses')
+          .findOne({ holdId }, { session, projection: { _id: 1 } }))
+      )
+        result.state = 'DISPENSED';
+      return result;
     },
   );
 }

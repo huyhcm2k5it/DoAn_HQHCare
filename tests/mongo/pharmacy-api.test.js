@@ -306,6 +306,20 @@ test('PH-003 and PH-005..008 use actual HTTP responses validated against OpenAPI
   );
   assert.equal(dispense.status, 200);
   assert.equal(dispense.body.data.state, 'DISPENSED');
+  for (const actor of ['staff', 'owner']) {
+    const missing = await request('/prescriptions/' + rx + '?holdId=' + randomUUID(), actor);
+    assert.equal(missing.status, 404);
+    assert.equal(missing.body.error.code, 'NOT_FOUND');
+    const found = await request('/prescriptions/' + rx + '?holdId=' + holdId, actor);
+    assert.equal(found.body.data.latestHoldState, 'DISPENSED');
+  }
+  const commitPath = '/holds/' + holdId + '/commit';
+  const stale = await request(commitPath, 'staff', post({ expectedAttemptNo: currentHold.attemptNo - 1 }));
+  assert.equal(stale.status, 409);
+  const reconciled = await request(commitPath, 'staff', post({ expectedAttemptNo: currentHold.attemptNo }));
+  assert.equal(reconciled.status, 202);
+  assert.equal(reconciled.body.data.state, 'DISPENSED');
+  assert.equal(await h.connection.collection('dispenses').countDocuments({ holdId }), 1);
   assert.equal((await request('/prescriptions/queue', 'staff')).body.data.total, 0);
   const minimal = await request('/prescriptions/' + rx, 'owner');
   assert.equal(minimal.body.data.latestHoldState, 'DISPENSED');
