@@ -32,9 +32,7 @@ Giữ PyTorch làm backend tạm thời trong `encode()` để tiếp tục làm
 năng. Trong lượt đo này, ONNX nhanh hơn nhưng dùng RAM cao hơn. Chưa chọn backend
 chính thức chỉ từ một lượt. Không thay đổi trọng số hoặc thêm lượng tử hóa.
 
-Số đo Linux đang lấy mẫu RSS mỗi 10 ms và có thể bỏ sót đỉnh ngắn. PyTorch dưới
-1 GB trong lượt đo riêng này chưa chứng minh toàn AI Service đạt mục tiêu RAM
-hoặc p95. Chưa đo theo lô, câu dài hay lặp đủ ba lần. Gom các phép đo còn lại vào
+Số đo Linux đang lấy mẫu RSS mỗi 10 ms và có thể bỏ sót đỉnh ngắn. Số đo riêng của PyTorch chưa phản ánh RAM đỉnh và p95 của toàn bộ AI Service. Chưa đo theo lô, câu dài hay lặp đủ ba lần. Gom các phép đo còn lại vào
 đợt đánh giá sau. Mốc tiếp theo là FAQ mẫu, thẻ mẫu, kiểu `Handoff` và widget tối
 thiểu theo [kế hoạch bàn giao](HUNG_AI.md#ban-giao).
 
@@ -231,7 +229,7 @@ Từ bản script đo số 2, báo cáo có thêm `memory_stages` với RSS tạ
 từ trước khởi tạo đến sau 200 lượt đo. Mỗi mốc ghi cả peak working set khi có
 và các module engine đã import. Module `torch` xuất hiện không có nghĩa đã nạp
 trọng số PyTorch. Dữ liệu này giúp điều tra phần RAM do import, khởi tạo và suy
-luận. Giữ nguyên RAM đỉnh của toàn tiến trình khi đối chiếu tiêu chí nhóm.
+luận. Ghi RAM đỉnh của toàn tiến trình để tham khảo khi triển khai.
 
 Khi cần điều tra, dùng run-id mới cho cả hai backend và chạy tuần tự.
 

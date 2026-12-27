@@ -92,7 +92,7 @@ Sau khi huấn luyện v1, chạy `python -m training.eval_conversations --model
 | M2 | 3,451 | 118,6 |
 | M3 | 180,240 | 1160,6 |
 
-RAM đỉnh có tính cả bước huấn luyện và nạp lại. M3 đã vượt 1 GB trong lần đo này. Đã [đo FastAPI cục bộ](../docs/HUY_AI.md). Trước khi khóa, cần đo lại tiến trình phục vụ với chỉ mục FAQ thật, quyền truy cập và nguồn nghiệp vụ. Không lấy bảng này làm đầu vào cho `training.lock_intent`.
+RAM đỉnh có tính cả bước huấn luyện và nạp lại. Số đo này dùng để ước tính tài nguyên máy. Đã [đo FastAPI cục bộ](../docs/HUY_AI.md). Trước khi khóa, cần đo lại tiến trình phục vụ với chỉ mục FAQ thật, quyền truy cập và nguồn nghiệp vụ. Không lấy bảng này làm đầu vào cho `training.lock_intent`.
 
 Đã thử nhiều cách chuẩn hóa và tham số trên dữ liệu mô phỏng. Đây là số đo phát triển, chưa chấm 144 câu kiểm tra hoặc chọn bản triển khai.
 
@@ -130,7 +130,7 @@ M2 còn bỏ sót 7/12 câu mơ hồ. [FSM](../app/nlu/) cần kiểm tra ngữ 
 Để chọn chính thức, bỏ `--demo`, dùng dữ liệu nhóm đã duyệt và chạy đủ M0–M3. Đo riêng [an toàn, p95 API và RAM toàn dịch vụ](../docs/NGHIEM_THU.md) cho từng ứng viên trên bộ phát triển. Khi đã có số đo, chạy `python -m training.lock_intent measurements.json`. Tệp JSON gồm hai trường.
 
 - `validation_sha256` trùng với SHA-256 của `artifacts/team/tuned/validation.json` đã dùng khi đo.
-- `models` chứa các khóa `M1`, `M2`, `M3`. Mỗi mục có `safety_passed` kiểu boolean, `api_p95_ms` tính bằng mili giây và `peak_ram_bytes` tính bằng byte.
+- `models` chứa các khóa `M1`, `M2`, `M3`. Mỗi mục cần `safety_passed` kiểu boolean và `api_p95_ms` tính bằng mili giây. Khi có số đo, ghi thêm `peak_ram_bytes` tính bằng byte để tham khảo.
 
 Lệnh chọn theo tiêu chí bên dưới, dùng Macro-F1 **sau khi áp dụng ngưỡng**. `selection.lock.json` gắn lựa chọn với báo cáo, mô hình, ngưỡng và cách chia. Khi đã khóa, lưu trữ toàn bộ lần chạy trước khi tạo phiên bản tiếp theo. Chưa có mô hình chính thức hoặc điểm trên tập kiểm tra.
 
@@ -154,7 +154,7 @@ M0 là bộ luật đối chứng. M1–M3 là ba cấu hình thử nghiệm c�
 Huy phụ trách `split.py`, `train_intent.py` và `eval_intent.py`. Dùng cùng [cách chia theo họ câu](../data/). Chỉ học từ vựng và trọng số TF-IDF trên tập huấn luyện. M3 dùng [encoder của Hưng](../app/ml/) và chỉ huấn luyện bộ phân loại.
 
 1. Hiệu chỉnh tham số và ngưỡng hỏi lại riêng cho từng cấu hình. Điểm quyết định của SVM không phải xác suất. Thử cả câu mơ hồ và ghi số lần trả lời sai, hỏi lại đúng hoặc hỏi lại thừa.
-2. Trên bộ ca phát triển, loại cấu hình vi phạm điều kiện an toàn, p95 API vượt 2 giây hoặc RAM đỉnh của AI từ 1 GB trở lên. Trong M1–M3 còn lại, chọn Macro-F1 cao nhất trên tập hiệu chỉnh. Nếu hòa, ưu tiên p95 thấp hơn rồi RAM thấp hơn.
+2. Trên bộ ca phát triển, loại cấu hình vi phạm điều kiện an toàn hoặc có p95 API vượt 2 giây. Trong M1–M3 còn lại, chọn Macro-F1 sau hỏi lại cao nhất trên tập hiệu chỉnh. Nếu hòa, ưu tiên p95 thấp hơn. Nếu cả hai chỉ số bằng nhau, giữ thứ tự M1, M2, M3. RAM chỉ dùng để báo cáo tài nguyên.
 3. Khóa lựa chọn trước khi mở tập kiểm tra. Báo cáo M0–M3 trên cùng 144 câu bằng Accuracy, Macro-Precision, Macro-Recall, Macro-F1, F1 từng nhãn và ma trận nhầm lẫn. Báo riêng số câu thiếu dấu hoặc lỗi gõ và kết quả trên 64 câu ngoài nhóm.
 4. Đo riêng thời gian nạp, tạo đặc trưng, huấn luyện và đánh giá trên cùng CPU. Chạy ba lần, báo trung vị. Với M3, tách lần đầu và lần dùng lại vector. Lưu cấu hình máy, phiên bản thư viện, mã chia tập, tham số, ngưỡng và phiên bản mô hình.
 

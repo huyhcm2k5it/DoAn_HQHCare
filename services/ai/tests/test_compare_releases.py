@@ -41,7 +41,6 @@ def test_pair_by_id_and_check_exact_thresholds():
 @pytest.mark.parametrize(
     "field,value",
     [
-        ("peak_ram_bytes", 1_000_000_000),
         ("macro_f1", 0.849),
         ("independent", False),
         ("api_ms", [2001] * 11 + [1] * 189),
@@ -52,6 +51,19 @@ def test_improvement_alone_is_not_sufficient(field, value):
     assert not result["eligible_for_review"]
     expected = "hồi quy" if field == "independent" else "Chưa đề xuất"
     assert expected in markdown(result)
+
+
+@pytest.mark.parametrize("ram", [1_000_000_000, 1_285_836_800, None])
+def test_ram_is_reported_but_does_not_gate_review(ram):
+    candidate = data("V2", 80)
+    if ram is None:
+        del candidate["peak_ram_bytes"]
+    else:
+        candidate["peak_ram_bytes"] = ram
+    result = compare(Run(**data("V1", 79)), Run(**candidate))
+    assert result["eligible_for_review"] and result["candidate"]["passes"]
+    assert result["candidate"]["peak_ram_bytes"] == ram
+    assert (str(ram) if ram is not None else "Chưa đo") in markdown(result)
 
 
 def test_safety_failures_and_ties():

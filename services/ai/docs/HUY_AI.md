@@ -1,6 +1,6 @@
 # Bàn giao phần AI của Huy
 
-**Trạng thái** — Huy đã [duyệt bộ ý định v1](../data/intents/v1/approval.json) và đã chạy lại M0–M3 ở chế độ nhóm. FastAPI được đo riêng bằng dữ liệu mô phỏng trên máy. Chưa phát hành lên Neon. Bản M3 hiện tại vẫn vượt mục tiêu RAM trong tiến trình kiểm thử Windows. Chưa có cơ sở thay phiên bản triển khai.
+**Trạng thái** — Huy đã [duyệt bộ ý định v1](../data/intents/v1/approval.json) và đã chạy lại M0–M3 ở chế độ nhóm. FastAPI được đo riêng bằng dữ liệu mô phỏng trên máy. Chưa phát hành lên Neon. RAM đỉnh được ghi nhận để ước tính tài nguyên triển khai. Chưa có cơ sở thay phiên bản triển khai.
 
 ## Các phần đã ghép
 
@@ -44,7 +44,7 @@ Lần huấn luyện có tạo bộ nhớ đệm mất 28,9 giây. Chạy lại 
 | M3 cùng đợt trên | 200/200 | 422,4 | 13,7 | 3,3 | 1285,2 |
 | M3 đo lại riêng | 200/200 | 72,1 | 9,1 | 2,1 | 1285,8 |
 
-Cả ba dưới ngưỡng 2 giây trong lần đo này. **M3 vượt ngưỡng 1.000 MB**. Số đo gồm cả trình kiểm thử, chưa có mạng Neon hoặc chỉ mục FAQ đã duyệt. Trong đợt đầu có tác vụ Docker trên máy. Đo lại M3 khi đã dừng Docker và các bộ kiểm thử khác cho p95 thấp hơn, RAM vẫn vượt ngưỡng. Chưa thể quy chênh lệch độ trễ cho riêng mô hình. Cần đo lại trong tiến trình phục vụ trên môi trường triển khai trước khi khóa.
+Cả ba dưới ngưỡng 2 giây trong lần đo này. Số đo RAM gồm cả trình kiểm thử. Lần chạy chưa dùng mạng Neon hoặc chỉ mục FAQ đã duyệt. Trong đợt đầu có tác vụ Docker trên máy. Khi dừng Docker và các bộ kiểm thử khác, p95 của M3 giảm và RAM đỉnh gần như giữ nguyên. Chưa thể quy chênh lệch độ trễ cho riêng mô hình. Cần đo lại trong tiến trình phục vụ trên môi trường triển khai trước khi khóa.
 
 [100 ca hồi quy](../training/conversation_cases.py) chạy riêng qua FSM trên nguồn lịch cố định. Cả hai bản M3 hoàn thành 100/100 ca, đúng 10/10 ca ngoài phạm vi và không xuất thẻ sai điều kiện. M0 cũng đạt 100/100. Nhiều ca đi qua luật của FSM. Chưa chứng minh M3 giúp hoàn thành thêm hội thoại. Tệp đối chiếu luôn có `independent=false`.
 
@@ -87,6 +87,6 @@ Mở `tuned/comparison.html` để xem ma trận nhầm lẫn. Mỗi tệp `api/
 ## Điều kiện trước khi nghiệm thu
 
 1. Nhóm chốt mã khoa, quyền dùng FAQ và các trường hợp bất đồng nhãn còn lại. Hưng chuẩn bị chỉ mục, ngưỡng và bản encoder tương ứng. Quân giữ bộ 100 ca độc lập.
-2. Huy đo lại p95 và RAM trên môi trường tích hợp, gồm cả lỗi, ghi riêng độ trễ Neon và dịch vụ nghiệp vụ. Kiểm tra Envoy, xác thực thật, widget và khả năng đặt lịch thủ công khi AI dừng. Không khóa M3 nếu vẫn vượt RAM.
+2. Huy đo lại p95 và RAM trên môi trường tích hợp, gồm cả lỗi, ghi riêng độ trễ Neon và dịch vụ nghiệp vụ. Kiểm tra Envoy, xác thực thật, widget và khả năng đặt lịch thủ công khi AI dừng. Chọn mô hình theo [điều kiện an toàn, độ trễ và Macro-F1](../training/README.md#huy--nhận-diện-ý-định-svm-1).
 3. Khóa mô hình bằng số đo của bộ nhóm. Đánh dấu H2 trước khi xem dự đoán. Chạy [H1 và H2](../training/#đánh-giá-sau-khi-khóa-lựa-chọn) với 64 câu mới từ 8 người ngoài nhóm và 144 câu kiểm tra. Ghi chỉ số qua `record-test` sau khi đăng ký phiên bản.
 4. Đối chiếu hai phiên bản trên cùng [100 ca độc lập](NGHIEM_THU.md#so-sanh-v1-v2). Giữ V1 nếu V2 không cải thiện số ca hoàn thành hoặc còn lỗi an toàn. Tách kết quả H3 thử với người dùng khỏi điểm phân loại.

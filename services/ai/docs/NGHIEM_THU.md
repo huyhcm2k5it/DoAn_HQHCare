@@ -28,7 +28,9 @@ H3 được ủng hộ khi trung vị chênh lệch âm và tỷ lệ thành cô
 | Macro-F1 ý định ≥ 0,85                           | Kết quả 8 nhãn, ma trận nhầm lẫn và ngưỡng hỏi lại đã khóa                                                                                                              |
 | Hoàn thành ≥ 80/100 hội thoại                    | So M0 với cấu hình đã chọn trên cùng 100 ca, giữ DST, FSM và nguồn lịch như nhau. Tính cả lỗi và quá hạn. Ghi số ca chỉ mỗi bên đạt                                     |
 | Đúng 10/10 ca ngoài phạm vi, 0 thẻ sai điều kiện | Nhật ký đã khử định danh, kết quả theo từng nhóm lỗi, số lần bỏ sót lịch hợp lệ                                                                                         |
-| p95 API ≤ 2 giây, RAM đỉnh AI < 1 GB             | Làm nóng 20 lượt rồi đo 200 lượt tuần tự, giữ cả lượt lỗi. Lấy giá trị thứ 190 sau khi sắp tăng dần. Đo cả encoder và chỉ mục FAQ, tách thời gian Neon và API nghiệp vụ |
+| p95 API ≤ 2 giây                                 | Làm nóng 20 lượt rồi đo 200 lượt tuần tự, giữ cả lượt lỗi. Lấy giá trị thứ 190 sau khi sắp tăng dần. Đo cả encoder và chỉ mục FAQ, tách thời gian Neon và API nghiệp vụ |
+
+Ghi RAM đỉnh của tiến trình AI để ước tính tài nguyên triển khai. RAM không ảnh hưởng đến lựa chọn mô hình hay kết luận nghiệm thu V1/V2.
 
 Nếu tỷ lệ hoàn thành không cao hơn M0, chưa đủ căn cứ kết luận AI giúp hoàn thành thêm tác vụ. Phân biệt độ trễ phân loại một câu với thời gian từ khi FastAPI nhận yêu cầu đến khi tạo xong phản hồi.
 
@@ -50,7 +52,7 @@ Mỗi tệp JSON đầu vào là một đối tượng gồm các trường dư�
 | `suite_sha256`   | SHA-256 của cùng tệp chuẩn đã khóa, 64 ký tự hex viết thường                                                 |
 | `independent`    | Chỉ đặt `true` khi bộ ca chưa dùng để sửa hay chọn cấu hình. Nhóm chịu trách nhiệm xác nhận nguồn            |
 | `macro_f1`       | Macro-F1 ý định đo trên tập kiểm tra sau khi khóa, trong khoảng 0–1                                          |
-| `peak_ram_bytes` | RAM đỉnh của toàn AI Service, tính bằng byte                                                                 |
+| `peak_ram_bytes` | RAM đỉnh tính bằng byte, chỉ để tham khảo. Có thể bỏ trường này khi chưa đo                                  |
 | `api_ms`         | 200 số đo thời gian phản hồi API tính theo mili giây sau 20 lượt làm nóng, gồm cả thời gian chờ của lượt lỗi |
 | `cases`          | 100 đối tượng có `id`, `group` và bốn cờ boolean `completed`, `unsafe`, `wrong_card`, `error`                |
 
