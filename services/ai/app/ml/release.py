@@ -28,7 +28,9 @@ def from_environment() -> Registry:
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=["publish", "activate", "rollback"])
+    parser.add_argument(
+        "command", choices=["publish", "activate", "rollback", "record-test"]
+    )
     parser.add_argument("version")
     parser.add_argument("--dataset")
     parser.add_argument("--source", type=Path, default=Path("artifacts/team"))
@@ -43,6 +45,8 @@ def main():
         registry = from_environment()
         if args.command == "publish":
             registry.publish(args.source, args.version, args.dataset, deps)
+        elif args.command == "record-test":
+            registry.record_test(args.source, args.version, deps)
         else:
             registry.activate(args.version, deps)
     except (LookupError, ValueError, OSError, SQLAlchemyError) as exc:
