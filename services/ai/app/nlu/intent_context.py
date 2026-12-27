@@ -78,16 +78,23 @@ _VALUES = [
 ]
 
 
-def _context(text: str) -> str:
+def _context(text: str, *, tagged: bool = False) -> str:
     topics = [topic for topic, pattern in _PATTERNS if pattern.search(text)]
     for pattern, value in _VALUES:
         text = pattern.sub(value, text)
     if not topics:
         return text
+    if tagged:
+        return "chủ đề: " + ", ".join(topics) + ". " + text
     separator = " " if text.endswith((".", "?", "!")) else ". "
     return text + separator + ", ".join(topics)
 
 
 def intent_context(texts: list[str]) -> list[str]:
-    """Add each matching topic once, after restoring accents and before MiniLM."""
+    """Preserve the suffix format for previously trained joblib pipelines."""
     return [_context(text) for text in texts]
+
+
+def tagged_intent_context(texts: list[str]) -> list[str]:
+    """Give the frozen encoder a separate topic prefix before the utterance."""
+    return [_context(text, tagged=True) for text in texts]

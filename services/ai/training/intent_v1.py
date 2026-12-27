@@ -56,6 +56,18 @@ def materialize(dest: Path, source: Path = SOURCE) -> None:
             stage.rename(dest)
 
 
+def training_source(args):
+    from .prepare import output_dir
+
+    if not args.intent_v1:
+        return output_dir(args.demo), args.demo, args.encoder_version
+    from app.retrieval.minilm import EncoderSpec
+
+    if digest(OUTPUT / "split.json") != SPLIT_SHA:
+        raise ValueError("Expected the pinned intent-v1 split")
+    return OUTPUT, True, args.encoder_version or EncoderSpec.local().revision
+
+
 if __name__ == "__main__":
     materialize(OUTPUT)
     print("intent-v1: 672 train / 144 validation / 144 test (synthetic)", OUTPUT)

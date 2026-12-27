@@ -40,8 +40,8 @@ def test_tuning_preserves_holdout_and_prevents_partial_m3_update(tuned, monkeypa
     assert "LinearSVC" in clarification_table(report["tuning"])
     for name in ["M1", "M2"]:
         item = report["tuning"][name]
-        assert report["validation"][name]["macro_f1"] == max(
-            t["macro_f1"] for t in item["trials"]
+        assert item["with_clarification"]["macro_f1"] == max(
+            t["clarified_macro_f1"] for t in item["trials"]
         )
         assert (
             item["with_clarification"]["macro_f1"]
