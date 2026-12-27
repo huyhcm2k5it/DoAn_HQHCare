@@ -40,9 +40,29 @@ Chạy sau hai bước `training.prepare` và `training.split` ở trên. Hai l�
 .\.venv\Scripts\python.exe -m training.benchmark --demo --tuned
 ```
 
-**M3 chờ [encoder của Hưng](../app/ml/)**. Khi có mã và thư viện dùng chung, truyền thêm `--encoder-version` kèm mã phiên bản thực tế cho cả hai lệnh. Đây là mã do người chạy cung cấp. Huy kiểm tra `encode(texts)` trả đúng số hàng, 384 cột, giá trị hữu hạn và chuẩn L2 bằng 1. Chỉ huấn luyện LinearSVC, dùng lại cùng ma trận vector cho các giá trị C. Bộ kiểm thử dùng vector giả để thử giao diện. Không đưa kết quả từ vector giả vào báo cáo.
+M3 dùng [encoder của Hưng](../app/ml/) với trọng số cố định. Khi đã [chuẩn bị MiniLM](../docs/HUNG_ENCODER.md), truyền thêm `--encoder-version` kèm mã phiên bản thực tế cho cả hai lệnh. Đầu ra của `encode(texts)` phải có một vector 384 chiều cho mỗi câu, giá trị hữu hạn và chuẩn L2 bằng 1. Chỉ huấn luyện LinearSVC, dùng lại cùng ma trận vector cho các giá trị C.
 
-### 144 câu hiệu chỉnh mô phỏng trước khi hỏi lại
+### M3 trên bộ ý định v1
+
+Dùng [lệnh huấn luyện v1](../data/intents/v1/#dùng-chung) để chạy lại trên cùng bản chia. Lưu kết quả cũ trước khi chạy. Bản M3 mới cần huấn luyện lại, vì tệp joblib trước đây vẫn dùng cách chấm điểm cũ.
+
+1. [Khôi phục dấu](../app/nlu/accents.py) cho câu ASCII bằng cụm 1–3 từ học từ câu có dấu trong tập train, không dùng nhãn.
+2. [Chuẩn hóa ngữ cảnh](../app/nlu/intent_context.py) thay một số giờ, ngày, giá và tên khoa bằng loại thông tin tương ứng. Bộ từ khóa tiếng Việt do nhóm viết có thể bổ sung nhiều chủ đề vào cùng một câu. Ví dụ, “đổi giờ, giữ giá cũ” có các chủ đề “chi phí, thời gian, điều chỉnh”. LinearSVC quyết định nhãn. Bộ trích điều kiện vẫn đọc câu gốc.
+3. Mỗi câu đi qua MiniLM một lần. Trừ vector trung bình của tập train, chuẩn hóa L2 lại rồi đưa 384 giá trị vào LinearSVC. Từ điển và vector trung bình được lưu trong pipeline. Không cập nhật trọng số MiniLM.
+
+| M3 trên cùng 144 câu hiệu chỉnh v1 | C    | Đúng | Đúng trên 18 câu ASCII | Macro-F1 | Macro-F1 sau hỏi lại | Hỏi lại câu mơ hồ |
+| ----------------------------------- | ---: | ---: | ---------------------: | -------: | -------------------: | ----------------: |
+| Trước khi khôi phục dấu             | 0,25 |  108 |                      8 |   0,7396 |               0,7270 |             10/12 |
+| Chỉ khôi phục dấu                   |    1 |  115 |                     16 |   0,7981 |               0,7868 |              8/12 |
+| Thêm ngữ cảnh và trừ trung bình     |    4 |  123 |                     15 |   0,8563 |               0,8529 |             10/12 |
+
+**Kiểm tra chéo trên 672 câu học.** Giữ C = 1, chia theo `group_id` bằng `StratifiedGroupKFold(n_splits=4, shuffle=True, random_state=42)`. Học lại từ điển, trung bình và bộ phân loại trong từng lần chia. Macro-F1 tính trên các dự đoán gộp tăng từ 0,7303 khi chỉ khôi phục dấu lên 0,9075 khi thêm ngữ cảnh và trừ trung bình. Bộ từ khóa đã được điều chỉnh sau khi xem lỗi trên tập học. Điểm này dùng để phát triển phương pháp. Phiên bản MiniLM PyTorch là `e8f8c211226b894fcb81acc59f3b34ba3efd5f42`.
+
+**Đánh đổi trên tập hiệu chỉnh.** So với bản chỉ khôi phục dấu, số câu đúng tăng ở nhãn vị trí (13 lên 18) và sửa điều kiện (9 lên 12), giảm ở chọn phương án (15 xuống 13) và hỏi dịch vụ (16 xuống 15). Mỗi nhãn có 18 câu. Ngưỡng 0,10174 giúp tránh 11 dự đoán sai và hỏi lại 8 câu vốn đã đúng. Cả hai bản hoàn thành 98/100 hội thoại mô phỏng. “Bỏ cái đó đi” và “Bỏ điều kiện đó” vẫn có thể làm dừng tìm lịch thay vì hỏi rõ.
+
+Đã thử nhiều cách chuẩn hóa và tham số trên dữ liệu mô phỏng. Đây là số đo phát triển, chưa chấm 144 câu kiểm tra hoặc chọn bản triển khai.
+
+### 144 câu hiệu chỉnh mô phỏng trước khi hỏi lại trên bộ demo cũ
 
 Cùng bộ dữ liệu và cách chia của PR 2. Với mỗi mô hình, giữ cấu hình có Macro-F1 cao nhất. Nếu bằng nhau, giữ cấu hình thử trước. M1 thử n-gram từ 1–2 và 1 với α lần lượt 1, 0,1, 0,5 và 2. M2 và M3 thử C lần lượt 1, 0,25 và 4. Các điểm dưới đây được tính ngay trên tập dùng để chọn tham số nên có thể lạc quan.
 
@@ -58,7 +78,7 @@ Trong `validation.json`, mỗi ma trận có 8 hàng nhãn thật và 9 cột d�
 
 ### Khi nào nên hỏi lại
 
-Chọn ngưỡng riêng trên chênh lệch hai điểm cao nhất. Hỏi lại khi chênh lệch nhỏ hơn hoặc bằng ngưỡng. Dùng thêm [12 câu mơ hồ do AI soạn](tuning.py) chỉ để hiệu chỉnh. Thử ngưỡng 0 và từng chênh lệch quan sát được trên các câu mơ hồ. Ưu tiên hỏi lại được nhiều câu mơ hồ nhất với Macro-F1 trên 144 câu giảm tối đa 0,02 so với ngưỡng 0. Nếu hòa thì chọn Macro-F1 cao hơn rồi ngưỡng thấp hơn. Mức 0,02 là lựa chọn thử nghiệm của PR này, cần kiểm chứng trên dữ liệu nhóm.
+Chọn ngưỡng riêng theo [điểm tin cậy của từng mô hình](../app/nlu/#bàn-giao-cho-fsm). Hỏi lại khi điểm nhỏ hơn hoặc bằng ngưỡng. Dùng thêm [12 câu mơ hồ do AI soạn](tuning.py) chỉ để hiệu chỉnh. Thử ngưỡng 0 và từng điểm quan sát được trên các câu mơ hồ. Ưu tiên hỏi lại được nhiều câu mơ hồ nhất với Macro-F1 trên 144 câu giảm tối đa 0,02 so với ngưỡng 0. Nếu hòa thì chọn Macro-F1 cao hơn rồi ngưỡng thấp hơn. Mức 0,02 là lựa chọn thử nghiệm của PR này, cần kiểm chứng trên dữ liệu nhóm.
 
 | Mô hình | Ngưỡng gần đúng | Hỏi lại câu mơ hồ | Tránh dự đoán sai | Hỏi thừa | Đúng / 144 | Macro-F1 |
 | ------- | --------------: | ----------------: | ----------------: | -------: | ---------: | -------: |

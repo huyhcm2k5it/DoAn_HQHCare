@@ -1,5 +1,7 @@
 # HQH Care AI · Trợ lý tìm lịch khám
 
+**Dữ liệu ý định v1** · [960 câu của ba phần, danh sách chia tập và số đo M0–M3](data/intents/v1/). Bản v1 dùng cho thực nghiệm trên dữ liệu tổng hợp. Các kết quả PR 2 và PR 3 bên dưới là mốc demo cũ.
+
 Đồ án môn Phát triển các hệ thống thông minh. Nhóm xây dựng trợ lý tiếng Việt cho bệnh nhân đã đăng nhập trên Web HQH Care. Thư mục này mô tả thiết kế và kế hoạch thực nghiệm. Các ngưỡng đánh giá là mục tiêu dự kiến.
 
 **Tài liệu cuối kỳ** · [Kiến trúc và phân công](docs/) · [Chia dữ liệu](data/) · [Thực nghiệm](training/) · [Kiểm thử](tests/) · [Checklist bảo vệ](docs/NGHIEM_THU.md)

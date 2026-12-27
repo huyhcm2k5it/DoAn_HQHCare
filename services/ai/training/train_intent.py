@@ -10,10 +10,13 @@ import sklearn
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.naive_bayes import MultinomialNB
 from sklearn.pipeline import FeatureUnion, Pipeline
-from sklearn.preprocessing import FunctionTransformer
+from sklearn.preprocessing import FunctionTransformer, Normalizer, StandardScaler
 from sklearn.svm import LinearSVC
 
+from app.nlu.accents import RestoreAccents
 from app.nlu.features import minilm_features, normalize
+from app.nlu.intent_context import intent_context
+from app.nlu.scoring import M3LinearSVC
 
 from .eval_intent import ABSTAIN, validation_scores
 from .prepare import LABELS, digest, ensure_unlocked, output_dir
@@ -34,7 +37,16 @@ def build_model(name: str) -> Pipeline:
             [("features", word_features()), ("classifier", MultinomialNB(alpha=1.0))]
         )
     if name == "M3":
-        features = FunctionTransformer(minilm_features)
+        # Learn the accent dictionary only on train. Keep the shared encoder frozen.
+        features = Pipeline(
+            [
+                ("accents", RestoreAccents()),
+                ("context", FunctionTransformer(intent_context)),
+                ("minilm", FunctionTransformer(minilm_features)),
+                ("center", StandardScaler(with_std=False)),
+                ("normalize", Normalizer()),
+            ]
+        )
     elif name == "SVC_WORD":
         features = word_features()
     elif name == "M2":
@@ -44,10 +56,11 @@ def build_model(name: str) -> Pipeline:
         features = FeatureUnion([("word", word_features()), ("char", characters)])
     else:
         raise ValueError(f"Unknown intent model {name}")
+    classifier = M3LinearSVC if name == "M3" else LinearSVC
     return Pipeline(
         [
             ("features", features),
-            ("classifier", LinearSVC(C=1.0, random_state=42, max_iter=5000)),
+            ("classifier", classifier(C=1.0, random_state=42, max_iter=5000)),
         ]
     )
 

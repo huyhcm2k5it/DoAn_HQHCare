@@ -21,7 +21,7 @@ print(result.intent, result.score, result.ask_again)
 
 - `ask_again=True` đi với `intent=None`. FSM hỏi rõ và giữ nguyên trạng thái. Không xóa bộ lọc hoặc chọn thẻ dựa vào dự đoán bị giữ lại.
 - `ask_again=False` trả về một `Intent`. Quân vẫn kiểm tra phạm vi, ngữ cảnh, quyền và hiệu lực thẻ. Điểm cao không thay thế các bước này.
-- `score` là chênh lệch giữa hai nhãn dẫn đầu. M1 dùng chênh lệch xác suất mô hình, M2 và M3 dùng chênh lệch điểm quyết định. Không so điểm giữa hai mô hình. Câu trắng hoặc TF-IDF không có đặc trưng khớp nhận điểm 0.
+- `score` của M1 là chênh lệch xác suất giữa hai nhãn dẫn đầu, của M2 là chênh lệch điểm quyết định. Với [M3 mới](scoring.py), gọi hai điểm cao nhất là `a ≥ b`. Dùng `max(0, a - max(0, b))` để hỏi lại khi không nhãn nào có điểm dương. Tệp M3 cũ dùng LinearSVC thông thường vẫn tính `a - b`. Không so điểm giữa hai mô hình. Câu trắng hoặc TF-IDF không có đặc trưng khớp nhận điểm 0.
 - Chỉ dùng `candidate` khi phát triển. Sau khi khóa, nạp bằng `load_intent(Path("artifacts/team"))`. Nếu chọn M3, truyền thêm `encoder_version` đúng phiên bản đã chạy. Chỉ nạp tệp joblib do nhóm tự tạo từ nguồn tin cậy. Khi thiếu tệp hoặc sai phiên bản, dừng nạp và giữ đường tìm lịch thủ công.
 
 PR 3 chưa nối FSM hoặc mở API chat thật.
