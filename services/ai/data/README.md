@@ -1,5 +1,7 @@
 # Dữ liệu và phân công kiểm tra chéo
 
+**Bộ ý định đang dùng để so sánh M0–M3** · [Bản v1, 960 câu từ ba nguồn và bản chia cố định](intents/v1/). Khôi phục bằng `python -m training.intent_v1`. Dữ liệu v1 giữ nguồn AI. Phần hướng dẫn bên dưới mô tả kế hoạch thu thập, bản demo ban đầu và quy trình với dữ liệu đã duyệt.
+
 Các số lượng dưới đây là kế hoạch thu thập của nhóm. Mỗi người đóng góp cho cả ba bài toán và chịu trách nhiệm tổng hợp một bộ dữ liệu.
 
 | Dữ liệu                                    | Huy | Quân | Hưng | Tổng |
