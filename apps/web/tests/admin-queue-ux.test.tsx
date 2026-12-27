@@ -433,3 +433,50 @@ it('blocks repeated role updates after a version conflict until staff data is re
   fireEvent.click(screen.getByRole('button', { name: 'Xác nhận lưu quyền' }));
   expect(roles).toHaveBeenCalledTimes(1);
 });
+
+it('filters schedules in both directions across active departments when the department filter is empty', async () => {
+  const catalog = {
+    departments: async () => [
+      { id: 'a', name: 'Mắt', status: 'ACTIVE' },
+      { id: 'b', name: 'Da', status: 'ACTIVE' },
+      { id: 'c', name: 'Nội', status: 'INACTIVE' },
+    ],
+    doctors: async () => ({
+      items: ['a', 'b', 'c'].map((id) => ({
+        id,
+        departmentId: id,
+        displayName: 'BS ' + id,
+        status: 'ACTIVE',
+      })),
+      total: 3,
+    }),
+    services: async () =>
+      ['a', 'b', 'c'].map((id) => ({
+        id,
+        departmentId: id,
+        name: 'Khám ' + id,
+        status: 'ACTIVE',
+      })),
+  } as unknown as CatalogApi;
+  const api = {
+    listSchedules: async () => ({ items: [], total: 0 }),
+  } as unknown as AppointmentApi;
+  render(<ScheduleAdmin api={api} catalog={catalog} />);
+  await screen.findByRole('option', { name: 'BS a' });
+  const doctor = screen.getByRole('combobox', { name: 'Bác sĩ' });
+  const service = screen.getByRole('combobox', { name: 'Dịch vụ' });
+  expect(screen.queryByText('BS c')).toBeNull();
+  expect(screen.queryByText('Khám c')).toBeNull();
+  fireEvent.change(doctor, { target: { value: 'a' } });
+  expect(screen.queryByText('Khám b')).toBeNull();
+  expect(screen.getByText('Khám a')).toBeTruthy();
+  fireEvent.change(doctor, { target: { value: '' } });
+  fireEvent.change(service, { target: { value: 'b' } });
+  expect(screen.queryByText('BS a')).toBeNull();
+  expect(screen.getByText('BS b')).toBeTruthy();
+  fireEvent.change(screen.getByRole('combobox', { name: 'Chuyên khoa' }), {
+    target: { value: 'a' },
+  });
+  expect((service as HTMLSelectElement).value).toBe('');
+  expect(screen.queryByText('Khám b')).toBeNull();
+});
