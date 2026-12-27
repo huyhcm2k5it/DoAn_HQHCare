@@ -6,7 +6,7 @@ import { useMedicationPolling } from '../hooks/useMedicationPolling';
 import { ErrorPanel } from '../../../shared/ui/ErrorPanel';
 import { Loading } from '../../../shared/ui/Loading';
 import '../pharmacy.css';
-import type { PatientApi, PatientProfile } from '../../patient/types';
+import type { PatientApi, PatientRead } from '../../patient/types';
 import { formatBirthDate, sexLabel } from '../../patient/display';
 export function PrescriptionDetail({
   api,
@@ -43,7 +43,7 @@ export function PrescriptionDetail({
   const [verification, setVerification] = useState<{
     scope: string;
     api: typeof patientApi;
-    patient?: PatientProfile;
+    patient?: PatientRead;
   }>();
   const current =
     verification?.scope === scope && verification.api === patientApi
@@ -56,7 +56,7 @@ export function PrescriptionDetail({
     setVerification(undefined);
     if (!patientId || !patientApi) return;
     const controller = new AbortController();
-    function finish(profile?: PatientProfile) {
+    function finish(profile?: PatientRead) {
       if (controller.signal.aborted) return;
       const valid =
         profile &&

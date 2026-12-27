@@ -29,7 +29,10 @@ import {
   Receipt,
   LayoutDashboard,
 } from 'lucide-react';
-import { createPatientApi } from '../features/patient/api';
+import {
+  createPatientApi,
+  getFullPatientProfile,
+} from '../features/patient/api';
 import type { PatientApi } from '../features/patient/types';
 import { ProfileList } from '../features/patient/pages/ProfileList';
 import { ProfileDetail } from '../features/patient/pages/ProfileDetail';
@@ -688,11 +691,14 @@ function ProfileDetailRoute({ api }: { api: PatientApi }) {
 function ProfileEditRoute({ api }: { api: PatientApi }) {
   const { patientId = '' } = useParams();
   const [profile, setProfile] =
-    useState<Awaited<ReturnType<PatientApi['getById']>>>();
+    useState<Awaited<ReturnType<typeof getFullPatientProfile>>>();
   const [error, setError] = useState<unknown>();
   useEffect(() => {
     const controller = new AbortController();
-    api.getById(patientId, controller.signal).then(setProfile, setError);
+    getFullPatientProfile(api, patientId, controller.signal).then(
+      setProfile,
+      setError,
+    );
     return () => controller.abort();
   }, [api, patientId]);
   if (error)

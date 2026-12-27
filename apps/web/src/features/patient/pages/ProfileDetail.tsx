@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { getFullPatientProfile } from '../api';
 import type { PatientApi, PatientProfile } from '../types';
 import { Loading } from '../../../shared/ui/Loading';
 import { ErrorPanel } from '../../../shared/ui/ErrorPanel';
@@ -24,7 +25,7 @@ export function ProfileDetail({
     const controller = new AbortController();
     let current = true;
     setState({ loading: true });
-    api.getById(patientId, controller.signal).then(
+    getFullPatientProfile(api, patientId, controller.signal).then(
       (data) => {
         if (current) setState({ loading: false, data });
       },

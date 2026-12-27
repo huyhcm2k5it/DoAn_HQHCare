@@ -46,6 +46,26 @@ describe('patient profile screens', () => {
     expect(await screen.findByText('Bạn chưa có hồ sơ nào')).toBeTruthy();
   });
 
+  it('does not present a scoped PT-004 summary as a dependent profile', async () => {
+    const api = patientApi({
+      getById: async () => ({
+        id: profile.id,
+        fullName: profile.fullName,
+        birthDate: profile.birthDate,
+        sex: null,
+      }),
+    });
+    render(
+      <MemoryRouter>
+        <ProfileDetail api={api} patientId={profile.id} />
+      </MemoryRouter>,
+    );
+    expect((await screen.findByRole('alert')).textContent).toContain(
+      'Không có hồ sơ đầy đủ',
+    );
+    expect(screen.queryByText('Người thân')).toBeNull();
+  });
+
   it('renders a permission message for a 403 profile detail response', async () => {
     const api = patientApi({
       getById: vi.fn().mockRejectedValue({ status: 403 }),

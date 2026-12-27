@@ -146,7 +146,7 @@ export type PatientSummary = {
   id: string;
   fullName?: string;
   birthDate?: string;
-  sex?: string;
+  sex?: string | null;
   allergies?: string;
 };
 export type TreatmentCatalogMedicine = {
