@@ -1,6 +1,7 @@
 """Compose the deployed AI service from a single, verified release."""
 
 import asyncio
+import logging
 from contextlib import AsyncExitStack
 from dataclasses import dataclass
 
@@ -14,9 +15,11 @@ from app.api.chat import ChatService
 from app.db.feedback import FeedbackStore
 from app.db.sessions import Sessions
 from app.dialogue.runtime import dialogue
-from app.ml.registry import Registry, version_id
+from app.ml.registry import Registry, read_json, version_id
+from app.nlu.departments import canonical
 from app.nlu.features import minilm_features
 from app.nlu.intent import IntentModel
+from app.nlu.specialty import Specialty
 from app.retrieval.adapter import FAQAdapter
 from app.retrieval.decision import FAQSearch, Thresholds
 from app.retrieval.faq import BM25Index
@@ -24,6 +27,48 @@ from app.retrieval.hybrid import HybridIndex
 from app.retrieval.minilm import EncoderSpec, MiniLMIndex
 from app.retrieval.source import FAQSource
 from app.settings import Settings
+
+
+def load_specialty(registry: Registry, settings: Settings) -> Specialty:
+    """SVM 2 is optional. Catalog lookups must work even without this bundle."""
+    if not settings.specialty_version:
+        return Specialty()
+    try:
+        from app.ml.encoder import encode
+        from training.train_specialty import validate_model
+
+        folder = registry.root / "specialty" / version_id(settings.specialty_version)
+        revision = EncoderSpec.local().revision
+        if settings.encoder_version != revision:
+            raise ValueError("MiniLM revision mismatch")
+        model = read_json(folder / "specialty-model.json")
+        validate_model(model, revision)
+        # The approved list is deliberately separate from training examples.
+        phrases = read_json(folder / "approved-phrases.json")
+        if (
+            not isinstance(phrases, list)
+            or not phrases
+            or any(
+                not isinstance(p, str) or len(p) > 200 or not canonical(p)
+                for p in phrases
+            )
+        ):
+            raise ValueError("Expected approved service phrases")
+        encode(["kiểm tra mô hình"])
+        return Specialty.from_model(model, encode, revision, phrases)
+    except (
+        OSError,
+        ValueError,
+        TypeError,
+        LookupError,
+        ImportError,
+        RuntimeError,
+        OverflowError,
+    ) as exc:
+        logging.getLogger(__name__).warning(
+            "Specialty suggestions disabled (%s)", type(exc).__name__
+        )
+        return Specialty()
 
 
 def load_faq(registry: Registry, settings: Settings, model: IntentModel) -> FAQSearch:
@@ -126,6 +171,7 @@ async def connect(
     ):
         raise ValueError("Missing active model version or facility")
     search = await run_in_threadpool(load_faq, registry, settings, model)
+    specialty = await run_in_threadpool(load_specialty, registry, settings)
     source = FAQSource(registry.engine)
     faq = FAQAdapter(search, settings.facility_code, source)
     # The patient token belongs only to Identity. Never share its HTTP client.
@@ -134,7 +180,13 @@ async def connect(
     appointment = await stack.enter_async_context(http_client(settings.appointment_url))
     identity = Identity(identity_http)
     process = dialogue(
-        model, model.version, catalog, appointment, settings.facility_name, faq=faq
+        model,
+        model.version,
+        catalog,
+        appointment,
+        settings.facility_name,
+        faq=faq,
+        specialty=specialty,
     )
     chat = ChatService(Sessions(registry.engine), identity.verify_patient, process)
     return Runtime(

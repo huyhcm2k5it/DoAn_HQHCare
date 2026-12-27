@@ -6,7 +6,7 @@ from app.schemas import Slots
 
 
 def test_opt_in_service_only_and_refusal():
-    d = Department(id=uuid4(), code="DEMO-DEP-05", name="Mắt", status="ACTIVE")
+    d = Department(id=uuid4(), code="MAT", name="Mắt", status="ACTIVE")
     phrase = "đo thị lực"
     assert Specialty().suggest(phrase, Slots(), [d]) is None
     svc = Specialty(frozenset([phrase]), lambda _: d.code)
