@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
-import type { PatientApi, PatientProfile } from '../../patient/types';
+import type { PatientApi, PatientRead } from '../../patient/types';
 import type { Prescription } from '../types';
 
-const empty = new Map<string, PatientProfile>();
+const empty = new Map<string, PatientRead>();
 // Keep list summaries scoped to one loaded page and session.
 // Dispensing verifies the selected prescription independently.
 export function useQueuePatients(
@@ -13,7 +13,7 @@ export function useQueuePatients(
   const [page, setPage] = useState<{
     items: Prescription[];
     api: PatientApi;
-    patients: Map<string, PatientProfile>;
+    patients: Map<string, PatientRead>;
   }>();
   useEffect(() => {
     const root = list.current;
@@ -22,7 +22,7 @@ export function useQueuePatients(
     const controller = new AbortController();
     const visible = new Set<HTMLElement>();
     const requested = new Set<string>();
-    const patients = new Map<string, PatientProfile>();
+    const patients = new Map<string, PatientRead>();
     let active = 0;
     function loadVisible() {
       if (controller.signal.aborted || !api || !items) return;

@@ -306,3 +306,25 @@ test('AP-019 fails with 503 when synchronization evidence cannot be read', async
     { status: 503, code: 'SERVICE_UNAVAILABLE' },
   );
 });
+
+test('PT-002 filters fields independently, intersects name and phone and accepts formatted numbers', async (t) => {
+  const req = await serve(t, patientApp);
+  for (const [fullName, contactPhone] of [['Demo One', '0900000000'], ['Demo Two', '0900 000 001']]) {
+    const result = await req('/api/v1/patients', { method: 'POST', body: profile({ fullName, contactPhone }) });
+    assert.equal(result.status, 201);
+  }
+  const search = query => req('/api/v1/patients/search?' + new URLSearchParams(query), {actor: 'staff'});
+  for (const [query, total] of [
+    [{ q: 'demo' }, 2], [{ name: 'Demo', phone: '0900 000 000' }, 1],
+    [{ phone: '0900000001' }, 1], [{ q: '+84 900.000.001' }, 1],
+    [{ name: 'One', phone: '0900000001' }, 0], [{ name: '0900' }, 0], [{ q: '.*' }, 0],
+  ]) {
+    const result = await search(query);
+    assert.equal(result.status, 200);
+    assert.equal(result.body.data.total, total, JSON.stringify(query));
+  }
+  for (const query of [{}, {phone: 'Demo'}, {q: 'demo', name: 'xx'}, {name: 'xx', phone: ' '}, {q:'a'}])
+    assert.equal((await search(query)).status, 400);
+  assert.equal((await req('/api/v1/patients/search?name=Demo&name=One', {actor:'staff'})).status, 400);
+  assert.equal((await req('/api/v1/patients/search?q=Demo')).status, 403);
+});

@@ -1,4 +1,5 @@
 const { ApiError } = require('../core/errors.js');
+const { resolveScheduleMapping } = require('./doctor-mapping.service');
 const UUID =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 function vietnamDayRange(date) {
@@ -42,6 +43,12 @@ async function listAvailableSlots({
     .select({ id: 1 })
     .lean();
   if (!schedules.length) return [];
+  try {
+    await resolveScheduleMapping(Schedule.db, { doctorId, serviceId });
+  } catch (error) {
+    if (error instanceof ApiError && error.status === 409) return [];
+    throw error;
+  }
   const slots = await Slot.find({
     scheduleId: { $in: schedules.map((schedule) => schedule.id) },
     startAt: { $gte: range.start, $gt: now, $lt: range.next },

@@ -5,8 +5,23 @@ import type {
   PatientApiOptions,
   PatientPage,
   PatientProfile,
+  PatientRead,
   UpdatePatientInput,
 } from './types';
+
+export async function getFullPatientProfile(
+  api: PatientApi,
+  id: string,
+  signal: AbortSignal,
+): Promise<PatientProfile> {
+  const patient = await api.getById(id, signal);
+  if (
+    patient.id !== id ||
+    (patient.relation !== 'SELF' && patient.relation !== 'OTHER')
+  )
+    throw new Error('Không có hồ sơ đầy đủ của người khám này.');
+  return patient;
+}
 
 export function createPatientApi(
   transport: GatewayTransport,
@@ -123,7 +138,7 @@ export function createPatientApi(
       return request<PatientPage>(`/api/v1/patients?${query}`, signal);
     },
     async getById(patientId, signal) {
-      const data = await request<{ patient: PatientProfile }>(
+      const data = await request<{ patient: PatientRead }>(
         `/api/v1/patients/${encodeURIComponent(patientId)}`,
         signal,
       );

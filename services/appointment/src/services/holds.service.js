@@ -1,5 +1,5 @@
 const { getAppointmentRepository } = require('./appointment.repository');
-const { resolveDoctorMapping } = require('./doctor-mapping.service');
+const { resolveScheduleMapping } = require('./doctor-mapping.service');
 const { createHash, randomUUID } = require('node:crypto');
 const { refreshPatientIntervals } = require('./patient-time-lock.service');
 const { withMongoTransaction } = require('../../../../mongo/transaction.js');
@@ -127,7 +127,7 @@ async function createHold({
           'SCHEDULE_UNAVAILABLE',
           'Lịch khám không còn mở.',
         );
-      await resolveDoctorMapping(connection, schedule.doctorId, session);
+      await resolveScheduleMapping(connection, schedule, session);
       await Lock.updateOne(
         { patientId },
         { $inc: { version: 1 } },

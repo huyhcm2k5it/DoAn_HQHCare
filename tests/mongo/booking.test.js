@@ -1,3 +1,4 @@
+const { seedScheduleCatalog } = require('./schedule-catalog.fixture');
 const {
   getAppointmentRepository,
 } = require('../../services/appointment/src/services/appointment.repository');
@@ -81,14 +82,7 @@ async function setup(t) {
   await connection
     .collection('patient_access_projection')
     .insertOne({ patientId: patientA, ownerUserId: ownerA, active: true, policyVersion: 1 });
-  await connection.collection('catalog_projection').insertOne({
-    entityKey: 'DOCTOR:' + doctor,
-    entityType: 'DOCTOR',
-    entityId: doctor,
-    active: true,
-    entityVersion: 1,
-    fullSnapshot: { id: doctor, identityUserId: doctor, departmentId: service, status: 'ACTIVE' },
-  });
+  await seedScheduleCatalog(connection, { doctorId: doctor, doctorUserId: doctor, serviceId: service, departmentId: service });
   const Schedule = getScheduleModel(connection);
   const Slot = getSlotModel(connection);
   await Schedule.create({

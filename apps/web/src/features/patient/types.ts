@@ -14,6 +14,16 @@ export type PatientProfile = {
   updatedAt?: string;
 };
 
+// PT-004 returns only these four fields to a care-authorized reader.
+export type PatientSummary = Pick<
+  PatientProfile,
+  'id' | 'fullName' | 'birthDate'
+> & {
+  sex: string | null;
+  relation?: never;
+};
+export type PatientRead = PatientProfile | PatientSummary;
+
 export type PatientPage = { items: PatientProfile[]; total: number };
 
 export interface CreatePatientInput {
@@ -48,7 +58,7 @@ export interface PatientApi {
     options?: { page?: number; limit?: number },
   ): Promise<PatientPage>;
   list(page: number, limit: number, signal?: AbortSignal): Promise<PatientPage>;
-  getById(patientId: string, signal?: AbortSignal): Promise<PatientProfile>;
+  getById(patientId: string, signal?: AbortSignal): Promise<PatientRead>;
   create?(
     input: CreatePatientInput,
     signal?: AbortSignal,

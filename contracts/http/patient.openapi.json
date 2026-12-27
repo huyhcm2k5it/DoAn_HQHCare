@@ -138,7 +138,7 @@
       },
       "post": {
         "operationId": "PT_003",
-        "summary": "Tạo hồ sơ bản thân hoặc người thân dưới owner hiện tại; kiểm trùng theo quy tắc nhận diện và lưu thông tin BHYT tự khai.",
+        "summary": "Tạo hồ sơ cho tài khoản bệnh nhân đang đăng nhập hoặc tài khoản do lễ tân xác định bằng ownerPhone.",
         "x-actor-policy": "PATIENT/STAFF[RECEPTION]",
         "security": [
           {
@@ -287,7 +287,7 @@
                 "properties": {
                   "ownerPhone": {
                     "type": "string",
-                    "description": "Số điện thoại tài khoản chủ sở hữu hồ sơ người thân."
+                    "description": "Bắt buộc với STAFF có quyền RECEPTION. Gồm 9–11 chữ số sau khi bỏ khoảng trắng. Với PATIENT, chủ hồ sơ do hệ thống xác định từ phiên đăng nhập."
                   },
                   "relation": {
                     "type": "string",
@@ -358,7 +358,7 @@
     "/api/v1/patients/search": {
       "get": {
         "operationId": "PT_002",
-        "summary": "Nhân viên có scope phù hợp tìm hồ sơ theo định danh demo sau khi hệ thống chuẩn hóa dữ liệu truy vấn.",
+        "summary": "Lễ tân tìm hồ sơ đang hoạt động theo mã, họ tên hoặc số điện thoại liên hệ.",
         "x-actor-policy": "STAFF[RECEPTION]",
         "security": [
           {
@@ -367,12 +367,25 @@
         ],
         "parameters": [
           {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 128,
+              "description": "Mã hồ sơ, tên hoặc số liên hệ."
+            }
+          },
+          {
             "name": "phone",
             "in": "query",
             "required": false,
             "schema": {
               "type": "string",
-              "description": "Số điện thoại dùng định danh hoặc tra cứu tài khoản; server chuẩn hóa trước khi so khớp."
+              "minLength": 2,
+              "maxLength": 128,
+              "description": "Số điện thoại liên hệ, từ 2 đến 15 chữ số sau chuẩn hóa."
             }
           },
           {
@@ -381,7 +394,9 @@
             "required": false,
             "schema": {
               "type": "string",
-              "description": "Chuỗi tên dùng tìm bác sĩ hoặc danh mục theo API."
+              "minLength": 2,
+              "maxLength": 128,
+              "description": "Một phần họ tên người khám."
             }
           },
           {
@@ -514,7 +529,8 @@
               "SERVICE_UNAVAILABLE"
             ]
           }
-        }
+        },
+        "description": "Dùng riêng q để tìm theo mã hồ sơ, tên hoặc số liên hệ. Hoặc dùng name, phone hay cả hai để lọc đồng thời. Mỗi tham số tìm kiếm chỉ được xuất hiện một lần. Số điện thoại hỗ trợ khoảng trắng, dấu chấm, gạch ngang, ngoặc và đầu số +84."
       }
     },
     "/api/v1/patients/{patientId}": {
