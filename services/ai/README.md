@@ -72,7 +72,7 @@ Mỗi ô đã đánh dấu biểu thị phần việc được triển khai và 
 - [x] 15 · Thử tham số, ngưỡng hỏi lại và viết bước khóa cấu hình. Chưa khóa mô hình chính thức vì còn chờ dữ liệu đã duyệt và kiểm thử toàn dịch vụ.
 - [x] 16 · Bàn giao [`predict_intent` và cờ hỏi lại](app/nlu/) để Quân ghép vào FSM.
 
-[M3 trên bộ v1](training/#m3-trên-bộ-ý-định-v1) đúng 123/144 câu hiệu chỉnh, đạt Macro-F1 0,8563. Tập kiểm tra 144 câu vẫn được giữ riêng.
+[M3 trên bộ v1](training/#m3-trên-bộ-ý-định-v1) đúng 124/144 câu hiệu chỉnh trước hỏi lại. Macro-F1 đạt 0,8629 trước và 0,8734 sau hỏi lại. Xem [bàn giao và giới hạn đo của Huy](docs/HUY_AI.md). Tập kiểm tra 144 câu vẫn được giữ riêng.
 
 **Bàn giao** — Giải thích lựa chọn bằng [kết quả đo](training/), phân tích lỗi gõ và câu mới. Điểm quyết định của LinearSVC không phải xác suất.
 
@@ -90,7 +90,7 @@ Mỗi ô đã đánh dấu biểu thị phần việc được triển khai và 
 - [x] 21 · Viết [migration 003](alembic/versions/) cho 5 bảng và thử nâng cấp, hoàn tác độc lập. Bản 003_models nối sau 001a. Đã kiểm tra `ai_db` trên Neon ở `002_content` với 14 bảng nghiệp vụ.
 - [x] 22 · Đăng ký và khôi phục [phiên bản mô hình](app/ml/), kiểm tra quyền [API quản trị](app/api/). Chờ bộ xác thực Identity thật.
 - [x] 23 · Đóng gói Docker, ghép [profile Compose](#docker-ai) và kiểm tra trang đặt lịch thủ công riêng. Còn chờ kiểm tra toàn luồng từ widget với các dịch vụ thật.
-- [ ] 24 · Đã chuẩn bị [công cụ so sánh V1/V2](docs/NGHIEM_THU.md#so-sanh-v1-v2). Còn chờ nhóm chạy 100 hội thoại độc lập, đối chiếu số liệu và hoàn thiện báo cáo.
+- [ ] 24 · Đã [đo FastAPI và so sánh hai bản M3 trên 100 ca hồi quy](docs/HUY_AI.md). Còn chờ nhóm chạy [V1/V2 trên 100 hội thoại độc lập](docs/NGHIEM_THU.md#so-sanh-v1-v2), đối chiếu số liệu và hoàn thiện báo cáo.
 
 **Bàn giao** — Đối chiếu [checklist bảo vệ](docs/NGHIEM_THU.md), tách kết quả kiểm thử hồi quy khỏi bằng chứng cải thiện trên bộ độc lập. Công bố cả ca chưa đạt.
 

@@ -28,7 +28,8 @@ Từ `services/ai`, dùng Python của môi trường ảo. Lệnh đầu khôi 
 
 ```powershell
 python -m training.intent_v1
-python -c "import json; from training.intent_v1 import OUTPUT; from training.train_intent import train; from app.ml.encoder import CONFIG_PATH; train(OUTPUT, demo=True, tune=True, encoder_version=json.loads(CONFIG_PATH.read_bytes())['revision'])"
+python -m training.train_intent --intent-v1 --tune --cache-embeddings
+python -m training.benchmark --intent-v1 --tuned
 ```
 
 Máy chưa có MiniLM có thể chạy M0–M2 bằng `train(OUTPUT, demo=True, tune=True)` trong thư mục riêng. Không thay kết quả đã đo của M3 bằng kết quả thiếu mô hình. Lệnh `training.prepare --demo` dùng bộ cũ. Chế độ `team` vẫn từ chối nguồn AI chưa duyệt.
@@ -40,8 +41,8 @@ Máy chưa có MiniLM có thể chạy M0–M2 bằng `train(OUTPUT, demo=True, 
 | M0 · Luật | 76 | 0,5982 | — |
 | M1 · TF-IDF từ + MultinomialNB | 117 | 0,8166 | 0,8189 |
 | M2 · TF-IDF từ và ký tự + LinearSVC | 119 | 0,8276 | 0,8240 |
-| M3 · MiniLM + LinearSVC với ngữ cảnh tiếng Việt | 123 | 0,8563 | 0,8529 |
+| M3 · MiniLM + LinearSVC với ngữ cảnh tiếng Việt | 124 | 0,8629 | 0,8734 |
 
-Đo trên CPU với Python 3.13.2, scikit-learn 1.8.0 và MiniLM revision `e8f8c211226b894fcb81acc59f3b34ba3efd5f42`. M2 đúng và M3 sai ở 11 câu. Chiều ngược lại có 15 câu. Riêng `UPDATE_REQUEST`, M3 đúng 12/18, nhầm 3 câu sang `FIND_SLOT`, 1 sang `ASK_LOCATION` và 2 sang `STOP_OR_RESET`. Xem [đối chiếu các phiên bản M3](../../../training/#m3-trên-bộ-ý-định-v1).
+Đo trên CPU với Python 3.13.2, scikit-learn 1.8.0 và MiniLM revision `e8f8c211226b894fcb81acc59f3b34ba3efd5f42`. M2 đúng và M3 sai ở 10 câu. Chiều ngược lại có 15 câu. Riêng `UPDATE_REQUEST`, M3 đúng 13/18, nhầm 2 câu sang `FIND_SLOT`, 1 sang `ASK_LOCATION` và 2 sang `STOP_OR_RESET`. Xem [đối chiếu các phiên bản M3](../../../training/#m3-trên-bộ-ý-định-v1).
 
 Các con số này được tính trên tập đã dùng để chọn tham số. Chưa chấm 144 câu kiểm tra, chưa khóa mô hình và chưa xác nhận đạt mục tiêu Macro-F1 0,85.

@@ -2,6 +2,12 @@
 
 Chạy `python -m pytest tests -q` từ `services/ai/` trong môi trường đã cài `requirements-dev.txt`. Các bài `test_prepare.py`, `test_split.py`, `test_rules.py` và `test_training.py` kiểm tra [quy trình ngoại tuyến](../training/) bằng dữ liệu mô phỏng. Chúng kiểm tra việc chia tách, nạp lại mô hình và khả năng chạy khi không có tệp kiểm tra. Điểm trên dữ liệu mô phỏng không phải tiêu chí qua CI.
 
+## Tích hợp dữ liệu và đo API
+
+Dùng `AI_TEST_DATABASE_URL` dành riêng cho kiểm thử. Các ca của `test_content_migration.py` chạy trên Neon test hoặc PostgreSQL tại `127.0.0.1` với tên database `hqh_ai_test` và URL không có tham số truy vấn. Mỗi ca dùng một schema tạm. Chạy cục bộ kiểm tra được ràng buộc, giao dịch và nâng cấp, hạ cấp. Cần kết nối Neon test để xác nhận quyền và độ trễ trên Neon.
+
+[Quy trình đo của Huy](../docs/HUY_AI.md#cách-tái-lập) yêu cầu mỗi mô hình chạy trong một tiến trình riêng. Báo cáo tách số lỗi, thời gian SQL và HTTP mô phỏng. Kết quả đo cục bộ không dùng làm đầu vào cho `training.lock_intent`.
+
 ## Trách nhiệm
 
 - **Huy** kiểm tra 8 ý định, trích điều kiện, cập nhật DST, lọc lịch, giá thiếu và phân trang Catalog.

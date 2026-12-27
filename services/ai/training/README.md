@@ -56,7 +56,7 @@ M3 dùng [encoder của Hưng](../app/ml/) với trọng số cố định. Khi 
 
 ### M3 trên bộ ý định v1
 
-Dùng [lệnh huấn luyện v1](../data/intents/v1/#dùng-chung) để chạy lại trên cùng bản chia. Lưu kết quả cũ trước khi chạy. Bản M3 mới cần huấn luyện lại, vì tệp joblib trước đây vẫn dùng cách chấm điểm cũ.
+Dùng [lệnh huấn luyện v1](../data/intents/v1/#dùng-chung) để chạy lại trên cùng bản chia. Lưu kết quả cũ trước khi chạy. Cần huấn luyện lại để có M3 mới. Các tệp cũ vẫn gọi hàm ghép chủ đề ở cuối câu. Bản mới đặt chủ đề ở đầu, tách khỏi yêu cầu bằng dấu chấm.
 
 1. [Khôi phục dấu](../app/nlu/accents.py) cho câu ASCII bằng cụm 1–3 từ học từ câu có dấu trong tập train, không dùng nhãn.
 2. [Chuẩn hóa ngữ cảnh](../app/nlu/intent_context.py) thay một số giờ, ngày, giá và tên khoa bằng loại thông tin tương ứng. Bộ từ khóa tiếng Việt do nhóm viết có thể bổ sung nhiều chủ đề vào cùng một câu. Ví dụ, “đổi giờ, giữ giá cũ” có các chủ đề “chi phí, thời gian, điều chỉnh”. LinearSVC quyết định nhãn. Bộ trích điều kiện vẫn đọc câu gốc.
@@ -67,29 +67,34 @@ Dùng [lệnh huấn luyện v1](../data/intents/v1/#dùng-chung) để chạy l
 | Trước khi khôi phục dấu             | 0,25 |  108 |                      8 |   0,7396 |               0,7270 |             10/12 |
 | Chỉ khôi phục dấu                   |    1 |  115 |                     16 |   0,7981 |               0,7868 |              8/12 |
 | Thêm ngữ cảnh và trừ trung bình     |    4 |  123 |                     15 |   0,8563 |               0,8529 |             10/12 |
+| Đặt chủ đề ở đầu và chọn C sau hỏi lại | 4 | 124 | 16 | 0,8629 | 0,8734 | 11/12 |
+
+**Bản hiện tại.** Cùng MiniLM và LinearSVC. Khi thử C = 1, 0,25, 4, 2 và 8, C = 8 đạt điểm trực tiếp 0,8630 nhưng chỉ còn 0,8538 sau hỏi lại. C = 4 giữ 0,8734 với ngưỡng 0,06312. Đã thử cả cách đưa ngữ cảnh lên đầu có hoặc không có nhãn chủ đề và cách ghi ở cuối. So sánh nhiều lần trên tập hiệu chỉnh có thể làm kết quả lạc quan. Xem [số liệu API và giới hạn đo](../docs/HUY_AI.md).
+
+`--cache-embeddings` lưu vector theo thứ tự câu đã xử lý, cấu hình, mã encoder, tệp kê trọng số và phiên bản thư viện. Chỉ dùng trên máy huấn luyện với nguồn tin cậy. Thư mục `embedding-cache` chứa vector có thể mang thông tin từ câu gốc, không đưa vào Git hay gói phát hành. Khi thiếu manifest, bỏ cờ này hoặc chuẩn bị lại trọng số. Huấn luyện vẫn học lại từ điển, trung bình và LinearSVC.
 
 **Kiểm tra chéo trên 672 câu học.** Giữ C = 1, chia theo `group_id` bằng `StratifiedGroupKFold(n_splits=4, shuffle=True, random_state=42)`. Học lại từ điển, trung bình và bộ phân loại trong từng lần chia. Macro-F1 tính trên các dự đoán gộp tăng từ 0,7303 khi chỉ khôi phục dấu lên 0,9075 khi thêm ngữ cảnh và trừ trung bình. Bộ từ khóa đã được điều chỉnh sau khi xem lỗi trên tập học. Điểm này dùng để phát triển phương pháp. Phiên bản MiniLM PyTorch là `e8f8c211226b894fcb81acc59f3b34ba3efd5f42`.
 
-**Đánh đổi trên tập hiệu chỉnh.** So với bản chỉ khôi phục dấu, số câu đúng tăng ở nhãn vị trí (13 lên 18) và sửa điều kiện (9 lên 12), giảm ở chọn phương án (15 xuống 13) và hỏi dịch vụ (16 xuống 15). Mỗi nhãn có 18 câu. Ngưỡng 0,10174 giúp tránh 11 dự đoán sai và hỏi lại 8 câu vốn đã đúng. Trước khi sửa, M3 hoàn thành 98/100 hội thoại mô phỏng. Nay tầng hội thoại hỏi rõ khi gặp “Bỏ cái đó đi” và “Bỏ điều kiện đó”, giữ nguyên thẻ và điều kiện. M0 và M3 cùng hoàn thành 100/100 ca hồi quy. Kết quả này không chứng minh mô hình thắng bộ luật.
+**Bản cũ ghép ngữ cảnh cuối câu.** So với bản chỉ khôi phục dấu, số câu đúng tăng ở nhãn vị trí (13 lên 18) và sửa điều kiện (9 lên 12), giảm ở chọn phương án (15 xuống 13) và hỏi dịch vụ (16 xuống 15). Mỗi nhãn có 18 câu. Ngưỡng 0,10174 giúp tránh 11 dự đoán sai và hỏi lại 8 câu vốn đã đúng. Trước khi sửa, M3 hoàn thành 98/100 hội thoại mô phỏng. Nay tầng hội thoại hỏi rõ khi gặp “Bỏ cái đó đi” và “Bỏ điều kiện đó”, giữ nguyên thẻ và điều kiện. M0 và M3 cùng hoàn thành 100/100 ca hồi quy. Kết quả này không chứng minh mô hình thắng bộ luật.
 
 Sau khi huấn luyện v1, chạy `python -m training.eval_conversations --model-dir artifacts/intent-v1 --candidate M3`. Có thể thay M3 bằng M1 hoặc M2. Báo cáo M3 nằm trong `conversations-M3.json` dưới thư mục đã chọn. Các phụ thuộc nghiệp vụ được mô phỏng.
 
-**Đo trên CPU của máy phát triển.** Dùng `training.benchmark.benchmark` với cùng thư mục v1, `demo=True`, `tuned=True` và revision đã huấn luyện. Mỗi mô hình chạy trong tiến trình riêng. p95 là trung vị của ba lần đo, mỗi lần làm nóng 20 câu rồi dự đoán 200 câu tuần tự.
+**Đo trên CPU của máy phát triển.** Dùng `python -m training.benchmark --intent-v1 --tuned` với M3 đặt chủ đề ở đầu câu. Lúc đo có tác vụ kiểm thử khác trên cùng máy. Mỗi mô hình chạy trong tiến trình riêng. p95 là trung vị của ba lần đo, mỗi lần làm nóng 20 câu rồi dự đoán 200 câu tuần tự.
 
 | Mô hình | p95 phân loại (ms) | RAM đỉnh tiến trình (MiB) |
 | --- | ---: | ---: |
-| M0 | 0,742 | 112,5 |
-| M1 | 1,835 | 114,1 |
-| M2 | 4,620 | 119,4 |
-| M3 | 91,505 | 1101,4 |
+| M0 | 0,536 | 112,2 |
+| M1 | 1,426 | 113,6 |
+| M2 | 3,451 | 118,6 |
+| M3 | 180,240 | 1160,6 |
 
-RAM đỉnh có tính cả bước huấn luyện và nạp lại. M3 đã vượt 1 GB trong lần đo này. Trước khi khóa, cần đo lại tiến trình phục vụ FastAPI với chỉ mục FAQ, quyền truy cập và nguồn nghiệp vụ. Không lấy bảng này làm đầu vào cho `training.lock_intent`.
+RAM đỉnh có tính cả bước huấn luyện và nạp lại. M3 đã vượt 1 GB trong lần đo này. Đã [đo FastAPI cục bộ](../docs/HUY_AI.md). Trước khi khóa, cần đo lại tiến trình phục vụ với chỉ mục FAQ thật, quyền truy cập và nguồn nghiệp vụ. Không lấy bảng này làm đầu vào cho `training.lock_intent`.
 
 Đã thử nhiều cách chuẩn hóa và tham số trên dữ liệu mô phỏng. Đây là số đo phát triển, chưa chấm 144 câu kiểm tra hoặc chọn bản triển khai.
 
 ### 144 câu hiệu chỉnh mô phỏng trước khi hỏi lại trên bộ demo cũ
 
-Cùng bộ dữ liệu và cách chia của PR 2. Với mỗi mô hình, giữ cấu hình có Macro-F1 cao nhất. Nếu bằng nhau, giữ cấu hình thử trước. M1 thử n-gram từ 1–2 và 1 với α lần lượt 1, 0,1, 0,5 và 2. M2 và M3 thử C lần lượt 1, 0,25 và 4. Các điểm dưới đây được tính ngay trên tập dùng để chọn tham số nên có thể lạc quan.
+Các số liệu lịch sử bên dưới dùng bộ dữ liệu và cách chia của PR 2, chọn Macro-F1 trước hỏi lại cao nhất. Hiện tại chọn Macro-F1 sau hỏi lại cao nhất cho từng mô hình. Khi hòa, ưu tiên hỏi lại nhiều câu mơ hồ hơn, rồi xét Macro-F1 trực tiếp, cuối cùng giữ cấu hình thử trước. M1 thử n-gram từ 1–2 và 1 với α lần lượt 1, 0,1, 0,5 và 2. M2 và M3 thử C lần lượt 1, 0,25 và 4. Các điểm dưới đây được tính ngay trên tập dùng để chọn tham số nên có thể lạc quan.
 
 | Mô hình            | Đúng | Accuracy | Macro-P | Macro-R | Macro-F1 |
 | ------------------ | ---: | -------: | ------: | ------: | -------: |
