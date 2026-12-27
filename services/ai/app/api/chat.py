@@ -53,7 +53,7 @@ class ChatRoute(APIRoute):
                 return error(422, "INVALID_REQUEST", meta)
             except ChatError as exc:
                 return error(exc.status, exc.code, meta)
-            except (SQLAlchemyError, httpx.HTTPError, ConnectionError, TimeoutError):
+            except (SQLAlchemyError, httpx.HTTPError, OSError):
                 return error(503, "AI_NOT_READY", meta)
 
         return wrapped

@@ -33,6 +33,7 @@ async def submit_feedback(body: Feedback, request: Request) -> Receipt:
     )
 
 
-def install(app: FastAPI, store: FeedbackStore) -> None:
+def install(app: FastAPI, store: FeedbackStore | None) -> None:
+    if not hasattr(app.state, "feedback"):
+        app.include_router(router)
     app.state.feedback = store
-    app.include_router(router)

@@ -1,5 +1,6 @@
 from app.clients.catalog import CatalogUnavailable
 from app.dialogue.resolution import named
+from app.retrieval.adapter import FAQAdapter
 from app.schemas import Action, Intent
 
 
@@ -37,16 +38,24 @@ async def catalog_answer(catalog, slots, text, intent, now):
 
 
 async def information(fsm, state, text, intent, cid, now):
+    pending = None
     if intent in {Intent.ASK_PRICE, Intent.ASK_SERVICE}:
         message, action = await catalog_answer(
             fsm.catalog(cid), state.slots, text, intent, now
         )
     else:
-        answer = await fsm.faq(text, intent, state.slots, cid) if fsm.faq else None
+        if isinstance(fsm.faq, FAQAdapter):
+            result = await fsm.faq.lookup(text, cid, pending=state.context.faq)
+            pending = result.pending
+            answer = fsm.faq.render(result)
+        else:
+            answer = await fsm.faq(text, intent, state.slots, cid) if fsm.faq else None
         message = (
             answer or "Chưa có hướng dẫn đã duyệt. Bạn có thể liên hệ quầy tiếp nhận."
         )
         action = Action.RETRIEVE_FAQ if answer else Action.DATA_UNAVAILABLE
+        if pending is not None:
+            return message, Action.ASK_CLARIFICATION, pending
     if state.pending_department:
         dept = next(
             (
@@ -66,4 +75,4 @@ async def information(fsm, state, text, intent, cid, now):
         message += " Bạn muốn khám ngày nào?"
     elif state.context.resume == "service":
         message += " Bạn chọn dịch vụ nào?"
-    return message, action
+    return message, action, pending

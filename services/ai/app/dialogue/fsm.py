@@ -233,7 +233,9 @@ class Dialogue:
             intent = Intent.FIND_SLOT
         else:
             intent = await run_in_threadpool(self.predict, text)
-        if intent is None:
+        # A short answer to a FAQ clarification can lack an intent of its own.
+        # Limit it to this session's still-approved candidate topics.
+        if intent is None and state.context.faq is None:
             return respond(CLARIFY)
         if intent == Intent.STOP_OR_RESET:
             reset = should_reset(words)
@@ -245,16 +247,19 @@ class Dialogue:
                 context=Context(paused=not reset),
                 invalidate=True,
             )
-        if intent in FAQ:
+        if intent in FAQ or intent is None:
             try:
-                message, action = await information(self, state, text, intent, cid, now)
+                message, action, pending_faq = await information(
+                    self, state, text, intent, cid, now
+                )
             except (CatalogUnavailable, TimeoutError, ConnectionError):
                 message, action = UNAVAILABLE.message, UNAVAILABLE.action
+                pending_faq = state.context.faq
             return respond(
                 Answer(action, message),
                 pending=state.pending_department,
                 selection=state.pending_suggestion,
-                context=state.context,
+                context=state.context.model_copy(update={"faq": pending_faq}),
             )
         patch, question = interpret(text, intent, now)
         if question and not patch:

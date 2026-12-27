@@ -1,7 +1,10 @@
 services:
   ai:
     profiles: [ai]
-    build: ../../services/ai
+    build:
+      context: ../../services/ai
+      args:
+        WITH_ENCODER: ${AI_WITH_ENCODER:-false}
     image: hqh-care-ai:local
     environment:
       AI_DOCS_ENABLED: "false"
@@ -9,6 +12,11 @@ services:
       AI_RULES_VERSION: ${AI_RULES_VERSION:-}
       AI_FAQ_VERSION: ${AI_FAQ_VERSION:-}
       AI_ENCODER_VERSION: ${AI_ENCODER_VERSION:-}
+      AI_FACILITY_CODE: ${AI_FACILITY_CODE:-}
+      AI_FACILITY_NAME: ${AI_FACILITY_NAME:-}
+      AI_IDENTITY_URL: ${AI_IDENTITY_URL:-http://identity:8004}
+      AI_CATALOG_URL: ${AI_CATALOG_URL:-http://catalog:${CATALOG_PORT:-8007}}
+      AI_APPOINTMENT_URL: ${AI_APPOINTMENT_URL:-http://appointment:${APPOINTMENT_PORT:-8002}}
       DATABASE_URL: ${DATABASE_URL:-}
     volumes:
       - ../../services/ai/artifacts/releases:/srv/ai/releases:ro

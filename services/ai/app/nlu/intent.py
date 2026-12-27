@@ -21,6 +21,7 @@ class IntentModel:
     name: str
     pipeline: Pipeline
     threshold: float
+    version: str | None = None
 
 
 @dataclass(frozen=True)
