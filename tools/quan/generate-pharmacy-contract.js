@@ -224,6 +224,10 @@ const errorCodes = {
   409: ['STATE_CONFLICT', 'INSUFFICIENT_STOCK', 'PRESCRIPTION_REVISION_CONFLICT', 'HOLD_EXPIRED', 'SETTLEMENT_NOT_CONFIRMED', 'ALREADY_DISPENSED'],
   503: ['SERVICE_UNAVAILABLE'],
 };
+const descriptions = {
+  'PH-004': 'An explicit holdId must belong to the selected prescription and revision or the response is 404. NOT_HELD applies when no holdId is supplied and no hold exists.',
+  'PH-007': 'A new reconciliation returns DISPENSED if a dispense record exists. The persisted hold stays COMMITTED. Reusing an idempotency key replays its original response.',
+};
 const paths = {};
 for (const [operationId, method, suffix, status, response, body, params] of definitions) {
   const route = '/api/v1/pharmacy' + suffix;
@@ -246,6 +250,7 @@ for (const [operationId, method, suffix, status, response, body, params] of defi
   paths[route][method] = {
     operationId: operationId.replace('-', '_'),
     tags: ['Pharmacy'],
+    ...(descriptions[operationId] && { description: descriptions[operationId] }),
     security: [{ bearerAuth: [], ...(operationId !== 'PH-001' ? { authorizationLease: [] } : {}) }],
     ...(operationId !== 'PH-001'
       ? {

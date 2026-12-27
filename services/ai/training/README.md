@@ -158,9 +158,25 @@ Huy phụ trách `split.py`, `train_intent.py` và `eval_intent.py`. Dùng cùng
 3. Khóa lựa chọn trước khi mở tập kiểm tra. Báo cáo M0–M3 trên cùng 144 câu bằng Accuracy, Macro-Precision, Macro-Recall, Macro-F1, F1 từng nhãn và ma trận nhầm lẫn. Báo riêng số câu thiếu dấu hoặc lỗi gõ và kết quả trên 64 câu ngoài nhóm.
 4. Đo riêng thời gian nạp, tạo đặc trưng, huấn luyện và đánh giá trên cùng CPU. Chạy ba lần, báo trung vị. Với M3, tách lần đầu và lần dùng lại vector. Lưu cấu hình máy, phiên bản thư viện, mã chia tập, tham số, ngưỡng và phiên bản mô hình.
 
+<a id="svm2"></a>
+
 ## Quân · Gợi ý chuyên khoa (SVM 2)
 
-`train_specialty.py` và `eval_specialty.py` so sánh **từ điển tên khoa** với **MiniLM + LinearSVC** trên 4 khoa. Dùng 112 câu học, 16 câu hiệu chỉnh và 32 câu kiểm tra. Báo Macro-F1, số mẫu mỗi khoa, tỷ lệ hỏi lại và số gợi ý sai. Kiểm tra trường hợp từ chối gợi ý. Chạy đánh giá riêng dù tính năng trên Web mặc định tắt.
+Chạy trong `services/ai` với Python 3.12 hoặc 3.13 trong môi trường ảo. Dùng [bộ chuyên khoa v2](../data/specialties/v2/). Bộ 160 câu cũ có mã khoa mô phỏng khác Catalog, chỉ giữ để kiểm tra dữ liệu lịch sử.
+
+```powershell
+uv pip install --torch-backend cpu -r requirements-dev.txt -r requirements-encoder.txt
+python -m training.prepare_encoder
+python -m training.prepare_specialty
+python -m training.train_specialty
+python -m training.eval_specialty
+```
+
+- `prepare_specialty` kiểm tra SHA-256 của CSV, mã khoa, bốn biến thể mỗi nhóm và [danh sách nhóm cố định](../data/specialties/v2/split.json). Thay dữ liệu phải tạo phiên bản mới. Không gộp các tệp nháp vào v2.
+- `train_specialty` dùng phiên bản [MiniLM đã ghim](../app/ml/encoder-config.json), chỉ học trên 756 câu và chọn ngưỡng trên 108 câu. Đầu ra nằm trong `artifacts/releases/specialty/v2/` gồm `specialty-model.json` và `approved-phrases.json`. Thư mục `artifacts/` nằm ngoài Git.
+- `eval_specialty` kiểm tra phiên bản và mã kiểm tra dữ liệu rồi đo trên 216 câu. Xem `specialty-metrics.json` cùng thư mục để tra từng khoa, tỷ lệ hỏi lại và ma trận nhầm lẫn. Hàng là nhãn thật, cột là dự đoán, `?` là hỏi lại. [Bảng kết quả và giới hạn](../docs/QUAN_AI.md#svm-2).
+
+**Bật thử trên dịch vụ AI đã có cấu hình hợp lệ.** Mặc định để trống `AI_SPECIALTY_VERSION`. Nếu chạy Docker, đặt `AI_WITH_ENCODER=true` khi build. Đặt `AI_ENCODER_VERSION` bằng trường `revision` trong `app/ml/encoder-config.json` và `AI_SPECIALTY_VERSION=v2` khi chạy. Compose gắn `artifacts/releases` ở chế độ chỉ đọc. Cấu hình chung vẫn cần mô hình ý định, FAQ và cơ sở hợp lệ. Bản SVM 2 không tự kích hoạt SVM 1 hay xuất bản lên registry. Thiếu tệp hoặc sai phiên bản sẽ vô hiệu hóa gợi ý chuyên khoa, vẫn cho chọn khoa trực tiếp qua Catalog.
 
 ## Hưng · Truy xuất FAQ
 

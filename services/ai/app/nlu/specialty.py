@@ -57,6 +57,6 @@ def confirm(
         return None
     items = list(departments)
     for d in items:
-        if d.id == pending:
+        if d.id == pending and d.status == "ACTIVE":
             return verified_department(d.code, items)
     return None

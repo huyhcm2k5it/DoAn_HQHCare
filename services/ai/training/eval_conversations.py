@@ -34,9 +34,7 @@ class Source:
 
     async def departments(self):
         return [
-            Department(
-                id=BASE.department_id, code="DEMO-DEP-05", name="Mắt", status="ACTIVE"
-            )
+            Department(id=BASE.department_id, code="MAT", name="Mắt", status="ACTIVE")
         ]
 
     async def doctors(self, dept):

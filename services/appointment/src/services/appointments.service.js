@@ -1,6 +1,6 @@
 const { businessDateRange } = require('../utils/business-date.js');
 const { getAppointmentRepository } = require('./appointment.repository');
-const { resolveDoctorMapping } = require('./doctor-mapping.service');
+const { resolveScheduleMapping } = require('./doctor-mapping.service');
 const { createHash, randomUUID } = require('node:crypto');
 const { refreshPatientIntervals } = require('./patient-time-lock.service');
 const { withMongoTransaction } = require('../../../../mongo/transaction.js');
@@ -163,9 +163,9 @@ async function createAppointment({
           'SCHEDULE_UNAVAILABLE',
           'Booking schedule is unavailable.',
         );
-      const mapping = await resolveDoctorMapping(
+      const mapping = await resolveScheduleMapping(
         connection,
-        schedule.doctorId,
+        schedule,
         session,
       );
       const recipientUserId = await resolveRecipient(
@@ -460,6 +460,7 @@ async function rescheduleAppointment({
           'SLOT_DOCTOR_OR_SERVICE_MISMATCH',
           'New slot must keep doctor and service.',
         );
+      await resolveScheduleMapping(connection, schedule, session);
       const priceSnapshot = await resolvePriceSnapshot({
         slot,
         schedule,

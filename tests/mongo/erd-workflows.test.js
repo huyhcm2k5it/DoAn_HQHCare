@@ -1,3 +1,4 @@
+const { seedScheduleCatalog } = require('./schedule-catalog.fixture');
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const { randomUUID: id } = require('node:crypto');
@@ -138,19 +139,7 @@ test('strict ERD storage survives ownerPhone HTTP, booking/payment/Clinical and 
   await appDb
     .collection('patient_access_projection')
     .insertOne({ patientId, ownerUserId: owner, active: true, policyVersion: 1 });
-  await appDb.collection('catalog_projection').insertOne({
-    entityKey: 'DOCTOR:' + doctor,
-    entityType: 'DOCTOR',
-    entityId: doctor,
-    entityVersion: 1,
-    active: true,
-    fullSnapshot: {
-      id: doctor,
-      identityUserId: doctorUser,
-      departmentId: department,
-      status: 'ACTIVE',
-    },
-  });
+  await seedScheduleCatalog(appDb, { doctorId: doctor, doctorUserId: doctorUser, serviceId: service, departmentId: department });
   const schedule = await createSchedule({
     connection: appDb,
     authContext: { userId: reception, actorType: 'STAFF', capabilities: ['ADMIN'] },

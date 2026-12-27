@@ -16,26 +16,19 @@ const now = new Date('2026-11-21T01:00:00Z');
 const doctorId = randomUUID();
 const serviceId = randomUUID();
 
+const departmentId = randomUUID();
+const { seedScheduleCatalog } = require('./schedule-catalog.fixture');
+async function seed(fields = {}) {
+  await seedScheduleCatalog(h.connection, {
+    doctorId: fields.doctorId || doctorId,
+    doctorUserId: fields.doctorUserId || randomUUID(),
+    serviceId: fields.serviceId || serviceId,
+    departmentId: fields.departmentId || departmentId,
+  });
+}
+
 async function create(fields = {}) {
-  const id = fields.doctorId || doctorId;
-  await h.connection.collection('catalog_projection').updateOne(
-    { entityKey: 'DOCTOR:' + id },
-    {
-      $setOnInsert: {
-        entityType: 'DOCTOR',
-        entityId: id,
-        active: true,
-        entityVersion: 1,
-        fullSnapshot: {
-          id,
-          identityUserId: fields.doctorUserId || randomUUID(),
-          departmentId: fields.departmentId || randomUUID(),
-          status: 'ACTIVE',
-        },
-      },
-    },
-    { upsert: true },
-  );
+  await seed(fields);
   return createSchedule({
     connection: h.connection,
     authContext,
@@ -378,6 +371,20 @@ test('schedule HTTP writes validate the schema and replay the original intent', 
   const key = randomUUID();
   assert.equal((await call('POST', input)).status, 400);
   assert.equal((await call('POST', { ...input, room: ' ' }, key)).status, 400);
+  assert.equal((await call('POST', input, key)).status, 503);
+  await seed();
+  for (const startAt of ['2027-02-29T01:00:00Z', '2027-04-31T08:00:00+07:00', '2027-05-01T24:00:00Z']) {
+    const invalid = await call('POST', { ...input, startAt, endAt: '2027-05-02T02:00:00Z' }, key);
+    assert.equal(invalid.status, 400);
+    assert.equal(invalid.body.error.code, 'VALIDATION_ERROR');
+  }
+  for (const bad of [{ doctorId: randomUUID() }, { serviceId: randomUUID() }])
+    assert.equal((await call('POST', { ...input, ...bad }, key)).status, 409);
+  const otherService = randomUUID();
+  await seed({ serviceId: otherService, departmentId: randomUUID(), doctorId: randomUUID() });
+  const mismatch = await call('POST', { ...input, serviceId: otherService }, key);
+  assert.equal(mismatch.status, 409);
+  assert.equal(mismatch.body.error.code, 'SCHEDULE_CATALOG_MISMATCH');
   const results = await Promise.all([call('POST', input, key), call('POST', input, key)]);
   for (const created of results) {
     assert.equal(created.status, 201);
@@ -394,6 +401,8 @@ test('schedule HTTP writes validate the schema and replay the original intent', 
   const patch = { expectedVersion: 1, capacityPerSlot: 2 };
   assert.equal((await call('PATCH', patch, undefined, id)).status, 400);
   const patchKey = randomUUID();
+  const badDay = await call('PATCH', { ...patch, endAt: '2027-02-30T02:00:00Z' }, patchKey, id);
+  assert.equal(badDay.status, 400);
   const modified = await call('PATCH', patch, patchKey, id);
   assert.equal(modified.status, 200);
   assert.equal(validate(modified.body), true, JSON.stringify(validate.errors));
@@ -460,4 +469,30 @@ test('ERD schedule fields book using Catalog mapping without storing Identity ma
     (await h.connection.collection('slots').findOne({ id: options.slotId })).heldCount,
     1,
   );
+});
+
+test('an inactive department or service hides legacy slots and blocks new reservations and edits', async () => {
+  const { getScheduleModel, getSlotModel } = require('../../services/appointment/src/models/appointment.model');
+  const { listAvailableSlots } = require('../../services/appointment/src/services/list-available-slots.service');
+  const connection = h.connection;
+  const { schedule, slots } = await create();
+  const read = () => listAvailableSlots({
+    Schedule: getScheduleModel(connection), Slot: getSlotModel(connection),
+    doctorId, serviceId, date: '2026-11-22', now,
+  });
+  assert.equal((await read()).length, 2);
+  for (const entityId of [serviceId, departmentId]) {
+    const projection = connection.collection('catalog_projection');
+    await projection.updateOne({ entityId }, { $set: { active: false } });
+    assert.deepEqual(await read(), []);
+    await assert.rejects(update(schedule, { room: 'B-102' }), { code: 'SCHEDULE_CATALOG_MISMATCH' });
+    await assert.rejects(createHold({
+      connection, patientId: randomUUID(), principalId: randomUUID(), slotId: slots[0].id,
+      idempotencyKey: randomUUID(), now, resolvePriceSnapshot: async () => null,
+    }), { code: 'SCHEDULE_CATALOG_MISMATCH' });
+    await projection.updateOne({ entityId }, { $set: { active: true } });
+  }
+  await connection.collection('projection_checkpoints').updateOne({ projectionName: 'CatalogChanged' }, { $set: { gap: true } });
+  await assert.rejects(read(), { status: 503 });
+  assert.equal(await connection.collection('holds').countDocuments(), 0);
 });

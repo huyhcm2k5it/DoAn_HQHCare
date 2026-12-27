@@ -1,0 +1,1081 @@
+group_id,department_code,text
+CXK-01,CXK,khám cơ xương khớp
+CXK-01,CXK,khám chuyên khoa xương cơ khớp
+CXK-01,CXK,đến phòng khám cơ xương khớp
+CXK-01,CXK,cho minh hoi ve kham co xuong khop
+CXK-02,CXK,tái khám xương khớp
+CXK-02,CXK,hẹn khám lại cơ xương khớp
+CXK-02,CXK,kiểm tra lại khớp theo hẹn
+CXK-02,CXK,minh muon dang ky tai kham xuong khop
+CXK-03,CXK,khám khớp gối
+CXK-03,CXK,kiểm tra hai đầu gối
+CXK-03,CXK,khám phần khớp ở đầu gối
+CXK-03,CXK,xin dat lich kham khop goi
+CXK-04,CXK,kiểm tra khớp háng
+CXK-04,CXK,khám hai bên khớp háng
+CXK-04,CXK,đánh giá vận động khớp háng
+CXK-04,CXK,giup toi dang ky kiem tra khop hang
+CXK-05,CXK,khám khớp vai
+CXK-05,CXK,kiểm tra vận động vai
+CXK-05,CXK,khám phần khớp ở vai
+CXK-05,CXK,tim cho kham khop vai
+CXK-06,CXK,khám khớp khuỷu
+CXK-06,CXK,kiểm tra khớp khuỷu tay
+CXK-06,CXK,khám khớp cùi chỏ
+CXK-06,CXK,toi can kham khop khuyu
+CXK-07,CXK,khám khớp cổ tay
+CXK-07,CXK,kiểm tra cổ tay bên xương khớp
+CXK-07,CXK,đánh giá cử động khớp cổ tay
+CXK-07,CXK,toi xin lich kham khop co tay
+CXK-08,CXK,khám khớp ngón tay
+CXK-08,CXK,kiểm tra các đốt ngón tay
+CXK-08,CXK,khám khớp bàn ngón tay
+CXK-08,CXK,minh muon kham khop ngon tay
+CXK-09,CXK,khám khớp cổ chân
+CXK-09,CXK,kiểm tra khớp mắt cá chân
+CXK-09,CXK,khám vận động cổ chân
+CXK-09,CXK,xin lich kham khop co chan
+CXK-10,CXK,khám khớp ngón chân
+CXK-10,CXK,kiểm tra các khớp bàn chân
+CXK-10,CXK,xem khớp ngón chân cái
+CXK-10,CXK,cho em xin lich kham khop ngon chan
+CXK-11,CXK,khám cột sống cổ
+CXK-11,CXK,kiểm tra đốt sống cổ
+CXK-11,CXK,khám phần cổ bên cơ xương khớp
+CXK-11,CXK,em can kham cot song co
+CXK-12,CXK,khám cột sống thắt lưng
+CXK-12,CXK,kiểm tra đốt sống lưng
+CXK-12,CXK,khám xương khớp vùng lưng dưới
+CXK-12,CXK,hen kham cot song that lung
+CXK-13,CXK,khám cột sống ngực
+CXK-13,CXK,kiểm tra các đốt sống ngực
+CXK-13,CXK,khám phần lưng trên bên xương khớp
+CXK-13,CXK,minh can kham cot song nguc
+CXK-14,CXK,khám khớp cùng chậu
+CXK-14,CXK,đánh giá khớp cùng chậu
+CXK-14,CXK,kiểm tra vùng xương chậu bên xương khớp
+CXK-14,CXK,muon kham khop cung chau
+CXK-15,CXK,đo mật độ xương
+CXK-15,CXK,kiểm tra độ chắc của xương
+CXK-15,CXK,tư vấn đo mật độ khoáng xương
+CXK-15,CXK,xin hen do mat do xuong
+CXK-16,CXK,khám gân gót
+CXK-16,CXK,kiểm tra gân Achilles
+CXK-16,CXK,xem gân vùng gót bên xương khớp
+CXK-16,CXK,cho toi hoi ve kham gan got
+CXK-17,CXK,khám dây chằng
+CXK-17,CXK,kiểm tra hệ dây chằng khớp gối
+CXK-17,CXK,đánh giá dây chằng bên cơ xương khớp
+CXK-17,CXK,cho toi xin lich kham day chang
+CXK-18,CXK,khám sụn khớp
+CXK-18,CXK,kiểm tra phần sụn ở khớp
+CXK-18,CXK,tư vấn về sụn bên xương khớp
+CXK-18,CXK,cho em hoi ve kham sun khop
+CXK-19,CXK,khám bao hoạt dịch
+CXK-19,CXK,kiểm tra bao hoạt dịch quanh khớp
+CXK-19,CXK,xem bao khớp bên cơ xương khớp
+CXK-19,CXK,dang ky kham bao hoat dich
+CXK-20,CXK,khám cơ bắp
+CXK-20,CXK,đánh giá sức cơ tại khoa cơ xương khớp
+CXK-20,CXK,kiểm tra các nhóm cơ vận động
+CXK-20,CXK,xin dang ky kham co bap
+CXK-21,CXK,siêu âm khớp
+CXK-21,CXK,tư vấn siêu âm cơ xương
+CXK-21,CXK,hỏi bác sĩ về siêu âm phần khớp
+CXK-21,CXK,can sieu am khop
+CXK-22,CXK,khám tầm vận động khớp
+CXK-22,CXK,đo biên độ cử động các khớp
+CXK-22,CXK,đánh giá độ linh hoạt của khớp
+CXK-22,CXK,em muon kham tam van dong khop
+CXK-23,CXK,khám trục chân
+CXK-23,CXK,kiểm tra trục chi dưới bên xương khớp
+CXK-23,CXK,đánh giá trục hai chân tại khoa CXK
+CXK-23,CXK,em xin hen kham truc chan
+CXK-24,CXK,tư vấn phim X quang xương
+CXK-24,CXK,nhờ bác sĩ xương khớp đọc phim
+CXK-24,CXK,xem lại phim chụp xương khớp
+CXK-24,CXK,hoi ve tu van phim x quang xuong
+CXK-25,CXK,khám cơ xương khớp thể thao
+CXK-25,CXK,kiểm tra hệ cơ xương khi chơi thể thao
+CXK-25,CXK,khám khớp cho người tập thể thao
+CXK-25,CXK,cho minh xin lich kham co xuong khop the thao
+CXK-26,CXK,tư vấn bảo vệ khớp
+CXK-26,CXK,hướng dẫn chăm sóc khớp
+CXK-26,CXK,xin lời khuyên về giữ gìn xương khớp
+CXK-26,CXK,dat lich tu van bao ve khop
+CXK-27,CXK,khám cơ xương khớp người cao tuổi
+CXK-27,CXK,kiểm tra xương khớp cho người lớn tuổi
+CXK-27,CXK,đưa ông bà đi khám xương khớp
+CXK-27,CXK,toi muon kham co xuong khop nguoi cao tuoi
+CXK-28,CXK,khám nhiều khớp
+CXK-28,CXK,kiểm tra đồng thời nhiều khớp
+CXK-28,CXK,đánh giá toàn bộ hệ khớp
+CXK-28,CXK,tim noi kham nhieu khop
+CXK-29,CXK,khám gân bàn tay
+CXK-29,CXK,kiểm tra gân gấp ngón tay
+CXK-29,CXK,xem gân duỗi bàn tay bên xương khớp
+CXK-29,CXK,cho toi kham gan ban tay
+CXK-30,CXK,khám định kỳ sức khỏe xương
+CXK-30,CXK,theo dõi sức khỏe xương hằng năm
+CXK-30,CXK,kiểm tra xương định kì
+CXK-30,CXK,cho minh dang ky kham dinh ky suc khoe xuong
+HOHAP-01,HOHAP,khám hô hấp
+HOHAP-01,HOHAP,đến chuyên khoa hô hấp
+HOHAP-01,HOHAP,tìm phòng khám hô hấp
+HOHAP-01,HOHAP,xin dang ky kham ho hap
+HOHAP-02,HOHAP,tái khám hô hấp
+HOHAP-02,HOHAP,khám lại bên hô hấp
+HOHAP-02,HOHAP,hẹn gặp lại bác sĩ hô hấp
+HOHAP-02,HOHAP,can tai kham ho hap
+HOHAP-03,HOHAP,khám phổi
+HOHAP-03,HOHAP,kiểm tra hai lá phổi
+HOHAP-03,HOHAP,khám chuyên khoa phổi
+HOHAP-03,HOHAP,em muon kham phoi
+HOHAP-04,HOHAP,khám phế quản
+HOHAP-04,HOHAP,kiểm tra ống phế quản
+HOHAP-04,HOHAP,khám đường phế quản
+HOHAP-04,HOHAP,em xin hen kham phe quan
+HOHAP-05,HOHAP,khám khí quản bên hô hấp
+HOHAP-05,HOHAP,kiểm tra khí quản tại khoa hô hấp
+HOHAP-05,HOHAP,xem khí quản với bác sĩ phổi
+HOHAP-05,HOHAP,hoi ve kham khi quan ben ho hap
+HOHAP-06,HOHAP,khám màng phổi
+HOHAP-06,HOHAP,đánh giá màng phổi
+HOHAP-06,HOHAP,kiểm tra khoang màng phổi
+HOHAP-06,HOHAP,cho minh xin lich kham mang phoi
+HOHAP-07,HOHAP,khám nhu mô phổi
+HOHAP-07,HOHAP,kiểm tra mô phổi
+HOHAP-07,HOHAP,đánh giá phần nhu mô của phổi
+HOHAP-07,HOHAP,dat lich kham nhu mo phoi
+HOHAP-08,HOHAP,khám đường hô hấp dưới
+HOHAP-08,HOHAP,kiểm tra đường thở dưới
+HOHAP-08,HOHAP,khám đường dẫn khí dưới bên hô hấp
+HOHAP-08,HOHAP,toi muon kham duong ho hap duoi
+HOHAP-09,HOHAP,đo hô hấp ký
+HOHAP-09,HOHAP,tư vấn đo phế dung
+HOHAP-09,HOHAP,kiểm tra bằng máy hô hấp kí
+HOHAP-09,HOHAP,tim noi do ho hap ky
+HOHAP-10,HOHAP,đo lưu lượng đỉnh
+HOHAP-10,HOHAP,kiểm tra lưu lượng thở ra tối đa
+HOHAP-10,HOHAP,tư vấn đo lưu lượng đỉnh thở ra
+HOHAP-10,HOHAP,cho toi do luu luong dinh
+HOHAP-11,HOHAP,đánh giá trao đổi khí ở phổi
+HOHAP-11,HOHAP,đo khả năng khuếch tán của phổi
+HOHAP-11,HOHAP,tư vấn đo DLCO bên hô hấp
+HOHAP-11,HOHAP,cho minh dang ky danh gia trao doi khi o phoi
+HOHAP-12,HOHAP,đo thể tích phổi
+HOHAP-12,HOHAP,đánh giá dung tích phổi
+HOHAP-12,HOHAP,kiểm tra sức chứa của phổi
+HOHAP-12,HOHAP,cho minh hoi ve do the tich phoi
+HOHAP-13,HOHAP,kiểm tra cơ hô hấp
+HOHAP-13,HOHAP,đánh giá sức cơ hít vào
+HOHAP-13,HOHAP,đo sức mạnh nhóm cơ thở
+HOHAP-13,HOHAP,minh muon dang ky kiem tra co ho hap
+HOHAP-14,HOHAP,tư vấn đo oxy máu bên hô hấp
+HOHAP-14,HOHAP,kiểm tra độ bão hòa oxy tại khoa hô hấp
+HOHAP-14,HOHAP,hỏi bác sĩ phổi về đo SpO2
+HOHAP-14,HOHAP,xin dat lich tu van do oxy mau ben ho hap
+HOHAP-15,HOHAP,khám hô hấp khi ngủ
+HOHAP-15,HOHAP,tư vấn theo dõi nhịp thở lúc ngủ
+HOHAP-15,HOHAP,kiểm tra giấc ngủ bên hô hấp
+HOHAP-15,HOHAP,giup toi dang ky kham ho hap khi ngu
+HOHAP-16,HOHAP,khám hô hấp gắng sức
+HOHAP-16,HOHAP,đánh giá chức năng thở khi vận động
+HOHAP-16,HOHAP,kiểm tra hô hấp khi tập luyện
+HOHAP-16,HOHAP,tim cho kham ho hap gang suc
+HOHAP-17,HOHAP,tư vấn nội soi phế quản
+HOHAP-17,HOHAP,hỏi về soi phế quản
+HOHAP-17,HOHAP,gặp bác sĩ hô hấp để hỏi về nội soi
+HOHAP-17,HOHAP,toi can tu van noi soi phe quan
+HOHAP-18,HOHAP,tư vấn phim chụp phổi
+HOHAP-18,HOHAP,nhờ bác sĩ phổi đọc phim
+HOHAP-18,HOHAP,xem lại X quang phổi
+HOHAP-18,HOHAP,toi xin lich tu van phim chup phoi
+HOHAP-19,HOHAP,xem kết quả đo chức năng hô hấp
+HOHAP-19,HOHAP,đọc chỉ số hô hấp ký
+HOHAP-19,HOHAP,trao đổi kết quả đo phổi
+HOHAP-19,HOHAP,minh muon xem ket qua do chuc nang ho hap
+HOHAP-20,HOHAP,tư vấn cai thuốc lá bên hô hấp
+HOHAP-20,HOHAP,gặp bác sĩ phổi về bỏ thuốc lá
+HOHAP-20,HOHAP,hỏi khoa hô hấp về cai thuốc lá
+HOHAP-20,HOHAP,xin lich tu van cai thuoc la ben ho hap
+HOHAP-21,HOHAP,khám phổi cho người làm việc trong môi trường bụi
+HOHAP-21,HOHAP,kiểm tra phổi nghề nghiệp
+HOHAP-21,HOHAP,khám hô hấp theo nghề
+HOHAP-21,HOHAP,cho em xin lich kham phoi cho nguoi lam viec trong moi truong bui
+HOHAP-22,HOHAP,hướng dẫn tập thở bên hô hấp
+HOHAP-22,HOHAP,tư vấn bài tập thở với bác sĩ phổi
+HOHAP-22,HOHAP,học cách tập thở tại khoa hô hấp
+HOHAP-22,HOHAP,em can huong dan tap tho ben ho hap
+HOHAP-23,HOHAP,tư vấn phục hồi chức năng phổi
+HOHAP-23,HOHAP,hỏi về phục hồi hô hấp
+HOHAP-23,HOHAP,gặp bác sĩ phổi để tư vấn tập phục hồi
+HOHAP-23,HOHAP,hen tu van phuc hoi chuc nang phoi
+HOHAP-24,HOHAP,tư vấn máy hỗ trợ thở
+HOHAP-24,HOHAP,hỏi bác sĩ hô hấp về máy trợ thở
+HOHAP-24,HOHAP,tư vấn thiết bị hỗ trợ hô hấp
+HOHAP-24,HOHAP,minh can tu van may ho tro tho
+HOHAP-25,HOHAP,khám tiểu phế quản
+HOHAP-25,HOHAP,kiểm tra đường thở nhỏ ở phổi
+HOHAP-25,HOHAP,đánh giá các nhánh phế quản nhỏ
+HOHAP-25,HOHAP,muon kham tieu phe quan
+HOHAP-26,HOHAP,khám phế nang
+HOHAP-26,HOHAP,kiểm tra phế nang phổi
+HOHAP-26,HOHAP,tư vấn về chức năng phế nang
+HOHAP-26,HOHAP,xin hen kham phe nang
+HOHAP-27,HOHAP,khám hô hấp người cao tuổi
+HOHAP-27,HOHAP,đưa ông bà đi khám phổi
+HOHAP-27,HOHAP,kiểm tra hô hấp cho người lớn tuổi
+HOHAP-27,HOHAP,cho toi hoi ve kham ho hap nguoi cao tuoi
+HOHAP-28,HOHAP,theo dõi phổi định kỳ
+HOHAP-28,HOHAP,khám phổi thường niên
+HOHAP-28,HOHAP,kiểm tra hô hấp hằng năm
+HOHAP-28,HOHAP,cho toi xin lich theo doi phoi dinh ky
+HOHAP-29,HOHAP,khám cơ hoành bên hô hấp
+HOHAP-29,HOHAP,đánh giá hoạt động cơ hoành tại khoa hô hấp
+HOHAP-29,HOHAP,kiểm tra cơ hoành với bác sĩ phổi
+HOHAP-29,HOHAP,cho em hoi ve kham co hoanh ben ho hap
+HOHAP-30,HOHAP,tư vấn sức khỏe phổi trước chuyến bay
+HOHAP-30,HOHAP,kiểm tra hô hấp trước khi đi máy bay
+HOHAP-30,HOHAP,gặp bác sĩ phổi trước khi bay
+HOHAP-30,HOHAP,dang ky tu van suc khoe phoi truoc chuyen bay
+MAT-01,MAT,khám mắt
+MAT-01,MAT,khám nhãn khoa
+MAT-01,MAT,tìm bác sĩ chuyên khoa mắt
+MAT-01,MAT,xin lich kham mat
+MAT-02,MAT,tái khám mắt
+MAT-02,MAT,khám lại bên nhãn khoa
+MAT-02,MAT,gặp lại bác sĩ mắt theo hẹn
+MAT-02,MAT,cho em xin lich tai kham mat
+MAT-03,MAT,đo thị lực
+MAT-03,MAT,kiểm tra khả năng nhìn
+MAT-03,MAT,đánh giá sức nhìn hai mắt
+MAT-03,MAT,em can do thi luc
+MAT-04,MAT,khám khúc xạ
+MAT-04,MAT,đo độ khúc xạ
+MAT-04,MAT,kiểm tra khúc xạ mắt
+MAT-04,MAT,hen kham khuc xa
+MAT-05,MAT,đo nhãn áp
+MAT-05,MAT,kiểm tra áp lực trong mắt
+MAT-05,MAT,đo áp suất nội nhãn
+MAT-05,MAT,minh can do nhan ap
+MAT-06,MAT,khám võng mạc
+MAT-06,MAT,kiểm tra màng lưới của mắt
+MAT-06,MAT,đánh giá võng mạc hai bên
+MAT-06,MAT,muon kham vong mac
+MAT-07,MAT,soi đáy mắt
+MAT-07,MAT,kiểm tra đáy mắt
+MAT-07,MAT,tư vấn chụp đáy mắt
+MAT-07,MAT,xin hen soi day mat
+MAT-08,MAT,khám giác mạc
+MAT-08,MAT,kiểm tra giác mạc hai mắt
+MAT-08,MAT,xem bề mặt giác mạc
+MAT-08,MAT,cho toi hoi ve kham giac mac
+MAT-09,MAT,khám kết mạc
+MAT-09,MAT,kiểm tra kết mạc mắt
+MAT-09,MAT,khám lớp kết mạc
+MAT-09,MAT,cho toi xin lich kham ket mac
+MAT-10,MAT,khám mi mắt
+MAT-10,MAT,kiểm tra mí mắt
+MAT-10,MAT,khám phần bờ mi
+MAT-10,MAT,cho em hoi ve kham mi mat
+MAT-11,MAT,khám tuyến lệ
+MAT-11,MAT,kiểm tra tuyến nước mắt
+MAT-11,MAT,khám cơ quan tiết nước mắt
+MAT-11,MAT,dang ky kham tuyen le
+MAT-12,MAT,đo thị trường
+MAT-12,MAT,kiểm tra tầm nhìn ngoại vi
+MAT-12,MAT,đánh giá thị trường của mắt
+MAT-12,MAT,xin dang ky do thi truong
+MAT-13,MAT,kiểm tra sắc giác
+MAT-13,MAT,đo khả năng phân biệt màu
+MAT-13,MAT,khám thị giác màu
+MAT-13,MAT,can kiem tra sac giac
+MAT-14,MAT,khám thủy tinh thể
+MAT-14,MAT,kiểm tra thể thủy tinh của mắt
+MAT-14,MAT,đánh giá thủy tinh thể hai bên
+MAT-14,MAT,em muon kham thuy tinh the
+MAT-15,MAT,khám hoàng điểm
+MAT-15,MAT,kiểm tra điểm vàng ở mắt
+MAT-15,MAT,xem vùng hoàng điểm
+MAT-15,MAT,em xin hen kham hoang diem
+MAT-16,MAT,khám thần kinh thị giác
+MAT-16,MAT,kiểm tra dây thần kinh thị giác bên nhãn khoa
+MAT-16,MAT,khám gai thị
+MAT-16,MAT,hoi ve kham than kinh thi giac
+MAT-17,MAT,khám dịch kính
+MAT-17,MAT,kiểm tra dịch kính mắt
+MAT-17,MAT,kiểm tra phần dịch kính trong mắt
+MAT-17,MAT,cho minh xin lich kham dich kinh
+MAT-18,MAT,khám hốc mắt
+MAT-18,MAT,kiểm tra ổ mắt
+MAT-18,MAT,khám vùng hốc mắt bên nhãn khoa
+MAT-18,MAT,dat lich kham hoc mat
+MAT-19,MAT,đo độ dày giác mạc
+MAT-19,MAT,tư vấn đo bề dày giác mạc
+MAT-19,MAT,kiểm tra độ dày của giác mạc mắt
+MAT-19,MAT,toi muon do do day giac mac
+MAT-20,MAT,khám vận nhãn
+MAT-20,MAT,kiểm tra chuyển động của mắt
+MAT-20,MAT,đánh giá các cơ vận nhãn
+MAT-20,MAT,tim noi kham van nhan
+MAT-21,MAT,khám thị giác hai mắt
+MAT-21,MAT,đánh giá phối hợp hai mắt
+MAT-21,MAT,kiểm tra khả năng nhìn hai mắt cùng lúc
+MAT-21,MAT,cho toi kham thi giac hai mat
+MAT-22,MAT,tư vấn kính áp tròng
+MAT-22,MAT,khám mắt để đeo lens
+MAT-22,MAT,kiểm tra mắt trước khi dùng kính tiếp xúc
+MAT-22,MAT,cho minh dang ky tu van kinh ap trong
+MAT-23,MAT,đo kính mắt
+MAT-23,MAT,kiểm tra độ kính đang đeo
+MAT-23,MAT,khám mắt để đổi kính
+MAT-23,MAT,cho minh hoi ve do kinh mat
+MAT-24,MAT,khám mắt định kỳ
+MAT-24,MAT,kiểm tra mắt hằng năm
+MAT-24,MAT,khám nhãn khoa thường niên
+MAT-24,MAT,minh muon dang ky kham mat dinh ky
+MAT-25,MAT,khám mắt sau phẫu thuật
+MAT-25,MAT,kiểm tra mắt sau mổ
+MAT-25,MAT,gặp bác sĩ nhãn khoa sau phẫu thuật
+MAT-25,MAT,xin dat lich kham mat sau phau thuat
+MAT-26,MAT,khám mống mắt
+MAT-26,MAT,kiểm tra tròng đen ở mắt
+MAT-26,MAT,xem phần mống mắt
+MAT-26,MAT,giup toi dang ky kham mong mat
+MAT-27,MAT,đo điều tiết mắt
+MAT-27,MAT,kiểm tra khả năng điều tiết khi nhìn gần
+MAT-27,MAT,đánh giá chức năng điều tiết mắt
+MAT-27,MAT,tim cho do dieu tiet mat
+MAT-28,MAT,khám đường lệ
+MAT-28,MAT,kiểm tra ống dẫn nước mắt
+MAT-28,MAT,khám lệ đạo
+MAT-28,MAT,toi can kham duong le
+MAT-29,MAT,tư vấn chụp OCT mắt
+MAT-29,MAT,hỏi về chụp cắt lớp võng mạc
+MAT-29,MAT,xem kết quả OCT bên nhãn khoa
+MAT-29,MAT,toi xin lich tu van chup oct mat
+MAT-30,MAT,khám mắt người lớn tuổi
+MAT-30,MAT,đưa ông bà đi khám nhãn khoa
+MAT-30,MAT,kiểm tra thị giác cho người cao tuổi
+MAT-30,MAT,minh muon kham mat nguoi lon tuoi
+NGOAI-01,NGOAI,khám ngoại tổng quát
+NGOAI-01,NGOAI,đến chuyên khoa ngoại tổng hợp
+NGOAI-01,NGOAI,khám bên ngoại khoa
+NGOAI-01,NGOAI,tim noi kham ngoai tong quat
+NGOAI-02,NGOAI,tái khám ngoại
+NGOAI-02,NGOAI,khám lại với bác sĩ ngoại khoa
+NGOAI-02,NGOAI,hẹn lại bên ngoại tổng quát
+NGOAI-02,NGOAI,cho toi tai kham ngoai
+NGOAI-03,NGOAI,tư vấn phẫu thuật
+NGOAI-03,NGOAI,gặp bác sĩ phẫu thuật
+NGOAI-03,NGOAI,hỏi ý kiến bác sĩ ngoại về việc mổ
+NGOAI-03,NGOAI,cho minh dang ky tu van phau thuat
+NGOAI-04,NGOAI,khám trước mổ bên ngoại
+NGOAI-04,NGOAI,đánh giá trước phẫu thuật tại khoa ngoại
+NGOAI-04,NGOAI,hẹn bác sĩ ngoại khám tiền phẫu
+NGOAI-04,NGOAI,cho minh hoi ve kham truoc mo ben ngoai
+NGOAI-05,NGOAI,khám hậu phẫu
+NGOAI-05,NGOAI,kiểm tra sức khỏe sau mổ bên ngoại
+NGOAI-05,NGOAI,tái khám sau phẫu thuật tổng quát
+NGOAI-05,NGOAI,minh muon dang ky kham hau phau
+NGOAI-06,NGOAI,kiểm tra vết mổ
+NGOAI-06,NGOAI,khám đường mổ
+NGOAI-06,NGOAI,xem lại vết phẫu thuật
+NGOAI-06,NGOAI,xin dat lich kiem tra vet mo
+NGOAI-07,NGOAI,khám cắt chỉ
+NGOAI-07,NGOAI,tư vấn tháo chỉ bên ngoại
+NGOAI-07,NGOAI,kiểm tra chỉ khâu sau mổ
+NGOAI-07,NGOAI,giup toi dang ky kham cat chi
+NGOAI-08,NGOAI,tư vấn thay băng ngoại khoa
+NGOAI-08,NGOAI,khám thay băng bên ngoại
+NGOAI-08,NGOAI,hỏi bác sĩ ngoại về băng vết mổ
+NGOAI-08,NGOAI,tim cho tu van thay bang ngoai khoa
+NGOAI-09,NGOAI,khám vết thương bên ngoại
+NGOAI-09,NGOAI,kiểm tra vết thương ngoại khoa
+NGOAI-09,NGOAI,đánh giá vết thương tại khoa ngoại
+NGOAI-09,NGOAI,toi can kham vet thuong ben ngoai
+NGOAI-10,NGOAI,tư vấn tiểu phẫu
+NGOAI-10,NGOAI,hỏi về thủ thuật ngoại khoa nhỏ
+NGOAI-10,NGOAI,khám trước khi làm tiểu phẫu
+NGOAI-10,NGOAI,toi xin lich tu van tieu phau
+NGOAI-11,NGOAI,khám ngoại ổ bụng
+NGOAI-11,NGOAI,gặp bác sĩ ngoại bụng
+NGOAI-11,NGOAI,kiểm tra vùng bụng tại khoa ngoại
+NGOAI-11,NGOAI,minh muon kham ngoai o bung
+NGOAI-12,NGOAI,khám ngoại thành bụng
+NGOAI-12,NGOAI,tư vấn phẫu thuật thành bụng
+NGOAI-12,NGOAI,kiểm tra thành bụng bên ngoại
+NGOAI-12,NGOAI,xin lich kham ngoai thanh bung
+NGOAI-13,NGOAI,khám ngoại vùng bẹn
+NGOAI-13,NGOAI,hỏi bác sĩ ngoại về vùng bẹn
+NGOAI-13,NGOAI,khám vùng bẹn tại khoa ngoại
+NGOAI-13,NGOAI,cho em xin lich kham ngoai vung ben
+NGOAI-14,NGOAI,tư vấn mổ nội soi
+NGOAI-14,NGOAI,hỏi về phẫu thuật nội soi
+NGOAI-14,NGOAI,gặp bác sĩ ngoại để tư vấn mổ bằng nội soi
+NGOAI-14,NGOAI,em can tu van mo noi soi
+NGOAI-15,NGOAI,tư vấn mổ mở
+NGOAI-15,NGOAI,trao đổi về phẫu thuật mở
+NGOAI-15,NGOAI,gặp bác sĩ ngoại để hỏi phương pháp mổ mở
+NGOAI-15,NGOAI,hen tu van mo mo
+NGOAI-16,NGOAI,tư vấn ngoại khoa trong ngày
+NGOAI-16,NGOAI,hỏi về phẫu thuật trong ngày
+NGOAI-16,NGOAI,xin tư vấn mổ về trong ngày
+NGOAI-16,NGOAI,minh can tu van ngoai khoa trong ngay
+NGOAI-17,NGOAI,khám ngoại phần mềm
+NGOAI-17,NGOAI,kiểm tra mô mềm tại khoa ngoại
+NGOAI-17,NGOAI,tư vấn phẫu thuật phần mềm
+NGOAI-17,NGOAI,muon kham ngoai phan mem
+NGOAI-18,NGOAI,khám ngoại vùng cổ
+NGOAI-18,NGOAI,đánh giá vùng cổ bên ngoại khoa
+NGOAI-18,NGOAI,kiểm tra cổ với bác sĩ ngoại
+NGOAI-18,NGOAI,xin hen kham ngoai vung co
+NGOAI-19,NGOAI,khám ngoại tuyến giáp
+NGOAI-19,NGOAI,tư vấn phẫu thuật tuyến giáp
+NGOAI-19,NGOAI,gặp bác sĩ ngoại về mổ tuyến giáp
+NGOAI-19,NGOAI,cho toi hoi ve kham ngoai tuyen giap
+NGOAI-20,NGOAI,khám ngoại tuyến vú
+NGOAI-20,NGOAI,tư vấn phẫu thuật tuyến vú
+NGOAI-20,NGOAI,kiểm tra tuyến vú tại khoa ngoại
+NGOAI-20,NGOAI,cho toi xin lich kham ngoai tuyen vu
+NGOAI-21,NGOAI,khám ngoại gan mật
+NGOAI-21,NGOAI,tư vấn mổ gan mật
+NGOAI-21,NGOAI,khám gan mật bên ngoại khoa
+NGOAI-21,NGOAI,cho em hoi ve kham ngoai gan mat
+NGOAI-22,NGOAI,khám ngoại đường ruột
+NGOAI-22,NGOAI,hỏi về phẫu thuật ruột
+NGOAI-22,NGOAI,gặp bác sĩ ngoại về đường ruột
+NGOAI-22,NGOAI,dang ky kham ngoai duong ruot
+NGOAI-23,NGOAI,khám ngoại dạ dày
+NGOAI-23,NGOAI,tư vấn phẫu thuật dạ dày
+NGOAI-23,NGOAI,hỏi bác sĩ ngoại về mổ dạ dày
+NGOAI-23,NGOAI,xin dang ky kham ngoai da day
+NGOAI-24,NGOAI,khám ngoại rốn
+NGOAI-24,NGOAI,kiểm tra vùng rốn ở khoa ngoại
+NGOAI-24,NGOAI,khám vùng quanh rốn bên ngoại khoa
+NGOAI-24,NGOAI,can kham ngoai ron
+NGOAI-25,NGOAI,tư vấn sẹo phẫu thuật
+NGOAI-25,NGOAI,kiểm tra sẹo mổ bên ngoại
+NGOAI-25,NGOAI,xem lại sẹo phẫu thuật với bác sĩ ngoại
+NGOAI-25,NGOAI,em muon tu van seo phau thuat
+NGOAI-26,NGOAI,tư vấn dẫn lưu sau mổ
+NGOAI-26,NGOAI,kiểm tra ống dẫn lưu bên ngoại
+NGOAI-26,NGOAI,hỏi bác sĩ ngoại về ống dẫn lưu
+NGOAI-26,NGOAI,em xin hen tu van dan luu sau mo
+NGOAI-27,NGOAI,xem lại hồ sơ phẫu thuật
+NGOAI-27,NGOAI,đọc kết quả mổ với bác sĩ ngoại
+NGOAI-27,NGOAI,trao đổi biên bản phẫu thuật
+NGOAI-27,NGOAI,hoi ve xem lai ho so phau thuat
+NGOAI-28,NGOAI,tư vấn chăm sóc hậu phẫu
+NGOAI-28,NGOAI,hướng dẫn chăm sóc sau mổ bên ngoại
+NGOAI-28,NGOAI,gặp bác sĩ ngoại về chăm sóc tại nhà sau mổ
+NGOAI-28,NGOAI,cho minh xin lich tu van cham soc hau phau
+NGOAI-29,NGOAI,khám ngoại cho người lớn tuổi
+NGOAI-29,NGOAI,đưa ông bà đi khám ngoại tổng quát
+NGOAI-29,NGOAI,khám ngoại khoa người cao tuổi
+NGOAI-29,NGOAI,dat lich kham ngoai cho nguoi lon tuoi
+NGOAI-30,NGOAI,hội chẩn ngoại khoa
+NGOAI-30,NGOAI,xin ý kiến thứ hai về phẫu thuật
+NGOAI-30,NGOAI,tư vấn thêm với bác sĩ ngoại trước khi mổ
+NGOAI-30,NGOAI,toi muon hoi chan ngoai khoa
+NHI-01,NHI,khám nhi
+NHI-01,NHI,đến chuyên khoa nhi
+NHI-01,NHI,khám bệnh trẻ em
+NHI-01,NHI,cho toi xin lich kham nhi
+NHI-02,NHI,tái khám nhi
+NHI-02,NHI,đưa bé khám lại theo hẹn
+NHI-02,NHI,gặp lại bác sĩ nhi
+NHI-02,NHI,cho em hoi ve tai kham nhi
+NHI-03,NHI,khám trẻ sơ sinh bên nhi
+NHI-03,NHI,kiểm tra bé sơ sinh tại khoa nhi
+NHI-03,NHI,khám nhi cho bé mới sinh
+NHI-03,NHI,dang ky kham tre so sinh ben nhi
+NHI-04,NHI,khám nhũ nhi
+NHI-04,NHI,kiểm tra sức khỏe trẻ dưới một tuổi
+NHI-04,NHI,khám nhi cho bé vài tháng tuổi
+NHI-04,NHI,xin dang ky kham nhu nhi
+NHI-05,NHI,khám trẻ tập đi
+NHI-05,NHI,đưa bé một tuổi đi khám nhi
+NHI-05,NHI,khám cho bé tuổi tập đi
+NHI-05,NHI,can kham tre tap di
+NHI-06,NHI,khám trẻ mẫu giáo
+NHI-06,NHI,kiểm tra sức khỏe cho bé mầm non
+NHI-06,NHI,khám nhi cho con trước tuổi đi học
+NHI-06,NHI,em muon kham tre mau giao
+NHI-07,NHI,khám trẻ tuổi tiểu học
+NHI-07,NHI,đặt khám nhi cho con học cấp một
+NHI-07,NHI,kiểm tra sức khỏe trẻ tuổi đi học
+NHI-07,NHI,em xin hen kham tre tuoi tieu hoc
+NHI-08,NHI,khám nhi tuổi thiếu niên
+NHI-08,NHI,khám sức khỏe tuổi vị thành niên bên nhi
+NHI-08,NHI,đưa con tuổi teen đến khoa nhi
+NHI-08,NHI,hoi ve kham nhi tuoi thieu nien
+NHI-09,NHI,kiểm tra tăng trưởng của bé
+NHI-09,NHI,đánh giá biểu đồ tăng trưởng trẻ em
+NHI-09,NHI,theo dõi tăng trưởng tại khoa nhi
+NHI-09,NHI,cho minh xin lich kiem tra tang truong cua be
+NHI-10,NHI,đo chiều cao cho trẻ
+NHI-10,NHI,kiểm tra tầm vóc của bé
+NHI-10,NHI,tư vấn phát triển chiều cao bên nhi
+NHI-10,NHI,dat lich do chieu cao cho tre
+NHI-11,NHI,theo dõi cân nặng của bé
+NHI-11,NHI,đánh giá cân nặng theo tuổi cho trẻ
+NHI-11,NHI,kiểm tra cân nặng tại khoa nhi
+NHI-11,NHI,toi muon theo doi can nang cua be
+NHI-12,NHI,đo vòng đầu cho bé
+NHI-12,NHI,theo dõi vòng đầu của trẻ nhỏ
+NHI-12,NHI,kiểm tra chu vi đầu tại khoa nhi
+NHI-12,NHI,tim noi do vong dau cho be
+NHI-13,NHI,khám dinh dưỡng nhi
+NHI-13,NHI,đánh giá dinh dưỡng cho trẻ
+NHI-13,NHI,tư vấn chế độ ăn của bé bên nhi
+NHI-13,NHI,cho toi kham dinh duong nhi
+NHI-14,NHI,tư vấn ăn dặm cho bé
+NHI-14,NHI,hỏi bác sĩ nhi về ăn dặm
+NHI-14,NHI,tư vấn cho trẻ bắt đầu ăn dặm
+NHI-14,NHI,cho minh dang ky tu van an dam cho be
+NHI-15,NHI,tư vấn bú mẹ bên nhi
+NHI-15,NHI,gặp bác sĩ nhi về nuôi con bằng sữa mẹ
+NHI-15,NHI,hỏi khoa nhi về cho bé bú
+NHI-15,NHI,cho minh hoi ve tu van bu me ben nhi
+NHI-16,NHI,tư vấn giấc ngủ trẻ em
+NHI-16,NHI,kiểm tra nếp ngủ của bé bên nhi
+NHI-16,NHI,hỏi bác sĩ nhi về giấc ngủ của con
+NHI-16,NHI,minh muon dang ky tu van giac ngu tre em
+NHI-17,NHI,đánh giá vận động của bé
+NHI-17,NHI,khám phát triển vận động trẻ em
+NHI-17,NHI,kiểm tra kỹ năng vận động tại khoa nhi
+NHI-17,NHI,xin dat lich danh gia van dong cua be
+NHI-18,NHI,đánh giá ngôn ngữ trẻ em
+NHI-18,NHI,kiểm tra khả năng giao tiếp của bé bên nhi
+NHI-18,NHI,tư vấn phát triển lời nói với bác sĩ nhi
+NHI-18,NHI,giup toi dang ky danh gia ngon ngu tre em
+NHI-19,NHI,tư vấn hành vi trẻ em
+NHI-19,NHI,khám hành vi của bé tại khoa nhi
+NHI-19,NHI,trao đổi với bác sĩ nhi về hành vi của con
+NHI-19,NHI,tim cho tu van hanh vi tre em
+NHI-20,NHI,khám nhi trước tiêm chủng
+NHI-20,NHI,kiểm tra sức khỏe của bé trước tiêm bên nhi
+NHI-20,NHI,hỏi bác sĩ nhi về khám trước tiêm
+NHI-20,NHI,toi can kham nhi truoc tiem chung
+NHI-21,NHI,tư vấn lịch tiêm cho bé bên nhi
+NHI-21,NHI,xem sổ tiêm chủng với bác sĩ nhi
+NHI-21,NHI,hỏi khoa nhi về lịch tiêm của con
+NHI-21,NHI,toi xin lich tu van lich tiem cho be ben nhi
+NHI-22,NHI,khám sức khỏe định kỳ cho bé
+NHI-22,NHI,kiểm tra sức khỏe trẻ em hằng năm
+NHI-22,NHI,khám nhi định kì
+NHI-22,NHI,minh muon kham suc khoe dinh ky cho be
+NHI-23,NHI,khám nhi sau xuất viện
+NHI-23,NHI,kiểm tra lại cho bé sau khi ra viện
+NHI-23,NHI,hẹn bác sĩ nhi sau đợt nằm viện
+NHI-23,NHI,xin lich kham nhi sau xuat vien
+NHI-24,NHI,khám tim cho bé tại khoa nhi
+NHI-24,NHI,khám nhi về tim mạch
+NHI-24,NHI,gặp bác sĩ nhi kiểm tra tim cho con
+NHI-24,NHI,cho em xin lich kham tim cho be tai khoa nhi
+NHI-25,NHI,khám tiêu hóa tại khoa nhi
+NHI-25,NHI,khám nhi về đường ruột
+NHI-25,NHI,gặp bác sĩ nhi về tiêu hóa của bé
+NHI-25,NHI,em can kham tieu hoa tai khoa nhi
+NHI-26,NHI,khám hô hấp ở khoa nhi
+NHI-26,NHI,kiểm tra phổi cho bé với bác sĩ nhi
+NHI-26,NHI,khám nhi về hô hấp
+NHI-26,NHI,hen kham ho hap o khoa nhi
+NHI-27,NHI,tư vấn chăm sóc trẻ sinh non bên nhi
+NHI-27,NHI,theo dõi bé sinh thiếu tháng tại khoa nhi
+NHI-27,NHI,gặp bác sĩ nhi về chăm sóc trẻ sinh sớm
+NHI-27,NHI,minh can tu van cham soc tre sinh non ben nhi
+NHI-28,NHI,đánh giá phát triển giác quan cho bé
+NHI-28,NHI,khám phát triển giác quan bên nhi
+NHI-28,NHI,hỏi bác sĩ nhi về giác quan của con
+NHI-28,NHI,muon danh gia phat trien giac quan cho be
+NHI-29,NHI,xem kết quả xét nghiệm của bé bên nhi
+NHI-29,NHI,đọc kết quả kiểm tra với bác sĩ nhi
+NHI-29,NHI,hỏi khoa nhi về kết quả của con
+NHI-29,NHI,xin hen xem ket qua xet nghiem cua be ben nhi
+NHI-30,NHI,tư vấn chăm sóc trẻ tại nhà
+NHI-30,NHI,hướng dẫn chăm sóc bé với bác sĩ nhi
+NHI-30,NHI,hỏi khoa nhi về chăm sóc con tại nhà
+NHI-30,NHI,cho toi hoi ve tu van cham soc tre tai nha
+NOI-01,NOI,khám nội tổng quát
+NOI-01,NOI,khám chuyên khoa nội tổng hợp
+NOI-01,NOI,đến phòng khám nội khoa
+NOI-01,NOI,toi can kham noi tong quat
+NOI-02,NOI,khám tổng quát mẫu
+NOI-02,NOI,khám tổng quát mẫu bên nội
+NOI-02,NOI,đặt dịch vụ khám tổng quát mẫu
+NOI-02,NOI,toi xin lich kham tong quat mau
+NOI-03,NOI,tái khám nội
+NOI-03,NOI,khám lại nội khoa theo hẹn
+NOI-03,NOI,gặp lại bác sĩ nội tổng quát
+NOI-03,NOI,minh muon tai kham noi
+NOI-04,NOI,khám định kỳ bên nội
+NOI-04,NOI,kiểm tra nội khoa hằng năm
+NOI-04,NOI,khám nội tổng quát thường niên
+NOI-04,NOI,xin lich kham dinh ky ben noi
+NOI-05,NOI,khám sức khỏe tổng thể
+NOI-05,NOI,kiểm tra sức khỏe tổng quát
+NOI-05,NOI,khám tổng thể bên nội khoa
+NOI-05,NOI,cho em xin lich kham suc khoe tong the
+NOI-06,NOI,khám nội cho người cao tuổi
+NOI-06,NOI,kiểm tra nội khoa người lớn tuổi
+NOI-06,NOI,đưa ông bà đi khám nội
+NOI-06,NOI,em can kham noi cho nguoi cao tuoi
+NOI-07,NOI,khám nội cho người trưởng thành
+NOI-07,NOI,khám nội tổng quát người lớn
+NOI-07,NOI,gặp bác sĩ nội dành cho người lớn
+NOI-07,NOI,hen kham noi cho nguoi truong thanh
+NOI-08,NOI,đánh giá sức khỏe ban đầu bên nội
+NOI-08,NOI,khám nội lần đầu
+NOI-08,NOI,khám tổng quát lần đầu với bác sĩ nội
+NOI-08,NOI,minh can danh gia suc khoe ban dau ben noi
+NOI-09,NOI,khám nội sau xuất viện
+NOI-09,NOI,kiểm tra nội khoa sau khi ra viện
+NOI-09,NOI,hẹn bác sĩ nội sau đợt nằm viện
+NOI-09,NOI,muon kham noi sau xuat vien
+NOI-10,NOI,tư vấn dự phòng bên nội khoa
+NOI-10,NOI,gặp bác sĩ nội để hỏi về phòng bệnh
+NOI-10,NOI,khám dự phòng tại khoa nội
+NOI-10,NOI,xin hen tu van du phong ben noi khoa
+NOI-11,NOI,đánh giá các chỉ số sức khỏe bên nội
+NOI-11,NOI,đọc chỉ số sức khỏe với bác sĩ nội
+NOI-11,NOI,xem bảng theo dõi sức khỏe tại khoa nội
+NOI-11,NOI,cho toi hoi ve danh gia cac chi so suc khoe ben noi
+NOI-12,NOI,khám nội trước khi tập thể thao
+NOI-12,NOI,kiểm tra nội khoa trước tập luyện
+NOI-12,NOI,đánh giá sức khỏe vận động với bác sĩ nội
+NOI-12,NOI,cho toi xin lich kham noi truoc khi tap the thao
+NOI-13,NOI,khám nội cho người làm ca đêm
+NOI-13,NOI,kiểm tra sức khỏe khi làm ca bên nội
+NOI-13,NOI,hỏi bác sĩ nội về sức khỏe khi làm việc ban đêm
+NOI-13,NOI,cho em hoi ve kham noi cho nguoi lam ca dem
+NOI-14,NOI,tư vấn dinh dưỡng bên nội
+NOI-14,NOI,xem lại chế độ ăn với bác sĩ nội
+NOI-14,NOI,khám nội về dinh dưỡng
+NOI-14,NOI,dang ky tu van dinh duong ben noi
+NOI-15,NOI,tư vấn kiểm soát cân nặng tại khoa nội
+NOI-15,NOI,khám nội để theo dõi cân nặng
+NOI-15,NOI,hỏi bác sĩ nội về quản lý cân nặng
+NOI-15,NOI,xin dang ky tu van kiem soat can nang tai khoa noi
+NOI-16,NOI,tư vấn chỉ số khối cơ thể bên nội
+NOI-16,NOI,xem chỉ số BMI với bác sĩ nội
+NOI-16,NOI,kiểm tra thể trạng tại khoa nội
+NOI-16,NOI,can tu van chi so khoi co the ben noi
+NOI-17,NOI,khám nội về chuyển hóa
+NOI-17,NOI,đánh giá chuyển hóa bên nội khoa
+NOI-17,NOI,gặp bác sĩ nội kiểm tra chuyển hóa
+NOI-17,NOI,em muon kham noi ve chuyen hoa
+NOI-18,NOI,đọc kết quả đường huyết bên nội
+NOI-18,NOI,hỏi bác sĩ nội về chỉ số đường máu
+NOI-18,NOI,xem xét nghiệm đường huyết tại khoa nội
+NOI-18,NOI,em xin hen doc ket qua duong huyet ben noi
+NOI-19,NOI,xem kết quả mỡ máu với bác sĩ nội
+NOI-19,NOI,tư vấn chỉ số lipid máu bên nội khoa
+NOI-19,NOI,kiểm tra chỉ số cholesterol ở khoa nội
+NOI-19,NOI,hoi ve xem ket qua mo mau voi bac si noi
+NOI-20,NOI,đọc công thức máu bên nội
+NOI-20,NOI,xem kết quả huyết học với bác sĩ nội
+NOI-20,NOI,khám nội để đọc xét nghiệm máu
+NOI-20,NOI,cho minh xin lich doc cong thuc mau ben noi
+NOI-21,NOI,xem xét nghiệm nước tiểu bên nội
+NOI-21,NOI,hỏi bác sĩ nội về kết quả phân tích nước tiểu
+NOI-21,NOI,đọc chỉ số nước tiểu tại khoa nội
+NOI-21,NOI,dat lich xem xet nghiem nuoc tieu ben noi
+NOI-22,NOI,kiểm tra chức năng thận bên nội
+NOI-22,NOI,khám nội về chỉ số thận
+NOI-22,NOI,tư vấn kết quả chức năng thận với bác sĩ nội
+NOI-22,NOI,toi muon kiem tra chuc nang than ben noi
+NOI-23,NOI,tư vấn chức năng gan tại khoa nội
+NOI-23,NOI,đọc chỉ số gan với bác sĩ nội
+NOI-23,NOI,kiểm tra men gan bên nội khoa
+NOI-23,NOI,tim noi tu van chuc nang gan tai khoa noi
+NOI-24,NOI,đánh giá huyết áp bên nội
+NOI-24,NOI,xem sổ đo huyết áp với bác sĩ nội
+NOI-24,NOI,khám nội để kiểm tra huyết áp
+NOI-24,NOI,cho toi danh gia huyet ap ben noi
+NOI-25,NOI,tư vấn giấc ngủ ở khoa nội
+NOI-25,NOI,khám nội về nếp ngủ
+NOI-25,NOI,trao đổi với bác sĩ nội về giờ ngủ
+NOI-25,NOI,cho minh dang ky tu van giac ngu o khoa noi
+NOI-26,NOI,khám nội trước khi đi xa
+NOI-26,NOI,kiểm tra nội khoa trước chuyến đi
+NOI-26,NOI,tư vấn sức khỏe du lịch tại khoa nội
+NOI-26,NOI,cho minh hoi ve kham noi truoc khi di xa
+NOI-27,NOI,đánh giá nội khoa trước phẫu thuật
+NOI-27,NOI,khám tiền phẫu bên nội
+NOI-27,NOI,kiểm tra sức khỏe trước mổ với bác sĩ nội
+NOI-27,NOI,minh muon dang ky danh gia noi khoa truoc phau thuat
+NOI-28,NOI,tư vấn tiền sử gia đình tại khoa nội
+NOI-28,NOI,trao đổi về bệnh sử gia đình với bác sĩ nội
+NOI-28,NOI,khám nội để rà soát tiền sử gia đình
+NOI-28,NOI,xin dat lich tu van tien su gia dinh tai khoa noi
+NOI-29,NOI,theo dõi sức khỏe dài hạn bên nội
+NOI-29,NOI,quản lý sức khỏe với bác sĩ nội tổng quát
+NOI-29,NOI,khám nội để lập kế hoạch theo dõi lâu dài
+NOI-29,NOI,giup toi dang ky theo doi suc khoe dai han ben noi
+NOI-30,NOI,đánh giá đa cơ quan bên nội
+NOI-30,NOI,kiểm tra nhiều hệ cơ quan tại khoa nội
+NOI-30,NOI,xin đánh giá tổng hợp với bác sĩ nội
+NOI-30,NOI,tim cho danh gia da co quan ben noi
+TIEUHOA-01,TIEUHOA,khám tiêu hóa
+TIEUHOA-01,TIEUHOA,khám chuyên khoa tiêu hoá
+TIEUHOA-01,TIEUHOA,đến phòng khám đường tiêu hóa
+TIEUHOA-01,TIEUHOA,cho minh xin lich kham tieu hoa
+TIEUHOA-02,TIEUHOA,tái khám tiêu hóa
+TIEUHOA-02,TIEUHOA,kiểm tra lại đường tiêu hoá
+TIEUHOA-02,TIEUHOA,gặp lại bác sĩ tiêu hóa theo hẹn
+TIEUHOA-02,TIEUHOA,dat lich tai kham tieu hoa
+TIEUHOA-03,TIEUHOA,khám dạ dày
+TIEUHOA-03,TIEUHOA,kiểm tra bao tử
+TIEUHOA-03,TIEUHOA,hẹn bác sĩ xem dạ dày
+TIEUHOA-03,TIEUHOA,toi muon kham da day
+TIEUHOA-04,TIEUHOA,khám đại tràng
+TIEUHOA-04,TIEUHOA,kiểm tra ruột già
+TIEUHOA-04,TIEUHOA,tư vấn về đại tràng
+TIEUHOA-04,TIEUHOA,tim noi kham dai trang
+TIEUHOA-05,TIEUHOA,khám thực quản
+TIEUHOA-05,TIEUHOA,kiểm tra ống thực quản
+TIEUHOA-05,TIEUHOA,đánh giá thực quản bên tiêu hóa
+TIEUHOA-05,TIEUHOA,cho toi kham thuc quan
+TIEUHOA-06,TIEUHOA,khám tá tràng
+TIEUHOA-06,TIEUHOA,kiểm tra hành tá tràng
+TIEUHOA-06,TIEUHOA,khám đoạn đầu ruột non bên tiêu hóa
+TIEUHOA-06,TIEUHOA,cho minh dang ky kham ta trang
+TIEUHOA-07,TIEUHOA,khám ruột non
+TIEUHOA-07,TIEUHOA,đánh giá ruột non
+TIEUHOA-07,TIEUHOA,kiểm tra phần ruột non
+TIEUHOA-07,TIEUHOA,cho minh hoi ve kham ruot non
+TIEUHOA-08,TIEUHOA,khám trực tràng bên tiêu hóa
+TIEUHOA-08,TIEUHOA,kiểm tra trực tràng với bác sĩ tiêu hóa
+TIEUHOA-08,TIEUHOA,tư vấn về trực tràng tại khoa tiêu hóa
+TIEUHOA-08,TIEUHOA,minh muon dang ky kham truc trang ben tieu hoa
+TIEUHOA-09,TIEUHOA,khám gan bên tiêu hóa
+TIEUHOA-09,TIEUHOA,kiểm tra gan với bác sĩ tiêu hóa
+TIEUHOA-09,TIEUHOA,đánh giá sức khỏe gan tại khoa tiêu hóa
+TIEUHOA-09,TIEUHOA,xin dat lich kham gan ben tieu hoa
+TIEUHOA-10,TIEUHOA,khám đường mật
+TIEUHOA-10,TIEUHOA,kiểm tra ống mật bên tiêu hóa
+TIEUHOA-10,TIEUHOA,hỏi bác sĩ tiêu hóa về đường dẫn mật
+TIEUHOA-10,TIEUHOA,giup toi dang ky kham duong mat
+TIEUHOA-11,TIEUHOA,khám túi mật
+TIEUHOA-11,TIEUHOA,kiểm tra túi mật bên tiêu hóa
+TIEUHOA-11,TIEUHOA,tư vấn về túi mật với bác sĩ tiêu hóa
+TIEUHOA-11,TIEUHOA,tim cho kham tui mat
+TIEUHOA-12,TIEUHOA,khám tuyến tụy
+TIEUHOA-12,TIEUHOA,kiểm tra tuyến tụy bên tiêu hóa
+TIEUHOA-12,TIEUHOA,gặp bác sĩ tiêu hóa kiểm tra tụy
+TIEUHOA-12,TIEUHOA,toi can kham tuyen tuy
+TIEUHOA-13,TIEUHOA,tư vấn nội soi dạ dày
+TIEUHOA-13,TIEUHOA,hỏi về soi bao tử
+TIEUHOA-13,TIEUHOA,khám trước nội soi dạ dày
+TIEUHOA-13,TIEUHOA,toi xin lich tu van noi soi da day
+TIEUHOA-14,TIEUHOA,tư vấn nội soi đại tràng
+TIEUHOA-14,TIEUHOA,hỏi về soi ruột già
+TIEUHOA-14,TIEUHOA,khám chuẩn bị nội soi đại tràng
+TIEUHOA-14,TIEUHOA,minh muon tu van noi soi dai trang
+TIEUHOA-15,TIEUHOA,tư vấn nội soi thực quản
+TIEUHOA-15,TIEUHOA,hỏi bác sĩ về soi thực quản
+TIEUHOA-15,TIEUHOA,khám trước khi nội soi thực quản
+TIEUHOA-15,TIEUHOA,xin lich tu van noi soi thuc quan
+TIEUHOA-16,TIEUHOA,đọc kết quả nội soi tiêu hóa
+TIEUHOA-16,TIEUHOA,xem lại hình ảnh soi dạ dày với bác sĩ tiêu hóa
+TIEUHOA-16,TIEUHOA,trao đổi kết quả soi đường tiêu hóa
+TIEUHOA-16,TIEUHOA,cho em xin lich doc ket qua noi soi tieu hoa
+TIEUHOA-17,TIEUHOA,tư vấn siêu âm bụng bên tiêu hóa
+TIEUHOA-17,TIEUHOA,hỏi bác sĩ tiêu hóa về siêu âm ổ bụng
+TIEUHOA-17,TIEUHOA,xem kết quả siêu âm bụng tại khoa tiêu hóa
+TIEUHOA-17,TIEUHOA,em can tu van sieu am bung ben tieu hoa
+TIEUHOA-18,TIEUHOA,khám khả năng hấp thu của ruột
+TIEUHOA-18,TIEUHOA,đánh giá hấp thu bên tiêu hóa
+TIEUHOA-18,TIEUHOA,kiểm tra chức năng hấp thu ở ruột
+TIEUHOA-18,TIEUHOA,hen kham kha nang hap thu cua ruot
+TIEUHOA-19,TIEUHOA,khám nhu động ruột
+TIEUHOA-19,TIEUHOA,kiểm tra hoạt động co bóp của ruột
+TIEUHOA-19,TIEUHOA,đánh giá vận động đường tiêu hóa
+TIEUHOA-19,TIEUHOA,minh can kham nhu dong ruot
+TIEUHOA-20,TIEUHOA,tư vấn hệ vi sinh đường ruột
+TIEUHOA-20,TIEUHOA,gặp bác sĩ tiêu hóa về hệ vi sinh
+TIEUHOA-20,TIEUHOA,hỏi về vi khuẩn đường ruột bên tiêu hóa
+TIEUHOA-20,TIEUHOA,muon tu van he vi sinh duong ruot
+TIEUHOA-21,TIEUHOA,kiểm tra chức năng tiêu hóa
+TIEUHOA-21,TIEUHOA,đánh giá hoạt động của hệ tiêu hóa
+TIEUHOA-21,TIEUHOA,khám chức năng bộ máy tiêu hoá
+TIEUHOA-21,TIEUHOA,xin hen kiem tra chuc nang tieu hoa
+TIEUHOA-22,TIEUHOA,tư vấn ăn uống bên tiêu hóa
+TIEUHOA-22,TIEUHOA,xem chế độ ăn với bác sĩ tiêu hóa
+TIEUHOA-22,TIEUHOA,hỏi khoa tiêu hóa về dinh dưỡng
+TIEUHOA-22,TIEUHOA,cho toi hoi ve tu van an uong ben tieu hoa
+TIEUHOA-23,TIEUHOA,khám tiêu hóa cho người lớn tuổi
+TIEUHOA-23,TIEUHOA,đưa ông bà kiểm tra đường ruột
+TIEUHOA-23,TIEUHOA,khám hệ tiêu hóa người cao tuổi
+TIEUHOA-23,TIEUHOA,cho toi xin lich kham tieu hoa cho nguoi lon tuoi
+TIEUHOA-24,TIEUHOA,kiểm tra tiêu hóa định kỳ
+TIEUHOA-24,TIEUHOA,khám đường ruột hằng năm
+TIEUHOA-24,TIEUHOA,theo dõi sức khỏe tiêu hóa thường niên
+TIEUHOA-24,TIEUHOA,cho em hoi ve kiem tra tieu hoa dinh ky
+TIEUHOA-25,TIEUHOA,tư vấn tầm soát đường tiêu hóa
+TIEUHOA-25,TIEUHOA,hỏi bác sĩ tiêu hóa về sàng lọc
+TIEUHOA-25,TIEUHOA,khám tầm soát hệ tiêu hoá
+TIEUHOA-25,TIEUHOA,dang ky tu van tam soat duong tieu hoa
+TIEUHOA-26,TIEUHOA,khám tâm vị dạ dày
+TIEUHOA-26,TIEUHOA,kiểm tra vùng nối thực quản và dạ dày
+TIEUHOA-26,TIEUHOA,đánh giá tâm vị bên tiêu hóa
+TIEUHOA-26,TIEUHOA,xin dang ky kham tam vi da day
+TIEUHOA-27,TIEUHOA,khám môn vị
+TIEUHOA-27,TIEUHOA,kiểm tra phần môn vị của dạ dày
+TIEUHOA-27,TIEUHOA,tư vấn về môn vị bên tiêu hóa
+TIEUHOA-27,TIEUHOA,can kham mon vi
+TIEUHOA-28,TIEUHOA,tư vấn đo độ đàn hồi gan
+TIEUHOA-28,TIEUHOA,hỏi bác sĩ tiêu hóa về đo đàn hồi gan
+TIEUHOA-28,TIEUHOA,xem kết quả đo đàn hồi gan
+TIEUHOA-28,TIEUHOA,em muon tu van do do dan hoi gan
+TIEUHOA-29,TIEUHOA,đánh giá chức năng nuốt bên tiêu hóa
+TIEUHOA-29,TIEUHOA,kiểm tra hoạt động nuốt với bác sĩ tiêu hóa
+TIEUHOA-29,TIEUHOA,tư vấn về chức năng nuốt tại khoa tiêu hóa
+TIEUHOA-29,TIEUHOA,em xin hen danh gia chuc nang nuot ben tieu hoa
+TIEUHOA-30,TIEUHOA,kiểm tra tiêu hóa sau nằm viện
+TIEUHOA-30,TIEUHOA,gặp bác sĩ tiêu hóa sau khi ra viện
+TIEUHOA-30,TIEUHOA,khám tiêu hóa sau xuất viện
+TIEUHOA-30,TIEUHOA,hoi ve kiem tra tieu hoa sau nam vien
+TIM-01,TIM,khám tim mạch
+TIM-01,TIM,khám chuyên khoa tim
+TIM-01,TIM,đến phòng khám nội tim mạch
+TIM-01,TIM,muon kham tim mach
+TIM-02,TIM,tái khám tim
+TIM-02,TIM,khám lại tim mạch theo hẹn
+TIM-02,TIM,gặp lại bác sĩ tim mạch
+TIM-02,TIM,xin hen tai kham tim
+TIM-03,TIM,đo điện tim
+TIM-03,TIM,kiểm tra điện tâm đồ
+TIM-03,TIM,hỏi về đo ECG
+TIM-03,TIM,cho toi hoi ve do dien tim
+TIM-04,TIM,đo điện tim gắng sức
+TIM-04,TIM,tư vấn điện tâm đồ khi vận động
+TIM-04,TIM,hỏi về ECG gắng sức
+TIM-04,TIM,cho toi xin lich do dien tim gang suc
+TIM-05,TIM,siêu âm tim
+TIM-05,TIM,kiểm tra tim bằng siêu âm
+TIM-05,TIM,tư vấn siêu âm tim màu
+TIM-05,TIM,cho em hoi ve sieu am tim
+TIM-06,TIM,theo dõi nhịp tim
+TIM-06,TIM,kiểm tra nhịp đập của tim
+TIM-06,TIM,đánh giá nhịp tim lúc nghỉ
+TIM-06,TIM,dang ky theo doi nhip tim
+TIM-07,TIM,đo Holter điện tim
+TIM-07,TIM,theo dõi điện tim liên tục một ngày
+TIM-07,TIM,hỏi về máy đo điện tim 24 giờ
+TIM-07,TIM,xin dang ky do holter dien tim
+TIM-08,TIM,đo Holter huyết áp bên tim mạch
+TIM-08,TIM,tư vấn theo dõi huyết áp 24 giờ với bác sĩ tim mạch
+TIM-08,TIM,đo huyết áp liên tục tại khoa tim mạch
+TIM-08,TIM,can do holter huyet ap ben tim mach
+TIM-09,TIM,khám mạch vành
+TIM-09,TIM,kiểm tra động mạch vành
+TIM-09,TIM,khám hệ mạch nuôi tim
+TIM-09,TIM,em muon kham mach vanh
+TIM-10,TIM,kiểm tra van tim
+TIM-10,TIM,khám các lá van tim
+TIM-10,TIM,đánh giá hoạt động của van tim
+TIM-10,TIM,em xin hen kiem tra van tim
+TIM-11,TIM,khám cơ tim
+TIM-11,TIM,kiểm tra chức năng cơ tim
+TIM-11,TIM,đánh giá sức co bóp của cơ tim
+TIM-11,TIM,hoi ve kham co tim
+TIM-12,TIM,khám màng ngoài tim
+TIM-12,TIM,kiểm tra bao màng tim
+TIM-12,TIM,đánh giá màng tim
+TIM-12,TIM,cho minh xin lich kham mang ngoai tim
+TIM-13,TIM,khám động mạch chủ bên tim mạch
+TIM-13,TIM,kiểm tra động mạch chủ với bác sĩ tim mạch
+TIM-13,TIM,tư vấn về mạch chủ tại khoa tim mạch
+TIM-13,TIM,dat lich kham dong mach chu ben tim mach
+TIM-14,TIM,khám mạch máu ngoại biên bên tim mạch
+TIM-14,TIM,đánh giá tuần hoàn ngoại biên với bác sĩ tim mạch
+TIM-14,TIM,kiểm tra mạch ở chân tại khoa tim mạch
+TIM-14,TIM,toi muon kham mach mau ngoai bien ben tim mach
+TIM-15,TIM,kiểm tra máy tạo nhịp tim
+TIM-15,TIM,tái khám máy tạo nhịp
+TIM-15,TIM,hẹn bác sĩ tim mạch kiểm tra thiết bị tạo nhịp
+TIM-15,TIM,tim noi kiem tra may tao nhip tim
+TIM-16,TIM,khám tim sau can thiệp
+TIM-16,TIM,tái khám sau can thiệp tim mạch
+TIM-16,TIM,kiểm tra tim sau thủ thuật
+TIM-16,TIM,cho toi kham tim sau can thiep
+TIM-17,TIM,khám tim sau mổ
+TIM-17,TIM,kiểm tra sau phẫu thuật tim bên tim mạch
+TIM-17,TIM,tái khám tim mạch sau mổ tim
+TIM-17,TIM,cho minh dang ky kham tim sau mo
+TIM-18,TIM,khám tim trước phẫu thuật
+TIM-18,TIM,kiểm tra tim mạch tiền phẫu
+TIM-18,TIM,đánh giá tim mạch trước mổ
+TIM-18,TIM,cho minh hoi ve kham tim truoc phau thuat
+TIM-19,TIM,khám tim cho người chơi thể thao
+TIM-19,TIM,đánh giá tim mạch trước khi tập luyện
+TIM-19,TIM,kiểm tra tim cho người chạy bộ
+TIM-19,TIM,minh muon dang ky kham tim cho nguoi choi the thao
+TIM-20,TIM,khám tim người lớn tuổi
+TIM-20,TIM,đưa ông bà đi kiểm tra tim
+TIM-20,TIM,khám tim mạch cho người cao tuổi
+TIM-20,TIM,xin dat lich kham tim nguoi lon tuoi
+TIM-21,TIM,khám tim định kỳ
+TIM-21,TIM,theo dõi tim mạch hằng năm
+TIM-21,TIM,kiểm tra tim mạch thường niên
+TIM-21,TIM,giup toi dang ky kham tim dinh ky
+TIM-22,TIM,tư vấn sức khỏe tim mạch
+TIM-22,TIM,gặp bác sĩ để hỏi cách chăm sóc tim
+TIM-22,TIM,tư vấn bảo vệ trái tim
+TIM-22,TIM,tim cho tu van suc khoe tim mach
+TIM-23,TIM,đánh giá nguy cơ tim mạch
+TIM-23,TIM,kiểm tra yếu tố nguy cơ tim mạch
+TIM-23,TIM,hỏi bác sĩ về tầm soát tim mạch
+TIM-23,TIM,toi can danh gia nguy co tim mach
+TIM-24,TIM,tư vấn phục hồi chức năng tim
+TIM-24,TIM,hỏi bác sĩ tim mạch về tập phục hồi
+TIM-24,TIM,đánh giá phục hồi tim mạch
+TIM-24,TIM,toi xin lich tu van phuc hoi chuc nang tim
+TIM-25,TIM,xem kết quả khám tim
+TIM-25,TIM,nhờ bác sĩ tim đọc kết quả
+TIM-25,TIM,trao đổi chỉ số kiểm tra tim mạch
+TIM-25,TIM,minh muon xem ket qua kham tim
+TIM-26,TIM,khám huyết áp ở khoa tim mạch
+TIM-26,TIM,kiểm tra huyết áp với bác sĩ tim
+TIM-26,TIM,tư vấn chỉ số huyết áp bên tim mạch
+TIM-26,TIM,xin lich kham huyet ap o khoa tim mach
+TIM-27,TIM,tư vấn dinh dưỡng tim mạch
+TIM-27,TIM,hỏi bác sĩ tim mạch về chế độ ăn
+TIM-27,TIM,xem thực đơn bên tim mạch
+TIM-27,TIM,cho em xin lich tu van dinh duong tim mach
+TIM-28,TIM,khám buồng tim
+TIM-28,TIM,đánh giá tâm nhĩ và tâm thất
+TIM-28,TIM,kiểm tra kích thước các buồng tim
+TIM-28,TIM,em can kham buong tim
+TIM-29,TIM,đánh giá dẫn truyền điện tim
+TIM-29,TIM,kiểm tra hệ dẫn truyền trong tim
+TIM-29,TIM,hỏi về điện sinh lý tim
+TIM-29,TIM,hen danh gia dan truyen dien tim
+TIM-30,TIM,khám động mạch cảnh bên tim mạch
+TIM-30,TIM,tư vấn siêu âm mạch cảnh với bác sĩ tim
+TIM-30,TIM,kiểm tra mạch cảnh tại khoa tim mạch
+TIM-30,TIM,minh can kham dong mach canh ben tim mach
+TMH-01,TMH,khám tai mũi họng
+TMH-01,TMH,khám chuyên khoa TMH
+TMH-01,TMH,đến phòng khám tai mũi họng
+TMH-01,TMH,xin dat lich kham tai mui hong
+TMH-02,TMH,tái khám tai mũi họng
+TMH-02,TMH,khám lại bên TMH
+TMH-02,TMH,gặp lại bác sĩ tai mũi họng
+TMH-02,TMH,giup toi dang ky tai kham tai mui hong
+TMH-03,TMH,khám tai
+TMH-03,TMH,kiểm tra hai tai
+TMH-03,TMH,khám chuyên khoa tai
+TMH-03,TMH,tim cho kham tai
+TMH-04,TMH,khám mũi
+TMH-04,TMH,kiểm tra hốc mũi
+TMH-04,TMH,tư vấn về khoang mũi
+TMH-04,TMH,toi can kham mui
+TMH-05,TMH,khám họng
+TMH-05,TMH,kiểm tra cổ họng
+TMH-05,TMH,khám vùng họng
+TMH-05,TMH,toi xin lich kham hong
+TMH-06,TMH,khám mũi xoang
+TMH-06,TMH,kiểm tra các xoang mũi
+TMH-06,TMH,đánh giá xoang cạnh mũi
+TMH-06,TMH,minh muon kham mui xoang
+TMH-07,TMH,khám amidan
+TMH-07,TMH,kiểm tra a mi đan
+TMH-07,TMH,khám phần amidan ở họng
+TMH-07,TMH,xin lich kham amidan
+TMH-08,TMH,khám VA bên tai mũi họng
+TMH-08,TMH,kiểm tra VA ở vòm họng
+TMH-08,TMH,tư vấn về VA bên TMH
+TMH-08,TMH,cho em xin lich kham va ben tai mui hong
+TMH-09,TMH,khám thanh quản
+TMH-09,TMH,kiểm tra thanh quản
+TMH-09,TMH,đánh giá chức năng thanh quản
+TMH-09,TMH,em can kham thanh quan
+TMH-10,TMH,khám dây thanh
+TMH-10,TMH,kiểm tra dây thanh âm
+TMH-10,TMH,đánh giá hoạt động của thanh đới
+TMH-10,TMH,hen kham day thanh
+TMH-11,TMH,khám giọng nói bên tai mũi họng
+TMH-11,TMH,kiểm tra giọng với bác sĩ TMH
+TMH-11,TMH,đánh giá phát âm tại khoa tai mũi họng
+TMH-11,TMH,minh can kham giong noi ben tai mui hong
+TMH-12,TMH,khám vòm họng
+TMH-12,TMH,kiểm tra vùng vòm mũi họng
+TMH-12,TMH,tư vấn về vòm họng
+TMH-12,TMH,muon kham vom hong
+TMH-13,TMH,khám màng nhĩ
+TMH-13,TMH,kiểm tra màng nhĩ hai bên
+TMH-13,TMH,xem màng nhĩ tai
+TMH-13,TMH,xin hen kham mang nhi
+TMH-14,TMH,đo thính lực
+TMH-14,TMH,kiểm tra sức nghe
+TMH-14,TMH,đánh giá khả năng nghe hai tai
+TMH-14,TMH,cho toi hoi ve do thinh luc
+TMH-15,TMH,đo nhĩ lượng
+TMH-15,TMH,tư vấn đo nhĩ đồ
+TMH-15,TMH,kiểm tra nhĩ lượng tai
+TMH-15,TMH,cho toi xin lich do nhi luong
+TMH-16,TMH,khám tai giữa
+TMH-16,TMH,kiểm tra hòm nhĩ
+TMH-16,TMH,đánh giá chức năng tai giữa
+TMH-16,TMH,cho em hoi ve kham tai giua
+TMH-17,TMH,khám tai trong
+TMH-17,TMH,kiểm tra ốc tai
+TMH-17,TMH,tư vấn về phần tai trong
+TMH-17,TMH,dang ky kham tai trong
+TMH-18,TMH,khám vành tai
+TMH-18,TMH,kiểm tra tai ngoài
+TMH-18,TMH,xem phần vành tai
+TMH-18,TMH,xin dang ky kham vanh tai
+TMH-19,TMH,nội soi ống tai
+TMH-19,TMH,tư vấn soi tai
+TMH-19,TMH,kiểm tra tai bằng nội soi
+TMH-19,TMH,can noi soi ong tai
+TMH-20,TMH,nội soi mũi
+TMH-20,TMH,tư vấn soi hốc mũi
+TMH-20,TMH,kiểm tra mũi bằng ống soi
+TMH-20,TMH,em muon noi soi mui
+TMH-21,TMH,nội soi họng
+TMH-21,TMH,hỏi về soi họng
+TMH-21,TMH,kiểm tra họng bằng nội soi
+TMH-21,TMH,em xin hen noi soi hong
+TMH-22,TMH,nội soi thanh quản
+TMH-22,TMH,tư vấn soi thanh quản
+TMH-22,TMH,kiểm tra thanh quản qua nội soi
+TMH-22,TMH,hoi ve noi soi thanh quan
+TMH-23,TMH,tư vấn lấy ráy tai
+TMH-23,TMH,hỏi về vệ sinh tai
+TMH-23,TMH,kiểm tra ráy tai
+TMH-23,TMH,cho minh xin lich tu van lay ray tai
+TMH-24,TMH,đánh giá khứu giác
+TMH-24,TMH,đo khả năng ngửi
+TMH-24,TMH,kiểm tra chức năng khứu giác
+TMH-24,TMH,dat lich danh gia khuu giac
+TMH-25,TMH,khám vách ngăn mũi
+TMH-25,TMH,kiểm tra vách mũi
+TMH-25,TMH,đánh giá vách ngăn trong mũi
+TMH-25,TMH,toi muon kham vach ngan mui
+TMH-26,TMH,khám vòi nhĩ
+TMH-26,TMH,kiểm tra vòi tai
+TMH-26,TMH,đánh giá chức năng vòi nhĩ
+TMH-26,TMH,tim noi kham voi nhi
+TMH-27,TMH,tư vấn máy trợ thính
+TMH-27,TMH,hỏi về thiết bị hỗ trợ nghe
+TMH-27,TMH,kiểm tra tai trước khi đeo máy trợ thính
+TMH-27,TMH,cho toi tu van may tro thinh
+TMH-28,TMH,khám tiền đình bên tai mũi họng
+TMH-28,TMH,đánh giá thăng bằng tại khoa TMH
+TMH-28,TMH,kiểm tra chức năng tiền đình với bác sĩ tai mũi họng
+TMH-28,TMH,cho minh dang ky kham tien dinh ben tai mui hong
+TMH-29,TMH,khám tai mũi họng định kỳ
+TMH-29,TMH,kiểm tra TMH hằng năm
+TMH-29,TMH,khám tai mũi họng thường niên
+TMH-29,TMH,cho minh hoi ve kham tai mui hong dinh ky
+TMH-30,TMH,xem kết quả nội soi tai mũi họng
+TMH-30,TMH,đọc kết quả soi với bác sĩ TMH
+TMH-30,TMH,tư vấn sau nội soi tai mũi họng
+TMH-30,TMH,minh muon dang ky xem ket qua noi soi tai mui hong

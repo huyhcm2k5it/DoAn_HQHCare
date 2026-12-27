@@ -29,7 +29,7 @@ Ví dụ, “sau 17 giờ, dưới 300 nghìn” loại cả lịch lúc 17:00 v
 
 ## Giới hạn
 
-SVM 2 mặc định tắt. Khi được bật, mô hình chỉ gợi ý khoa từ tên dịch vụ và chờ người dùng xác nhận. Trợ lý không suy khoa từ triệu chứng, chẩn đoán, kê đơn, giữ chỗ hay tự tạo, đổi hoặc hủy lịch.
+[SVM 2 v2](docs/QUAN_AI.md#svm-2) hỗ trợ 9 khoa và mặc định tắt. Xem [cách huấn luyện và bật thử](training/README.md#svm2). Khi được bật, mô hình chỉ gợi ý khoa từ tên dịch vụ và chờ người dùng xác nhận. Trợ lý không suy khoa từ triệu chứng, chẩn đoán, kê đơn, giữ chỗ hay tự tạo, đổi hoặc hủy lịch.
 
 Xem thêm [các mô-đun FastAPI](app/), [lược đồ PostgreSQL trên Neon](alembic/versions/) và [giao tiếp giữa Web và AI Service](../../contracts/http/ai-examples/).
 

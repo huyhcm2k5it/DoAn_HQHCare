@@ -1,5 +1,6 @@
 const { businessDateRange } = require('../utils/business-date.js');
 const { getAppointmentRepository } = require('./appointment.repository');
+const { resolveScheduleMapping } = require('./doctor-mapping.service');
 const { randomUUID } = require('node:crypto');
 const { withMongoTransaction } = require('../../../../mongo/transaction.js');
 const {
@@ -68,9 +69,15 @@ function parseSchedule(body, { partial = false } = {}) {
       'VALIDATION_ERROR',
       'doctorId, serviceId, room, startAt, endAt, capacityPerSlot and slotMinutes are required.',
     );
-  if (value.doctorId != null && !UUID.test(value.doctorId))
+  if (
+    value.doctorId != null &&
+    (typeof value.doctorId !== 'string' || !UUID.test(value.doctorId))
+  )
     throw new ApiError(400, 'VALIDATION_ERROR', 'doctorId must be a UUID.');
-  if (value.serviceId != null && !UUID.test(value.serviceId))
+  if (
+    value.serviceId != null &&
+    (typeof value.serviceId !== 'string' || !UUID.test(value.serviceId))
+  )
     throw new ApiError(400, 'VALIDATION_ERROR', 'serviceId must be a UUID.');
   if (
     Object.hasOwn(value, 'room') &&
@@ -93,6 +100,20 @@ function parseSchedule(body, { partial = false } = {}) {
         400,
         'VALIDATION_ERROR',
         `${field} is invalid (date-time required).`,
+      );
+    if (value[field] == null) continue;
+    // Validate the source calendar day before timezone conversion or Date rollover.
+    const day = value[field].slice(0, 10);
+    const midnight = new Date(day + 'T00:00:00Z');
+    if (
+      !Number.isFinite(+midnight) ||
+      midnight.toISOString().slice(0, 10) !== day ||
+      Number(value[field].slice(11, 13)) > 23
+    )
+      throw new ApiError(
+        400,
+        'VALIDATION_ERROR',
+        `${field} is not a valid calendar date-time.`,
       );
   }
   const startAt = value.startAt == null ? undefined : new Date(value.startAt);
@@ -384,6 +405,7 @@ async function createSchedule({
     async (session) => {
       const data = parseSchedule(body);
       validateWindow(data, now);
+      await resolveScheduleMapping(connection, data, session);
       const schedule = {
         id: createId(),
         ...data,
@@ -456,6 +478,7 @@ async function updateSchedule({
           'room is required for this schedule.',
         );
       validateWindow(next, now);
+      await resolveScheduleMapping(connection, next, session);
       await assertNoOverlap(Schedule, next, scheduleId, session);
       await syncScheduleSlots(
         connection,

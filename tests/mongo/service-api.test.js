@@ -1,3 +1,4 @@
+const { seedScheduleCatalog } = require('./schedule-catalog.fixture');
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const mongoose = require('mongoose');
@@ -155,6 +156,7 @@ test('AP-004 returns only open available slots in the Vietnam business day', asy
     await mongod.stop();
   });
   await ensureAppointmentStorage(connection);
+  await seedScheduleCatalog(connection, { doctorId: doctor, doctorUserId: doctor, serviceId: service, departmentId: service });
   const Schedule = getScheduleModel(connection);
   const Slot = getSlotModel(connection);
   await Schedule.create([
@@ -511,6 +513,7 @@ test.describe('Appointment OpenAPI read responses', () => {
       assert.ok(validate(body), JSON.stringify(validate.errors));
       return body.data;
     }
+    await seedScheduleCatalog(h.connection, { doctorId: doctor, doctorUserId: doctor, serviceId: service, departmentId: service });
     const moved = await request('POST', '/api/v1/appointments/' + id + '/reschedule', {
       newSlotId,
       expectedVersion: 1,

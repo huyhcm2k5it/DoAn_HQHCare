@@ -71,3 +71,22 @@ Thử thêm “Ưu tiên rẻ nhất” khi còn trần phí (D, C) và sau khi 
 - Phân biệt `NO_MATCH` với `DATA_UNAVAILABLE`. Nếu chỉ tra được một phần, nêu rõ phạm vi kết quả. Khi Neon lỗi, giữ đường về bộ lọc thủ công.
 
 Đây là kết quả mong đợi. Xem [ngưỡng và minh chứng nghiệm thu](../docs/NGHIEM_THU.md) trước khi ghi nhận kết quả thực tế.
+
+<a id="specialty-stack"></a>
+
+## Kiểm tra gợi ý khoa và chuyển lịch qua API cục bộ
+
+[Ca tích hợp](test_specialty_stack.py) dùng hai mô hình thật, API chat FastAPI trong tiến trình, PostgreSQL riêng cho phiên chat, HTTP đến Catalog và Appointment trên máy. Hàm xác thực trả về một mã bệnh nhân giả. Không tạo lịch hẹn hay giữ chỗ.
+
+1. Chuẩn bị [M3 của bộ ý định v1](../data/intents/v1/#dùng-chung) và [SVM 2 v2](../training/README.md#svm2). Đặt `AI_TEST_DATABASE_URL` trỏ tới PostgreSQL thử nghiệm riêng. Bộ kiểm thử tạo rồi xóa schema tạm trong database này.
+2. Dùng Catalog cục bộ có khoa Mắt mã `MAT`, dịch vụ Khám mắt giá 280.000 đồng và bác sĩ đang hoạt động. Appointment cần ca còn chỗ trong ngày thử và ngày tiếp theo không có chỗ. Đặt `AI_TEST_SPECIALTY_DAY` theo ngày đó. Đồng hồ hội thoại giả lập 12 giờ hôm trước theo giờ Việt Nam.
+3. Chạy trong `services/ai` với hai cổng của máy thử.
+
+```powershell
+$env:AI_TEST_CATALOG_PORT="19131"
+$env:AI_TEST_APPOINTMENT_PORT="19132"
+$env:AI_TEST_SPECIALTY_DAY="2027-05-21"
+python -m pytest tests/test_specialty_stack.py -q
+```
+
+Kiểm tra câu “Tìm lịch khám nhãn khoa ngày mai” hỏi xác nhận khoa Mắt, chỉ ghi khoa sau “Đồng ý”, chọn “Khám mắt”, nhận thẻ, chọn bằng `suggestion_id` và nhận `HANDOFF` sau khi kiểm tra lại. Phiên riêng tìm ngày trống phải trả `NO_MATCH`, không lấy thẻ cũ. Không đặt biến ngày thì ca tích hợp này được bỏ qua.

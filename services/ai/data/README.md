@@ -2,12 +2,14 @@
 
 **Bộ ý định đang dùng để so sánh M0–M3** · [Bản v1, 960 câu từ ba nguồn và bản chia cố định](intents/v1/). Huy đã [duyệt bản ý định v1](intents/v1/approval.json) cho huấn luyện và đánh giá ngoại tuyến. Khôi phục vào `artifacts/team` bằng `python -m training.intent_v1 --team`. Dữ liệu v1 giữ nguồn AI. Phần hướng dẫn bên dưới mô tả kế hoạch thu thập, bản demo ban đầu và quy trình với dữ liệu đã duyệt.
 
+**Bộ gợi ý khoa hiện dùng** gồm [1.080 câu mô phỏng trên 9 khoa](specialties/v2/). Tách riêng 270 nhóm câu thành 756 câu học, 108 câu hiệu chỉnh và 216 câu kiểm tra. Dòng 160 câu trong bảng dưới ghi nhận phân công ban đầu, không cộng vào v2.
+
 Các số lượng dưới đây là kế hoạch thu thập của nhóm. Mỗi người đóng góp cho cả ba bài toán và chịu trách nhiệm tổng hợp một bộ dữ liệu.
 
 | Dữ liệu                                    | Huy | Quân | Hưng | Tổng |
 | ------------------------------------------ | --: | ---: | ---: | ---: |
 | Câu ý định, 40 câu mỗi nhãn mỗi người      | 320 |  320 |  320 |  960 |
-| Câu chuyên khoa, tách riêng khỏi bộ ý định |  52 |   56 |   52 |  160 |
+| Câu chuyên khoa ban đầu, lưu đối chiếu     |  52 |   56 |   52 |  160 |
 | Mục FAQ có nguồn và thời hạn hiệu lực      |  16 |   16 |   16 |   48 |
 | Truy vấn đánh giá FAQ, 2 câu mỗi mục       |  32 |   32 |   32 |   96 |
 | Hội thoại có đáp án từng lượt              |  34 |   33 |   33 |  100 |
@@ -54,7 +56,7 @@ Thư mục tương ứng chứa `train.csv`, `validation.csv`, `test.csv` và `s
 ## Cách chia từng bộ
 
 - **Huy · `intents.csv`** — 8 ý định × 120 câu. Mục tiêu 672 câu huấn luyện, 144 câu hiệu chỉnh và 144 câu kiểm tra. Tám nhãn là `ASK_SERVICE`, `ASK_PRICE`, `ASK_LOCATION`, `ASK_PROCEDURE`, `FIND_SLOT`, `UPDATE_REQUEST`, `SELECT_OPTION` và `STOP_OR_RESET`. Kiểm tra riêng câu ngoài phạm vi.
-- **Quân · `specialties.csv`** — 4 khoa × 10 họ câu × 4 cách diễn đạt. Huy, Quân và Hưng lần lượt viết 13, 14 và 13 họ. Mỗi khoa chia 7 họ để học, 1 để hiệu chỉnh và 2 để kiểm tra, tổng cộng **112 / 16 / 32** câu. Quân chốt nhãn theo Catalog, Huy xác minh mã khoa, Hưng rà câu trùng. Chỉ dùng tên dịch vụ hoặc cách gọi chuyên khoa.
+- **Quân** đối chiếu mã và tên khoa, tách nhóm và đo SVM 2 trên [bộ chuyên khoa v2](specialties/v2/). Bộ cũ gồm 4 khoa với 112 / 16 / 32 câu chỉ dùng để kiểm tra dữ liệu lịch sử. Huy xác minh mã khoa và Hưng rà câu trùng khi nghiệm thu.
 - **Hưng · `faq.json`** — 48 mục đã duyệt, có cơ sở áp dụng, nguồn và thời hạn hiệu lực. Lưu riêng 96 truy vấn cùng mã FAQ đúng. Không đưa các truy vấn đánh giá vào chỉ mục hoặc dùng chúng để chọn ngưỡng.
 - **Quân · [100 hội thoại](../tests/)** — Huy soạn ca nhận diện và lọc lịch, Quân soạn ca đổi ý và chọn lịch, Hưng soạn ca FAQ, hỏi chen và phản hồi. Quân giữ bộ đáp án. Mỗi ca có điều kiện ban đầu, chuỗi tin, trạng thái và kết quả mong đợi từng lượt.
 

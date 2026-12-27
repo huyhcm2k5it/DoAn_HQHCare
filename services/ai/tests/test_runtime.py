@@ -205,7 +205,7 @@ def upstream(monkeypatch, service_item):
                         "items": [
                             {
                                 "id": department,
-                                "code": "DEMO-DEP-05",
+                                "code": "MAT",
                                 "name": "Mắt",
                                 "status": "ACTIVE",
                             }

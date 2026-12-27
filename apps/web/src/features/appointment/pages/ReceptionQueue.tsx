@@ -1,4 +1,5 @@
 import { useSearchParams } from 'react-router-dom';
+import { getFullPatientProfile } from '../../patient/api';
 import type { PatientApi, PatientProfile } from '../../patient/types';
 import type { CatalogApi } from '../../catalog/types';
 import { formatAppointmentTime } from '../display';
@@ -208,7 +209,11 @@ export function ReceptionQueue({
     if (typeof appointmentPatientId !== 'string' || !patientApi) return;
     const controller = new AbortController();
     setSelected(undefined);
-    patientApi.getById(appointmentPatientId, controller.signal).then(
+    getFullPatientProfile(
+      patientApi,
+      appointmentPatientId,
+      controller.signal,
+    ).then(
       (profile) => {
         if (!controller.signal.aborted) setSelected(profile);
       },

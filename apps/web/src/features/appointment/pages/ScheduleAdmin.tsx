@@ -126,6 +126,13 @@ export function ScheduleAdmin({
     if (key === 'startAt' || key === 'endAt') setTimeError('');
     setNotice('');
   }
+  const activeDepartments = new Set(
+    departments?.filter((x) => x.status === 'ACTIVE').map((x) => x.id),
+  );
+  const doctor = doctors.find((x) => x.id === form.doctorId);
+  const service = services.find((x) => x.id === form.serviceId);
+  const doctorDepartment = departmentId || service?.departmentId;
+  const serviceDepartment = departmentId || doctor?.departmentId;
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     if (lock.current) return;
@@ -138,6 +145,20 @@ export function ScheduleAdmin({
     }
     if (Date.parse(form.startAt) <= Date.now()) {
       setTimeError('Chọn một ca khám trong tương lai.');
+      return;
+    }
+    if (
+      !selected &&
+      (doctor?.status !== 'ACTIVE' ||
+        service?.status !== 'ACTIVE' ||
+        !activeDepartments.has(doctor.departmentId) ||
+        doctor.departmentId !== service.departmentId)
+    ) {
+      setError(
+        new Error(
+          'Chọn bác sĩ và dịch vụ đang hoạt động trong cùng chuyên khoa.',
+        ),
+      );
       return;
     }
     lock.current = true;
@@ -174,7 +195,15 @@ export function ScheduleAdmin({
       intent.current = undefined;
       setRevision((x) => x + 1);
     } catch (e) {
-      setError(e);
+      const code = (e as { code?: string })?.code;
+      setError(
+        code === 'CLINICAL_MAPPING_UNAVAILABLE' ||
+          code === 'SCHEDULE_CATALOG_MISMATCH'
+          ? new Error(
+              'Bác sĩ hoặc dịch vụ không còn phù hợp với chuyên khoa. Hãy tải lại danh mục.',
+            )
+          : e,
+      );
     } finally {
       lock.current = false;
       setBusy(false);
@@ -382,8 +411,11 @@ export function ScheduleAdmin({
                   {doctors
                     .filter(
                       (x) =>
-                        (x.status === 'ACTIVE' || x.id === form.doctorId) &&
-                        (!departmentId || x.departmentId === departmentId),
+                        (selected && x.id === form.doctorId) ||
+                        (x.status === 'ACTIVE' &&
+                          activeDepartments.has(x.departmentId) &&
+                          (!doctorDepartment ||
+                            x.departmentId === doctorDepartment)),
                     )
                     .map((x) => (
                       <option key={x.id} value={x.id}>
@@ -404,8 +436,11 @@ export function ScheduleAdmin({
                   {services
                     .filter(
                       (x) =>
-                        (x.status === 'ACTIVE' || x.id === form.serviceId) &&
-                        (!departmentId || x.departmentId === departmentId),
+                        (selected && x.id === form.serviceId) ||
+                        (x.status === 'ACTIVE' &&
+                          activeDepartments.has(x.departmentId) &&
+                          (!serviceDepartment ||
+                            x.departmentId === serviceDepartment)),
                     )
                     .map((x) => (
                       <option key={x.id} value={x.id}>
@@ -502,7 +537,13 @@ export function ScheduleAdmin({
               )}
             </fieldset>
           </form>
-          {error != null && <ErrorPanel error={error} />}{' '}
+          {error != null && (
+            <ErrorPanel
+              error={error}
+              title="Chưa lưu được ca khám"
+              onRetry={() => setRevision((x) => x + 1)}
+            />
+          )}{' '}
           {notice && (
             <p role="status" className="success-message">
               {notice}

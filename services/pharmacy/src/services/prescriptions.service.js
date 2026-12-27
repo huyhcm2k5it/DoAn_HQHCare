@@ -96,6 +96,23 @@ async function prescriptionDetail({
       'SERVICE_UNAVAILABLE',
       'Prescription projection is unavailable.',
     );
+  if (authContext.actorType === 'PATIENT') {
+    const access = await connection
+      .collection('patient_access_projection')
+      .findOne({
+        patientId: prescription.patientId,
+        ownerUserId: authContext.userId,
+        active: true,
+      });
+    if (!access) throw failure(404, 'NOT_FOUND', 'Prescription not found.');
+  } else {
+    await staffAccess(
+      connection,
+      authContext.userId,
+      undefined,
+      authContext.tokenVersion,
+    );
+  }
   const query = {
     prescriptionId,
     revision: prescription.revision,
@@ -105,6 +122,12 @@ async function prescriptionDetail({
     .collection('medication_holds')
     .find(query)
     .toArray();
+  if (holdId && !holdRows.length)
+    throw failure(
+      404,
+      'NOT_FOUND',
+      'Hold not found for this prescription revision.',
+    );
   const holds = await Promise.all(
     holdRows.map((row) => hydrateMedicationHold(connection, row)),
   );
@@ -123,23 +146,8 @@ async function prescriptionDetail({
     latestHoldState: dispense ? 'DISPENSED' : hold?.status || 'NOT_HELD',
     dispensedAt: dispense?.dispensedAt ?? hold?.dispensedAt ?? null,
   };
-  if (authContext.actorType === 'PATIENT') {
-    const access = await connection
-      .collection('patient_access_projection')
-      .findOne({
-        patientId: prescription.patientId,
-        ownerUserId: authContext.userId,
-        active: true,
-      });
-    if (!access) throw failure(404, 'NOT_FOUND', 'Prescription not found.');
+  if (authContext.actorType === 'PATIENT')
     return { ...minimal, view: 'PATIENT_STATUS' };
-  }
-  await staffAccess(
-    connection,
-    authContext.userId,
-    undefined,
-    authContext.tokenVersion,
-  );
   const lines = prescriptionLines(prescription);
   const codes = lines.map((item) => item.medicineCode);
   const medicine = await connection
