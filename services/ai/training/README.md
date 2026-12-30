@@ -2,17 +2,19 @@
 
 ## Bộ ý định đã chốt
 
-Huy đã duyệt [bản v1](../data/intents/v1/) cho thí nghiệm ý định của nhóm. Chạy `python -m training.intent_v1 --team` để khôi phục 672 / 144 / 144 câu. Các lệnh huấn luyện chế độ nhóm đọc `artifacts/team/`. Không dùng cờ `--intent-v1` hoặc `--demo` khi huấn luyện bản nhóm. Giữ riêng kết quả cũ và 144 câu kiểm tra cho đến khi khóa lựa chọn.
+Huy đã duyệt [bản v1](../data/intents/v1/) cho thí nghiệm ý định của nhóm. Chạy `python -m training.intent_v1 --team` để khôi phục 672 / 144 / 144 câu. Các lệnh huấn luyện chế độ nhóm đọc `artifacts/team/`. Không dùng cờ `--intent-v1` hoặc `--demo` khi huấn luyện bản nhóm. Nhóm đã [khóa M3 và chấm 144 câu kiểm tra](../docs/results/intent-v1/). Giữ nguyên bản khóa và các tệp đã dùng để chấm. Khi thử thay đổi mới, làm việc trên bản sao, chỉ hiệu chỉnh bằng tập huấn luyện và tập hiệu chỉnh.
 
 ## Đánh giá sau khi khóa lựa chọn
 
-Chỉ dùng với bộ nhóm đã được duyệt và khóa bằng `training.lock_intent`. [Công cụ đánh giá](evaluate_locked.py) xác minh lựa chọn, phiên bản MiniLM, mã kiểm tra tệp và cách chia, rồi chấm M0–M3 trước và sau hỏi lại. Không dùng lệnh này để điều chỉnh mô hình. Chuẩn bị cờ H2 trước khi xem dự đoán.
+Trên v1, M3 đạt Macro-F1 trực tiếp 86,75% và sau hỏi lại 84,33%. [Kiểm tra báo cáo từ ma trận nhầm lẫn](../docs/results/intent-v1/#đối-chiếu-kết-quả) nếu máy chưa có mô hình.
+
+Để chạy lại từ mô hình, cần bản `artifacts/team/` đã được duyệt và khóa bằng `training.lock_intent`, gồm cả thư mục `tuned/` và trọng số MiniLM đúng revision trên máy. [Công cụ đánh giá](evaluate_locked.py) xác minh lựa chọn, phiên bản MiniLM, mã kiểm tra tệp và cách chia, rồi chấm M0–M3 trước và sau hỏi lại. Không dùng lệnh này để điều chỉnh mô hình. Chuẩn bị cờ H2 trước khi xem dự đoán.
 
 ```powershell
-python -m training.evaluate_locked --out artifacts/team/evaluation.json --external artifacts/h1.csv --annotations artifacts/h2.csv
+python -m training.evaluate_locked --out artifacts/team/replay.json --annotations docs/results/intent-v1/h2.csv
 ```
 
-- H1 dùng CSV `id,text,intent,group_id,source` với 64 họ câu mới, mỗi người ngoài nhóm viết một câu cho mỗi nhãn. Dùng mã ẩn danh cho tám người ở cột `source`.
+- H1 chưa có dữ liệu độc lập. Khi đã thu đủ, thêm `--external artifacts/h1.csv` và chọn một đường dẫn `--out` mới. H1 dùng CSV `id,text,intent,group_id,source` với 64 họ câu mới, mỗi người ngoài nhóm viết một câu cho mỗi nhãn. Dùng mã ẩn danh cho tám người ở cột `source`.
 - H2 dùng CSV `id,no_accents,typo` với đủ 144 ID kiểm tra, hai cờ nhận 0 hoặc 1. Câu có cả hai cờ chỉ tính một lần trong nhóm chung.
 - Hai tệp bổ sung là tùy chọn. Báo cáo chỉ lưu số liệu, mã kiểm tra và ID bất đồng, không ghi nội dung câu. Không ghi đè báo cáo cũ.
 
@@ -92,9 +94,9 @@ Sau khi huấn luyện v1, chạy `python -m training.eval_conversations --model
 | M2 | 3,451 | 118,6 |
 | M3 | 180,240 | 1160,6 |
 
-RAM đỉnh có tính cả bước huấn luyện và nạp lại. Số đo này dùng để ước tính tài nguyên máy. Đã [đo FastAPI cục bộ](../docs/HUY_AI.md). Trước khi khóa, cần đo lại tiến trình phục vụ với chỉ mục FAQ thật, quyền truy cập và nguồn nghiệp vụ. Không lấy bảng này làm đầu vào cho `training.lock_intent`.
+RAM đỉnh có tính cả bước huấn luyện và nạp lại. Số đo này dùng để ước tính tài nguyên máy. Đã [đo FastAPI cục bộ](../docs/HUY_AI.md). Trước khi phát hành, cần đo lại tiến trình phục vụ với chỉ mục FAQ thật, quyền truy cập và nguồn nghiệp vụ. Không lấy bảng này làm đầu vào cho `training.lock_intent`.
 
-Đã thử nhiều cách chuẩn hóa và tham số trên dữ liệu mô phỏng. Đây là số đo phát triển, chưa chấm 144 câu kiểm tra hoặc chọn bản triển khai.
+Đã thử nhiều cách chuẩn hóa và tham số trên dữ liệu mô phỏng. Đây là số đo phát triển. Xem riêng [kết quả trên tập kiểm tra v1](../docs/results/intent-v1/).
 
 ### 144 câu hiệu chỉnh mô phỏng trước khi hỏi lại trên bộ demo cũ
 
@@ -108,7 +110,7 @@ Các số liệu lịch sử bên dưới dùng bộ dữ liệu và cách chia 
 
 Trong `validation.json`, mỗi ma trận có 8 hàng nhãn thật và 9 cột dự đoán. Cột cuối `ABSTAIN` ghi các lần không đưa ra nhãn. Tính những lần này vào số câu sai. Macro-P, Macro-R và Macro-F1 lần lượt lấy trung bình Precision, Recall và F1 trên 8 nhãn. M2 nhận ra 12/18 câu sửa điều kiện và 13/18 câu tìm lịch. Cần rà lỗi ở cả hai nhóm.
 
-**Kiểm tra riêng tác dụng của ký tự.** Cùng LinearSVC, C = 4, Macro-F1 khi chỉ dùng từ là 0,8340 và khi thêm ký tự là 0,8261. Đây là phép thử bổ sung, không đổi danh sách M0–M3. Chưa thể kết luận về nhóm câu thiếu dấu hoặc sai chính tả khi chưa đánh dấu và đo riêng nhóm này.
+**Kiểm tra riêng tác dụng của ký tự.** Cùng LinearSVC, C = 4, Macro-F1 khi chỉ dùng từ là 0,8340 và khi thêm ký tự là 0,8261. Đây là phép thử bổ sung, không đổi danh sách M0–M3. Kết quả [H2 trên v1](../docs/results/intent-v1/) cho thấy M2 đúng thêm một câu thiếu dấu so với M1. Chưa có mẫu lỗi gõ được đánh dấu.
 
 ### Khi nào nên hỏi lại
 
@@ -127,18 +129,19 @@ M2 còn bỏ sót 7/12 câu mơ hồ. [FSM](../app/nlu/) cần kiểm tra ngữ 
 
 `benchmark.json` ghi cấu hình máy và 3 lần đo trong một tiến trình riêng cho từng mô hình. Báo trung vị thời gian tạo đặc trưng, học, dự đoán, nạp joblib và p95. Mỗi lần làm nóng 20 lượt rồi lấy giá trị thứ 190 trong 200 lần dự đoán một câu đã sắp tăng. Kết quả này đo bộ phân loại trước hỏi lại. RAM đỉnh gồm cả tiến trình huấn luyện và nạp. Với M3, lần tạo đặc trưng đầu có thể bao gồm khởi tạo encoder.
 
-Để chọn chính thức, bỏ `--demo`, dùng dữ liệu nhóm đã duyệt và chạy đủ M0–M3. Đo riêng [an toàn, p95 API và RAM toàn dịch vụ](../docs/NGHIEM_THU.md) cho từng ứng viên trên bộ phát triển. Khi đã có số đo, chạy `python -m training.lock_intent measurements.json`. Tệp JSON gồm hai trường.
+Để chọn chính thức, bỏ `--demo`, dùng dữ liệu nhóm đã duyệt và chạy đủ M0–M3. Đo riêng [an toàn, p95 API và RAM toàn dịch vụ](../docs/NGHIEM_THU.md) cho từng ứng viên trên bộ phát triển. Để đo bản nhóm, dùng [quy trình FastAPI](../docs/HUY_AI.md#cách-tái-lập) với `AI_TEAM_CANDIDATE` thay cho `AI_DEMO_CANDIDATE`. Kết quả đặt tại `artifacts/team/api/`. Khi đã có số đo trên một lần huấn luyện mới, chạy `python -m training.lock_intent artifacts/team/measurements.json`. Tệp JSON gồm hai trường.
 
 - `validation_sha256` trùng với SHA-256 của `artifacts/team/tuned/validation.json` đã dùng khi đo.
 - `models` chứa các khóa `M1`, `M2`, `M3`. Mỗi mục cần `safety_passed` kiểu boolean và `api_p95_ms` tính bằng mili giây. Khi có số đo, ghi thêm `peak_ram_bytes` tính bằng byte để tham khảo.
 
-Lệnh chọn theo tiêu chí bên dưới, dùng Macro-F1 **sau khi áp dụng ngưỡng**. `selection.lock.json` gắn lựa chọn với báo cáo, mô hình, ngưỡng và cách chia. Khi đã khóa, lưu trữ toàn bộ lần chạy trước khi tạo phiên bản tiếp theo. Chưa có mô hình chính thức hoặc điểm trên tập kiểm tra.
+Lệnh chọn theo tiêu chí bên dưới, dùng Macro-F1 **sau khi áp dụng ngưỡng**. `selection.lock.json` gắn lựa chọn với báo cáo, mô hình, ngưỡng và cách chia. Khi đã khóa, lưu trữ toàn bộ lần chạy trước khi tạo phiên bản tiếp theo. Việc khóa mô hình để chấm không tự kích hoạt bản phát hành trên FastAPI.
 
-### Việc còn lại trước khi đánh giá chính thức
+### Tiến độ đánh giá v1
 
 - [x] Huy duyệt bản v1 gồm 960 câu ý định tổng hợp của ba phần. Ghi rõ nguồn AI trong báo cáo.
 - [x] Khôi phục cách chia đã chốt và chạy lại M0–M3 ở chế độ nhóm. Dự đoán trên 144 câu hiệu chỉnh trùng với bản thử v1.
-- [ ] Hiệu chỉnh cấu hình, khóa lựa chọn rồi mới đo kết quả kiểm tra độc lập.
+- [x] Khóa M3, đánh dấu H2 và chấm M0–M3 trên 144 câu kiểm tra tổng hợp.
+- [ ] Thu 64 câu mới từ tám người ngoài nhóm để kiểm chứng H1.
 
 ## Huy · Nhận diện ý định (SVM 1)
 

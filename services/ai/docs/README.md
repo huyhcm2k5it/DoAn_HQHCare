@@ -5,6 +5,7 @@
 | [Thỏa thuận tích hợp chung](THONG_NHAT_TICH_HOP.md) | Hợp đồng giữa ba phần, hành vi khi có lỗi, dữ liệu và phiên bản phải khớp từ PR 6 |
 | [Kiến trúc hệ thống (.docx)](HQH_Care_AI_Kien_truc.docx)                        | Luồng hội thoại, mô hình, 14 bảng PostgreSQL trên Neon, API, triển khai và khôi phục    |
 | [Phân công lập trình và nghiệm thu (.docx)](HQH_Care_AI_Phan_cong_cuoi_ky.docx) | Chủ sở hữu từng tệp, dữ liệu chung, lịch 5 tuần, thứ tự tích hợp và tiêu chí bàn giao   |
+| [Kết quả SVM 1 trên 144 câu kiểm tra](results/intent-v1/) | Lý do chọn M3, điểm M0–M3 trước và sau hỏi lại, trường hợp dễ nhầm và giới hạn dữ liệu |
 | [Bàn giao phần Huy](HUY_AI.md) | Huấn luyện SVM 1, kiểm tra FastAPI, p95, RAM và đối chiếu M3 trước và sau tối ưu |
 | [Kế hoạch phần việc của Hưng](HUNG_AI.md)                                       | MiniLM, FAQ, dữ liệu, xác thực, phản hồi, Envoy, giao diện chat và nghiệm thu           |
 | [Bàn giao phần riêng của Hưng](HUNG_HANDOFF.md)                                 | Cách chạy, kết quả kiểm thử, dữ liệu chờ duyệt, điểm ghép nhóm và phiếu H3             |

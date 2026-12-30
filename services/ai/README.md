@@ -1,5 +1,9 @@
 # HQH Care AI · Trợ lý tìm lịch khám
 
+**SVM 1 đã chọn M3** · Trên [144 câu kiểm tra v1](docs/results/intent-v1/), MiniLM + LinearSVC dự đoán trực tiếp đúng 125 câu (Macro-F1 86,75%). Khi áp dụng ngưỡng hỏi lại, M3 trả lời đúng 113 câu, sai 8 và hỏi lại 23. Macro-F1 còn **84,33%**, thấp hơn mục tiêu 85%.
+
+**Cấu hình dùng chung** · Khi ghép AI bằng Docker Compose, cả nhóm sửa `pose.env` Huy đã gửi. Xem [vị trí tệp, các biến cần đặt và cách nạp](#docker-ai).
+
 **Dữ liệu ý định v1** · [960 câu của ba phần, danh sách chia tập và số đo M0–M3](data/intents/v1/). Huy đã duyệt bản tổng hợp v1 cho SVM 1. Dùng `python -m training.intent_v1 --team` để khôi phục đúng bản chia.
 
 Đồ án môn Phát triển các hệ thống thông minh. Nhóm xây dựng trợ lý tiếng Việt cho bệnh nhân đã đăng nhập trên Web HQH Care. Thư mục này mô tả thiết kế và kế hoạch thực nghiệm. Các ngưỡng đánh giá là mục tiêu dự kiến.
@@ -69,10 +73,10 @@ Mỗi ô đã đánh dấu biểu thị phần việc được triển khai và 
 - [x] 12 · Nối M3 với `encode(texts)`, kiểm tra vector 384 chiều và chỉ huấn luyện LinearSVC. Đã chạy với trọng số MiniLM thật. Kiểm tra revision và độ dài sau khi bổ sung ngữ cảnh.
 - [x] 13 · Tính Accuracy, Precision, Recall, Macro-F1 và ma trận nhầm lẫn.
 - [x] 14 · Tạo biểu đồ, ma trận, đo thời gian và RAM trên cùng CPU cho M0–M3 bằng `training.benchmark`.
-- [x] 15 · Thử tham số, ngưỡng hỏi lại và viết bước khóa cấu hình. Đã huấn luyện lại với bản v1 được duyệt. Chưa khóa mô hình vì còn chờ kiểm thử toàn dịch vụ.
+- [x] 15 · Thử tham số, ngưỡng hỏi lại và viết bước khóa cấu hình. Đã khóa M3 trên bản v1 sau khi đo FastAPI cục bộ cho ba ứng viên.
 - [x] 16 · Bàn giao [`predict_intent` và cờ hỏi lại](app/nlu/) để Quân ghép vào FSM.
 
-[M3 trên bộ v1](training/#m3-trên-bộ-ý-định-v1) đúng 124/144 câu hiệu chỉnh trước hỏi lại. Macro-F1 đạt 0,8629 trước và 0,8734 sau hỏi lại. Xem [bàn giao và giới hạn đo của Huy](docs/HUY_AI.md). Tập kiểm tra 144 câu vẫn được giữ riêng.
+[M3 trên bộ v1](training/#m3-trên-bộ-ý-định-v1) đúng 124/144 câu hiệu chỉnh trước hỏi lại. Macro-F1 đạt 0,8629 trước và 0,8734 sau hỏi lại. Xem [bàn giao và giới hạn đo của Huy](docs/HUY_AI.md). Đã chấm [144 câu kiểm tra](docs/results/intent-v1/) sau khi khóa mô hình và ngưỡng.
 
 **Bàn giao** — Giải thích lựa chọn bằng [kết quả đo](training/), phân tích lỗi gõ và câu mới. Điểm quyết định của LinearSVC không phải xác suất.
 
@@ -102,7 +106,32 @@ Mỗi ô đã đánh dấu biểu thị phần việc được triển khai và 
 
 <a id="docker-ai"></a>
 
-## Chạy riêng AI bằng Docker Compose
+## Docker Compose
+
+### Cấu hình AI dùng chung khi chạy Compose
+
+**Cả nhóm cập nhật cấu hình AI trong tệp `pose.env` Huy đã gửi qua kênh riêng.** Trong ví dụ dưới đây, đặt tệp tại `env/pose.env` từ gốc repo. Git bỏ qua `env/*.env`. Giữ nguyên [ba tệp dịch vụ của từng thành viên](../../env/README.md). Trình khởi động `tools/be/run.py` chỉ nạp ba tệp đó, nên khi ghép AI cần truyền thêm `--env-file env/pose.env` cho Docker Compose.
+
+| Biến trong `pose.env` | Cấu hình khi ghép nhóm |
+| --- | --- |
+| `AI_WITH_ENCODER` | Đặt `true` trước khi dựng ảnh cho M3. Chuẩn bị [trọng số MiniLM](docs/HUNG_ENCODER.md) trên máy chạy dịch vụ. |
+| `AI_ENCODER_VERSION` | Dùng đúng revision `e8f8c211226b894fcb81acc59f3b34ba3efd5f42` của [encoder](app/ml/encoder-config.json). |
+| `AI_RULES_VERSION`, `AI_FAQ_VERSION` | Dùng mã luật và chỉ mục FAQ khớp với bản đang hoạt động trong [registry](app/ml/). |
+| `AI_FACILITY_CODE`, `AI_FACILITY_NAME` | Dùng cơ sở đã thống nhất cho Catalog và FAQ. |
+| `AI_SPECIALTY_VERSION` | Do Quân quản lý. Để trống nếu chưa bật SVM 2. |
+| `DATABASE_URL` | Dùng kết nối ứng dụng tới `ai_db` qua TLS. Giữ `DATABASE_URL_UNPOOLED` riêng cho migration. |
+
+Từ gốc repo, kiểm tra cấu hình mà không in giá trị bí mật. Chạy lệnh thứ hai sau khi đã có gói mô hình được kích hoạt, chỉ mục FAQ và các dịch vụ phụ thuộc.
+
+```powershell
+$compose = @('--env-file','env/quan.env','--env-file','env/huy.env','--env-file','env/hung.env','--env-file','env/pose.env','-f','infra/compose/compose.yaml','--profile','ai')
+docker compose @compose config --quiet
+docker compose @compose up -d --build ai
+```
+
+Compose gắn `services/ai/artifacts/releases` ở chế độ chỉ đọc. Tệp môi trường cấu hình kết nối và phiên bản. Quyết định chọn M3 nằm trong bản khóa của SVM 1. Không gửi thông tin kết nối qua Git, PR hoặc ảnh chụp màn hình. Chỉ dùng `DATABASE_URL_UNPOOLED` khi chạy Alembic riêng. Huấn luyện và chấm 144 câu chạy ngoại tuyến, không cần kết nối Neon.
+
+### Kiểm tra riêng container AI
 
 Từ gốc kho mã, dùng cấu hình riêng để thử container mà không cần biến môi trường của ba thành viên. Profile `ai` cũng được ghép vào [Compose chung](../../infra/compose/compose.yaml). Không dịch vụ nào phụ thuộc vào readiness của AI.
 
@@ -114,8 +143,6 @@ docker compose -f infra/compose/compose.ai.yaml --profile ai down
 ```
 
 Khi chưa cấu hình bản phát hành, mong đợi `503 AI_NOT_READY` cho health và 401 cho yêu cầu quản trị thiếu token. Docker sẽ đánh dấu container chưa sẵn sàng. Kiểm tra chức năng tìm lịch trên Web ở `/patient/appointments/new`. Dừng riêng AI không làm dừng Web.
-
-Khi đã có bản phát hành của nhóm, dùng Compose chung để phân giải tên các dịch vụ nội bộ. Nếu bản phát hành cần MiniLM, đặt `AI_WITH_ENCODER=true` khi dựng ảnh và chuẩn bị trọng số đúng revision. Xem [quy ước gói FAQ và encoder](docs/THONG_NHAT_TICH_HOP.md). Thêm `--env-file services/ai/.env` sau `docker compose`. Dùng `DATABASE_URL` của `ai_db` cho ứng dụng và các mã [luật, FAQ, encoder](app/ml/) khớp với gói đã chọn. Compose chỉ gắn thư mục `services/ai/artifacts/releases` để đọc. Không truyền `DATABASE_URL_UNPOOLED` cho tiến trình Web hoặc FastAPI. Biến này dành cho Alembic ngoài container. Không tự chạy migration khi khởi động.
 
 <a id="chay-fastapi"></a>
 

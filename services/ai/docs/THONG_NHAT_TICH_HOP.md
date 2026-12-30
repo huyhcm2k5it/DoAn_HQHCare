@@ -2,6 +2,8 @@
 
 **Mốc PR 6 · API 1.2.0**. Đọc mục liên quan trước khi đổi tên trường, nhãn, đầu ra mô hình hoặc hành vi hội thoại. Tài liệu này ghi những gì mã hiện tại đã hỗ trợ và những quyết định còn mở. [Kế hoạch và phân công gốc](README.md) vẫn giữ nguyên.
 
+Khi ghép AI, cả nhóm cập nhật [`pose.env` Huy đã gửi](../README.md#docker-ai) và giữ tệp này ngoài Git. SVM 1 đã [chọn M3](results/intent-v1/). Dùng đúng revision của MiniLM trong [cấu hình encoder](../app/ml/encoder-config.json). Việc bật SVM 2 và phát hành FAQ cần phiên bản riêng do Quân và Hưng xác nhận.
+
 ## Đổi gì thì trao đổi với ai?
 
 | Phần định sửa | Nơi định nghĩa | Phần nhận kết quả cần kiểm tra cùng |

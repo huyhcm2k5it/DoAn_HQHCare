@@ -1,6 +1,6 @@
 # Bàn giao phần AI của Huy
 
-**Trạng thái** — Huy đã [duyệt bộ ý định v1](../data/intents/v1/approval.json) và đã chạy lại M0–M3 ở chế độ nhóm. FastAPI được đo riêng bằng dữ liệu mô phỏng trên máy. Chưa phát hành lên Neon. RAM đỉnh được ghi nhận để ước tính tài nguyên triển khai. Chưa có cơ sở thay phiên bản triển khai.
+**Trạng thái** — Huy đã [duyệt bộ ý định v1](../data/intents/v1/approval.json) và [khóa M3 trước khi chấm 144 câu kiểm tra](results/intent-v1/). Macro-F1 sau hỏi lại đạt 84,33%, còn thiếu 0,67 điểm phần trăm so với mục tiêu. FastAPI được đo riêng bằng dữ liệu mô phỏng trên máy. Chưa phát hành lên Neon. RAM đỉnh được ghi nhận để ước tính tài nguyên triển khai. Chưa có cơ sở thay phiên bản triển khai.
 
 ## Các phần đã ghép
 
@@ -15,9 +15,9 @@
 
 Phần dữ liệu dự thảo của Huy gồm 320 câu ý định, 52 câu chuyên khoa, 16 FAQ, 32 truy vấn và 34 kịch bản hội thoại. Xem [phân bổ dữ liệu](../data/drafts/) và [trách nhiệm khi ghép](THONG_NHAT_TICH_HOP.md). Phê duyệt v1 chỉ áp dụng cho câu ý định đã gộp. Các loại dữ liệu còn lại và quyền dùng phản hồi được duyệt riêng.
 
-## Kết quả trên bộ v1
+## Kết quả hiệu chỉnh trên bộ v1
 
-Bộ [v1](../data/intents/v1/) gồm 960 câu do AI soạn. Giữ nguyên cách chia theo họ câu, học trên 672 câu và hiệu chỉnh trên 144 câu. Chưa dùng 144 câu kiểm tra để chọn cấu hình. Đã thử nhiều cách ghi chủ đề trên cùng tập hiệu chỉnh nên điểm có thể lạc quan.
+Bộ [v1](../data/intents/v1/) gồm 960 câu do AI soạn. Giữ nguyên cách chia theo họ câu, học trên 672 câu và hiệu chỉnh trên 144 câu. 144 câu kiểm tra được giữ riêng đến khi khóa cấu hình. Đã thử nhiều cách ghi chủ đề trên cùng tập hiệu chỉnh nên điểm có thể lạc quan.
 
 | Bản | Đúng trước hỏi lại | Macro-F1 trực tiếp | Macro-F1 sau hỏi lại | Câu mơ hồ được hỏi lại |
 | --- | ---: | ---: | ---: | ---: |
@@ -35,6 +35,10 @@ Lần huấn luyện có tạo bộ nhớ đệm mất 28,9 giây. Chạy lại 
 
 ## Kiểm tra toàn luồng trên máy
 
+Khi khóa M3 ở chế độ nhóm, p95 của M1, M2 và M3 lần lượt là 46,1 ms, 36,7 ms và 204,6 ms. Xem [điều kiện đo và kết quả từng ứng viên](results/intent-v1/).
+
+### Lần đo thử trước đó
+
 [Đo API](../training/benchmark_chat.py) trong từng tiến trình pytest riêng bằng FastAPI TestClient, PostgreSQL cục bộ, chỉ mục BM25 hai câu và HTTP mô phỏng Identity, Catalog, Appointment. M3 dùng trọng số PyTorch thật. Mỗi phiên tìm lịch, hỏi quầy, hỏi phí, đưa yêu cầu mơ hồ rồi chọn thẻ. Bỏ 4 phiên đầu và giữ 40 phiên tiếp theo, kể cả lỗi. Không tính thời gian tạo phiên. Lấy số thứ 190 sau khi sắp tăng 200 thời gian. Hai cột SQL và HTTP là p95 của tổng thời gian thành phần theo lượt, không cộng để suy ra p95 API.
 
 | Bản | Đúng hành động | p95 API (ms) | p95 SQL (ms) | p95 HTTP mô phỏng (ms) | RAM đỉnh (MB) |
@@ -44,13 +48,13 @@ Lần huấn luyện có tạo bộ nhớ đệm mất 28,9 giây. Chạy lại 
 | M3 cùng đợt trên | 200/200 | 422,4 | 13,7 | 3,3 | 1285,2 |
 | M3 đo lại riêng | 200/200 | 72,1 | 9,1 | 2,1 | 1285,8 |
 
-Cả ba dưới ngưỡng 2 giây trong lần đo này. Số đo RAM gồm cả trình kiểm thử. Lần chạy chưa dùng mạng Neon hoặc chỉ mục FAQ đã duyệt. Trong đợt đầu có tác vụ Docker trên máy. Khi dừng Docker và các bộ kiểm thử khác, p95 của M3 giảm và RAM đỉnh gần như giữ nguyên. Chưa thể quy chênh lệch độ trễ cho riêng mô hình. Cần đo lại trong tiến trình phục vụ trên môi trường triển khai trước khi khóa.
+Cả ba dưới ngưỡng 2 giây trong lần đo này. Số đo RAM gồm cả trình kiểm thử. Lần chạy chưa dùng mạng Neon hoặc chỉ mục FAQ đã duyệt. Trong đợt đầu có tác vụ Docker trên máy. Khi dừng Docker và các bộ kiểm thử khác, p95 của M3 giảm và RAM đỉnh gần như giữ nguyên. Chưa thể quy chênh lệch độ trễ cho riêng mô hình. Cần đo lại trong tiến trình phục vụ trên môi trường triển khai trước khi phát hành.
 
 [100 ca hồi quy](../training/conversation_cases.py) chạy riêng qua FSM trên nguồn lịch cố định. Cả hai bản M3 hoàn thành 100/100 ca, đúng 10/10 ca ngoài phạm vi và không xuất thẻ sai điều kiện. M0 cũng đạt 100/100. Nhiều ca đi qua luật của FSM. Chưa chứng minh M3 giúp hoàn thành thêm hội thoại. Tệp đối chiếu luôn có `independent=false`.
 
 ## Phạm vi kiểm thử
 
-- AI chạy được 566 bài kiểm thử với PostgreSQL 18 cục bộ và trọng số MiniLM PyTorch. Hai bài tách riêng là đo FastAPI theo từng ứng viên và kiểm tra Gateway. Đã chạy phép đo cho M1, M2, M3. Còn thiếu môi trường Gateway riêng có phiên và lịch mẫu. Không chạy 4 ca ONNX vì máy mới có trọng số PyTorch.
+- AI có 606 bài kiểm thử đạt với PostgreSQL 18 cục bộ và MiniLM PyTorch. Bộ chạy chung bỏ qua ba bài. Đã đo FastAPI riêng cho M1, M2 và M3. Hai bài còn lại cần Gateway có phiên và lịch mẫu, hoặc SVM 2 với lịch khoa Mắt trên Catalog và Appointment cục bộ. Bốn ca ONNX được loại khỏi lượt chạy vì máy chỉ có trọng số PyTorch.
 - Web qua 440 bài kiểm thử trong 41 tệp và build thành công. Kiểm thử giao diện dùng môi trường jsdom.
 - Compose riêng của AI hợp lệ. Compose toàn hệ thống mới kiểm tra cấu trúc với `--no-interpolate`, còn thiếu biến môi trường các dịch vụ dùng chung. Chưa kiểm chứng ảnh Docker mới hoặc toàn bộ vòng đời trên Neon test.
 
@@ -87,6 +91,6 @@ Mở `tuned/comparison.html` để xem ma trận nhầm lẫn. Mỗi tệp `api/
 ## Điều kiện trước khi nghiệm thu
 
 1. Nhóm chốt mã khoa, quyền dùng FAQ và các trường hợp bất đồng nhãn còn lại. Hưng chuẩn bị chỉ mục, ngưỡng và bản encoder tương ứng. Quân giữ bộ 100 ca độc lập.
-2. Huy đo lại p95 và RAM trên môi trường tích hợp, gồm cả lỗi, ghi riêng độ trễ Neon và dịch vụ nghiệp vụ. Kiểm tra Envoy, xác thực thật, widget và khả năng đặt lịch thủ công khi AI dừng. Chọn mô hình theo [điều kiện an toàn, độ trễ và Macro-F1](../training/README.md#huy--nhận-diện-ý-định-svm-1).
-3. Khóa mô hình bằng số đo của bộ nhóm. Đánh dấu H2 trước khi xem dự đoán. Chạy [H1 và H2](../training/#đánh-giá-sau-khi-khóa-lựa-chọn) với 64 câu mới từ 8 người ngoài nhóm và 144 câu kiểm tra. Ghi chỉ số qua `record-test` sau khi đăng ký phiên bản.
+2. Huy đo lại p95 và RAM trên môi trường tích hợp, gồm cả lỗi, ghi riêng độ trễ Neon và dịch vụ nghiệp vụ. Kiểm tra Envoy, xác thực thật, widget và khả năng đặt lịch thủ công khi AI dừng. Kiểm tra lại [an toàn và độ trễ](../training/README.md#huy--nhận-diện-ý-định-svm-1) trước khi phát hành.
+3. Giữ nguyên M3 và ngưỡng đã khóa. [H2](results/intent-v1/) đã có kết quả trên bộ v1. Còn cần thu 64 câu mới từ 8 người ngoài nhóm để [đánh giá H1](../training/#đánh-giá-sau-khi-khóa-lựa-chọn). Ghi chỉ số qua `record-test` sau khi đăng ký phiên bản.
 4. Đối chiếu hai phiên bản trên cùng [100 ca độc lập](NGHIEM_THU.md#so-sanh-v1-v2). Giữ V1 nếu V2 không cải thiện số ca hoàn thành hoặc còn lỗi an toàn. Tách kết quả H3 thử với người dùng khỏi điểm phân loại.
