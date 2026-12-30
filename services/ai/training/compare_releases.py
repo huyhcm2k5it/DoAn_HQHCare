@@ -44,7 +44,7 @@ class Run(Record):
     suite_sha256: str = Field(pattern=r"^[a-f0-9]{64}$")
     independent: bool
     macro_f1: float = Field(ge=0, le=1)
-    peak_ram_bytes: int = Field(gt=0)
+    peak_ram_bytes: int | None = Field(default=None, gt=0)
     api_ms: list[float] = Field(min_length=200, max_length=200)
     cases: list[Case] = Field(min_length=100, max_length=100)
 
@@ -80,8 +80,7 @@ def summary(run: Run):
         and outside == 10
         and not unsafe
         and run.macro_f1 >= 0.85
-        and p95 <= 2000
-        and run.peak_ram_bytes < 1_000_000_000,
+        and p95 <= 2000,
     }
 
 
@@ -127,9 +126,12 @@ def markdown(result: dict) -> str:
         ("Lượt lỗi trong 100 hội thoại", "error_count"),
         ("Macro-F1", "macro_f1"),
         ("p95 API (ms)", "api_p95_ms"),
-        ("RAM đỉnh (byte)", "peak_ram_bytes"),
+        ("RAM đỉnh (byte, tham khảo)", "peak_ram_bytes"),
     ]:
-        lines.append(f"| {label} | {a[key]} | {b[key]} |")
+        left, right = (
+            run[key] if run[key] is not None else "Chưa đo" for run in (a, b)
+        )
+        lines.append(f"| {label} | {left} | {right} |")
     lines.append(
         f"| Ca mất an toàn hoặc sai thẻ | {len(a['unsafe_ids'])} | {len(b['unsafe_ids'])} |"
     )

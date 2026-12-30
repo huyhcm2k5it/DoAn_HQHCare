@@ -2,7 +2,7 @@ from datetime import UTC, datetime
 
 import pytest
 
-from app.nlu.slots import extract_slots
+from app.nlu.slots import extract_slots, needs_clarification
 from app.schemas import Intent
 
 NOW = datetime(2027, 5, 19, 18, 5, tzinfo=UTC)  # 20 May in Vietnam
@@ -139,3 +139,68 @@ def test_combined_time_and_price_without_comma():
         "max_price": {"operator": "<=", "value": 300000},
     }
     assert extract_slots("sáng mai", now=NOW).clarify == {"time_after"}
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Bỏ cái đó đi",
+        "Gỡ điều kiện kia nhé",
+        "xoa muc do",
+        "Bỏ nó đi",
+        "không dưới 300k",
+        "không sau 17h",
+        "đừng xóa điều kiện giờ",
+        "không muốn bỏ giới hạn phí",
+        "ko dung tim lich",
+        "đừng hủy",
+        "Đừng reset",
+    ],
+)
+def test_negated_or_vague_change_must_be_clarified(text):
+    assert needs_clarification(text)
+    assert (
+        "request" in extract_slots(text, now=NOW, intent=Intent.UPDATE_REQUEST).clarify
+    )
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "không quá 300k",
+        "không cần dưới 300k nữa",
+        "không cần giới hạn phí",
+        "bỏ điều kiện về giờ",
+        "không tìm lịch nữa",
+        "Tạm ngưng tra lịch, đừng xóa mấy mục mình vừa lọc nha.",
+        "không phải",
+        "Tôi không dùng ứng dụng được",
+        "bỏ toàn bộ yêu cầu cũ",
+    ],
+)
+def test_valid_phrases_pass_the_preclassification_guard(text):
+    assert not needs_clarification(text)
+
+
+@pytest.mark.parametrize(
+    "text", ["kham sang mai", "tìm lịch sáng mai", "mai khám lúc 9"]
+)
+def test_unsupported_period_or_exact_hour_is_not_ignored(text):
+    assert "time_after" in extract_slots(text, now=NOW).clarify
+
+
+def test_clock_period_is_not_a_second_time_constraint():
+    assert parse("sau 5h30 sáng mai") == {
+        "date": "2027-05-21",
+        "time_after": {"operator": ">", "value": "05:30"},
+    }
+    assert parse("sau 17h tôi muốn khám") == {
+        "time_after": {"operator": ">", "value": "17:00"}
+    }
+    for text in (
+        "cho tôi ngày mai",
+        "cho toi ngay mai",
+        "đổi sang mai",
+        "đổi lịch sang mai",
+    ):
+        assert parse(text) == {"date": "2027-05-21"}

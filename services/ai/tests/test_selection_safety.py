@@ -3,7 +3,7 @@ from uuid import uuid4
 
 import pytest
 
-from app.db.sessions import ChatError, Snapshot
+from app.db.sessions import ChatError, Context, Snapshot
 from app.dialogue.fsm import Dialogue
 from app.schemas import Action, Intent, Meta, Slots, Turn
 from training.eval_conversations import BASE, NOW, Source
@@ -114,6 +114,39 @@ def test_comparison_uses_values_not_display_order(cards):
 def test_faq_is_not_a_search_prefix(cards, text):
     result = reply(cards, text, lambda _: Intent.ASK_PROCEDURE)
     assert result.action == Action.RETRIEVE_FAQ and result.slots == BASE
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Bỏ cái đó đi",
+        "bo dieu kien do",
+        "Đừng xóa điều kiện giờ",
+        "không dưới 300k",
+        "không sau 17h",
+        "không dừng tìm",
+    ],
+)
+def test_uncertain_edits_leave_the_conversation_intact(cards, text):
+    def unexpected(*args):
+        pytest.fail("Unclear edit reached prediction or a business service")
+
+    state = Snapshot(
+        BASE,
+        cards,
+        pending_suggestion=cards[0].suggestion_id,
+        context=Context(phrase="khám mắt"),
+    )
+    fsm = Dialogue(
+        unexpected, "test", unexpected, unexpected, unexpected, now=lambda: NOW
+    )
+    turn = Turn(text=text, locale="vi-VN", request_id=uuid4(), context_version=1)
+    decision = asyncio.run(fsm(state, uuid4(), turn, Meta(correlationId="test")))
+    assert decision.reply.action == Action.ASK_CLARIFICATION
+    assert decision.reply.intent is None and decision.reply.slots == state.slots
+    assert not decision.invalidate and not decision.reply.cards
+    assert decision.pending_suggestion == state.pending_suggestion
+    assert decision.context == state.context
 
 
 def test_pause_is_not_reset(cards):

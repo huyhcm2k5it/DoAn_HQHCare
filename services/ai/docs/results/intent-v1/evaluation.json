@@ -1,0 +1,1409 @@
+{
+  "selected": "M3",
+  "selection_sha256": "62ddadc56083973c7bd164b0db4933848d7e12cfd0530a51e221adb9db0adfee",
+  "test_sha256": "94a6de842841109b63813b2bdc700816c43bc17e1ad82e4bb00fbc4e293601b2",
+  "encoder_version": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42",
+  "raw": {
+    "M0": {
+      "correct": 76,
+      "unmatched": 33,
+      "accuracy": 0.5277777777777778,
+      "macro_precision": 0.7579545454545455,
+      "macro_recall": 0.5277777777777777,
+      "macro_f1": 0.596262195579693,
+      "per_label": {
+        "FIND_SLOT": {
+          "precision": 0.5,
+          "recall": 0.4444444444444444,
+          "f1": 0.47058823529411764,
+          "support": 18
+        },
+        "ASK_PRICE": {
+          "precision": 0.7142857142857143,
+          "recall": 0.5555555555555556,
+          "f1": 0.625,
+          "support": 18
+        },
+        "ASK_SERVICE": {
+          "precision": 0.36363636363636365,
+          "recall": 0.4444444444444444,
+          "f1": 0.4,
+          "support": 18
+        },
+        "ASK_LOCATION": {
+          "precision": 1.0,
+          "recall": 0.4444444444444444,
+          "f1": 0.6153846153846154,
+          "support": 18
+        },
+        "ASK_PROCEDURE": {
+          "precision": 1.0,
+          "recall": 0.2777777777777778,
+          "f1": 0.43478260869565216,
+          "support": 18
+        },
+        "UPDATE_REQUEST": {
+          "precision": 0.7,
+          "recall": 0.7777777777777778,
+          "f1": 0.7368421052631579,
+          "support": 18
+        },
+        "SELECT_OPTION": {
+          "precision": 1.0,
+          "recall": 0.6666666666666666,
+          "f1": 0.8,
+          "support": 18
+        },
+        "STOP_OR_RESET": {
+          "precision": 0.7857142857142857,
+          "recall": 0.6111111111111112,
+          "f1": 0.6875,
+          "support": 18
+        }
+      },
+      "confusion": {
+        "actual": [
+          "FIND_SLOT",
+          "ASK_PRICE",
+          "ASK_SERVICE",
+          "ASK_LOCATION",
+          "ASK_PROCEDURE",
+          "UPDATE_REQUEST",
+          "SELECT_OPTION",
+          "STOP_OR_RESET"
+        ],
+        "predicted": [
+          "FIND_SLOT",
+          "ASK_PRICE",
+          "ASK_SERVICE",
+          "ASK_LOCATION",
+          "ASK_PROCEDURE",
+          "UPDATE_REQUEST",
+          "SELECT_OPTION",
+          "STOP_OR_RESET",
+          "ABSTAIN"
+        ],
+        "counts": [
+          [
+            8,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            8
+          ],
+          [
+            1,
+            10,
+            7,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            10
+          ],
+          [
+            0,
+            0,
+            5,
+            8,
+            0,
+            2,
+            0,
+            0,
+            3
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0,
+            3,
+            9
+          ],
+          [
+            0,
+            1,
+            2,
+            0,
+            0,
+            14,
+            0,
+            0,
+            1
+          ],
+          [
+            2,
+            2,
+            0,
+            0,
+            0,
+            1,
+            12,
+            0,
+            1
+          ],
+          [
+            4,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            11,
+            1
+          ]
+        ]
+      }
+    },
+    "M3": {
+      "correct": 125,
+      "unmatched": 0,
+      "accuracy": 0.8680555555555556,
+      "macro_precision": 0.8825151821862348,
+      "macro_recall": 0.8680555555555556,
+      "macro_f1": 0.8674751727632981,
+      "per_label": {
+        "FIND_SLOT": {
+          "precision": 0.6923076923076923,
+          "recall": 1.0,
+          "f1": 0.8181818181818182,
+          "support": 18
+        },
+        "ASK_PRICE": {
+          "precision": 1.0,
+          "recall": 0.9444444444444444,
+          "f1": 0.9714285714285714,
+          "support": 18
+        },
+        "ASK_SERVICE": {
+          "precision": 0.8,
+          "recall": 0.8888888888888888,
+          "f1": 0.8421052631578947,
+          "support": 18
+        },
+        "ASK_LOCATION": {
+          "precision": 0.8947368421052632,
+          "recall": 0.9444444444444444,
+          "f1": 0.918918918918919,
+          "support": 18
+        },
+        "ASK_PROCEDURE": {
+          "precision": 1.0,
+          "recall": 0.8333333333333334,
+          "f1": 0.9090909090909091,
+          "support": 18
+        },
+        "UPDATE_REQUEST": {
+          "precision": 0.9230769230769231,
+          "recall": 0.6666666666666666,
+          "f1": 0.7741935483870968,
+          "support": 18
+        },
+        "SELECT_OPTION": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 18
+        },
+        "STOP_OR_RESET": {
+          "precision": 0.75,
+          "recall": 0.6666666666666666,
+          "f1": 0.7058823529411765,
+          "support": 18
+        }
+      },
+      "confusion": {
+        "actual": [
+          "FIND_SLOT",
+          "ASK_PRICE",
+          "ASK_SERVICE",
+          "ASK_LOCATION",
+          "ASK_PROCEDURE",
+          "UPDATE_REQUEST",
+          "SELECT_OPTION",
+          "STOP_OR_RESET"
+        ],
+        "predicted": [
+          "FIND_SLOT",
+          "ASK_PRICE",
+          "ASK_SERVICE",
+          "ASK_LOCATION",
+          "ASK_PROCEDURE",
+          "UPDATE_REQUEST",
+          "SELECT_OPTION",
+          "STOP_OR_RESET",
+          "ABSTAIN"
+        ],
+        "counts": [
+          [
+            18,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            17,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            16,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            17,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            15,
+            0,
+            0,
+            3,
+            0
+          ],
+          [
+            2,
+            0,
+            2,
+            1,
+            0,
+            12,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            18,
+            0,
+            0
+          ],
+          [
+            5,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            12,
+            0
+          ]
+        ]
+      }
+    },
+    "M1": {
+      "correct": 110,
+      "unmatched": 0,
+      "accuracy": 0.7638888888888888,
+      "macro_precision": 0.7998047424711512,
+      "macro_recall": 0.7638888888888888,
+      "macro_f1": 0.7634544498871954,
+      "per_label": {
+        "FIND_SLOT": {
+          "precision": 0.7647058823529411,
+          "recall": 0.7222222222222222,
+          "f1": 0.7428571428571429,
+          "support": 18
+        },
+        "ASK_PRICE": {
+          "precision": 0.7142857142857143,
+          "recall": 0.5555555555555556,
+          "f1": 0.625,
+          "support": 18
+        },
+        "ASK_SERVICE": {
+          "precision": 0.4857142857142857,
+          "recall": 0.9444444444444444,
+          "f1": 0.6415094339622641,
+          "support": 18
+        },
+        "ASK_LOCATION": {
+          "precision": 1.0,
+          "recall": 0.8333333333333334,
+          "f1": 0.9090909090909091,
+          "support": 18
+        },
+        "ASK_PROCEDURE": {
+          "precision": 0.85,
+          "recall": 0.9444444444444444,
+          "f1": 0.8947368421052632,
+          "support": 18
+        },
+        "UPDATE_REQUEST": {
+          "precision": 0.6363636363636364,
+          "recall": 0.3888888888888889,
+          "f1": 0.4827586206896552,
+          "support": 18
+        },
+        "SELECT_OPTION": {
+          "precision": 0.9473684210526315,
+          "recall": 1.0,
+          "f1": 0.972972972972973,
+          "support": 18
+        },
+        "STOP_OR_RESET": {
+          "precision": 1.0,
+          "recall": 0.7222222222222222,
+          "f1": 0.8387096774193549,
+          "support": 18
+        }
+      },
+      "confusion": {
+        "actual": [
+          "FIND_SLOT",
+          "ASK_PRICE",
+          "ASK_SERVICE",
+          "ASK_LOCATION",
+          "ASK_PROCEDURE",
+          "UPDATE_REQUEST",
+          "SELECT_OPTION",
+          "STOP_OR_RESET"
+        ],
+        "predicted": [
+          "FIND_SLOT",
+          "ASK_PRICE",
+          "ASK_SERVICE",
+          "ASK_LOCATION",
+          "ASK_PROCEDURE",
+          "UPDATE_REQUEST",
+          "SELECT_OPTION",
+          "STOP_OR_RESET",
+          "ABSTAIN"
+        ],
+        "counts": [
+          [
+            13,
+            2,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            10,
+            7,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            17,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            2,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            17,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            9,
+            0,
+            0,
+            7,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            18,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            2,
+            1,
+            1,
+            13,
+            0
+          ]
+        ]
+      }
+    },
+    "M2": {
+      "correct": 115,
+      "unmatched": 0,
+      "accuracy": 0.7986111111111112,
+      "macro_precision": 0.8343984962406015,
+      "macro_recall": 0.7986111111111112,
+      "macro_f1": 0.7977426007129689,
+      "per_label": {
+        "FIND_SLOT": {
+          "precision": 0.9166666666666666,
+          "recall": 0.6111111111111112,
+          "f1": 0.7333333333333333,
+          "support": 18
+        },
+        "ASK_PRICE": {
+          "precision": 0.8181818181818182,
+          "recall": 0.5,
+          "f1": 0.6206896551724138,
+          "support": 18
+        },
+        "ASK_SERVICE": {
+          "precision": 0.5151515151515151,
+          "recall": 0.9444444444444444,
+          "f1": 0.6666666666666666,
+          "support": 18
+        },
+        "ASK_LOCATION": {
+          "precision": 1.0,
+          "recall": 0.8888888888888888,
+          "f1": 0.9411764705882353,
+          "support": 18
+        },
+        "ASK_PROCEDURE": {
+          "precision": 0.85,
+          "recall": 0.9444444444444444,
+          "f1": 0.8947368421052632,
+          "support": 18
+        },
+        "UPDATE_REQUEST": {
+          "precision": 0.7857142857142857,
+          "recall": 0.6111111111111112,
+          "f1": 0.6875,
+          "support": 18
+        },
+        "SELECT_OPTION": {
+          "precision": 0.9473684210526315,
+          "recall": 1.0,
+          "f1": 0.972972972972973,
+          "support": 18
+        },
+        "STOP_OR_RESET": {
+          "precision": 0.8421052631578947,
+          "recall": 0.8888888888888888,
+          "f1": 0.8648648648648649,
+          "support": 18
+        }
+      },
+      "confusion": {
+        "actual": [
+          "FIND_SLOT",
+          "ASK_PRICE",
+          "ASK_SERVICE",
+          "ASK_LOCATION",
+          "ASK_PROCEDURE",
+          "UPDATE_REQUEST",
+          "SELECT_OPTION",
+          "STOP_OR_RESET"
+        ],
+        "predicted": [
+          "FIND_SLOT",
+          "ASK_PRICE",
+          "ASK_SERVICE",
+          "ASK_LOCATION",
+          "ASK_PROCEDURE",
+          "UPDATE_REQUEST",
+          "SELECT_OPTION",
+          "STOP_OR_RESET",
+          "ABSTAIN"
+        ],
+        "counts": [
+          [
+            11,
+            1,
+            0,
+            0,
+            0,
+            3,
+            0,
+            3,
+            0
+          ],
+          [
+            0,
+            9,
+            8,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            17,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            2,
+            16,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            17,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            6,
+            0,
+            0,
+            11,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            18,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            16,
+            0
+          ]
+        ]
+      }
+    }
+  },
+  "with_clarification": {
+    "M0": {
+      "correct": 76,
+      "unmatched": 33,
+      "accuracy": 0.5277777777777778,
+      "macro_precision": 0.7579545454545455,
+      "macro_recall": 0.5277777777777777,
+      "macro_f1": 0.596262195579693,
+      "per_label": {
+        "FIND_SLOT": {
+          "precision": 0.5,
+          "recall": 0.4444444444444444,
+          "f1": 0.47058823529411764,
+          "support": 18
+        },
+        "ASK_PRICE": {
+          "precision": 0.7142857142857143,
+          "recall": 0.5555555555555556,
+          "f1": 0.625,
+          "support": 18
+        },
+        "ASK_SERVICE": {
+          "precision": 0.36363636363636365,
+          "recall": 0.4444444444444444,
+          "f1": 0.4,
+          "support": 18
+        },
+        "ASK_LOCATION": {
+          "precision": 1.0,
+          "recall": 0.4444444444444444,
+          "f1": 0.6153846153846154,
+          "support": 18
+        },
+        "ASK_PROCEDURE": {
+          "precision": 1.0,
+          "recall": 0.2777777777777778,
+          "f1": 0.43478260869565216,
+          "support": 18
+        },
+        "UPDATE_REQUEST": {
+          "precision": 0.7,
+          "recall": 0.7777777777777778,
+          "f1": 0.7368421052631579,
+          "support": 18
+        },
+        "SELECT_OPTION": {
+          "precision": 1.0,
+          "recall": 0.6666666666666666,
+          "f1": 0.8,
+          "support": 18
+        },
+        "STOP_OR_RESET": {
+          "precision": 0.7857142857142857,
+          "recall": 0.6111111111111112,
+          "f1": 0.6875,
+          "support": 18
+        }
+      },
+      "confusion": {
+        "actual": [
+          "FIND_SLOT",
+          "ASK_PRICE",
+          "ASK_SERVICE",
+          "ASK_LOCATION",
+          "ASK_PROCEDURE",
+          "UPDATE_REQUEST",
+          "SELECT_OPTION",
+          "STOP_OR_RESET"
+        ],
+        "predicted": [
+          "FIND_SLOT",
+          "ASK_PRICE",
+          "ASK_SERVICE",
+          "ASK_LOCATION",
+          "ASK_PROCEDURE",
+          "UPDATE_REQUEST",
+          "SELECT_OPTION",
+          "STOP_OR_RESET",
+          "ABSTAIN"
+        ],
+        "counts": [
+          [
+            8,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            8
+          ],
+          [
+            1,
+            10,
+            7,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            10
+          ],
+          [
+            0,
+            0,
+            5,
+            8,
+            0,
+            2,
+            0,
+            0,
+            3
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0,
+            3,
+            9
+          ],
+          [
+            0,
+            1,
+            2,
+            0,
+            0,
+            14,
+            0,
+            0,
+            1
+          ],
+          [
+            2,
+            2,
+            0,
+            0,
+            0,
+            1,
+            12,
+            0,
+            1
+          ],
+          [
+            4,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            11,
+            1
+          ]
+        ]
+      }
+    },
+    "M3": {
+      "correct": 113,
+      "unmatched": 23,
+      "accuracy": 0.7847222222222222,
+      "macro_precision": 0.9272467320261437,
+      "macro_recall": 0.7847222222222222,
+      "macro_f1": 0.8432919000933706,
+      "per_label": {
+        "FIND_SLOT": {
+          "precision": 0.9444444444444444,
+          "recall": 0.9444444444444444,
+          "f1": 0.9444444444444444,
+          "support": 18
+        },
+        "ASK_PRICE": {
+          "precision": 1.0,
+          "recall": 0.9444444444444444,
+          "f1": 0.9714285714285714,
+          "support": 18
+        },
+        "ASK_SERVICE": {
+          "precision": 0.8235294117647058,
+          "recall": 0.7777777777777778,
+          "f1": 0.8,
+          "support": 18
+        },
+        "ASK_LOCATION": {
+          "precision": 1.0,
+          "recall": 0.9444444444444444,
+          "f1": 0.9714285714285714,
+          "support": 18
+        },
+        "ASK_PROCEDURE": {
+          "precision": 1.0,
+          "recall": 0.7777777777777778,
+          "f1": 0.875,
+          "support": 18
+        },
+        "UPDATE_REQUEST": {
+          "precision": 0.9,
+          "recall": 0.5,
+          "f1": 0.6428571428571429,
+          "support": 18
+        },
+        "SELECT_OPTION": {
+          "precision": 1.0,
+          "recall": 0.8888888888888888,
+          "f1": 0.9411764705882353,
+          "support": 18
+        },
+        "STOP_OR_RESET": {
+          "precision": 0.75,
+          "recall": 0.5,
+          "f1": 0.6,
+          "support": 18
+        }
+      },
+      "confusion": {
+        "actual": [
+          "FIND_SLOT",
+          "ASK_PRICE",
+          "ASK_SERVICE",
+          "ASK_LOCATION",
+          "ASK_PROCEDURE",
+          "UPDATE_REQUEST",
+          "SELECT_OPTION",
+          "STOP_OR_RESET"
+        ],
+        "predicted": [
+          "FIND_SLOT",
+          "ASK_PRICE",
+          "ASK_SERVICE",
+          "ASK_LOCATION",
+          "ASK_PROCEDURE",
+          "UPDATE_REQUEST",
+          "SELECT_OPTION",
+          "STOP_OR_RESET",
+          "ABSTAIN"
+        ],
+        "counts": [
+          [
+            17,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            17,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            14,
+            0,
+            0,
+            0,
+            0,
+            0,
+            4
+          ],
+          [
+            0,
+            0,
+            1,
+            17,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            14,
+            0,
+            0,
+            2,
+            2
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            0,
+            9,
+            0,
+            1,
+            7
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            16,
+            0,
+            2
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            9,
+            7
+          ]
+        ]
+      }
+    },
+    "M1": {
+      "correct": 109,
+      "unmatched": 2,
+      "accuracy": 0.7569444444444444,
+      "macro_precision": 0.8008513931888545,
+      "macro_recall": 0.7569444444444444,
+      "macro_f1": 0.7597038104741238,
+      "per_label": {
+        "FIND_SLOT": {
+          "precision": 0.7647058823529411,
+          "recall": 0.7222222222222222,
+          "f1": 0.7428571428571429,
+          "support": 18
+        },
+        "ASK_PRICE": {
+          "precision": 0.7142857142857143,
+          "recall": 0.5555555555555556,
+          "f1": 0.625,
+          "support": 18
+        },
+        "ASK_SERVICE": {
+          "precision": 0.4857142857142857,
+          "recall": 0.9444444444444444,
+          "f1": 0.6415094339622641,
+          "support": 18
+        },
+        "ASK_LOCATION": {
+          "precision": 1.0,
+          "recall": 0.8333333333333334,
+          "f1": 0.9090909090909091,
+          "support": 18
+        },
+        "ASK_PROCEDURE": {
+          "precision": 0.8947368421052632,
+          "recall": 0.9444444444444444,
+          "f1": 0.918918918918919,
+          "support": 18
+        },
+        "UPDATE_REQUEST": {
+          "precision": 0.6,
+          "recall": 0.3333333333333333,
+          "f1": 0.42857142857142855,
+          "support": 18
+        },
+        "SELECT_OPTION": {
+          "precision": 0.9473684210526315,
+          "recall": 1.0,
+          "f1": 0.972972972972973,
+          "support": 18
+        },
+        "STOP_OR_RESET": {
+          "precision": 1.0,
+          "recall": 0.7222222222222222,
+          "f1": 0.8387096774193549,
+          "support": 18
+        }
+      },
+      "confusion": {
+        "actual": [
+          "FIND_SLOT",
+          "ASK_PRICE",
+          "ASK_SERVICE",
+          "ASK_LOCATION",
+          "ASK_PROCEDURE",
+          "UPDATE_REQUEST",
+          "SELECT_OPTION",
+          "STOP_OR_RESET"
+        ],
+        "predicted": [
+          "FIND_SLOT",
+          "ASK_PRICE",
+          "ASK_SERVICE",
+          "ASK_LOCATION",
+          "ASK_PROCEDURE",
+          "UPDATE_REQUEST",
+          "SELECT_OPTION",
+          "STOP_OR_RESET",
+          "ABSTAIN"
+        ],
+        "counts": [
+          [
+            13,
+            2,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            10,
+            7,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            17,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            2,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            17,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            9,
+            0,
+            0,
+            6,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            18,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1,
+            13,
+            1
+          ]
+        ]
+      }
+    },
+    "M2": {
+      "correct": 114,
+      "unmatched": 3,
+      "accuracy": 0.7916666666666666,
+      "macro_precision": 0.8463228383458646,
+      "macro_recall": 0.7916666666666667,
+      "macro_f1": 0.7999286102519194,
+      "per_label": {
+        "FIND_SLOT": {
+          "precision": 0.9166666666666666,
+          "recall": 0.6111111111111112,
+          "f1": 0.7333333333333333,
+          "support": 18
+        },
+        "ASK_PRICE": {
+          "precision": 0.8181818181818182,
+          "recall": 0.5,
+          "f1": 0.6206896551724138,
+          "support": 18
+        },
+        "ASK_SERVICE": {
+          "precision": 0.5151515151515151,
+          "recall": 0.9444444444444444,
+          "f1": 0.6666666666666666,
+          "support": 18
+        },
+        "ASK_LOCATION": {
+          "precision": 1.0,
+          "recall": 0.8888888888888888,
+          "f1": 0.9411764705882353,
+          "support": 18
+        },
+        "ASK_PROCEDURE": {
+          "precision": 0.85,
+          "recall": 0.9444444444444444,
+          "f1": 0.8947368421052632,
+          "support": 18
+        },
+        "UPDATE_REQUEST": {
+          "precision": 0.7857142857142857,
+          "recall": 0.6111111111111112,
+          "f1": 0.6875,
+          "support": 18
+        },
+        "SELECT_OPTION": {
+          "precision": 0.9473684210526315,
+          "recall": 1.0,
+          "f1": 0.972972972972973,
+          "support": 18
+        },
+        "STOP_OR_RESET": {
+          "precision": 0.9375,
+          "recall": 0.8333333333333334,
+          "f1": 0.8823529411764706,
+          "support": 18
+        }
+      },
+      "confusion": {
+        "actual": [
+          "FIND_SLOT",
+          "ASK_PRICE",
+          "ASK_SERVICE",
+          "ASK_LOCATION",
+          "ASK_PROCEDURE",
+          "UPDATE_REQUEST",
+          "SELECT_OPTION",
+          "STOP_OR_RESET"
+        ],
+        "predicted": [
+          "FIND_SLOT",
+          "ASK_PRICE",
+          "ASK_SERVICE",
+          "ASK_LOCATION",
+          "ASK_PROCEDURE",
+          "UPDATE_REQUEST",
+          "SELECT_OPTION",
+          "STOP_OR_RESET",
+          "ABSTAIN"
+        ],
+        "counts": [
+          [
+            11,
+            1,
+            0,
+            0,
+            0,
+            3,
+            0,
+            1,
+            2
+          ],
+          [
+            0,
+            9,
+            8,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            17,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            2,
+            16,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            17,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            6,
+            0,
+            0,
+            11,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            18,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            15,
+            1
+          ]
+        ]
+      }
+    }
+  },
+  "h2": {
+    "annotations_sha256": "a32c38d28c0511b1e0ec9beee9fa933aa36df1573961ac00b0880e6298f5cbb9",
+    "no_accents": 23,
+    "typo": 0,
+    "raw": {
+      "size": 23,
+      "correct": {
+        "M1": 16,
+        "M2": 17
+      },
+      "only_correct": {
+        "M1": [],
+        "M2": [
+          "HNG-STOP_OR_RESET-14-4"
+        ]
+      }
+    },
+    "with_clarification": {
+      "size": 23,
+      "correct": {
+        "M1": 16,
+        "M2": 17
+      },
+      "only_correct": {
+        "M1": [],
+        "M2": [
+          "HNG-STOP_OR_RESET-14-4"
+        ]
+      }
+    }
+  }
+}

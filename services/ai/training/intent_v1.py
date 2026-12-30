@@ -1,12 +1,13 @@
-"""Restore the pinned synthetic intent split without publishing a team model."""
+"""Restore the pinned synthetic split as a rehearsal or as the approved team corpus."""
 
+import argparse
 import json
 import shutil
 from collections import Counter
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from .prepare import LABELS, ROOT, digest, prepare, write_csv
+from .prepare import LABELS, ROOT, approved_v1, digest, output_dir, prepare, write_csv
 from .split import PARTS
 
 SOURCE = ROOT / "data/intents/v1"
@@ -14,7 +15,7 @@ OUTPUT = ROOT / "artifacts/intent-v1"
 SPLIT_SHA = "9663b7996016b4f59fbdb5eedf760dee015f13b1da61d6a508f90024cf528c59"
 
 
-def materialize(dest: Path, source: Path = SOURCE) -> None:
+def materialize(dest: Path, source: Path = SOURCE, *, team: bool = False) -> None:
     manifest = source / "split.json"
     data = source / "intents.csv"
     if digest(manifest) != SPLIT_SHA:
@@ -22,13 +23,27 @@ def materialize(dest: Path, source: Path = SOURCE) -> None:
     split = json.loads(manifest.read_text(encoding="utf8"))
     if digest(data) != split["dataset_sha256"]:
         raise ValueError("Changed intent-v1 data")
-    rows = {r["id"]: r for r in prepare([data], demo=True)}
+    if team:
+        approval = json.loads((source / "approval.json").read_bytes())
+        split.update(mode="team", approval=approval)
+        approved_v1(split)
+    rows = {
+        r["id"]: r
+        for r in prepare([data], demo=not team, team_split=split if team else None)
+    }
     dest.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=dest.parent) as temp:
         stage = Path(temp) / "intent-v1"
         stage.mkdir()
         shutil.copyfile(data, stage / data.name)
-        shutil.copyfile(manifest, stage / manifest.name)
+        if team:
+            (stage / manifest.name).write_text(
+                json.dumps(split, sort_keys=True, indent=2) + "\n",
+                encoding="utf8",
+                newline="\n",
+            )
+        else:
+            shutil.copyfile(manifest, stage / manifest.name)
         groups = set()
         for name in PARTS:
             meta = split["parts"][name]
@@ -56,6 +71,27 @@ def materialize(dest: Path, source: Path = SOURCE) -> None:
             stage.rename(dest)
 
 
+def training_source(args):
+    if not args.intent_v1:
+        return output_dir(args.demo), args.demo, args.encoder_version
+    from app.retrieval.minilm import EncoderSpec
+
+    if digest(OUTPUT / "split.json") != SPLIT_SHA:
+        raise ValueError("Expected the pinned intent-v1 split")
+    return OUTPUT, True, args.encoder_version or EncoderSpec.local().revision
+
+
 if __name__ == "__main__":
-    materialize(OUTPUT)
-    print("intent-v1: 672 train / 144 validation / 144 test (synthetic)", OUTPUT)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--team",
+        action="store_true",
+        help="Restore the exact Huy-approved intent-v1 dataset to artifacts/team",
+    )
+    args = parser.parse_args()
+    destination = output_dir(False) if args.team else OUTPUT
+    try:
+        materialize(destination, team=args.team)
+    except (OSError, ValueError) as exc:
+        parser.error(str(exc))
+    print("intent-v1: 672 train / 144 validation / 144 test (synthetic)", destination)

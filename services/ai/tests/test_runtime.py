@@ -1,6 +1,13 @@
 """Exercise the actual application lifespan, registry, session store and FAQ index."""
 
+import asyncio
+import json
+import os
+from collections import Counter
+from dataclasses import replace
 from datetime import UTC, datetime, timedelta
+from pathlib import Path
+from time import perf_counter_ns
 from types import SimpleNamespace
 from uuid import UUID, uuid4
 
@@ -8,7 +15,7 @@ import httpx
 import pytest
 from alembic.config import Config
 from fastapi.testclient import TestClient
-from sqlalchemy import text
+from sqlalchemy import event, text
 
 from alembic import command
 from app import bootstrap
@@ -97,13 +104,17 @@ def test_no_implicit_faq_thresholds_or_encoder_fallback(tmp_path):
             bootstrap.load_faq(registry, settings(encoder_version="other"), model)
 
 
-@pytest.fixture
-def deployed(isolated_db, team_run):
-    source, evidence, _ = team_run
+def migrate(isolated_db):
     with isolated_db.begin() as conn:
         config = Config("alembic.ini")
         config.attributes["connection"] = conn
         command.upgrade(config, "head")
+
+
+@pytest.fixture
+def deployed(isolated_db, team_run):
+    source, evidence, _ = team_run
+    migrate(isolated_db)
     for name, stats in evidence["models"].items():
         stats["safety_passed"] = name == "M1"
     assert lock(source, evidence) == "M1"
@@ -111,6 +122,12 @@ def deployed(isolated_db, team_run):
     deps = Dependencies("rules1", "faq1")
     registry.publish(source, "release-6", "fixture", deps)
     registry.activate("release-6", deps)
+    prepare_faq(registry)
+    return registry
+
+
+def prepare_faq(registry):
+    isolated_db = registry.engine
     now = datetime.now(UTC) - timedelta(days=1)
     items = [
         ApprovedItem(
@@ -145,7 +162,6 @@ def deployed(isolated_db, team_run):
         method="bm25", faq_version="faq1", min_score=0.05, min_gap=0.05
     )
     (folder / "thresholds.json").write_text(profile.model_dump_json(), encoding="utf-8")
-    return registry
 
 
 @pytest.fixture
@@ -240,6 +256,98 @@ def upstream(monkeypatch, service_item):
     )
 
 
+@pytest.mark.skipif(
+    not (os.getenv("AI_DEMO_CANDIDATE") or os.getenv("AI_TEAM_CANDIDATE")),
+    reason="Run one synthetic API benchmark in a fresh process",
+)
+@pytest.mark.parametrize("isolated_db", ["local_pool"], indirect=True)
+def test_benchmark_chat(isolated_db, upstream, tmp_path, monkeypatch):
+    from app.nlu.intent import load_intent, predict_intent
+    from app.retrieval.minilm import EncoderSpec
+    from training.benchmark import peak_rss_mib
+    from training.benchmark_chat import measure, regression_run
+    from training.eval_conversations import evaluate
+    from training.prepare import digest
+
+    team = os.getenv("AI_TEAM_CANDIDATE")
+    if team:
+        from training.split import development_data
+
+        assert not os.getenv("AI_DEMO_CANDIDATE")
+        root = Path(os.getenv("AI_TEAM_MODEL_DIR", "artifacts/team"))
+        development_data(root, demo=False)
+    else:
+        root = Path(os.getenv("AI_DEMO_MODEL_DIR", "artifacts/intent-v1"))
+    name = team or os.environ["AI_DEMO_CANDIDATE"]
+    assert name in ("M1", "M2", "M3")
+    dest = root / "api"
+    dest.mkdir(exist_ok=True)
+    revision = EncoderSpec.local().revision if name == "M3" else None
+    validation = root / "tuned/validation.json"
+    source = "team" if team else "demo"
+    version = f"{source}-{name}-{digest(validation)[:10]}"
+    model = replace(
+        load_intent(root, candidate=name, demo=not team, encoder_version=revision),
+        version=version,
+    )
+    registry = Registry(isolated_db, tmp_path / "releases")
+    migrate(isolated_db)
+    prepare_faq(registry)
+    # Inject the candidate in this test only. Never publish to the real registry.
+    monkeypatch.setattr(registry, "load", lambda deps: model)
+    counters = Counter()
+
+    def sql_start(conn, cursor, statement, parameters, context, many):
+        context.start_ns = perf_counter_ns()
+
+    def sql_end(conn, cursor, statement, parameters, context, many):
+        counters["sql"] += perf_counter_ns() - context.start_ns
+
+    async def http_start(request):
+        request.extensions["start_ns"] = perf_counter_ns()
+
+    async def http_end(response):
+        counters["http"] += perf_counter_ns() - response.request.extensions["start_ns"]
+
+    app = create_app(settings(encoder_version=revision or ""), registry=registry)
+    with TestClient(app, raise_server_exceptions=False) as api:
+        assert app.state.intent_model is model
+        api.headers["Authorization"] = "Bearer patient"
+        for client in upstream.clients:
+            client.event_hooks["request"].append(http_start)
+            client.event_hooks["response"].append(http_end)
+        event.listen(isolated_db, "before_cursor_execute", sql_start)
+        event.listen(isolated_db, "after_cursor_execute", sql_end)
+        try:
+            durations, details = measure(api, version, counters)
+            peak = int(peak_rss_mib() * 1024**2)
+        finally:
+            event.remove(isolated_db, "before_cursor_execute", sql_start)
+            event.remove(isolated_db, "after_cursor_execute", sql_end)
+
+    replay = asyncio.run(evaluate(lambda query: predict_intent(query, model).intent))
+    score = json.loads(validation.read_bytes())["tuning"][name]["with_clarification"][
+        "macro_f1"
+    ]
+    run = regression_run(version, score, peak, durations, replay)
+    details.update(
+        validation_sha256=digest(validation),
+        mode="synthetic-validation",
+        model_source=source,
+        api_p95_ms=sorted(durations)[189],
+        peak_ram_bytes=peak,
+        completed=replay["completed"],
+        invalid_cards=replay["invalid_cards"],
+    )
+    (dest / f"{name}.json").write_text(run.model_dump_json(indent=2), encoding="utf8")
+    (dest / f"{name}-details.json").write_text(
+        json.dumps(details, indent=2), encoding="utf8"
+    )
+    print(version, details)
+    assert details["status"] == {"200": 200}
+    assert not details["failed_by_expected_action"]
+
+
 def test_release_to_handoff_and_feedback(deployed, upstream):
     app = create_app(settings(), registry=deployed)
     with TestClient(app) as api:
@@ -283,7 +391,11 @@ def test_release_to_handoff_and_feedback(deployed, upstream):
         card = first["cards"][0]
         assert card["slot_id"] == upstream.slot and card["facility"] == "Cơ sở A"
         assert turn(1, "Ko chọn lịch thứ nhất")["action"] == "ASK_CLARIFICATION"
-        picked = turn(2, "Chọn lịch thứ nhất", suggestion_id=card["suggestion_id"])
+        for i, question in enumerate(("Bỏ cái đó đi", "Đừng xóa điều kiện giờ"), 2):
+            clarification = turn(i, question)
+            assert clarification["action"] == "ASK_CLARIFICATION"
+            assert clarification["slots"] == first["slots"]
+        picked = turn(4, "Chọn lịch thứ nhất", suggestion_id=card["suggestion_id"])
         assert picked["action"] == "HANDOFF" and picked["cards"] == [card]
         assert upstream.calls.count(("appointment", "/api/v1/slots/available")) == 2
         feedback = {

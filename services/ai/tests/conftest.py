@@ -17,6 +17,7 @@ from sqlalchemy import event
 
 from alembic import command
 from app.db.connection import database
+from app.retrieval.minilm import EncoderSpec
 from training.lock_intent import MODELS
 from training.prepare import LABELS, digest, write_csv
 from training.split import create_split
@@ -67,12 +68,21 @@ def service_item():
 
 
 @pytest.fixture
-def isolated_db():
+def isolated_db(request):
     url = os.getenv("AI_TEST_DATABASE_URL")
     if not url:
         pytest.skip("Set AI_TEST_DATABASE_URL to run PostgreSQL integration tests")
     schema = "quan_ai_test_" + uuid4().hex
-    engine = database(migration=True, url=url)
+    pooled = getattr(request, "param", None) == "local_pool"
+    if pooled:
+        target = sa.engine.make_url(url)
+        if (
+            target.host not in {"127.0.0.1", "localhost", "::1"}
+            or target.database != "hqh_ai_test"
+            or target.query
+        ):
+            pytest.fail("Measure only on a dedicated local hqh_ai_test database")
+    engine = database(migration=not pooled, url=url)
     with engine.begin() as c:
         c.exec_driver_sql(f'CREATE SCHEMA "{schema}"')
 
@@ -125,8 +135,9 @@ def team_run(monkeypatch, tmp_path):
         return np.eye(8, 384)[[len(t) % 8 for t in texts]]
 
     encoder.encode = encode
+    encoder.token_lengths = lambda texts: [8] * len(texts)
     monkeypatch.setitem(sys.modules, "app.ml.encoder", encoder)
-    train(tmp_path, demo=False, tune=True, encoder_version="fixture")
+    train(tmp_path, demo=False, tune=True, encoder_version=EncoderSpec.local().revision)
     assert calls == [672, 156]  # No additional calls for the other C values.
     dest = tmp_path / "tuned"
     report = dest / "validation.json"

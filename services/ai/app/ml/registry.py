@@ -12,8 +12,10 @@ from sqlalchemy import Engine, text
 from app.nlu.intent import IntentModel, load_intent
 from app.schemas import Intent, ModelInfo
 from training.lock_intent import choose
-from training.prepare import digest, read_rows
+from training.prepare import approved_v1, digest, read_rows
 from training.split import development_data
+
+METRICS = ("accuracy", "macro_f1", "macro_precision", "macro_recall")
 
 
 def version_id(value: str) -> str:
@@ -40,6 +42,7 @@ def check_bundle(folder: Path, dependencies: Dependencies):
     split = read_json(folder / "split.json")
     if report["mode"] != "team" or split["mode"] != "team":
         raise ValueError("Only team data may be released")
+    approved_v1(split)
     if (
         lock["validation_sha256"] != digest(tuned / "validation.json")
         or lock["split_sha256"] != digest(folder / "split.json")
@@ -151,12 +154,7 @@ class Registry:
                             "key": k,
                             "value": params["with_clarification"][k],
                         }
-                        for k in (
-                            "accuracy",
-                            "macro_f1",
-                            "macro_precision",
-                            "macro_recall",
-                        )
+                        for k in METRICS
                     ],
                 )
                 bundle.rename(dest)
@@ -186,6 +184,34 @@ class Registry:
             raise ValueError("Classifier does not match the registry")
         return replace(model, version=row.version)
 
+    def record_test(self, source: Path, version: str, deps: Dependencies):
+        """Compute the locked test metrics once, never accept caller-supplied scores."""
+        from training.evaluate_locked import evaluate
+
+        model = self.load(deps, version)
+        lock = Path("tuned/selection.lock.json")
+        selection = digest(self.root / version / lock)
+        if selection != digest(source / lock):
+            raise ValueError("Test source differs from published selection")
+        with self.engine.connect() as conn:
+            if conn.scalar(
+                text(
+                    "SELECT count(*) FROM model_metrics WHERE model_version=:v AND evaluation='test'"
+                ),
+                {"v": version},
+            ):
+                raise ValueError("Test metrics already recorded")
+        result = evaluate(source)
+        if result["selection_sha256"] != selection or result["selected"] != model.name:
+            raise ValueError("Selection changed during evaluation")
+        scores = result["with_clarification"][model.name]
+        with self.engine.begin() as conn:
+            conn.execute(
+                text("""INSERT INTO model_metrics (model_version,evaluation,name,value)
+                        VALUES (:v,'test',:key,:value)"""),
+                [{"v": version, "key": key, "value": scores[key]} for key in METRICS],
+            )
+
     def activate(self, version: str, deps: Dependencies):
         """Validate before switching. Rollback is activation of a previous version."""
         self.load(deps, version)
@@ -200,6 +226,12 @@ class Registry:
 
 
 def store_dataset(conn, folder, dataset, split, split_hash):
+    approved = approved_v1(split)
+    if (
+        digest(folder / "intents.csv") != split["dataset_sha256"]
+        or digest(folder / "split.json") != split_hash
+    ):
+        raise ValueError("Dataset or manifest changed before registration")
     info = {"v": dataset, "sha": split["dataset_sha256"], "split": split_hash}
     existing = conn.execute(
         text(
@@ -212,12 +244,22 @@ def store_dataset(conn, folder, dataset, split, split_hash):
             raise ValueError("Dataset version already identifies another split")
         return
 
-    partitions = {
-        item: part for part, data in split["parts"].items() for item in data["ids"]
-    }
+    partitions = {}
+    if set(split["parts"]) != {"train", "validation", "test"}:
+        raise ValueError("Unexpected dataset partitions")
+    for part, meta in split["parts"].items():
+        for item in meta["ids"]:
+            if item in partitions:
+                raise ValueError("Duplicate sample in split")
+            partitions[item] = part
     samples = read_rows(folder / "intents.csv")
-    if len(samples) != len(partitions) or any(
-        row["source"].casefold().startswith("ai_") for row in samples
+    if (
+        len(samples) != len(partitions)
+        or {row["id"] for row in samples} != set(partitions)
+        or (
+            not approved
+            and any(row["source"].casefold().startswith("ai_") for row in samples)
+        )
     ):
         raise ValueError("Do not publish drafts or inconsistent dataset metadata")
     conn.execute(

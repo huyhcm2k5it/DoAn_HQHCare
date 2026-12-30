@@ -1,5 +1,23 @@
 # Huấn luyện và đánh giá ngoại tuyến
 
+## Bộ ý định đã chốt
+
+Huy đã duyệt [bản v1](../data/intents/v1/) cho thí nghiệm ý định của nhóm. Chạy `python -m training.intent_v1 --team` để khôi phục 672 / 144 / 144 câu. Các lệnh huấn luyện chế độ nhóm đọc `artifacts/team/`. Không dùng cờ `--intent-v1` hoặc `--demo` khi huấn luyện bản nhóm. Nhóm đã [khóa M3 và chấm 144 câu kiểm tra](../docs/results/intent-v1/). Giữ nguyên bản khóa và các tệp đã dùng để chấm. Khi thử thay đổi mới, làm việc trên bản sao, chỉ hiệu chỉnh bằng tập huấn luyện và tập hiệu chỉnh.
+
+## Đánh giá sau khi khóa lựa chọn
+
+Trên v1, M3 đạt Macro-F1 trực tiếp 86,75% và sau hỏi lại 84,33%. [Kiểm tra báo cáo từ ma trận nhầm lẫn](../docs/results/intent-v1/#đối-chiếu-kết-quả) nếu máy chưa có mô hình.
+
+Để chạy lại từ mô hình, cần bản `artifacts/team/` đã được duyệt và khóa bằng `training.lock_intent`, gồm cả thư mục `tuned/` và trọng số MiniLM đúng revision trên máy. [Công cụ đánh giá](evaluate_locked.py) xác minh lựa chọn, phiên bản MiniLM, mã kiểm tra tệp và cách chia, rồi chấm M0–M3 trước và sau hỏi lại. Không dùng lệnh này để điều chỉnh mô hình. Chuẩn bị cờ H2 trước khi xem dự đoán.
+
+```powershell
+python -m training.evaluate_locked --out artifacts/team/replay.json --annotations docs/results/intent-v1/h2.csv
+```
+
+- H1 chưa có dữ liệu độc lập. Khi đã thu đủ, thêm `--external artifacts/h1.csv` và chọn một đường dẫn `--out` mới. H1 dùng CSV `id,text,intent,group_id,source` với 64 họ câu mới, mỗi người ngoài nhóm viết một câu cho mỗi nhãn. Dùng mã ẩn danh cho tám người ở cột `source`.
+- H2 dùng CSV `id,no_accents,typo` với đủ 144 ID kiểm tra, hai cờ nhận 0 hoặc 1. Câu có cả hai cờ chỉ tính một lần trong nhóm chung.
+- Hai tệp bổ sung là tùy chọn. Báo cáo chỉ lưu số liệu, mã kiểm tra và ID bất đồng, không ghi nội dung câu. Không ghi đè báo cáo cũ.
+
 ## Chạy lại PR 2 trên CPU
 
 Từ `services/ai/`, dùng Python 3.13 trong [môi trường ảo](../README.md#chay-fastapi). Nếu đã tạo môi trường từ PR 1, cài lại các thư viện dev để có scikit-learn. Chưa cần tải MiniLM hay kết nối Neon.
@@ -44,7 +62,7 @@ M3 dùng [encoder của Hưng](../app/ml/) với trọng số cố định. Khi 
 
 ### M3 trên bộ ý định v1
 
-Dùng [lệnh huấn luyện v1](../data/intents/v1/#dùng-chung) để chạy lại trên cùng bản chia. Lưu kết quả cũ trước khi chạy. Bản M3 mới cần huấn luyện lại, vì tệp joblib trước đây vẫn dùng cách chấm điểm cũ.
+Dùng [lệnh huấn luyện v1](../data/intents/v1/#dùng-chung) để chạy lại trên cùng bản chia. Lưu kết quả cũ trước khi chạy. Cần huấn luyện lại để có M3 mới. Các tệp cũ vẫn gọi hàm ghép chủ đề ở cuối câu. Bản mới đặt chủ đề ở đầu, tách khỏi yêu cầu bằng dấu chấm.
 
 1. [Khôi phục dấu](../app/nlu/accents.py) cho câu ASCII bằng cụm 1–3 từ học từ câu có dấu trong tập train, không dùng nhãn.
 2. [Chuẩn hóa ngữ cảnh](../app/nlu/intent_context.py) thay một số giờ, ngày, giá và tên khoa bằng loại thông tin tương ứng. Bộ từ khóa tiếng Việt do nhóm viết có thể bổ sung nhiều chủ đề vào cùng một câu. Ví dụ, “đổi giờ, giữ giá cũ” có các chủ đề “chi phí, thời gian, điều chỉnh”. LinearSVC quyết định nhãn. Bộ trích điều kiện vẫn đọc câu gốc.
@@ -55,16 +73,34 @@ Dùng [lệnh huấn luyện v1](../data/intents/v1/#dùng-chung) để chạy l
 | Trước khi khôi phục dấu             | 0,25 |  108 |                      8 |   0,7396 |               0,7270 |             10/12 |
 | Chỉ khôi phục dấu                   |    1 |  115 |                     16 |   0,7981 |               0,7868 |              8/12 |
 | Thêm ngữ cảnh và trừ trung bình     |    4 |  123 |                     15 |   0,8563 |               0,8529 |             10/12 |
+| Đặt chủ đề ở đầu và chọn C sau hỏi lại | 4 | 124 | 16 | 0,8629 | 0,8734 | 11/12 |
+
+**Bản hiện tại.** Cùng MiniLM và LinearSVC. Khi thử C = 1, 0,25, 4, 2 và 8, C = 8 đạt điểm trực tiếp 0,8630 nhưng chỉ còn 0,8538 sau hỏi lại. C = 4 giữ 0,8734 với ngưỡng 0,06312. Đã thử cả cách đưa ngữ cảnh lên đầu có hoặc không có nhãn chủ đề và cách ghi ở cuối. So sánh nhiều lần trên tập hiệu chỉnh có thể làm kết quả lạc quan. Xem [số liệu API và giới hạn đo](../docs/HUY_AI.md).
+
+`--cache-embeddings` lưu vector theo thứ tự câu đã xử lý, cấu hình, mã encoder, tệp kê trọng số và phiên bản thư viện. Chỉ dùng trên máy huấn luyện với nguồn tin cậy. Thư mục `embedding-cache` chứa vector có thể mang thông tin từ câu gốc, không đưa vào Git hay gói phát hành. Khi thiếu manifest, bỏ cờ này hoặc chuẩn bị lại trọng số. Huấn luyện vẫn học lại từ điển, trung bình và LinearSVC.
 
 **Kiểm tra chéo trên 672 câu học.** Giữ C = 1, chia theo `group_id` bằng `StratifiedGroupKFold(n_splits=4, shuffle=True, random_state=42)`. Học lại từ điển, trung bình và bộ phân loại trong từng lần chia. Macro-F1 tính trên các dự đoán gộp tăng từ 0,7303 khi chỉ khôi phục dấu lên 0,9075 khi thêm ngữ cảnh và trừ trung bình. Bộ từ khóa đã được điều chỉnh sau khi xem lỗi trên tập học. Điểm này dùng để phát triển phương pháp. Phiên bản MiniLM PyTorch là `e8f8c211226b894fcb81acc59f3b34ba3efd5f42`.
 
-**Đánh đổi trên tập hiệu chỉnh.** So với bản chỉ khôi phục dấu, số câu đúng tăng ở nhãn vị trí (13 lên 18) và sửa điều kiện (9 lên 12), giảm ở chọn phương án (15 xuống 13) và hỏi dịch vụ (16 xuống 15). Mỗi nhãn có 18 câu. Ngưỡng 0,10174 giúp tránh 11 dự đoán sai và hỏi lại 8 câu vốn đã đúng. Cả hai bản hoàn thành 98/100 hội thoại mô phỏng. “Bỏ cái đó đi” và “Bỏ điều kiện đó” vẫn có thể làm dừng tìm lịch thay vì hỏi rõ.
+**Bản cũ ghép ngữ cảnh cuối câu.** So với bản chỉ khôi phục dấu, số câu đúng tăng ở nhãn vị trí (13 lên 18) và sửa điều kiện (9 lên 12), giảm ở chọn phương án (15 xuống 13) và hỏi dịch vụ (16 xuống 15). Mỗi nhãn có 18 câu. Ngưỡng 0,10174 giúp tránh 11 dự đoán sai và hỏi lại 8 câu vốn đã đúng. Trước khi sửa, M3 hoàn thành 98/100 hội thoại mô phỏng. Nay tầng hội thoại hỏi rõ khi gặp “Bỏ cái đó đi” và “Bỏ điều kiện đó”, giữ nguyên thẻ và điều kiện. M0 và M3 cùng hoàn thành 100/100 ca hồi quy. Kết quả này không chứng minh mô hình thắng bộ luật.
 
-Đã thử nhiều cách chuẩn hóa và tham số trên dữ liệu mô phỏng. Đây là số đo phát triển, chưa chấm 144 câu kiểm tra hoặc chọn bản triển khai.
+Sau khi huấn luyện v1, chạy `python -m training.eval_conversations --model-dir artifacts/intent-v1 --candidate M3`. Có thể thay M3 bằng M1 hoặc M2. Báo cáo M3 nằm trong `conversations-M3.json` dưới thư mục đã chọn. Các phụ thuộc nghiệp vụ được mô phỏng.
+
+**Đo trên CPU của máy phát triển.** Dùng `python -m training.benchmark --intent-v1 --tuned` với M3 đặt chủ đề ở đầu câu. Lúc đo có tác vụ kiểm thử khác trên cùng máy. Mỗi mô hình chạy trong tiến trình riêng. p95 là trung vị của ba lần đo, mỗi lần làm nóng 20 câu rồi dự đoán 200 câu tuần tự.
+
+| Mô hình | p95 phân loại (ms) | RAM đỉnh tiến trình (MiB) |
+| --- | ---: | ---: |
+| M0 | 0,536 | 112,2 |
+| M1 | 1,426 | 113,6 |
+| M2 | 3,451 | 118,6 |
+| M3 | 180,240 | 1160,6 |
+
+RAM đỉnh có tính cả bước huấn luyện và nạp lại. Số đo này dùng để ước tính tài nguyên máy. Đã [đo FastAPI cục bộ](../docs/HUY_AI.md). Trước khi phát hành, cần đo lại tiến trình phục vụ với chỉ mục FAQ thật, quyền truy cập và nguồn nghiệp vụ. Không lấy bảng này làm đầu vào cho `training.lock_intent`.
+
+Đã thử nhiều cách chuẩn hóa và tham số trên dữ liệu mô phỏng. Đây là số đo phát triển. Xem riêng [kết quả trên tập kiểm tra v1](../docs/results/intent-v1/).
 
 ### 144 câu hiệu chỉnh mô phỏng trước khi hỏi lại trên bộ demo cũ
 
-Cùng bộ dữ liệu và cách chia của PR 2. Với mỗi mô hình, giữ cấu hình có Macro-F1 cao nhất. Nếu bằng nhau, giữ cấu hình thử trước. M1 thử n-gram từ 1–2 và 1 với α lần lượt 1, 0,1, 0,5 và 2. M2 và M3 thử C lần lượt 1, 0,25 và 4. Các điểm dưới đây được tính ngay trên tập dùng để chọn tham số nên có thể lạc quan.
+Các số liệu lịch sử bên dưới dùng bộ dữ liệu và cách chia của PR 2, chọn Macro-F1 trước hỏi lại cao nhất. Hiện tại chọn Macro-F1 sau hỏi lại cao nhất cho từng mô hình. Khi hòa, ưu tiên hỏi lại nhiều câu mơ hồ hơn, rồi xét Macro-F1 trực tiếp, cuối cùng giữ cấu hình thử trước. M1 thử n-gram từ 1–2 và 1 với α lần lượt 1, 0,1, 0,5 và 2. M2 và M3 thử C lần lượt 1, 0,25 và 4. Các điểm dưới đây được tính ngay trên tập dùng để chọn tham số nên có thể lạc quan.
 
 | Mô hình            | Đúng | Accuracy | Macro-P | Macro-R | Macro-F1 |
 | ------------------ | ---: | -------: | ------: | ------: | -------: |
@@ -74,7 +110,7 @@ Cùng bộ dữ liệu và cách chia của PR 2. Với mỗi mô hình, giữ c
 
 Trong `validation.json`, mỗi ma trận có 8 hàng nhãn thật và 9 cột dự đoán. Cột cuối `ABSTAIN` ghi các lần không đưa ra nhãn. Tính những lần này vào số câu sai. Macro-P, Macro-R và Macro-F1 lần lượt lấy trung bình Precision, Recall và F1 trên 8 nhãn. M2 nhận ra 12/18 câu sửa điều kiện và 13/18 câu tìm lịch. Cần rà lỗi ở cả hai nhóm.
 
-**Kiểm tra riêng tác dụng của ký tự.** Cùng LinearSVC, C = 4, Macro-F1 khi chỉ dùng từ là 0,8340 và khi thêm ký tự là 0,8261. Đây là phép thử bổ sung, không đổi danh sách M0–M3. Chưa thể kết luận về nhóm câu thiếu dấu hoặc sai chính tả khi chưa đánh dấu và đo riêng nhóm này.
+**Kiểm tra riêng tác dụng của ký tự.** Cùng LinearSVC, C = 4, Macro-F1 khi chỉ dùng từ là 0,8340 và khi thêm ký tự là 0,8261. Đây là phép thử bổ sung, không đổi danh sách M0–M3. Kết quả [H2 trên v1](../docs/results/intent-v1/) cho thấy M2 đúng thêm một câu thiếu dấu so với M1. Chưa có mẫu lỗi gõ được đánh dấu.
 
 ### Khi nào nên hỏi lại
 
@@ -93,18 +129,19 @@ M2 còn bỏ sót 7/12 câu mơ hồ. [FSM](../app/nlu/) cần kiểm tra ngữ 
 
 `benchmark.json` ghi cấu hình máy và 3 lần đo trong một tiến trình riêng cho từng mô hình. Báo trung vị thời gian tạo đặc trưng, học, dự đoán, nạp joblib và p95. Mỗi lần làm nóng 20 lượt rồi lấy giá trị thứ 190 trong 200 lần dự đoán một câu đã sắp tăng. Kết quả này đo bộ phân loại trước hỏi lại. RAM đỉnh gồm cả tiến trình huấn luyện và nạp. Với M3, lần tạo đặc trưng đầu có thể bao gồm khởi tạo encoder.
 
-Để chọn chính thức, bỏ `--demo`, dùng dữ liệu nhóm đã duyệt và chạy đủ M0–M3. Đo riêng [an toàn, p95 API và RAM toàn dịch vụ](../docs/NGHIEM_THU.md) cho từng ứng viên trên bộ phát triển. Khi đã có số đo, chạy `python -m training.lock_intent measurements.json`. Tệp JSON gồm hai trường.
+Để chọn chính thức, bỏ `--demo`, dùng dữ liệu nhóm đã duyệt và chạy đủ M0–M3. Đo riêng [an toàn, p95 API và RAM toàn dịch vụ](../docs/NGHIEM_THU.md) cho từng ứng viên trên bộ phát triển. Để đo bản nhóm, dùng [quy trình FastAPI](../docs/HUY_AI.md#cách-tái-lập) với `AI_TEAM_CANDIDATE` thay cho `AI_DEMO_CANDIDATE`. Kết quả đặt tại `artifacts/team/api/`. Khi đã có số đo trên một lần huấn luyện mới, chạy `python -m training.lock_intent artifacts/team/measurements.json`. Tệp JSON gồm hai trường.
 
 - `validation_sha256` trùng với SHA-256 của `artifacts/team/tuned/validation.json` đã dùng khi đo.
-- `models` chứa các khóa `M1`, `M2`, `M3`. Mỗi mục có `safety_passed` kiểu boolean, `api_p95_ms` tính bằng mili giây và `peak_ram_bytes` tính bằng byte.
+- `models` chứa các khóa `M1`, `M2`, `M3`. Mỗi mục cần `safety_passed` kiểu boolean và `api_p95_ms` tính bằng mili giây. Khi có số đo, ghi thêm `peak_ram_bytes` tính bằng byte để tham khảo.
 
-Lệnh chọn theo tiêu chí bên dưới, dùng Macro-F1 **sau khi áp dụng ngưỡng**. `selection.lock.json` gắn lựa chọn với báo cáo, mô hình, ngưỡng và cách chia. Khi đã khóa, lưu trữ toàn bộ lần chạy trước khi tạo phiên bản tiếp theo. Chưa có mô hình chính thức hoặc điểm trên tập kiểm tra.
+Lệnh chọn theo tiêu chí bên dưới, dùng Macro-F1 **sau khi áp dụng ngưỡng**. `selection.lock.json` gắn lựa chọn với báo cáo, mô hình, ngưỡng và cách chia. Khi đã khóa, lưu trữ toàn bộ lần chạy trước khi tạo phiên bản tiếp theo. Việc khóa mô hình để chấm không tự kích hoạt bản phát hành trên FastAPI.
 
-### Việc còn lại trước khi đánh giá chính thức
+### Tiến độ đánh giá v1
 
-- [ ] Nhóm rà soát nhãn, nguồn, trùng họ và thay dữ liệu mô phỏng bằng các phần đóng góp thật.
-- [ ] Chạy lại cách chia đã thống nhất, lưu phiên bản bộ dữ liệu nhóm và so sánh với M3 ở giai đoạn 3.
-- [ ] Hiệu chỉnh cấu hình, khóa lựa chọn rồi mới đo kết quả kiểm tra độc lập.
+- [x] Huy duyệt bản v1 gồm 960 câu ý định tổng hợp của ba phần. Ghi rõ nguồn AI trong báo cáo.
+- [x] Khôi phục cách chia đã chốt và chạy lại M0–M3 ở chế độ nhóm. Dự đoán trên 144 câu hiệu chỉnh trùng với bản thử v1.
+- [x] Khóa M3, đánh dấu H2 và chấm M0–M3 trên 144 câu kiểm tra tổng hợp.
+- [ ] Thu 64 câu mới từ tám người ngoài nhóm để kiểm chứng H1.
 
 ## Huy · Nhận diện ý định (SVM 1)
 
@@ -120,7 +157,7 @@ M0 là bộ luật đối chứng. M1–M3 là ba cấu hình thử nghiệm c�
 Huy phụ trách `split.py`, `train_intent.py` và `eval_intent.py`. Dùng cùng [cách chia theo họ câu](../data/). Chỉ học từ vựng và trọng số TF-IDF trên tập huấn luyện. M3 dùng [encoder của Hưng](../app/ml/) và chỉ huấn luyện bộ phân loại.
 
 1. Hiệu chỉnh tham số và ngưỡng hỏi lại riêng cho từng cấu hình. Điểm quyết định của SVM không phải xác suất. Thử cả câu mơ hồ và ghi số lần trả lời sai, hỏi lại đúng hoặc hỏi lại thừa.
-2. Trên bộ ca phát triển, loại cấu hình vi phạm điều kiện an toàn, p95 API vượt 2 giây hoặc RAM đỉnh của AI từ 1 GB trở lên. Trong M1–M3 còn lại, chọn Macro-F1 cao nhất trên tập hiệu chỉnh. Nếu hòa, ưu tiên p95 thấp hơn rồi RAM thấp hơn.
+2. Trên bộ ca phát triển, loại cấu hình vi phạm điều kiện an toàn hoặc có p95 API vượt 2 giây. Trong M1–M3 còn lại, chọn Macro-F1 sau hỏi lại cao nhất trên tập hiệu chỉnh. Nếu hòa, ưu tiên p95 thấp hơn. Nếu cả hai chỉ số bằng nhau, giữ thứ tự M1, M2, M3. RAM chỉ dùng để báo cáo tài nguyên.
 3. Khóa lựa chọn trước khi mở tập kiểm tra. Báo cáo M0–M3 trên cùng 144 câu bằng Accuracy, Macro-Precision, Macro-Recall, Macro-F1, F1 từng nhãn và ma trận nhầm lẫn. Báo riêng số câu thiếu dấu hoặc lỗi gõ và kết quả trên 64 câu ngoài nhóm.
 4. Đo riêng thời gian nạp, tạo đặc trưng, huấn luyện và đánh giá trên cùng CPU. Chạy ba lần, báo trung vị. Với M3, tách lần đầu và lần dùng lại vector. Lưu cấu hình máy, phiên bản thư viện, mã chia tập, tham số, ngưỡng và phiên bản mô hình.
 

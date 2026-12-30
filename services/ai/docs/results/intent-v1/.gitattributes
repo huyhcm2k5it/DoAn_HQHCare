@@ -1,0 +1,4 @@
+*.csv text eol=lf
+*.json text eol=lf
+# Preserve the measured Windows lock byte for byte for the SHA-256 check.
+selection.lock.json -text !eol whitespace=cr-at-eol

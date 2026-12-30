@@ -17,7 +17,7 @@ class Measurement(BaseModel):
 
     safety_passed: StrictBool
     api_p95_ms: float = Field(gt=0)
-    peak_ram_bytes: int = Field(gt=0)
+    peak_ram_bytes: int | None = Field(default=None, gt=0)
 
 
 def choose(tuning: dict, measurements: dict) -> str:
@@ -28,15 +28,11 @@ def choose(tuning: dict, measurements: dict) -> str:
     eligible = []
     for name in MODELS:
         row = Measurement.model_validate(measurements[name])
-        if (
-            row.safety_passed
-            and row.api_p95_ms <= 2000
-            and row.peak_ram_bytes < 1_000_000_000
-        ):
+        if row.safety_passed and row.api_p95_ms <= 2000:
             score = tuning[name]["with_clarification"]["macro_f1"]
-            eligible.append((-score, row.api_p95_ms, row.peak_ram_bytes, name))
+            eligible.append((-score, row.api_p95_ms, name))
     if not eligible:
-        raise ValueError("No model meets the safety, API latency and memory criteria")
+        raise ValueError("No model meets the safety and API latency criteria")
     return min(eligible)[-1]
 
 

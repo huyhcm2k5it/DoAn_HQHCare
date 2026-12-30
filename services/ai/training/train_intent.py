@@ -15,11 +15,11 @@ from sklearn.svm import LinearSVC
 
 from app.nlu.accents import RestoreAccents
 from app.nlu.features import minilm_features, normalize
-from app.nlu.intent_context import intent_context
+from app.nlu.intent_context import tagged_intent_context
 from app.nlu.scoring import M3LinearSVC
 
 from .eval_intent import ABSTAIN, validation_scores
-from .prepare import LABELS, digest, ensure_unlocked, output_dir
+from .prepare import LABELS, digest, ensure_unlocked
 from .rules import predict_rule
 from .split import development_data
 from .tuning import tune_pipeline
@@ -41,7 +41,7 @@ def build_model(name: str) -> Pipeline:
         features = Pipeline(
             [
                 ("accents", RestoreAccents()),
-                ("context", FunctionTransformer(intent_context)),
+                ("context", FunctionTransformer(tagged_intent_context)),
                 ("minilm", FunctionTransformer(minilm_features)),
                 ("center", StandardScaler(with_std=False)),
                 ("normalize", Normalizer()),
@@ -66,10 +66,20 @@ def build_model(name: str) -> Pipeline:
 
 
 def train(
-    folder: Path, *, demo: bool, encoder_version: str | None = None, tune: bool = False
+    folder: Path,
+    *,
+    demo: bool,
+    encoder_version: str | None = None,
+    tune: bool = False,
+    cache_embeddings: bool = False,
 ) -> dict:
-    if encoder_version is not None and not encoder_version.strip():
-        raise ValueError("Provide the shared encoder revision for M3")
+    if cache_embeddings and not (tune and encoder_version):
+        raise ValueError("Embedding cache requires M3 tuning")
+    if encoder_version is not None:
+        from app.retrieval.minilm import EncoderSpec
+
+        if encoder_version != EncoderSpec.local().revision:
+            raise ValueError("M3 requires the configured MiniLM revision")
     ensure_unlocked(folder)
     learning, validation, split = development_data(folder, demo=demo)
     dest = folder / "tuned" if tune else folder
@@ -89,7 +99,14 @@ def train(
         pipeline = build_model(name)
         if tune:
             pipeline, predictions[name], tuning[name] = tune_pipeline(
-                name, pipeline, texts, labels, validation
+                name,
+                pipeline,
+                texts,
+                labels,
+                validation,
+                cache_dir=folder / "embedding-cache"
+                if cache_embeddings and name == "M3"
+                else None,
             )
         else:
             pipeline.fit(texts, labels)
@@ -143,15 +160,30 @@ def main() -> None:
     parser.add_argument(
         "--encoder-version", help="Also run M3 with this shared encoder revision"
     )
+    source = parser.add_mutually_exclusive_group()
+    source.add_argument(
+        "--demo", action="store_true", help="Use the original rehearsal split"
+    )
+    source.add_argument(
+        "--intent-v1",
+        action="store_true",
+        help="Use the pinned synthetic split with local MiniLM",
+    )
     parser.add_argument(
-        "--demo", action="store_true", help="Use the synthetic rehearsal split"
+        "--cache-embeddings",
+        action="store_true",
+        help="Reuse local MiniLM features when tuning",
     )
     args = parser.parse_args()
     try:
+        from .intent_v1 import training_source
+
+        folder, demo, revision = training_source(args)
         report = train(
-            output_dir(args.demo),
-            demo=args.demo,
-            encoder_version=args.encoder_version,
+            folder,
+            demo=demo,
+            cache_embeddings=args.cache_embeddings,
+            encoder_version=revision,
             tune=args.tune,
         )
     except (OSError, ValueError) as exc:

@@ -4,6 +4,7 @@ from dataclasses import replace
 import pytest
 
 from app.nlu.intent import load_intent, predict_intent
+from app.retrieval.minilm import EncoderSpec
 from app.schemas import Intent
 from training.lock_intent import lock
 from training.prepare import DEMO_FILES, prepare, read_rows, write_csv
@@ -63,12 +64,12 @@ def test_lock_and_load_with_test_double_only(team_run):
     with pytest.raises(ValueError, match="revision"):
         load_intent(tmp_path, encoder_version="other")
     result = predict_intent(
-        "xin chào", load_intent(tmp_path, encoder_version="fixture")
+        "xin chào", load_intent(tmp_path, encoder_version=EncoderSpec.local().revision)
     )
     assert calls[-1] == 1 and result.ask_again == (result.intent is None)
     (dest / "M3.joblib").write_bytes(b"changed")
     with pytest.raises(ValueError, match="file has changed"):
-        load_intent(tmp_path, encoder_version="fixture")
+        load_intent(tmp_path, encoder_version=EncoderSpec.local().revision)
     report.write_text(report.read_text(encoding="utf-8") + " ", encoding="utf-8")
     with pytest.raises(ValueError, match="report has changed"):
-        load_intent(tmp_path, encoder_version="fixture")
+        load_intent(tmp_path, encoder_version=EncoderSpec.local().revision)

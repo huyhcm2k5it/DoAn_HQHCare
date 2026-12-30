@@ -8,8 +8,9 @@ from pathlib import Path
 
 from .prepare import (
     LABELS,
+    approved_v1,
     digest,
-    ensure_unlocked,
+    ensure_new_dataset,
     output_dir,
     prepare,
     read_rows,
@@ -66,7 +67,7 @@ def partition(rows: list[dict], seed: int) -> dict[str, list[dict]]:
 
 
 def create_split(folder: Path, *, demo: bool, seed: int = SEED) -> dict:
-    ensure_unlocked(folder)
+    ensure_new_dataset(folder)
     data = folder / "intents.csv"
     rows = prepare([data], demo=demo)
     parts = partition(rows, seed)
@@ -105,6 +106,16 @@ def development_data(folder: Path, *, demo: bool) -> tuple[list, list, dict]:
         if digest(path) != manifest["parts"][name]["sha256"]:
             raise ValueError(f"{name} changed after splitting")
         rows[name] = read_rows(path)
+    if (
+        not demo
+        and not approved_v1(manifest)
+        and any(
+            row["source"].casefold().startswith("ai_")
+            for part in rows.values()
+            for row in part
+        )
+    ):
+        raise ValueError("Unapproved synthetic data in team run")
     return rows["train"], rows["validation"], manifest
 
 

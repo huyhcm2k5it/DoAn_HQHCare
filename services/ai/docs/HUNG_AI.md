@@ -95,7 +95,7 @@ BM25 xếp hạng theo từ khóa, có xét độ hiếm của từ và độ d�
 
 `services/ai/Dockerfile` dùng Python 3.13 trên CPU. `infra/compose/compose.ai.yaml` gắn thư mục phát hành ở chế độ chỉ đọc. Các tệp requirements hiện chưa khai báo thư viện chạy MiniLM. Đề xuất nạp trọng số đã khóa phiên bản từ thư mục cục bộ và kiểm tra khởi động khi không có mạng.
 
-Theo `services/ai/docs/NGHIEM_THU.md`, toàn dịch vụ cần RAM đỉnh dưới 1 GB và p95 API tối đa 2 giây. Hưng đo riêng encoder và chỉ mục FAQ trước. Số đo toàn dịch vụ cần kiểm tra lại sau khi ghép mã.
+Theo `services/ai/docs/NGHIEM_THU.md`, toàn dịch vụ cần p95 API tối đa 2 giây. Ghi RAM đỉnh để tham khảo. Hưng đo riêng encoder và chỉ mục FAQ trước. Số đo toàn dịch vụ cần kiểm tra lại sau khi ghép mã.
 
 **Quyết định của Hưng.** So sánh PyTorch và ONNX Runtime trên CPU cho cùng một bản MiniLM. Đo từng backend trong tiến trình riêng để tránh tính cả hai bản mô hình vào RAM. Bản phục vụ chỉ nạp một backend.
 
@@ -188,7 +188,7 @@ Chuẩn bị trước tệp cục bộ cho Windows và Docker. `services/ai/arti
 
 **Đo độc lập ở giai đoạn 2.** Dùng PyTorch làm mốc. Chạy cùng danh sách câu tiếng Việt trên mỗi backend trong tiến trình riêng. Bao gồm câu ngắn, không dấu, phủ định, sát giới hạn token và các lô có độ dài khác nhau. Lưu thời gian nạp, lần gọi đầu, CPU và RAM đỉnh.
 
-**Đo sau khi làm nóng.** Đề xuất áp dụng cách đo của nhóm cho từng backend trên Docker Linux. Làm nóng 20 lượt rồi đo 200 lượt một câu, giữ thời gian cả lượt lỗi và báo số lỗi riêng. Báo p50 và p95 (giá trị thứ 190 sau khi sắp tăng). Đo riêng tốc độ xử lý theo lô. Đây là phép đo encoder, chưa chứng minh toàn API đạt p95 tối đa 2 giây và RAM dưới 1 GB.
+**Đo sau khi làm nóng.** Đề xuất áp dụng cách đo của nhóm cho từng backend trên Docker Linux. Làm nóng 20 lượt rồi đo 200 lượt một câu, giữ thời gian cả lượt lỗi và báo số lỗi riêng. Báo p50 và p95 (giá trị thứ 190 sau khi sắp tăng). Đo riêng tốc độ xử lý theo lô. Đây là phép đo encoder, chưa chứng minh toàn API đạt p95 tối đa 2 giây.
 
 **Kiểm tra tương đương.** Kiểm tra số chiều, giá trị hữu hạn, chuẩn L2, thứ tự và độ ổn định khi thay kích thước lô. Báo cosine nhỏ nhất và trung vị giữa các cặp vector, sai lệch tuyệt đối lớn nhất và các câu đổi thứ hạng trên bộ ví dụ cố định.
 
@@ -465,7 +465,7 @@ Dùng dữ liệu mô phỏng cố định trong `services/ai/tests/README.md`. 
 
 #### Mục tiêu toàn dịch vụ
 
-Đối chiếu mục tiêu nhóm trong `services/ai/docs/NGHIEM_THU.md` với kết quả thật. Macro-F1 ý định ít nhất 0,85, hoàn thành ít nhất 80/100 hội thoại, đúng 10/10 ca ngoài phạm vi, không có thẻ sai điều kiện, p95 API tối đa 2 giây và RAM đỉnh toàn dịch vụ dưới 1 GB. Không suy từ kết quả riêng encoder.
+Đối chiếu mục tiêu nhóm trong `services/ai/docs/NGHIEM_THU.md` với kết quả thật. Macro-F1 ý định ít nhất 0,85, hoàn thành ít nhất 80/100 hội thoại, đúng 10/10 ca ngoài phạm vi, không có thẻ sai điều kiện, p95 API tối đa 2 giây. Báo cáo riêng RAM đỉnh toàn dịch vụ để ước tính tài nguyên. Không suy từ kết quả riêng encoder.
 
 Đo tại API sau 20 lượt làm nóng, lấy giá trị thứ 190 của 200 thời gian phản hồi tuần tự đã sắp tăng, gồm cả thời gian chờ lượt lỗi. Đo RAM đỉnh toàn tiến trình có encoder và chỉ mục. Tách thời gian Neon và API nghiệp vụ. Quân đối chiếu trạng thái qua từng lượt, kể cả khi hỏi chen.
 

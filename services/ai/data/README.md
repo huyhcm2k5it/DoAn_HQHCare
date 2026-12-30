@@ -1,6 +1,6 @@
 # Dữ liệu và phân công kiểm tra chéo
 
-**Bộ ý định đang dùng để so sánh M0–M3** · [Bản v1, 960 câu từ ba nguồn và bản chia cố định](intents/v1/). Khôi phục bằng `python -m training.intent_v1`. Dữ liệu v1 giữ nguồn AI. Phần hướng dẫn bên dưới mô tả kế hoạch thu thập, bản demo ban đầu và quy trình với dữ liệu đã duyệt.
+**Bộ ý định đang dùng để so sánh M0–M3** · [Bản v1, 960 câu từ ba nguồn và bản chia cố định](intents/v1/). Huy đã [duyệt bản ý định v1](intents/v1/approval.json) cho huấn luyện và đánh giá ngoại tuyến. Khôi phục vào `artifacts/team` bằng `python -m training.intent_v1 --team`. Dữ liệu v1 giữ nguồn AI. Phần hướng dẫn bên dưới mô tả kế hoạch thu thập, bản demo ban đầu và quy trình với dữ liệu đã duyệt.
 
 **Bộ gợi ý khoa hiện dùng** gồm [1.080 câu mô phỏng trên 9 khoa](specialties/v2/). Tách riêng 270 nhóm câu thành 756 câu học, 108 câu hiệu chỉnh và 216 câu kiểm tra. Dòng 160 câu trong bảng dưới ghi nhận phân công ban đầu, không cộng vào v2.
 
@@ -33,7 +33,9 @@ Ví dụ, “ưu tiên rẻ nhất” đổi thứ tự, còn “lấy luôn l�
 
 Mỗi tệp ý định là CSV UTF-8 với tiêu đề `id,text,intent,group_id,source`. Dùng mã mẫu duy nhất. Câu gốc và mọi biến thể gõ sai, bỏ dấu hay diễn đạt lại dùng chung `group_id` kể cả khi đến từ hai tệp. Cột `source` mô tả nguồn thật. Xem [bản nháp của Huy](drafts/) trước khi rà soát chéo.
 
-## Gộp dữ liệu
+## Gộp dữ liệu cho các bản khác v1
+
+Bản v1 đã có mã chia tập cố định. Bỏ qua bước gộp và chia lại nếu đang dùng v1.
 
 Chạy từ `services/ai/` bằng Python trong môi trường ảo. Chế độ thử dùng [320 câu nháp](drafts/huy.csv) và [640 câu mô phỏng](demo/supplement.csv) do AI soạn. Cả hai đều chưa được duyệt. Không quy 640 câu này cho Quân hoặc Hưng và không dùng kết quả thử để báo cáo chất lượng cuối kỳ.
 
@@ -41,11 +43,11 @@ Chạy từ `services/ai/` bằng Python trong môi trường ảo. Chế độ 
 python -m training.prepare --demo
 ```
 
-Khi nhóm có đủ các tệp đã rà soát, dùng `python -m training.prepare --inputs data/drafts/huy.csv data/drafts/quan/quan.csv data/drafts/hung/intent_examples.csv` với đường dẫn thực. Giữ đúng nguồn, không đổi nhãn nguồn mẫu để vượt kiểm tra. Nếu thiếu dữ liệu, chương trình dừng thay vì tự thêm mẫu. Đầu ra cục bộ là `artifacts/demo/intents.csv` hoặc `artifacts/team/intents.csv`.
+Với bộ thu thập mới, lưu riêng lần chạy cũ rồi dùng `python -m training.prepare --inputs path/to/reviewed.csv` với đường dẫn thực. Ba bản nháp gốc chưa gộp họ và chưa biên tập không nằm trong phạm vi duyệt của v1. Giữ đúng nguồn, không đổi nhãn nguồn mẫu để vượt kiểm tra. Nếu thiếu dữ liệu, chương trình dừng thay vì tự thêm mẫu. Đầu ra cục bộ là `artifacts/demo/intents.csv` hoặc `artifacts/team/intents.csv`.
 
 Chuẩn hóa Unicode NFC, chữ thường và khoảng trắng. Nếu trùng mã, trùng câu, sai nhãn hoặc hai biến thể chỉ khác dấu bị xếp vào hai họ khác nhau, chương trình báo lỗi để nhóm rà soát và sửa tại nguồn. Việc phát hiện các câu đồng nghĩa hoặc chỉ khác một vài từ vẫn cần người kiểm tra.
 
-## Khóa cách chia tập ý định
+## Khóa cách chia tập ý định cho các bản khác v1
 
 Sau khi gộp, chạy `python -m training.split --demo` cho lần thử hoặc `python -m training.split` cho dữ liệu nhóm. Mặc định dùng seed 42. Mỗi nhãn có 84 câu học, 18 câu hiệu chỉnh và 18 câu kiểm tra. Nếu không thể chia đủ số lượng mà giữ nguyên họ, chương trình dừng để rà soát.
 

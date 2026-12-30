@@ -7,9 +7,11 @@ import pytest
 from sklearn.svm import LinearSVC
 
 from app.nlu.accents import RestoreAccents
-from app.nlu.features import minilm_features
-from app.nlu.intent_context import intent_context
+from app.nlu.features import IntentTooLong, minilm_features
+from app.nlu.intent import IntentModel, predict_intent
+from app.nlu.intent_context import intent_context, tagged_intent_context
 from app.nlu.scoring import classify
+from app.retrieval.minilm import EncoderSpec
 from training.prepare import LABELS
 from training.train_intent import build_model
 
@@ -17,8 +19,22 @@ from training.train_intent import build_model
 @pytest.fixture
 def encoder(monkeypatch):
     module = ModuleType("app.ml.encoder")
+    module.token_lengths = lambda texts: [8] * len(texts)
     monkeypatch.setitem(sys.modules, module.__name__, module)
     return module
+
+
+def test_over_budget_after_context_does_not_predict_or_train(encoder):
+    limit = EncoderSpec.local().max_sequence_length
+    encoder.token_lengths = lambda texts: [
+        limit + 1 if "chi phí" in t else limit for t in texts
+    ]
+    encoder.encode = lambda texts: np.eye(len(texts), 384, dtype=np.float32)
+    pipeline = build_model("M3").fit(["mẫu 1", "mẫu 2"], LABELS[:2])
+    result = predict_intent("hỏi giá", IntentModel("M3", pipeline, 0.0))
+    assert result.ask_again and result.intent is None and result.score == 0.0
+    with pytest.raises(IntentTooLong):
+        pipeline.fit(["mẫu 1", "hỏi giá"], LABELS[:2])
 
 
 def test_missing_encoder_only_blocks_m3(monkeypatch):
@@ -90,7 +106,11 @@ def test_restore_accents_never_learns_from_queries_or_old_fit():
 def test_m3_reuses_training_accents_for_single_query(encoder, tmp_path):
     samples = ["khám mắt", "đổi lịch", "hỏi giá"]
     vectors = np.eye(3, 384, dtype=np.float32)
-    encoded = ["khám chuyên khoa", "đổi lịch. điều chỉnh", "hỏi giá. chi phí"]
+    encoded = [
+        "khám chuyên khoa",
+        "chủ đề: điều chỉnh. đổi lịch",
+        "chủ đề: chi phí. hỏi giá",
+    ]
     encoder.encode = lambda texts: vectors[[encoded.index(t) for t in texts]]
     features = build_model("M3")["features"]
     train = features.fit_transform(samples)
@@ -116,6 +136,13 @@ def test_context_preserves_operators_and_order_without_changing_slots():
         "đổi giờ, giữ giá cũ. chi phí, thời gian, điều chỉnh",
         "chào bạn",
         "chuyên khoa ở đâu? vị trí, chuyên khoa",
+    ]
+    assert tagged_intent_context(original) == [
+        "chủ đề: chi phí, thời gian. không quá mức tiền, sau giờ ngày",
+        "chủ đề: chi phí. giá khám chuyên khoa bao nhiêu tiền",
+        "chủ đề: chi phí, thời gian, điều chỉnh. đổi giờ, giữ giá cũ",
+        "chào bạn",
+        "chủ đề: vị trí, chuyên khoa. chuyên khoa ở đâu?",
     ]
     assert original[0] == "không quá 300k, sau 17h30 ngày 21/5"
 

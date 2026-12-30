@@ -5,6 +5,8 @@
 | [Thỏa thuận tích hợp chung](THONG_NHAT_TICH_HOP.md) | Hợp đồng giữa ba phần, hành vi khi có lỗi, dữ liệu và phiên bản phải khớp từ PR 6 |
 | [Kiến trúc hệ thống (.docx)](HQH_Care_AI_Kien_truc.docx)                        | Luồng hội thoại, mô hình, 14 bảng PostgreSQL trên Neon, API, triển khai và khôi phục    |
 | [Phân công lập trình và nghiệm thu (.docx)](HQH_Care_AI_Phan_cong_cuoi_ky.docx) | Chủ sở hữu từng tệp, dữ liệu chung, lịch 5 tuần, thứ tự tích hợp và tiêu chí bàn giao   |
+| [Kết quả SVM 1 trên 144 câu kiểm tra](results/intent-v1/) | Lý do chọn M3, điểm M0–M3 trước và sau hỏi lại, trường hợp dễ nhầm và giới hạn dữ liệu |
+| [Bàn giao phần Huy](HUY_AI.md) | Huấn luyện SVM 1, kiểm tra FastAPI, p95, RAM và đối chiếu M3 trước và sau tối ưu |
 | [Kế hoạch phần việc của Hưng](HUNG_AI.md)                                       | MiniLM, FAQ, dữ liệu, xác thực, phản hồi, Envoy, giao diện chat và nghiệm thu           |
 | [Bàn giao phần riêng của Hưng](HUNG_HANDOFF.md)                                 | Cách chạy, kết quả kiểm thử, dữ liệu chờ duyệt, điểm ghép nhóm và phiếu H3             |
 | [So sánh truy xuất FAQ trên bản nháp](HUNG_FAQ_VALIDATION.md)                    | BM25, MiniLM và Hybrid trên 60 câu hiệu chỉnh, phân tích ca trả lời sai và hỏi lại      |
@@ -41,7 +43,7 @@ AI chỉ tra cứu qua API nghiệp vụ. [Web](../../../apps/web/src/features/c
 | Tuần         | Huy                                            | Quân                                                          | Hưng                                                                |
 | ------------ | ---------------------------------------------- | ------------------------------------------------------------- | ------------------------------------------------------------------- |
 | 1 · Khung    | OpenAPI, mẫu thẻ, FastAPI, quy tắc gán 8 nhãn  | Nhãn khoa, phiên và kết quả mẫu của `run_turn`, migration 001 | Giao diện `encode`, vector và FAQ mẫu, ChatWidget, sự kiện chọn thẻ |
-| 2 · Dữ liệu  | Khóa cách chia, chạy M1 và M2, tạo 003 sau 002 | SVM 2 và từ điển, API phiên, kiểm tra gửi lại                 | MiniLM, BM25, Identity, migration 002 và encoder dùng chung         |
+| 2 · Dữ liệu  | Khóa cách chia, chạy M1 và M2, tạo 003_models sau 001a | SVM 2 và từ điển, API phiên, kiểm tra gửi lại                 | MiniLM, BM25, Identity, migration 002_content sau 003_models và encoder dùng chung         |
 | 3 · AI       | M3, nhận diện, DST, Catalog, lọc lịch          | FSM, Appointment, xếp hạng và xác nhận khoa                   | Đánh giá FAQ, lời giải thích, thẻ lịch và phản hồi                  |
 | 4 · Tích hợp | Đóng gói V1, Compose, đo tài nguyên            | Gắn widget, mở bước 2, xử lý thẻ cũ và lỗi nguồn              | Envoy, phân quyền, giao diện và duyệt phản hồi                      |
 | 5 · Đánh giá | So sánh V1/V2, lưu phiên bản và thử khôi phục  | Chạy 100 hội thoại, đối chiếu trạng thái và lỗi từng lượt     | Thử với người dùng, phân tích lỗi FAQ và kiểm tra quyền dùng mẫu    |

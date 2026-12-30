@@ -10,7 +10,9 @@ Chuỗi Alembic có một đầu cuối `001 → 001a → 003_models → 002_con
 
 ## Phạm vi của 002_content
 
-Migration chỉ tạo lược đồ, không nhập dữ liệu nháp. Nếu chưa cài `btree_gist`, lệnh nâng phiên bản tạo tiện ích trong schema `public` của database đích để tránh phụ thuộc vào schema thử tạm thời. Kiểm tra quyền tạo tiện ích, quyền trên schema và mức độ tin cậy của schema trước khi chạy. Nếu đã cài, migration dùng lại tiện ích. Hạ về `003_models` xóa dữ liệu của năm bảng mới, giữ nguyên chín bảng cũ và không gỡ tiện ích dùng chung.
+Migration chỉ tạo lược đồ, không nhập dữ liệu nháp. Khi chạy trực tuyến, migration dùng `btree_gist` nếu đã có hoặc vai trò được phép tạo tiện ích. Nếu chưa có và vai trò không có quyền `CREATE` cấp database, migration tạo hai kiểu khoảng trong schema hiện tại, `hqh_faq_uuid_range` và `hqh_facility_range`. Hai khoảng đóng một điểm `[k,k]` chỉ giao nhau khi hai khóa bằng nhau. Như vậy ràng buộc GiST vẫn kiểm tra đúng cặp FAQ và cơ sở, cùng khoảng thời gian `[valid_from, valid_to)`. [Kiểm thử riêng](../../tests/test_faq_exclusion.py) kiểm tra hai cơ sở, hai FAQ, thời gian liền kề, thời gian chồng lấn và nâng hạ phiên bản.
+
+SQL xuất ngoại tuyến giả định có quyền cài `btree_gist`. Dùng Alembic trực tuyến với vai trò giới hạn. Hạ về `003_models` xóa dữ liệu của năm bảng mới và hai kiểu khoảng nếu được dùng, giữ chín bảng cũ và không gỡ tiện ích dùng chung.
 
 Ràng buộc loại trừ ngăn hai bản `APPROVED` cùng FAQ và cơ sở có thời gian giao nhau. Việc đóng bản cũ, kiểm tra quyền của chủ tin, ghi lịch sử theo thứ tự và lọc mẫu trước khi xuất thuộc luồng nghiệp vụ ở các bước sau.
 

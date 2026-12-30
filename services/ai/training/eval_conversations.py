@@ -1,5 +1,6 @@
 """Replay synthetic cases with fixed dependencies. No real patient inputs."""
 
+import argparse
 import asyncio
 import json
 from collections import Counter
@@ -208,6 +209,7 @@ async def evaluate(predict):
                     "goal": step.slots.model_dump(mode="json"),
                     "ids": ids,
                     "target": step.ids,
+                    "invalid_cards": bad,
                     "first_error": first == i + 1,
                 }
             )
@@ -229,21 +231,36 @@ async def evaluate(predict):
     }
 
 
-if __name__ == "__main__":
-    import argparse
-
-    parser = argparse.ArgumentParser()
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model-dir", type=Path, default=Path("artifacts/demo"))
-    args = parser.parse_args()
-    model = load_intent(args.model_dir, candidate="M2", demo=True)
+    parser.add_argument("--candidate", choices=("M1", "M2", "M3"), default="M2")
+    args = parser.parse_args(argv)
+    candidate = args.candidate
+    revision = None
+    if candidate == "M3":
+        from app.retrieval.minilm import EncoderSpec
+
+        revision = EncoderSpec.local().revision
+    model = load_intent(
+        args.model_dir, candidate=candidate, demo=True, encoder_version=revision
+    )
+    if candidate == "M3":
+        # As in the API startup, load MiniLM before the first timed turn.
+        predict_intent("kiểm tra mô hình", model)
     results = {
         "M0": asyncio.run(evaluate(predict_rule)),
-        "M2": asyncio.run(evaluate(lambda t: predict_intent(t, model).intent)),
+        candidate: asyncio.run(evaluate(lambda t: predict_intent(t, model).intent)),
     }
     for name, data in results.items():
         print(name, {k: v for k, v in data.items() if k not in {"passed", "turns"}})
     a, b = (set(data["passed"]) for data in results.values())
-    results["only"] = {"M0": sorted(a - b), "M2": sorted(b - a)}
-    out = Path("artifacts/demo/conversations.json")
-    out.parent.mkdir(exist_ok=True, parents=True)
+    results["only"] = {"M0": sorted(a - b), candidate: sorted(b - a)}
+    # Preserve the original M2 report and keep other candidates separate.
+    suffix = "" if candidate == "M2" else f"-{candidate}"
+    out = args.model_dir / f"conversations{suffix}.json"
     out.write_text(json.dumps(results, ensure_ascii=False, indent=2), encoding="utf8")
+
+
+if __name__ == "__main__":
+    main()

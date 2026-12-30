@@ -1,4 +1,4 @@
-"""Check the revision offline. Exercise the actual constraints only on Neon test."""
+"""Run the real PostgreSQL constraints on dedicated local or Neon test databases."""
 
 import os
 import re
@@ -70,11 +70,17 @@ def test_content_revision_and_postgres_ddl():
     assert set(re.findall(r"'([A-Z_]+)'", labels)) == {i.value for i in Intent}
 
 
-neon_test = pytest.mark.skipif(
-    not (urlsplit(os.getenv("AI_TEST_DATABASE_URL", "")).hostname or "").endswith(
-        ".neon.tech"
+test_db = urlsplit(os.getenv("AI_TEST_DATABASE_URL", ""))
+postgres_test = pytest.mark.skipif(
+    not (
+        (test_db.hostname or "").endswith(".neon.tech")
+        or (
+            test_db.hostname == "127.0.0.1"
+            and test_db.path == "/hqh_ai_test"
+            and not test_db.query
+        )
     ),
-    reason="Requires AI_TEST_DATABASE_URL for a dedicated Neon test database",
+    reason="Requires a dedicated Neon test database or local hqh_ai_test",
 )
 
 
@@ -190,7 +196,7 @@ def test_health_rejects_missing_or_stale_faq_source(monkeypatch):
         assert client.get("/ai/health").status_code == 503
 
 
-@neon_test
+@postgres_test
 def test_import_rollback_replay_and_withdrawal(isolated_db):
     with isolated_db.begin() as conn:
         migrate(conn, "002_content")
@@ -217,7 +223,7 @@ def test_import_rollback_replay_and_withdrawal(isolated_db):
     assert len(source.snapshot("A")) == 48
 
 
-@neon_test
+@postgres_test
 def test_feedback_repository_permissions_and_revisions(isolated_db):
     owner, reviewer, mid = uuid4(), uuid4(), uuid4()
     with isolated_db.begin() as conn:
@@ -273,14 +279,16 @@ def test_feedback_repository_permissions_and_revisions(isolated_db):
 
 
 @contextmanager
-def rejected(conn, sqlstate="23514"):
+def rejected(conn, *states, constraint=None):
     # Roll back just the failed statement, so subsequent assertions still run.
     with pytest.raises(sa.exc.IntegrityError) as exc, conn.begin_nested():
         yield
-    assert exc.value.orig.sqlstate == sqlstate
+    assert exc.value.orig.sqlstate in (states or ("23514",))
+    if constraint:
+        assert exc.value.orig.diag.constraint_name == constraint
 
 
-@neon_test
+@postgres_test
 def test_round_trip_preserves_chat_and_models(isolated_db):
     with isolated_db.begin() as conn:
         cfg = migrate(conn, "003_models")
@@ -298,10 +306,21 @@ def test_round_trip_preserves_chat_and_models(isolated_db):
         command.upgrade(cfg, "002_content")
         assert set(sa.inspect(conn).get_table_names()) == before | CONTENT
         extension = "SELECT oid FROM pg_extension WHERE extname = 'btree_gist'"
-        oid = conn.exec_driver_sql(extension).scalar_one()
+        oid = conn.exec_driver_sql(extension).scalar_one_or_none()
+        if oid is None:
+            assert (
+                conn.exec_driver_sql(
+                    "SELECT to_regtype('hqh_faq_uuid_range')"
+                ).scalar_one()
+                is not None
+            )
         command.downgrade(cfg, "003_models")
         assert set(sa.inspect(conn).get_table_names()) == before
-        assert conn.exec_driver_sql(extension).scalar_one() == oid
+        assert conn.exec_driver_sql(extension).scalar_one_or_none() == oid
+        assert (
+            conn.exec_driver_sql("SELECT to_regtype('hqh_faq_uuid_range')").scalar_one()
+            is None
+        )
         command.upgrade(cfg, "002_content")
         assert set(sa.inspect(conn).get_table_names()) == before | CONTENT
         assert conn.scalar(sa.text("SELECT session_id FROM chat_sessions")) == session
@@ -334,7 +353,7 @@ def approve(conn, version):
     )
 
 
-@neon_test
+@postgres_test
 def test_periods_and_revocation(isolated_db):
     with isolated_db.begin() as conn:
         migrate(conn, "002_content")
@@ -388,7 +407,7 @@ def test_periods_and_revocation(isolated_db):
         approve(conn, add_version(conn, faq, 5, start=cutoff))
 
 
-@neon_test
+@postgres_test
 def test_competing_approvals_cannot_both_commit(isolated_db):
     with isolated_db.begin() as conn:
         migrate(conn, "002_content")
@@ -417,7 +436,7 @@ def test_competing_approvals_cannot_both_commit(isolated_db):
         )
 
 
-@neon_test
+@postgres_test
 def test_variant_belongs_to_one_version(isolated_db):
     with isolated_db.begin() as conn:
         migrate(conn, "002_content")
@@ -438,15 +457,19 @@ def test_variant_belongs_to_one_version(isolated_db):
             conn.execute(variant, {"v": first, "text": "Reception?"})
         with rejected(conn):
             conn.execute(variant, {"v": first, "text": "  \t "})
-        with rejected(conn, "23503"):
+        # PostgreSQL may report RESTRICT (23001) or the FK violation (23503).
+        # Both deletes must be blocked by the actual parent-child constraint.
+        with rejected(
+            conn, "23001", "23503", constraint="faq_variants_version_id_fkey"
+        ):
             conn.execute(
                 sa.text("DELETE FROM faq_versions WHERE version_id=:v"), {"v": first}
             )
-        with rejected(conn, "23503"):
+        with rejected(conn, "23001", "23503", constraint="faq_versions_faq_id_fkey"):
             conn.exec_driver_sql("DELETE FROM faq_entries")
 
 
-@neon_test
+@postgres_test
 def test_feedback_consent_history_and_deletion(isolated_db):
     with isolated_db.begin() as conn:
         migrate(conn, "002_content")

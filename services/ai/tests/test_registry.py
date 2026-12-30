@@ -48,10 +48,25 @@ def test_publish_switch_and_restore(migrated, team_run):
         assert conn.scalar(text("SELECT count(*) FROM dataset_samples")) == 960
         assert conn.scalar(text("SELECT count(*) FROM model_parameters")) == 10
         assert conn.scalar(text("SELECT count(*) FROM model_metrics")) == 8
-        conn.execute(
-            text("INSERT INTO model_metrics VALUES ('V1','test','macro_f1',0.81)")
+    # A different run must fail before a single held-out row is read.
+    with pytest.raises(ValueError, match="differs from published"):
+        registry.record_test(source.parent / "V2", "V1", deps)
+    first_run = source.parent / "V1"
+    (first_run / "sealed.csv").rename(first_run / "test.csv")
+    registry.record_test(first_run, "V1", deps)
+    assert next(row for row in registry.list_models() if row.active).macro_f1 == 1
+    assert (
+        next(row for row in registry.list_models() if not row.active).macro_f1 is None
+    )
+    with pytest.raises(ValueError, match="already recorded"):
+        registry.record_test(first_run, "V1", deps)
+    with migrated.connect() as conn:
+        assert (
+            conn.scalar(
+                text("SELECT count(*) FROM model_metrics WHERE evaluation='test'")
+            )
+            == 4
         )
-    assert next(row for row in registry.list_models() if row.active).macro_f1 == 0.81
     (releases / "V2/tuned/M2.joblib").write_bytes(b"tampered")
     with pytest.raises(ValueError, match="Artifact"):
         registry.activate("V2", deps)
@@ -75,3 +90,22 @@ def test_only_ai_database_over_tls(monkeypatch, tmp_path):
             from_environment()
     monkeypatch.setenv("DATABASE_URL", "postgresql://localhost/ai_db?sslmode=require")
     assert from_environment().root == Path(tmp_path)
+
+
+@pytest.mark.parametrize("duplicate", [True, False])
+def test_reject_overlapping_or_unknown_split_ids_before_insert(
+    migrated, team_run, duplicate
+):
+    from app.ml.registry import read_json, store_dataset
+    from training.prepare import digest
+
+    source, _, _ = team_run
+    path = source / "split.json"
+    split = read_json(path)
+    split["parts"]["test"]["ids"][0] = (
+        split["parts"]["train"]["ids"][0] if duplicate else "unknown"
+    )
+    with migrated.begin() as conn:
+        with pytest.raises(ValueError):
+            store_dataset(conn, source, "D1", split, digest(path))
+        assert conn.scalar(text("SELECT count(*) FROM dataset_samples")) == 0

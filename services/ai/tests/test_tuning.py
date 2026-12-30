@@ -4,6 +4,7 @@ import sys
 import numpy as np
 import pytest
 
+from app.retrieval.minilm import EncoderSpec
 from training.lock_intent import MODELS, choose, lock
 from training.prepare import DEMO_FILES, LABELS, prepare, write_csv
 from training.report import clarification_table
@@ -39,8 +40,8 @@ def test_tuning_preserves_holdout_and_prevents_partial_m3_update(tuned, monkeypa
     assert "LinearSVC" in clarification_table(report["tuning"])
     for name in ["M1", "M2"]:
         item = report["tuning"][name]
-        assert report["validation"][name]["macro_f1"] == max(
-            t["macro_f1"] for t in item["trials"]
+        assert item["with_clarification"]["macro_f1"] == max(
+            t["clarified_macro_f1"] for t in item["trials"]
         )
         assert (
             item["with_clarification"]["macro_f1"]
@@ -51,8 +52,10 @@ def test_tuning_preserves_holdout_and_prevents_partial_m3_update(tuned, monkeypa
         lock(tuned, {})
     monkeypatch.setitem(sys.modules, "app.ml.encoder", None)
     old = {p: p.read_bytes() for p in path.parent.iterdir()}
+    with pytest.raises(ValueError, match="revision"):
+        train(tuned, demo=True, tune=True, encoder_version="wrong")
     with pytest.raises(ValueError, match="encoder.py"):
-        train(tuned, demo=True, tune=True, encoder_version="missing")
+        train(tuned, demo=True, tune=True, encoder_version=EncoderSpec.local().revision)
     assert all(p.read_bytes() == content for p, content in old.items())
 
 
@@ -65,13 +68,26 @@ def test_selection_uses_service_limits_before_score_and_tie_breaks():
     }
     with pytest.raises(ValueError, match="three"):
         choose(tuning, {})
+    measurements["M3"]["peak_ram_bytes"] = 1_285_836_800
+    assert choose(tuning, measurements) == "M3"
+    del measurements["M3"]["peak_ram_bytes"]
     assert choose(tuning, measurements) == "M3"
     measurements["M3"]["safety_passed"] = False
-    measurements["M2"]["peak_ram_bytes"] -= 1
+    # Equal scores and latencies follow model order regardless of memory usage.
+    measurements["M1"]["peak_ram_bytes"] = 2_000_000_000
+    assert choose(tuning, measurements) == "M1"
+    measurements["M2"]["api_p95_ms"] -= 1
     assert choose(tuning, measurements) == "M2"
-    measurements["M1"]["api_p95_ms"] -= 1
+    measurements["M2"]["api_p95_ms"] = 2001
     assert choose(tuning, measurements) == "M1"
     measurements["M1"]["api_p95_ms"] = 2001
-    measurements["M2"]["peak_ram_bytes"] = 1_000_000_000
     with pytest.raises(ValueError, match="No model"):
         choose(tuning, measurements)
+
+
+def test_locked_selection_preserves_ram_for_reporting(team_run):
+    folder, evidence, _ = team_run
+    evidence["models"]["M3"]["peak_ram_bytes"] = 1_285_836_800
+    assert lock(folder, evidence) == "M3"
+    record = json.loads((folder / "tuned/selection.lock.json").read_bytes())
+    assert record["models"]["M3"]["peak_ram_bytes"] == 1_285_836_800

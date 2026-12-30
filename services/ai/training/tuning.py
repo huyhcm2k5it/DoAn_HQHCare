@@ -59,7 +59,7 @@ def calibrate(validation, labels, margins):
     }
 
 
-def tune_pipeline(name, model, texts, targets, validation):
+def tune_pipeline(name, model, texts, targets, validation, *, cache_dir=None):
     queries = [row["text"] for row in validation] + list(AMBIGUOUS)
     expected = [row["intent"] for row in validation]
     trials = []
@@ -68,11 +68,18 @@ def tune_pipeline(name, model, texts, targets, validation):
     for word_range in [(1, 2), (1, 1)] if name == "M1" else [None]:
         params = {"features__ngram_range": word_range} if word_range else {}
         features = model.set_params(**params)["features"]
-        train_x = features.fit_transform(texts, targets)
-        query_x = features.transform(queries)
+        if cache_dir is not None:
+            from .embedding_cache import matrices
+
+            train_x, query_x = matrices(features, texts, targets, queries, cache_dir)
+        else:
+            train_x = features.fit_transform(texts, targets)
+            query_x = features.transform(queries)
         key, values = (
             ("alpha", (1.0, 0.1, 0.5, 2.0)) if name == "M1" else ("C", (1.0, 0.25, 4.0))
         )
+        if name == "M3":
+            values = (1.0, 0.25, 4.0, 2.0, 8.0)
         for value in values:
             config = {**params, f"classifier__{key}": value}
             classifier = model.set_params(**config)["classifier"].fit(train_x, targets)
@@ -86,14 +93,26 @@ def tune_pipeline(name, model, texts, targets, validation):
                     zero_division=0,
                 )
             )
-            trials.append({"params": config, "macro_f1": score})
-            if best is None or score > best[0]:
-                best = (score, deepcopy(model), config, labels, margins)
+            calibration = calibrate(validation, labels, margins)
+            deployed_score = calibration["with_clarification"]["macro_f1"]
+            asked = calibration["ambiguous_asked"]
+            trials.append(
+                {
+                    "params": config,
+                    "macro_f1": score,
+                    "clarified_macro_f1": deployed_score,
+                    "ambiguous_asked": asked,
+                }
+            )
+            # Select by the same abstention rule used for real turns.
+            rank = (deployed_score, asked, score)
+            if best is None or rank > best[0]:
+                best = (rank, deepcopy(model), config, labels, calibration)
 
-    _, selected, params, labels, margins = best
+    _, selected, params, labels, calibration = best
     details = {
         "params": params,
         "trials": trials,
-        **calibrate(validation, labels, margins),
+        **calibration,
     }
     return selected, labels[: len(expected)].tolist(), details

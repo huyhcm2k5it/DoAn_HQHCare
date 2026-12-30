@@ -12,7 +12,7 @@ from sklearn.pipeline import Pipeline
 
 from app.schemas import Intent
 
-from .features import normalize
+from .features import IntentTooLong, normalize
 from .scoring import classify
 
 
@@ -35,7 +35,10 @@ def predict_intent(text: str, model: IntentModel) -> IntentPrediction:
     """A withheld label must not trigger a state change in the FSM."""
     if not normalize(text):
         return IntentPrediction(None, 0.0, True)
-    features = model.pipeline["features"].transform([text])
+    try:
+        features = model.pipeline["features"].transform([text])
+    except IntentTooLong:
+        return IntentPrediction(None, 0.0, True)
     labels, margins = classify(model.pipeline["classifier"], features)
     score = float(margins[0])
     if score <= model.threshold:
@@ -75,10 +78,14 @@ def load_intent(
 
     if candidate not in ("M1", "M2", "M3") or candidate not in report["tuning"]:
         raise ValueError("Unavailable intent candidate")
-    if candidate == "M3" and (
-        not encoder_version or encoder_version != report["encoder_version"]
-    ):
-        raise ValueError("Expected the same MiniLM revision as training")
+    if candidate == "M3":
+        from app.retrieval.minilm import EncoderSpec
+
+        if (
+            encoder_version != report["encoder_version"]
+            or encoder_version != EncoderSpec.local().revision
+        ):
+            raise ValueError("Expected the same MiniLM revision as training")
     threshold = float(report["tuning"][candidate]["threshold"])
     if not math.isfinite(threshold) or threshold < 0:
         raise ValueError("Invalid clarification threshold")

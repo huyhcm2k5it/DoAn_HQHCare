@@ -15,7 +15,7 @@ import psutil
 from threadpoolctl import threadpool_limits
 
 from .eval_intent import ABSTAIN
-from .prepare import digest, output_dir
+from .prepare import digest
 from .report import render_report
 from .rules import predict_rule
 from .split import development_data
@@ -145,15 +145,20 @@ def benchmark(
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--demo", action="store_true")
+    source = parser.add_mutually_exclusive_group()
+    source.add_argument("--demo", action="store_true")
+    source.add_argument("--intent-v1", action="store_true")
     parser.add_argument("--tuned", action="store_true")
     parser.add_argument("--encoder-version")
     args = parser.parse_args()
     try:
+        from .intent_v1 import training_source
+
+        folder, demo, revision = training_source(args)
         benchmark(
-            output_dir(args.demo),
-            demo=args.demo,
-            encoder_version=args.encoder_version,
+            folder,
+            demo=demo,
+            encoder_version=revision,
             tuned=args.tuned,
         )
     except (OSError, ValueError) as exc:
