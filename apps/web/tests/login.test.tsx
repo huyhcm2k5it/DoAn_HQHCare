@@ -87,17 +87,15 @@ describe('LoginPage', () => {
   ])(
     'rejects %s login with a %s account even on an older API',
     async (view, actorType) => {
-      const request = vi
-        .spyOn(globalThis, 'fetch')
-        .mockResolvedValueOnce(
-          Response.json({
-            data: {
-              actorType,
-              accessToken: 'fixture',
-              refreshToken: 'fixture',
-            },
-          }),
-        );
+      const request = vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(
+        Response.json({
+          data: {
+            actorType,
+            accessToken: 'fixture',
+            refreshToken: 'fixture',
+          },
+        }),
+      );
       render(
         <MemoryRouter>
           <LoginPage />
