@@ -44,6 +44,7 @@ export function PrescriptionDetail({
     scope: string;
     api: typeof patientApi;
     patient?: PatientRead;
+    failure?: string;
   }>();
   const current =
     verification?.scope === scope && verification.api === patientApi
@@ -56,7 +57,7 @@ export function PrescriptionDetail({
     setVerification(undefined);
     if (!patientId || !patientApi) return;
     const controller = new AbortController();
-    function finish(profile?: PatientRead) {
+    function finish(profile?: PatientRead, failure?: string) {
       if (controller.signal.aborted) return;
       const valid =
         profile &&
@@ -66,12 +67,24 @@ export function PrescriptionDetail({
       setVerification({
         scope,
         api: patientApi,
+        failure:
+          failure ??
+          (valid
+            ? undefined
+            : 'Hồ sơ không khớp hoặc thiếu họ tên, ngày sinh.'),
         patient: valid ? profile : undefined,
       });
     }
-    patientApi
-      .getById(patientId, controller.signal)
-      .then(finish, () => finish());
+    patientApi.getById(patientId, controller.signal).then(
+      (profile) => finish(profile),
+      (error) =>
+        finish(
+          undefined,
+          error?.status === 403
+            ? 'Tài khoản không có quyền xem hồ sơ này.'
+            : 'Không tải được hồ sơ. Vui lòng thử lại.',
+        ),
+    );
     return () => controller.abort();
   }, [scope, patientApi, patientId]);
   const canDispense =
@@ -268,8 +281,9 @@ export function PrescriptionDetail({
             ) : (
               <div className="state-card" role="alert">
                 <p>
-                  Chưa xác minh được hồ sơ người bệnh. Vui lòng kiểm tra lại
-                  trước khi bàn giao thuốc.
+                  Chưa xác minh được hồ sơ người bệnh.{' '}
+                  {current?.failure ??
+                    'Kiểm tra lại thông tin trước khi bàn giao thuốc.'}
                 </p>
                 <button
                   type="button"

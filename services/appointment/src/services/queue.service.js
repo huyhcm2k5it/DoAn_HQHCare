@@ -1,3 +1,4 @@
+const { withRooms } = require('./appointment-rooms');
 const {
   getAppointmentRepository,
   getQueueTicketRepository,
@@ -375,8 +376,26 @@ async function listTodayQueue({
       .lean(),
     QueueTicket.countDocuments(query),
   ]);
+  const appointments = items.length
+    ? await connection
+        .collection('appointments')
+        .find(
+          { id: { $in: items.map((row) => row.appointmentId) } },
+          { projection: { id: 1, slotId: 1 } },
+        )
+        .toArray()
+    : [];
+  const rooms = new Map(
+    (await withRooms(connection, appointments)).map((row) => [
+      row.id,
+      row.room,
+    ]),
+  );
   return {
-    items: items.map(responseForTicket),
+    items: items.map((ticket) => ({
+      ...responseForTicket(ticket),
+      room: rooms.get(ticket.appointmentId) ?? null,
+    })),
     total,
     page: parsedPage,
     limit: parsedLimit,

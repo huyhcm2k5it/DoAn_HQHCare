@@ -897,6 +897,58 @@ it.each(['charges', 'refunds'])(
   },
 );
 
+it.each(['charges', 'refunds'])(
+  'removes stale %s detail when the filter returns no rows',
+  async (tab) => {
+    const api = mockApi();
+    render(
+      <MemoryRouter initialEntries={['/staff/cashier?tab=' + tab]}>
+        <CashierPage api={api} session={session} />
+      </MemoryRouter>,
+    );
+    const heading = await screen.findByRole(
+      'heading',
+      { name: tab === 'charges' ? 'Xét nghiệm' : 'Hoàn tiền' },
+      { timeout: 5000 },
+    );
+    const list =
+      tab === 'charges'
+        ? vi.mocked(api.getCharges)
+        : vi.mocked(api.listRefunds);
+    list.mockResolvedValueOnce({ items: [], total: 0 });
+    fireEvent.change(screen.getByLabelText(/Trạng thái/), {
+      target: { value: 'ALL' },
+    });
+    await waitFor(() => expect(list).toHaveBeenCalledTimes(2));
+    expect(document.contains(heading)).toBe(false);
+    expect(
+      screen.queryByRole('button', { name: /Xác nhận thu tại quầy/ }),
+    ).toBeNull();
+  },
+);
+
+it('clears the insufficient cash warning when the cashier corrects the amount', async () => {
+  const api = mockApi();
+  render(
+    <MemoryRouter>
+      <CashierPage api={api} session={session} />
+    </MemoryRouter>,
+  );
+  const cash = await screen.findByLabelText(
+    'Tiền khách đưa',
+    {},
+    { timeout: 5000 },
+  );
+  fireEvent.change(cash, { target: { value: '100000' } });
+  fireEvent.click(
+    screen.getByRole('button', { name: 'Xác nhận thu tại quầy' }),
+  );
+  expect(screen.getByText(/phải là số nguyên VND/)).toBeTruthy();
+  fireEvent.change(cash, { target: { value: '700000' } });
+  expect(screen.queryByText(/phải là số nguyên VND/)).toBeNull();
+  expect(api.counterPayment).not.toHaveBeenCalled();
+});
+
 it('preserves the selected detail when the same exact search is submitted twice', async () => {
   const api = mockApi();
   render(
@@ -904,14 +956,26 @@ it('preserves the selected detail when the same exact search is submitted twice'
       <CashierPage api={api} session={session} />
     </MemoryRouter>,
   );
-  await screen.findByRole('heading', { name: 'Xét nghiệm' });
+  await waitFor(
+    () =>
+      expect(api.getCharge).toHaveBeenCalledWith(
+        charge.id,
+        expect.any(AbortSignal),
+      ),
+    { timeout: 5000 },
+  );
+  await screen.findByRole('heading', { name: 'Xét nghiệm' }, { timeout: 5000 });
   fireEvent.change(screen.getByLabelText('Mã khoản thu'), {
     target: { value: charge.id },
   });
   fireEvent.click(screen.getByRole('button', { name: 'Tìm kiếm' }));
   await screen.findByRole('button', { name: `Xem ${charge.id}` });
   await screen.findByRole('heading', { name: 'Xét nghiệm' });
+  const calls = vi.mocked(api.getCharge).mock.calls.length;
   fireEvent.click(screen.getByRole('button', { name: 'Tìm kiếm' }));
+  await waitFor(() =>
+    expect(vi.mocked(api.getCharge).mock.calls.length).toBeGreaterThan(calls),
+  );
   await waitFor(() =>
     expect(screen.getByRole('heading', { name: 'Xét nghiệm' })).toBeTruthy(),
   );

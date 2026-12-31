@@ -196,7 +196,10 @@ export function ChargePanel({
               placeholder="Nhập số tiền VND"
               value={cash}
               readOnly={lockedInput}
-              onChange={(e) => setCash(e.target.value)}
+              onChange={(e) => {
+                setCash(e.target.value);
+                setValidation('');
+              }}
             />
           </label>
           <small id="hc-cash-hint" className="hc-muted">

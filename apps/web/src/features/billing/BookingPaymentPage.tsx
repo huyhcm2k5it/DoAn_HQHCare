@@ -190,7 +190,11 @@ function PaymentScreen({
     payment.charge?.amountVnd ??
     (phase === 'confirmed' ? undefined : details.amountVnd);
   const amountLabel =
-    amount === undefined ? 'Chưa có số tiền xác minh' : money(amount);
+    amount === undefined
+      ? phase === 'confirmed'
+        ? 'Đã thanh toán · Xem biên nhận tại quầy'
+        : 'Chưa có số tiền xác minh'
+      : money(amount);
   useEffect(() => setAgreed(false), [amount]);
   const back =
     details.returnTo === '/patient/appointments/new' ||
@@ -596,7 +600,7 @@ function PaymentScreen({
           )}
           <p className="hp-security">
             <ShieldCheck size={15} aria-hidden="true" />{' '}
-            {assisted
+            {assisted || payment.method === 'counter'
               ? 'Thu phí và xác nhận tại quầy thu ngân.'
               : 'Thanh toán an toàn qua Stripe Sandbox'}
           </p>

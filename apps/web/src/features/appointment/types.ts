@@ -29,6 +29,7 @@ export type AppointmentSummary = {
   chargeSync?: string | { state: string; chargeId?: string | null };
 };
 export type QueueTicket = {
+  room?: string | null;
   ticketId: string;
   appointmentId: string;
   patientId?: string;
