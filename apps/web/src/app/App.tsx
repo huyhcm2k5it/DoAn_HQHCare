@@ -193,12 +193,14 @@ function AppLayoutContent({
       : pathname;
   const userId = session?.userId;
   const actorType = session?.actorType;
+  const [unmappedDoctor, setUnmappedDoctor] = useState<string>();
   const [doctorProfile, setDoctorProfile] = useState<{
     userId: string;
     name: string;
   }>();
   useEffect(() => {
     setDoctorProfile(undefined);
+    setUnmappedDoctor(undefined);
     if (!userId || actorType !== 'DOCTOR') return;
     const controller = new AbortController();
     transport('/api/v1/catalog/me', {
@@ -208,6 +210,8 @@ function AppLayoutContent({
       .then(async (response) => {
         if (!response.ok) return;
         const body = await response.json();
+        if (!controller.signal.aborted && body?.data === null)
+          setUnmappedDoctor(userId);
         const name = body?.data?.displayName;
         if (
           !controller.signal.aborted &&
@@ -654,6 +658,13 @@ function AppLayoutContent({
         {adminWorkspace && <AdminNav />}
 
         <main className="app-content">
+          {actorType === 'DOCTOR' && userId && unmappedDoctor === userId && (
+            <div role="alert" className="state-card">
+              Tài khoản chưa liên kết với hồ sơ bác sĩ trong danh mục. Vui lòng
+              liên hệ quản trị viên để xác minh khoa và liên kết hồ sơ trước khi
+              nhận lượt khám hoặc kê đơn.
+            </div>
+          )}
           <div
             key={[session?.userId, session?.actorType, workspace].join(':')}
             className="page-transition-enter"

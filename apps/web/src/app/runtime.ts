@@ -246,6 +246,7 @@ export async function loginUser(
   phone: string,
   password: string,
   rememberMe = false,
+  loginView?: 'patient' | 'staff',
 ): Promise<WebSession> {
   const response = await fetch('/api/v1/auth/login', {
     method: 'POST',
@@ -253,7 +254,7 @@ export async function loginUser(
       'Content-Type': 'application/json',
       'Idempotency-Key': crypto.randomUUID(),
     },
-    body: JSON.stringify({ phone, password }),
+    body: JSON.stringify({ phone, password, loginView }),
   });
 
   const result = await response.json().catch(() => null);
@@ -267,11 +268,24 @@ export async function loginUser(
     throw err;
   }
 
+  function checkLoginView(actor: unknown) {
+    if (!loginView) return;
+    const allowed =
+      loginView === 'patient'
+        ? actor === 'PATIENT'
+        : actor === 'STAFF' || actor === 'DOCTOR';
+    if (!allowed)
+      throw Object.assign(
+        new Error('Tài khoản không thuộc nhóm đăng nhập đã chọn.'),
+        { code: 'LOGIN_VIEW_MISMATCH' },
+      );
+  }
   const loginData = result?.data;
   if (!loginData?.accessToken) {
     throw new Error('Dữ liệu đăng nhập phản hồi không hợp lệ.');
   }
 
+  checkLoginView(loginData.actorType);
   authGeneration++;
   refreshPromise = null;
   currentAccessToken = loginData.accessToken;
@@ -313,6 +327,7 @@ export async function loginUser(
           return c.capability;
         });
 
+      checkLoginView(sData?.actorType);
       session = {
         userId: sData?.userId ?? '',
         actorType: sData?.actorType || loginData.actorType,

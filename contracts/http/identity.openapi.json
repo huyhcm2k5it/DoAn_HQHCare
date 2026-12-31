@@ -531,6 +531,19 @@
               "UNAUTHENTICATED"
             ]
           },
+          "403": {
+            "description": "LOGIN_VIEW_MISMATCH: Mật khẩu đúng nhưng tài khoản không thuộc nhóm đăng nhập đã chọn.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "x-error-codes": [
+              "LOGIN_VIEW_MISMATCH"
+            ]
+          },
           "429": {
             "description": "RATE_LIMITED: Vượt giới hạn tần suất; client chờ trước khi gửi lại.",
             "content": {
@@ -568,6 +581,14 @@
                   "phone": {
                     "type": "string",
                     "description": "Số điện thoại dùng định danh hoặc tra cứu tài khoản; server chuẩn hóa trước khi so khớp."
+                  },
+                  "loginView": {
+                    "type": "string",
+                    "enum": [
+                      "patient",
+                      "staff"
+                    ],
+                    "description": "patient dành cho PATIENT, staff dành cho DOCTOR và STAFF. Không cấp thêm quyền. Ứng dụng cũ có thể bỏ qua trường này."
                   },
                   "password": {
                     "type": "string",

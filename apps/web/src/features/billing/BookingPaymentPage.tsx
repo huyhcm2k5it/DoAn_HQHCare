@@ -188,7 +188,7 @@ function PaymentScreen({
   const canPay = canChoose && (!deadlinePassed || payment.creationPending);
   const amount =
     payment.charge?.amountVnd ??
-    (phase === 'confirmed' ? undefined : details.amountVnd);
+    (phase === 'confirmed' ? payment.confirmedAmount : details.amountVnd);
   const amountLabel =
     amount === undefined
       ? phase === 'confirmed'

@@ -43,6 +43,37 @@ class AuthLoginTests(APITestCase):
         )
         self.assertEqual(decoded["actorType"], "PATIENT")
 
+    def test_login_view_matches_verified_actor(self):
+        from app.domain.models import Session, User
+        for phone, actor, view, wrong_view in (
+            ("0901234567", "PATIENT", "patient", "staff"),
+            ("0909999911", "DOCTOR", "staff", "patient"),
+            ("0909999901", "STAFF", "staff", "patient"),
+        ):
+            with self.subTest(actor=actor):
+                data = {"phone": phone, "password": "password123"}
+                sessions = Session.objects.count()
+                rejected = self.client.post("/api/v1/auth/login", {**data, "loginView": wrong_view}, format="json")
+                self.assertEqual(rejected.status_code, 403)
+                self.assertEqual(rejected.json()["error"]["code"], "LOGIN_VIEW_MISMATCH")
+                self.assertNotIn("data", rejected.json())
+                self.assertEqual(Session.objects.count(), sessions)
+                self.assertEqual(User.objects.get(phone=phone).failed_login_attempts, 0)
+                accepted = self.client.post("/api/v1/auth/login", {**data, "loginView": view}, format="json")
+                self.assertEqual(accepted.status_code, 200)
+                self.assertEqual(accepted.json()["data"]["actorType"], actor)
+
+    def test_login_view_does_not_disclose_role_for_wrong_password(self):
+        data = {"phone": "0909999911", "password": "wrongpassword", "loginView": "patient"}
+        response = self.client.post("/api/v1/auth/login", data, format="json")
+        self.assertEqual(response.status_code, 401)
+        self.assertEqual(response.json()["error"]["code"], "UNAUTHENTICATED")
+
+    def test_unknown_login_view_is_invalid(self):
+        data = {"phone": "0901234567", "password": "password123", "loginView": "admin"}
+        response = self.client.post("/api/v1/auth/login", data, format="json")
+        self.assertEqual(response.status_code, 400)
+
     def test_login_fail_wrong_password(self):
         """Unhappy Path: Sai mật khẩu trả về 401 UNAUTHENTICATED."""
         response = self.client.post("/api/v1/auth/login", {

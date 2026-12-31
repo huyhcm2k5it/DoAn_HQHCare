@@ -2,7 +2,7 @@ import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { LoginPage } from '../src/features/identity/LoginPage';
-import { clearAuthSession } from '../src/app/runtime';
+import { clearAuthSession, getWebRuntime } from '../src/app/runtime';
 
 describe('LoginPage', () => {
   afterEach(() => {
@@ -80,6 +80,48 @@ describe('LoginPage', () => {
     ).toBeTruthy();
   });
 
+  it.each([
+    ['patient', 'DOCTOR'],
+    ['patient', 'STAFF'],
+    ['staff', 'PATIENT'],
+  ])(
+    'rejects %s login with a %s account even on an older API',
+    async (view, actorType) => {
+      const request = vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(
+        Response.json({
+          data: {
+            actorType,
+            accessToken: 'fixture',
+            refreshToken: 'fixture',
+          },
+        }),
+      );
+      render(
+        <MemoryRouter>
+          <LoginPage />
+        </MemoryRouter>,
+      );
+      if (view === 'staff')
+        fireEvent.click(
+          screen.getByRole('button', { name: /Bác sĩ \/ Nhân viên y tế/ }),
+        );
+      fireEvent.change(screen.getByLabelText(/Số điện thoại/), {
+        target: { value: '0912345678' },
+      });
+      fireEvent.change(screen.getByLabelText(/^Mật khẩu/), {
+        target: { value: 'fixture-password' },
+      });
+      fireEvent.click(screen.getByRole('button', { name: /Đăng nhập ngay/ }));
+      expect(
+        (await screen.findByText(/Vui lòng chọn tab/)).textContent,
+      ).toContain(view === 'patient' ? 'Bác sĩ / Nhân viên y tế' : 'Bệnh nhân');
+      expect(JSON.parse(String(request.mock.calls[0][1]?.body)).loginView).toBe(
+        view,
+      );
+      expect(request).toHaveBeenCalledTimes(1);
+      expect(getWebRuntime().session).toBeFalsy();
+    },
+  );
   it('logs in successfully and navigates to role destination', async () => {
     const fetchMock = vi
       .spyOn(globalThis, 'fetch')
@@ -139,6 +181,7 @@ describe('LoginPage', () => {
         body: JSON.stringify({
           phone: '0912345678',
           password: 'valid-password-123',
+          loginView: 'patient',
         }),
       }),
     );
@@ -182,7 +225,9 @@ describe('LoginPage', () => {
           </Routes>
         </MemoryRouter>,
       );
-      // The default patient tab cannot grant or override the server actor/capabilities.
+      fireEvent.click(
+        screen.getByRole('button', { name: /Bác sĩ \/ Nhân viên y tế/ }),
+      );
       fireEvent.change(screen.getByLabelText(/Số điện thoại/), {
         target: { value: '0912345678' },
       });

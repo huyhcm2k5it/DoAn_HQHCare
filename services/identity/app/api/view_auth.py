@@ -625,6 +625,21 @@ def login_view(request):
             "meta": {"correlationId": correlation_id}
         }, status=401)
 
+    # Older API clients omit loginView. The tab never grants a role.
+    if "loginView" in request.data:
+        view = request.data["loginView"]
+        if view not in ("patient", "staff"):
+            return Response({
+                "error": {"code": "VALIDATION_ERROR", "message": "Loại đăng nhập không hợp lệ."},
+                "meta": {"correlationId": correlation_id},
+            }, status=400)
+        actors = ("PATIENT",) if view == "patient" else ("DOCTOR", "STAFF")
+        if user.actor_type not in actors:
+            return Response({
+                "error": {"code": "LOGIN_VIEW_MISMATCH", "message": "Tài khoản không thuộc nhóm đăng nhập đã chọn."},
+                "meta": {"correlationId": correlation_id},
+            }, status=403)
+
     # Đăng nhập đúng thì xoá bộ đếm sai và mở khoá
     if user.failed_login_attempts or user.locked_until:
         user.failed_login_attempts = 0
