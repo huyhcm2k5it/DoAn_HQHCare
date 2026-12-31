@@ -1,5 +1,139 @@
 # Tra cứu câu hỏi thường gặp
 
+<a id="faq-release"></a>
+
+## Thử trên máy và tạo gói theo phiên bản
+
+Các lệnh bên dưới dùng Git Bash trên Windows. Chạy lệnh đầu từ bất kỳ thư mục nào trong repo, sau đó giữ nguyên thư mục `services/ai`. Xem [kết quả và các hạn chế](../../docs/HUNG_FAQ_VALIDATION.md). Thư mục `artifacts/` nằm ngoài Git.
+
+### Trò chuyện nhiều lượt và tìm lịch mô phỏng
+
+<a id="team-preview"></a>
+
+**Chạy cùng cấu hình với nhóm trên Git Bash.** Với máy mới, tạo môi trường Python 3.13 và cài phụ thuộc theo [hướng dẫn encoder](../../docs/HUNG_ENCODER.md). Các tệp sinh trên máy nằm ngoài Git. Trước khi chạy, kiểm tra các đường dẫn sau trong `services/ai`.
+
+- `artifacts/releases/encoders/` chứa MiniLM đúng revision theo hướng dẫn encoder.
+- `artifacts/team/` chứa gói ý định đã khóa của nhóm, gồm `split.json` và thư mục `tuned/`. Lấy gói từ người giữ bản khóa. Chỉ khôi phục bộ dữ liệu chưa đủ để nạp M3.
+- `artifacts/releases/specialty/v2/` chứa mô hình chuyên khoa và danh sách cụm từ. Nếu thiếu, xem [cách tạo gói chuyên khoa](../../training/README.md#svm2).
+- `artifacts/demo/faq/` cần hai tệp do người phụ trách FAQ cung cấp riêng là `drafts.json` và `validation-rank-margin-v3.json`. Không cần chuyển tập kiểm thử hoặc tệp môi trường.
+
+```bash
+cd "$(git rev-parse --show-toplevel)/services/ai" &&
+HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 ./.venv/Scripts/python.exe -X utf8 -m training.preview_chat --team --trace
+```
+
+Kiểm tra dòng đầu có `M3-team` và `hybrid`. Mỗi người thử cách hỏi của mình với dữ liệu giả. Khi gặp lỗi, ghi lại các lượt từ `/new`, phản hồi kèm dòng trace và kết quả mong đợi. Chương trình không lưu phiên sau khi thoát.
+
+**Thử bằng luật M0.** Nếu đã có encoder và hai tệp FAQ nhưng thiếu gói ý định hoặc chuyên khoa, có thể chạy lệnh dưới đây.
+
+Để thử đặt câu hỏi tìm lịch rồi bổ sung ngày, giờ và hỏi chen FAQ, dùng [preview_chat](../../training/preview_chat.py). Lệnh cần cùng báo cáo FAQ và trọng số cục bộ như phần thử FAQ bên dưới.
+
+```bash
+cd "$(git rev-parse --show-toplevel)/services/ai" &&
+HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 OMP_NUM_THREADS=1 \
+  ./.venv/Scripts/python.exe -X utf8 -m training.preview_chat
+```
+
+Nhập lần lượt từng câu sau, chờ câu trả lời rồi nhập câu tiếp.
+
+```text
+Mình muốn đặt lịch khám mắt, còn lịch nào ko?
+Ngày mai sau 17h dưới 300k
+Quầy thu ngân nằm ở đâu?
+Chọn lịch thứ hai
+```
+
+Bản thử dùng `Dialogue`, bộ lọc, xếp hạng và kiểm tra lại lịch của ứng dụng. Lịch mô phỏng có 9 khoa, phí 280.000 đồng, trong bảy ngày bắt đầu từ ngày mai theo giờ Việt Nam lúc mở chương trình. Chọn thẻ kết thúc ở bước chuyển sang đặt lịch, chưa tạo lịch hẹn. `/new` bắt đầu phiên mới, `/help` xem hướng dẫn và `/exit` thoát.
+
+Khi đã xác định dịch vụ mà người dùng chưa nêu ngày, terminal tự tra ngày gần nhất có giờ phù hợp. Thêm `--ask-date` để dùng lại cách hỏi ngày trước khi tra. Nếu đã nêu ngày cụ thể và ngày đó hết chỗ, bot chỉ gợi ý ngày sau. Nhập “ngày khác” để xem hoặc “ngày nào cũng được” để tìm lại từ đầu tuần mô phỏng.
+
+Thử “Tìm lịch khám mắt”, “Còn giờ nào khác không?”, “Cho mình xem lại mấy lịch lúc nãy”, “Chiều mai”, “17:20”. Nếu giờ nhập không có trên các thẻ hiện tại, bot có thể gợi ý giờ gần nhất theo điều kiện đã chọn. Nhập lại giờ trên thẻ để chọn. Buổi sáng kết thúc trước 12 giờ, buổi chiều từ 12 giờ đến trước 18 giờ, buổi tối từ 18 giờ. Nhập “bỏ giới hạn giờ” để xem cả ngày. Chức năng duyệt lịch này chỉ áp dụng cho terminal.
+
+Khi đã có danh sách thẻ, có thể chọn bằng `17:00 đi`, `17:00`, `giờ cuối cùng nhé` hoặc dán nguyên một dòng lịch. Giờ phải khớp đúng một thẻ trong danh sách hiện tại. Nếu nhiều bác sĩ cùng giờ, chọn theo số thứ tự. Câu có thêm điều kiện như `sau 17h` tiếp tục là yêu cầu lọc lịch. Mỗi lựa chọn đều đi qua bước kiểm tra lại giá và chỗ.
+
+Mặc định dùng luật ý định M0 và FAQ nháp Hybrid/MiniLM. Sau khi [huấn luyện bộ ý định v1](../../data/intents/v1/README.md), chạy từ `services/ai` trong Git Bash để thử M3 với cùng dữ liệu mô phỏng.
+
+```bash
+./.venv/Scripts/python.exe -X utf8 -m training.preview_chat --candidate M3 --trace
+```
+
+`--candidate` chọn M1, M2 hoặc M3 trong `artifacts/intent-v1`. Dùng `--model-dir` để chọn thư mục mô hình demo khác. Với `--trace`, dòng `M3-demo` cho biết bộ phân loại được gọi. Dòng `Luật hội thoại` cho biết bộ điều phối tự xử lý lượt đó, chẳng hạn ngày ngắn sau khi hỏi ngày khám. Thử cùng một đoạn hội thoại với `--trace` và lần lượt từng mô hình để đối chiếu.
+
+Để dùng gói ý định đã khóa trong `artifacts/team` cùng SVM 2 v2, chạy lệnh sau từ `services/ai`. Nếu đã chuẩn bị dữ liệu chuyên khoa v2 nhưng thiếu `artifacts/releases/specialty/v2/specialty-model.json`, chạy `./.venv/Scripts/python.exe -X utf8 -m training.train_specialty` trước.
+
+```bash
+HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 ./.venv/Scripts/python.exe -X utf8 -m training.preview_chat --team --trace
+```
+
+`--team` dùng riêng, không kèm `--candidate` hoặc `--model-dir`. Dòng `M3-team` cho biết M3 của nhóm đã xử lý lượt đó. Dòng `SVM 2` xuất hiện khi cần phân loại một cụm từ được phép gợi ý khoa. Thử lần lượt “Tìm lịch khám xương khớp”, “đúng”, “khám cơ xương khớp”, “ngày mai”, “Quầy thu ngân nằm ở đâu?” và “giờ cuối cùng nhé”. Các chế độ demo còn lại dùng bảng tên khoa mẫu.
+
+Khi bạn đã nêu rõ nhu cầu tìm lịch và tên dịch vụ đang hoạt động trong danh mục, chương trình xử lý yêu cầu đặt khám kể cả có kèm mô tả triệu chứng. Các câu hỏi chẩn đoán, thuốc, khẩn cấp hoặc chỉ nêu triệu chứng vẫn đi qua phản hồi an toàn.
+
+Sau câu hỏi ngày khám, có thể nhập `21/05` hoặc `Ngày 21/05 nhé`. Nếu ngày không ghi năm đã qua trong năm hiện tại, chương trình yêu cầu nhập rõ năm, ví dụ `02/01/2027` khi đang ở cuối năm 2026.
+
+FAQ nháp được đọc qua callback và giữ điều kiện tìm lịch khi hỏi chen. Khi hiện nhiều chủ đề, nhập ngay lệnh tương ứng như `/faq a` hoặc `/faq b`. Lệnh chỉ đọc bản nháp đang hiển thị, không gửi lựa chọn thẻ lịch. Một lượt mới hoặc `/new` xóa các lựa chọn cũ. Câu tự do vẫn được tra độc lập. Toàn bộ phiên chỉ nằm trong bộ nhớ của chương trình.
+
+### Thử bản nháp
+
+Nếu máy đã có báo cáo `validation-rank-margin-v3.json` và trọng số cục bộ, chạy lệnh sau. Nhấn Enter khi dòng trống để thoát.
+
+```bash
+cd "$(git rev-parse --show-toplevel)/services/ai" &&
+HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 OMP_NUM_THREADS=1 \
+  ./.venv/Scripts/python.exe -X utf8 -m training.preview_faq
+```
+
+Khi được hỏi lại, dùng lệnh `/faq a`, `/faq b` hoặc `/faq c` nếu có trong danh sách. Các câu tự do được tra độc lập. Công cụ chỉ in ra terminal và không lưu phiên, ghi Neon hay đưa bản nháp lên Web. Chỉ dùng câu mô phỏng. Có thể truyền câu hỏi ngay sau tên module.
+
+Để tạo lại báo cáo trên máy khác, chuẩn bị [trọng số PyTorch và ONNX](../../docs/HUNG_ENCODER.md), sau đó chạy các lệnh sau. Nếu đã có `drafts.json` và `validation.json`, bỏ qua `prepare_faq` vì bước này đọc cả tập kiểm thử để rà trùng. Bước hiệu chỉnh chỉ dùng 48 tài liệu cùng 60 câu hiệu chỉnh. Nếu tệp báo cáo đã tồn tại, dùng tên mới và truyền cùng đường dẫn qua `--report` khi thử.
+
+```bash
+py=./.venv/Scripts/python.exe
+export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 OMP_NUM_THREADS=1
+# Chỉ chuẩn bị khi được phép đọc cả ba tập và máy chưa có dữ liệu.
+# "$py" -X utf8 -m training.prepare_faq --demo
+"$py" -X utf8 -m training.calibrate_faq --demo --output artifacts/demo/faq/validation-rank-margin-v3.json
+"$py" -X utf8 -m training.preview_faq "Quầy thu ngân nằm ở đâu?"
+```
+
+### Tạo gói đã duyệt
+
+[Công cụ đóng gói](../../training/release_faq.py) nhận ba tệp JSON riêng. Các tên đường dẫn bên dưới là ví dụ. Người duyệt cần xác nhận nguồn, nội dung, thời hạn và họ câu trước khi cung cấp các tệp. Không đổi hàng loạt trạng thái bản nháp để chạy lệnh.
+
+| Đầu vào | Yêu cầu |
+| --- | --- |
+| `snapshot.json` | Bản xuất [FAQVersion](faq.py) từ [quy trình duyệt](../../docs/HUNG_HANDOFF.md#faq), trạng thái `APPROVED`, cùng cơ sở, có 48 mã hiệu lực tại mốc đánh giá. |
+| `validation.json` | Mảng [Case](../../training/eval_faq.py) đã duyệt, `status=approved`, gồm 48 câu có đích, 6 mơ hồ và 6 ngoài phạm vi. |
+| `test.json` | Chỉ đưa vào bước chấm sau khi khóa. Có 96 phần tử gồm `id`, `faq_id`, `query`, `source` và `status=approved`, hai câu cho mỗi mã. |
+
+Đặt `$facility` theo mã của Catalog và `$at` theo thời điểm ISO 8601 có múi giờ. Dùng mã phiên bản mới cho mỗi lần tạo. Ví dụ sau dùng thư mục ứng viên tách khỏi thư mục đang phục vụ.
+
+```bash
+py=./.venv/Scripts/python.exe
+dir=artifacts/reviewed
+version=faq-v1
+root=artifacts/candidates
+"$py" -X utf8 -m training.release_faq build \
+  --source "$dir/snapshot.json" --validation "$dir/validation.json" \
+  --facility "$facility" --at "$at" --version "$version" --root "$root"
+```
+
+Lệnh chạy lại hiệu chỉnh, tạo hai chỉ mục, đọc lại cả ba phương pháp và kiểm tra hạng đáp án, quyết định cùng tập mã được chọn trên 60 câu. Khi đạt, thư mục `$root/faq/$version` có `bm25.json`, `minilm.json`, `thresholds.json`, `calibration.json` và `manifest.json`. Thư mục cũ được giữ nguyên. Lệnh không đổi phiên bản đang hoạt động.
+
+### Chấm độc lập
+
+Lưu manifest cùng mã commit trước khi mở tập kiểm thử. Sau khi nhóm xác nhận cấu hình, chấm bằng chính thư mục đó.
+
+```bash
+"$py" -X utf8 -m training.release_faq score \
+  --source "$dir/snapshot.json" --validation "$dir/validation.json" \
+  --folder "$root/faq/$version" --test "$dir/test.json" --output "$dir/results-$version.json"
+```
+
+Lệnh kiểm tra mã băm, đối chiếu trùng mã và văn bản sau khi chuẩn hóa, đọc chỉ mục đã khóa và ghi kết quả của cả ba phương pháp. Lỗi truy xuất vẫn tính vào mẫu số và làm lệnh trả mã lỗi. Thời gian ở bước này gồm lọc phiên bản trên bản chụp trong bộ nhớ. Không điều chỉnh tham số theo 96 câu. Kiểm tra tự động không phát hiện hết câu cùng nghĩa.
+
+Khi triển khai, nhóm cần dùng cùng mã FAQ trong registry và `AI_FAQ_VERSION`, cùng cơ sở, phiên bản encoder, thư mục `AI_RELEASE_DIR/faq/<version>` và nội dung đã duyệt trong PostgreSQL. Xem [thỏa thuận tích hợp](../../docs/THONG_NHAT_TICH_HOP.md).
+
 [FAQSource](source.py) đọc lại các bản đã duyệt theo cơ sở ở mỗi lượt, kể cả bản sắp áp dụng. Khi kiểm tra `ready`, đối chiếu mã bộ và nội dung đang có hiệu lực. Xem [cách nhập, thu hồi và xuất bản chụp](../../docs/HUNG_HANDOFF.md#faq).
 
 `FAQAdapter.lookup(text, cid, pending=...)` trả kết quả có cấu trúc cho bên quản lý hội thoại. Chỉ khi gặp `ENCODER_UNAVAILABLE`, adapter mới xét bộ BM25 dự phòng có ngưỡng riêng, đúng bộ và nội dung, cùng hai điều kiện `bm25_verified=True` và `encoder_independent=True`. Mặc định cả hai tắt. Việc đo trực tiếp trên từng chỉ mục giữ nguyên lỗi của phương pháp đang đo.

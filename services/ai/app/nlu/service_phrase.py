@@ -41,9 +41,14 @@ def service_phrases(text: str, names: Iterable[str]) -> list[str]:
 
 
 def wants_search(text: str) -> bool:
+    words = fold(text)
     return bool(
         re.search(
             r"\b(?:dat (?:lich|dich vu)|tim (?:gio|lich|suat)|con gio|gio trong|chon lich)\b",
-            fold(text),
+            words,
+        )
+        or re.fullmatch(r"(?:toi|minh|em) (?:muon|can) (?:di )?kham .+", words)
+        and not re.search(
+            r"\b(?:bao nhieu|gia|chi phi|thu tuc|giay to|o dau|the nao|co can)\b", words
         )
     )

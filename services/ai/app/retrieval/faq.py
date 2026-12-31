@@ -18,6 +18,8 @@ from app.retrieval.scoring import bm25_scores
 
 Text = Annotated[str, Field(pattern=r"\S")]
 
+BM25_PARAMETERS = {"k1": 1.2, "b": 0.25}
+
 
 class FAQVersion(BaseModel):
     """Projection of FAQ entries and versions, excluding evaluation data."""
@@ -265,6 +267,7 @@ class BM25Index(FAQIndex[IndexedVersion]):
             faq_version=faq_version,
             format_version="faq-bm25-v1",
             preprocessing="nfc-casefold-space-words-operators-v1",
+            **BM25_PARAMETERS,
             documents=tuple(
                 IndexedVersion.from_version(v) for v in approved_versions(versions)
             ),

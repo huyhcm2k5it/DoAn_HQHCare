@@ -9,7 +9,7 @@ import numpy as np
 import pytest
 
 from app.ml import encoder
-from app.retrieval.decision import FAQSearch
+from app.retrieval.decision import FAQSearch, Thresholds
 from app.retrieval.faq import BM25Index, FAQVersion
 from app.retrieval.hybrid import HybridIndex
 from app.retrieval.minilm import MiniLMIndex
@@ -25,6 +25,7 @@ from training.eval_faq import (
     trials,
     validate,
 )
+from training.preview_faq import DraftPreview
 
 NOW = datetime(2027, 1, 1, tzinfo=UTC)
 
@@ -90,6 +91,61 @@ def test_validation_grid_includes_probes_and_distinct_rrf_scales():
         if p.method == "hybrid":
             assert p.rrf_k in calibration.RRF_K
             assert 0 < p.min_score <= 2 / (p.rrf_k + 1)
+
+
+def test_vocabulary_is_query_only_and_opt_in(fake, corpus):
+    docs, _ = corpus
+    run = ValidationRun(docs)
+    raw = "BOT ko doi lich <= 300k? Mắt, mặt, robot."
+    prepared = "trợ lý không đổi lịch <= 300k? mắt, mặt, robot."
+    for profile in trials("v3"):
+        assert profile.prepare_query(raw) == prepared
+        assert run.rank(raw, profile) == run.rank(prepared, profile)
+    old = Thresholds(method="bm25", faq_version="old", min_score=1, min_gap=1)
+    assert old.prepare_query(raw) == raw
+    assert (
+        old.model_copy(update={"vocabulary": "vi-v1"}).prepare_query(
+            "Quên mat khau, không muốn dang ky"
+        )
+        == "quên mật khẩu, không muốn đăng ký"
+    )
+
+
+def test_margin_consensus_clarifies_semantic_ties_and_checks_both_leads():
+    profile = trials("v3")[2]
+    shared = Score("A", 2 / 61, 0.75)
+    close = Score("B", 2 / 62, 0.747)
+    assert profile.candidates((shared, close)) == [shared, close]
+    assert profile.candidates((shared, Score("B", 2 / 62, 0.6))) == [shared]
+    lead = Score("A", 1 / 61 + 1 / 63, 0.76)
+    assert profile.candidates((lead, Score("B", 0.030, 0.62))) == [lead]
+    assert not profile.candidates((lead, Score("B", 0.030, 0.74)))
+    assert not profile.candidates((lead, Score("B", lead.score - 0.0008, 0.62)))
+    assert not profile.candidates((Score("A", 0.031, 0.9), Score("B", 0.025, 0.5)))
+    assert not profile.candidates((lead,))
+    # A raw lead of 0.02 at k=10 is only 2.64 first-to-second steps.
+    small_k = profile.model_copy(update={"rrf_k": 10})
+    first = Score("A", 1 / 11 + 1 / 12, 0.7)
+    assert not small_k.candidates((first, Score("B", first.score - 0.02, 0.5)))
+    assert small_k.candidates((first, Score("B", first.score - 0.04, 0.5))) == [first]
+    with pytest.raises(ValueError, match="Margin consensus"):
+        Thresholds(**(profile.model_dump() | {"require_agreement": True}))
+
+
+def test_preview_only_accepts_explicit_recent_faq_choices(fake):
+    docs = {"A": ("Quầy A", "Bên trái"), "B": ("Quầy B", "Bên phải")}
+    profile = Thresholds(method="bm25", faq_version="demo", min_score=0.01, min_gap=1)
+    ask = DraftPreview(docs, profile)
+    assert "/faq b · Quầy B" in ask("Quầy")
+    assert "Hãy chọn" in ask("/faq c")
+    assert ask("/FAQ B") == "[B] Bên phải"
+    assert "Hãy chọn" in ask("/faq b")
+    ask("Quầy")
+    assert ask.select("Chọn lịch thứ hai") is None
+    assert "Hãy chọn" in ask("/faq a")
+    ask("Quầy")
+    assert ask.select("/new") is None
+    assert "Hãy chọn" in ask("/faq a")
 
 
 def test_folds_are_stratified_stable_and_do_not_fit_their_own_labels(corpus):

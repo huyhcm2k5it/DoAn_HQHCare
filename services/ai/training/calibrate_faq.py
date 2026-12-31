@@ -3,7 +3,6 @@
 import hashlib
 from itertools import product
 
-from app.retrieval.decision import Thresholds
 from app.retrieval.minilm import EncoderSpec
 from training.benchmark_encoder import load_runner
 from training.compare_encoder_samples import check_files, read_json
@@ -14,6 +13,7 @@ from training.eval_faq import (
     fuse,
     run_cli,
     summarize,
+    trial,
     trials,
     validate,
 )
@@ -28,13 +28,11 @@ def grid(version: str):
     profiles = list(probes)
     for floor, gap in product((3, 5, 7, 9, 11), (0.75, 1.5, 2.5, 4)):
         profiles.append(
-            Thresholds(method="bm25", faq_version=version, min_score=floor, min_gap=gap)
+            trial(method="bm25", faq_version=version, min_score=floor, min_gap=gap)
         )
     for floor, gap in product((0.4, 0.5, 0.6, 0.7), (0.025, 0.05, 0.075, 0.1, 0.15)):
         profiles.append(
-            Thresholds(
-                method="minilm", faq_version=version, min_score=floor, min_gap=gap
-            )
+            trial(method="minilm", faq_version=version, min_score=floor, min_gap=gap)
         )
     for k, floor, gap, cosine in product(
         RRF_K,
@@ -45,7 +43,7 @@ def grid(version: str):
         # Keep score and gap on the same fraction of the maximum 2/(k+1).
         scale = 61 / (k + 1)
         profiles.append(
-            Thresholds(
+            trial(
                 method="hybrid",
                 faq_version=version,
                 rrf_k=k,
@@ -88,13 +86,13 @@ def objective(metrics):
     )
 
 
-def cached_rankings(run, cases, ks):
+def cached_rankings(run, cases, ks, prepare_query):
     # Only query text is used here. No targets, candidate IDs or decisions.
     cache = {("bm25", None): [], ("minilm", None): []}
     for k in ks:
         cache[("hybrid", k)] = []
     for case in cases:
-        text = case.query
+        text = prepare_query(case.query)
         lexical = run.lexical(text)
         cache[("bm25", None)].append([lexical])
         parts = [
@@ -199,7 +197,10 @@ def calibrate(docs, cases, version):
     validate(docs, cases)
     profiles = grid(version)
     folds = fold_ids(cases)
-    reference = cached_rankings(ValidationRun(docs), cases, RRF_K)
+    if len({p.vocabulary for p in profiles}) != 1:
+        raise ValueError("Rankings can only be shared within one vocabulary")
+    prepare = profiles[0].prepare_query
+    reference = cached_rankings(ValidationRun(docs), cases, RRF_K, prepare)
     selected, diagnostics = [], {}
     for method in ("bm25", "minilm", "hybrid"):
         chosen, details = select_method(
@@ -218,7 +219,9 @@ def calibrate(docs, cases, version):
     winner = max(
         diagnostics, key=lambda name: objective(diagnostics[name]["out_of_fold"])
     )
-    onnx = cached_rankings(ValidationRun(docs, encode=local_onnx()), cases, RRF_K)
+    onnx = cached_rankings(
+        ValidationRun(docs, encode=local_onnx()), cases, RRF_K, prepare
+    )
     report.update(
         status="validation_candidate_only",
         candidate=winner,

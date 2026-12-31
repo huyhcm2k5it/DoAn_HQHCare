@@ -5,7 +5,7 @@ from dataclasses import dataclass
 from datetime import datetime
 from typing import Literal, TypeVar
 
-from pydantic import BaseModel, ConfigDict, Field, FiniteFloat
+from pydantic import BaseModel, ConfigDict, Field, FiniteFloat, model_validator
 
 from app.response.templates import faq_clarification
 from app.retrieval.faq import (
@@ -20,6 +20,7 @@ from app.retrieval.faq import (
 from app.retrieval.hybrid import HybridIndex
 from app.retrieval.minilm import MiniLMIndex
 from app.retrieval.scoring import Score
+from app.retrieval.vocabulary import normalize_query
 
 Candidate = TypeVar("Candidate", Hit, Score)
 
@@ -35,6 +36,27 @@ class Thresholds(BaseModel):
     min_gap: FiniteFloat = Field(gt=0)
     rrf_k: int | None = Field(default=None, gt=0)
     min_cosine: FiniteFloat | None = Field(default=None, ge=-1, le=1)
+    require_agreement: bool = False
+    vocabulary: Literal["vi-v1"] | None = None
+    consensus: Literal["rank-margin-v1"] | None = None
+
+    @model_validator(mode="after")
+    def check_agreement(self):
+        if self.require_agreement and (self.method != "hybrid" or not self.rrf_k):
+            raise ValueError("Agreement requires a Hybrid profile with RRF k")
+        if self.consensus and (
+            self.method != "hybrid"
+            or not self.rrf_k
+            or self.min_cosine is None
+            or self.require_agreement
+        ):
+            raise ValueError(
+                "Margin consensus requires Hybrid without strict agreement"
+            )
+        return self
+
+    def prepare_query(self, query: str) -> str:
+        return normalize_query(query) if self.vocabulary else query
 
     def supports(self, hit: Hit | Score) -> bool:
         if hit.score < self.min_score:
@@ -48,9 +70,41 @@ class Thresholds(BaseModel):
         if not hits or not self.supports(hits[0]):
             return []
         close = [h for h in hits if hits[0].score - h.score < self.min_gap]
+        if self.consensus and len(close) == 1:
+            first = hits[0]
+            # Compare the same two RRF finalists, not the top two of MiniLM.
+            # A near semantic tie can persist even when both lists agree.
+            shared = first.score >= 2 / (self.rrf_k + 1)
+            if len(hits) == 1:
+                return close if shared else []
+            second = hits[1]
+            if second.cosine is None:
+                return []
+            delta = first.cosine - second.cosine
+            if shared and delta < 0.01:
+                close.append(second)
+            elif not shared:
+                # Require at least the RRF score of two second places and
+                # a lead of four first-to-second rank steps. The step
+                # 1/(k+1) - 1/(k+2) changes nonlinearly with k.
+                step = 1 / ((self.rrf_k + 1) * (self.rrf_k + 2))
+                if (
+                    first.score < 2 / (self.rrf_k + 2)
+                    or first.score - second.score < 4 * step
+                    or delta < 0.05
+                ):
+                    return []
         supported = [h for h in close if self.supports(h)]
         if len(close) > 1 and len(supported) < 2:
             # A close runner-up prevents an answer but lacks evidence to suggest it.
+            return []
+        # Only a shared first place reaches the maximum of two RRF contributions.
+        # Disagreement may still produce a clarification, never a direct answer.
+        if (
+            self.require_agreement
+            and len(supported) == 1
+            and hits[0].score < 2 / (self.rrf_k + 1)
+        ):
             return []
         return supported
 
@@ -90,7 +144,12 @@ class FAQSearch:
     ) -> FAQResult:
         """Supply pending only for a follow-up in the same conversation."""
         snapshot = None if current is None else tuple(current)
-        ranking = self.index.rank(query, facility=facility, at=at, current=snapshot)
+        ranking = self.index.rank(
+            self.thresholds.prepare_query(query),
+            facility=facility,
+            at=at,
+            current=snapshot,
+        )
         if ranking.status != "RANKED":
             return FAQResult(ranking.status)
 

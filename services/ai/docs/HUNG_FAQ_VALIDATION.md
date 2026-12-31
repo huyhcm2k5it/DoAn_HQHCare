@@ -1,5 +1,66 @@
 # So sánh truy xuất FAQ trên bản nháp
 
+## V3 · Từ vựng tiếng Việt và khoảng cách điểm
+
+**Kết quả phát triển trên 60 câu hiệu chỉnh.** Giữ nguyên mã băm của 48 FAQ và tập hiệu chỉnh so với V2. Các lựa chọn từ vựng và quy tắc quyết định đã dựa trên phân tích lỗi của bộ này. Kết quả không ước lượng được độ chính xác trên người dùng mới. Chưa mở 96 câu kiểm thử, phê duyệt nội dung hay bật Web.
+
+| Hybrid | Đúng / 48 | Sai / 48 | Hỏi lại / 48 | Thiếu căn cứ / 48 | Top 3 / 48 | Hỏi đúng tập chủ đề / 6 câu mơ hồ | Từ chối ngoài phạm vi |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| V2 | 21 | 0 | 11 | 16 | 42 | 1 | 6/6 |
+| V3, cấu hình chọn trên 60 câu | 32 | 0 | 10 | 6 | 44 | 2 | 6/6 |
+| V3, tổng hợp 6 lượt giữ lại từng phần | 32 | 0 | 8 | 8 | 44 | 1 | 6/6 |
+
+### Phân tích 27 câu V2 chưa trả lời trực tiếp
+
+Đáp án đúng đứng hạng 1 ở 7 câu, hạng 2 ở 11 câu, hạng 3 ở 3 câu và ngoài ba vị trí đầu ở 6 câu. Riêng V30 và V41 viết không dấu khiến BM25 không khớp từ nào. Bảng dùng phần số của mã HNG-Vxx và cấu hình V3 chọn trên cả 60 câu.
+
+| Chuyển đổi V2 → V3 | Mã câu | Nhận xét |
+| --- | --- | --- |
+| Thiếu căn cứ → đúng | 03, 07, 11, 27, 30, 33, 34, 38, 40 | Nhận được cách gọi khác và cụm không dấu về mật khẩu. Một số kết quả có khoảng cách điểm đủ lớn dù hai danh sách không cùng hạng nhất. |
+| Hỏi lại → đúng | 12, 18, 24, 36 | Phân biệt hỏi chen, hồ sơ người thân, đổi giờ và biên nhận. |
+| Thiếu căn cứ → hỏi lại | 16, 22 | Cả hai danh sách gợi ý đều chứa chủ đề đúng. |
+| Vẫn hỏi lại | 08, 10, 15, 26, 32, 42, 45 | V26 và V42 thiếu chủ đề đúng. V08 có chủ đề đúng ở vị trí 4, ngoài ba gợi ý hiển thị. |
+| Vẫn thiếu căn cứ | 13, 19, 23, 39, 41 | V13 dễ nhầm thẻ cũ với thay đổi giá. V19, V23, V39 đúng hạng đầu nhưng chưa đủ cách biệt. V41 đã đúng hạng đầu nhưng cosine còn dưới ngưỡng. |
+
+**Hai ca giảm chất lượng trong 21 câu từng trả lời đúng.** V04 về số lượng gợi ý chuyển sang thiếu căn cứ. V14 về xác nhận khoa chuyển sang hỏi lại. Tổng cộng giữ được 19 và cải thiện 13 câu.
+
+**Sáu câu mơ hồ.** V50 và V51 hỏi lại đúng hai chủ đề, gồm trường hợp hồ sơ người thân mà V2 từng trả lời thẳng. V52 và V53 vẫn đề xuất sai tập chủ đề. V49 và V54 thiếu căn cứ. Không trả lời thẳng câu mơ hồ nào.
+
+### Cách tái hiện và giới hạn
+
+- Chạy [lệnh hiệu chỉnh trên bản nháp](../app/retrieval/README.md#faq-release) để tạo `artifacts/demo/faq/validation-rank-margin-v3.json`. Không chạy lại bước chuẩn bị nếu đã có `drafts.json` và `validation.json`.
+- `vocabulary=vi-v1` chuẩn hóa cụm từ ở truy vấn trước khi chia đoạn và xếp hạng. Tài liệu, nhãn và câu trả lời giữ nguyên. Từ điển chỉ bao phủ một số cụm không dấu. Cấu hình cũ không có trường này giữ nguyên truy vấn.
+- `consensus=rank-margin-v1` áp dụng sau kiểm tra ngưỡng. Khi hai danh sách cùng hạng nhất nhưng chênh lệch cosine giữa hai ứng viên RRF dưới 0,01, cần hỏi lại nếu cả hai đủ điểm. Khi hai danh sách bất đồng, chỉ trả lời đơn nếu điểm đầu đạt ít nhất `2/(k+2)`, hơn hạng hai ít nhất `4/((k+1)(k+2))` và cosine cao hơn ít nhất 0,05. Mỗi bước hạng là hiệu đóng góp RRF của hạng nhất và nhì. Dùng tỷ lệ theo điểm tối đa cho điều kiện này từng gây trả lời sai V13 khi k nhỏ.
+- Hybrid được chọn với `k=10`, `min_score≈0.088727`, `min_gap≈0.011091`, `min_cosine=0.4`. Dùng giá trị đầy đủ trong JSON. Đúng hạng nhất 38/48, MRR 0,871, p95 truy xuất 79,54 ms trên máy chạy thử. PyTorch và ONNX cho cùng ba vị trí đầu và quyết định trên cả 60 câu ở cấu hình MiniLM và Hybrid đã chọn.
+
+## 30/12/2026 · Ứng viên Hybrid yêu cầu hai phương pháp đồng thuận
+
+**Bản thử V2 chọn Hybrid.** Trên 48 câu có đáp án, Hybrid trả lời đúng 21, sai 0, hỏi lại 11 và không trả lời 16. Trong 6 câu mơ hồ, còn một lần trả lời thẳng không phù hợp. Cả 6 câu ngoài phạm vi đều được từ chối. Mới đo trên dữ liệu hiệu chỉnh. Chưa chấm 96 câu độc lập hay kích hoạt trên Web.
+
+### Thay đổi so với lần đo ở mục 5.8
+
+- Giảm hệ số chuẩn hóa độ dài `b` của BM25 từ 0,75 xuống 0,25 để giảm bất lợi cho các hướng dẫn dài. Giữ `k1 = 1,2`. Chỉ mục cũ giữ tham số đã lưu. Phải tạo lại chỉ mục và hiệu chỉnh lại ngưỡng khi đổi tham số.
+- Với `require_agreement=true`, Hybrid chỉ trả lời trực tiếp khi cùng một mã đứng đầu cả BM25 và MiniLM ở đoạn được xét. Khi ấy điểm RRF đạt `2 / (k + 1)`. Nếu hai bên không đồng thuận, vẫn có thể hỏi lại khi nhiều chủ đề đủ điểm. Nếu chỉ còn một chủ đề nhưng thiếu đồng thuận, trả `NO_MATCH`. Cấu hình cũ thiếu cờ này giữ hành vi cũ.
+- Đã thử giảm trọng số theo độ dài, thêm cặp từ liền nhau, lọc từ thông dụng, tăng tần suất từ trong câu hỏi và yêu cầu đồng thuận trên cùng 60 câu. Vì đã xem kết quả khi chọn cách tính điểm, phép chia 6 phần chỉ phục vụ phát triển. Cần bộ độc lập để ước lượng chất lượng khi sử dụng thực tế.
+
+### Kết quả giữ lại từng phần
+
+Hai tệp đầu vào trùng mã SHA-256 ở mục 5.7. Dùng cùng cách chia 6 phần và quy tắc tính điểm ở mục 5.8. Cột đúng và sai chỉ tính 48 câu có đáp án. Cột điểm tính cả các trường hợp đã trả lời thẳng câu mơ hồ hoặc ngoài phạm vi.
+
+| Phương pháp | Đúng | Sai | Recall@3 | MRR | Hỏi lại khi mơ hồ | Từ chối đúng ngoài phạm vi | Điểm |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| BM25 | 18 | 2 | 83,33% | 0,738 | 5/6 | 6/6 | 22 |
+| MiniLM | 13 | 3 | 77,08% | 0,679 | 3/6 | 5/6 | 10 |
+| Hybrid | 21 | 0 | 87,50% | 0,740 | 2/6 | 6/6 | 27 |
+
+Cả sáu lượt cùng chọn Hybrid với `k = 60`, `min_score = 0.016`, `min_gap = 0.0005` và `min_cosine = 0.5` khi hiệu chỉnh riêng phương pháp này. p95 khi chạy lại Hybrid trên 60 câu là 64,85 ms trên Windows CPU, một luồng OpenMP, chưa tính thời gian API và cơ sở dữ liệu. PyTorch và ONNX đồng nhất thứ tự ba kết quả đầu và quyết định trên 60 câu cho từng cấu hình MiniLM và Hybrid đã chọn.
+
+**Ca cần người duyệt xem lại.** Với HNG-V51, người hỏi đưa con đi khám có thể cần thêm hồ sơ hoặc chọn hồ sơ có sẵn. Cả hai bộ xếp hạng cùng chọn QD-F2 và bỏ qua QD-F1. HNG-V50 hỏi lại đúng hai quầy. HNG-V53 hỏi lại sai tập chủ đề. HNG-V49, V52 và V54 chưa đủ căn cứ. Giữ nguyên nhãn và tách riêng kết quả trả lời trực tiếp với chất lượng hỏi lại.
+
+Xem [cách chạy thử và tạo gói](../app/retrieval/README.md#faq-release). Báo cáo cục bộ nằm trong `artifacts/demo/faq/validation-agreement-v2.json`. Các số liệu dưới đây thuộc phiên bản trước.
+
+## Giai đoạn 5.7 · Lần đo ban đầu
+
 **Giai đoạn 5.7 · Kết quả thăm dò.** Hybrid tìm thấy đúng FAQ trong ba vị trí đầu ở 43/48 câu có đáp án. Với ngưỡng thử hiện tại, Hybrid trả lời đúng 26 câu và sai 4 câu. Các câu còn lại được hỏi lại hoặc báo thiếu căn cứ. Chưa đủ cơ sở để chọn cấu hình phục vụ.
 
 ## Phạm vi và cách tính
