@@ -8,7 +8,6 @@ import type {
   StartResult,
   VisitDetail,
   Worklist,
-  WaitingTicket,
 } from './types';
 import './clinical.css';
 import { TreatmentPanel } from './TreatmentPanel';
@@ -110,7 +109,15 @@ function Workbench({
   const [queueTab, setQueueTab] = useState<'waiting' | 'assigned'>(
     initialVisitId ? 'assigned' : 'waiting',
   );
-  const [chosenTicket, setChosenTicket] = useState<WaitingTicket | null>(null);
+  const [list, setList] = useState<Worklist>({
+    items: [],
+    total: 0,
+    startRequest: null,
+  });
+  const [chosenTicketId, setChosenTicketId] = useState('');
+  const chosenTicket = list.waitingTickets?.find(
+    (t) => t.ticketId === (chosenTicketId || transferredTicket?.ticketId),
+  );
   const [acceptedTicketId, setAcceptedTicketId] = useState('');
   const ticketInput = chosenTicket
     ? {
@@ -118,7 +125,9 @@ function Workbench({
         doctorId: chosenTicket.doctorId,
         expectedTicketVersion: chosenTicket.version,
       }
-    : transferredTicket;
+    : list.waitingTickets === undefined
+      ? transferredTicket
+      : undefined;
   const selectedTicket =
     ticketInput?.ticketId === acceptedTicketId ? undefined : ticketInput;
   const [tab, setTab] = useState<'exam' | 'history' | 'results'>('exam');
@@ -132,11 +141,6 @@ function Workbench({
   const [page, setPage] = useState(1);
   const [reload, setReload] = useState(0);
   const [patientReload, setPatientReload] = useState(0);
-  const [list, setList] = useState<Worklist>({
-    items: [],
-    total: 0,
-    startRequest: null,
-  });
   const [loading, setLoading] = useState(true);
   const [listError, setListError] = useState<unknown>();
   const [selected, setSelected] = useState(initialVisitId);
@@ -194,6 +198,9 @@ function Workbench({
       .then((data) => {
         if (active) {
           setList(data);
+          setChosenTicketId((id) =>
+            data.waitingTickets?.some((t) => t.ticketId === id) ? id : '',
+          );
           setSelected(
             (current) =>
               current ||
@@ -317,7 +324,7 @@ function Workbench({
         setOperation(result);
         if (result.state === 'ACCEPTED') {
           setAcceptedTicketId(intent.current?.input.ticketId ?? '');
-          setChosenTicket(null);
+          setChosenTicketId('');
           setQueueTab('assigned');
         }
         intent.current = null;
@@ -369,6 +376,7 @@ function Workbench({
           [400, 401, 403, 404, 409, 422].includes(error.status)
         ) {
           intent.current = null;
+          if (error.status === 409) setReload((n) => n + 1);
         }
         setStartError(error);
       }
@@ -531,7 +539,7 @@ function Workbench({
                         if (tab === 'waiting') {
                           setSelected('');
                           onNavigate?.('exam', '');
-                        } else setChosenTicket(null);
+                        } else setChosenTicketId('');
                       }}
                     >
                       {tab === 'waiting' ? 'Chờ nhận' : 'Đã nhận'}
@@ -577,7 +585,12 @@ function Workbench({
             {loading ? (
               <Loading />
             ) : listError ? (
-              <Notice tone="error">{errorMessage(listError)}</Notice>
+              <Notice tone="error">
+                {errorMessage(listError)}
+                {listError instanceof ApiError &&
+                  listError.status === 403 &&
+                  ' Nhờ quản trị viên kiểm tra liên kết tài khoản với bác sĩ đang hoạt động trong danh mục và phân công ca khám.'}
+              </Notice>
             ) : showingWaiting ? (
               waitingTickets.length ? (
                 <ul className="huy-queue-list">
@@ -596,7 +609,7 @@ function Workbench({
                         disabled={queueLocked}
                         aria-label={'Chọn vé ' + ticket.ticketId}
                         onClick={() => {
-                          setChosenTicket(ticket);
+                          setChosenTicketId(ticket.ticketId);
                           setSelected('');
                           setStartError(undefined);
                           setOperation(null);
@@ -731,6 +744,9 @@ function Workbench({
                     starting ||
                     dirty ||
                     draftPending ||
+                    (!!chosenTicket &&
+                      !intent.current &&
+                      (loading || !!listError)) ||
                     (Boolean(patientApi && selectedTicket) &&
                       !waitingPatient?.fullName) ||
                     operation?.state === 'PENDING' ||

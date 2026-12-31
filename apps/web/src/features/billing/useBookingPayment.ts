@@ -186,6 +186,28 @@ export function useBookingPayment({
         update({ appointmentId: result.appointmentId });
       }
       const appointmentId = record.appointmentId;
+      async function confirmedCharge(
+        sync?: string | { chargeId?: string | null },
+      ) {
+        const id = typeof sync === 'object' ? sync?.chargeId : undefined;
+        if (!billingApi || !id) return;
+        try {
+          const { charge } = await billingApi.getCharge(id, signal);
+          if (
+            !signal.aborted &&
+            charge.id === id &&
+            charge.sourceType === 'APPOINTMENT' &&
+            charge.sourceId === appointmentId &&
+            charge.patientId === patientId &&
+            charge.state === 'PAID' &&
+            Number.isSafeInteger(charge.amountVnd) &&
+            charge.amountVnd > 0
+          )
+            update({ charge });
+        } catch {
+          // Reception may confirm the appointment without permission to read Billing.
+        }
+      }
       if (mode === 'assisted') {
         update({ phase: 'preparing', message: 'Đang kiểm tra lịch chờ thu…' });
         const result = await api.getAppointment(appointmentId, signal);
@@ -208,13 +230,14 @@ export function useBookingPayment({
             message:
               'Đã tạo lịch chờ thu. Chuyển mã lịch cho quầy thu ngân; lịch chưa được xác nhận và chưa cấp số khám.',
           });
-        else if (appointmentState === 'CONFIRMED')
+        else if (appointmentState === 'CONFIRMED') {
+          await confirmedCharge(result.chargeSync);
           update({
             phase: 'confirmed',
             message:
               'Hệ thống đã xác nhận lịch khám. Có thể tiếp nhận theo ngày hẹn.',
           });
-        else if (
+        } else if (
           appointmentState === 'CANCELLED' ||
           appointmentState === 'EXPIRED'
         )
@@ -258,6 +281,7 @@ export function useBookingPayment({
         const deadline = appointment.appointment?.expiresAt;
         if (typeof deadline === 'string') update({ deadline });
         if (appointmentState === 'CONFIRMED') {
+          await confirmedCharge(appointment.chargeSync);
           update({
             phase: 'confirmed',
             message:

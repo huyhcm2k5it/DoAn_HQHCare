@@ -470,7 +470,16 @@ export function ReceptionQueue({
                                       item.appointment?.startAt,
                                     )}
                                   </td>
-                                  <td>{item.appointmentId}</td>
+                                  <td>
+                                    {item.appointmentId}
+                                    <br />
+                                    <small>
+                                      {typeof item.appointment?.room ===
+                                        'string' && item.appointment.room
+                                        ? 'Phòng ' + item.appointment.room
+                                        : 'Chưa có phòng'}
+                                    </small>
+                                  </td>
                                   <td>{selected?.fullName}</td>
                                   <td>
                                     {appointmentLabels[item.state] ??
@@ -539,6 +548,14 @@ export function ReceptionQueue({
                       <div>
                         <dt>Mã lịch</dt>
                         <dd>{appointment.appointmentId}</dd>
+                      </div>
+                      <div>
+                        <dt>Phòng khám</dt>
+                        <dd>
+                          {(typeof appointment.appointment?.room === 'string' &&
+                            appointment.appointment.room) ||
+                            'Chưa có phòng'}
+                        </dd>
                       </div>
                       <div>
                         <dt>Giờ khám</dt>

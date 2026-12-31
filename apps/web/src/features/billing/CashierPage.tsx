@@ -80,6 +80,8 @@ function CashierWorkspace({
     setParams((previous) => {
       const next = new URLSearchParams(previous);
       next.set('state', state);
+      next.delete('chargeId');
+      next.delete('refundId');
       next.set('page', '1');
       return next;
     });
@@ -151,16 +153,19 @@ function CashierWorkspace({
       setItems(result.items);
       setTotal(result.total);
       if (!result.items.length) setQueueOpen(true);
-      if (result.items.length)
-        setParams(
-          (previous) => {
-            const next = new URLSearchParams(previous);
-            if (!next.get(refundTab ? 'refundId' : 'chargeId'))
-              next.set(refundTab ? 'refundId' : 'chargeId', result.items[0].id);
-            return next;
-          },
-          { replace: true },
-        );
+      setParams(
+        (previous) => {
+          const next = new URLSearchParams(previous);
+          const key = refundTab ? 'refundId' : 'chargeId';
+          if (!result.items.some((item) => item.id === next.get(key))) {
+            next.delete('chargeId');
+            next.delete('refundId');
+            if (result.items.length) next.set(key, result.items[0].id);
+          }
+          return next;
+        },
+        { replace: true },
+      );
     }
     void load()
       .catch((caught) => {

@@ -33,6 +33,7 @@ const paymentNames: Record<string, string> = {
 };
 
 const refundStateNames: Record<string, string> = {
+  NONE: 'Chưa phát sinh hoàn tiền',
   REQUESTED: 'Đang chờ hoàn tiền',
   SUCCEEDED: 'Đã hoàn tiền',
   FAILED: 'Hoàn tiền thất bại',

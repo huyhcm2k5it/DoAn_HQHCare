@@ -135,7 +135,14 @@ export function ResultEditor({
     if (current)
       setConfirmation({ action, id: current.id, version: current.version });
   }
+  const staleConfirmation =
+    !!confirmation &&
+    (locked ||
+      confirmation.id !== current?.id ||
+      confirmation.version !== current?.version ||
+      (confirmation.action !== 'submit-review' && ownResult));
   function confirm() {
+    if (staleConfirmation) return;
     const action = confirmation;
     if (!action || !api.transitionResult) return;
     const body = {
@@ -424,11 +431,18 @@ export function ResultEditor({
                 : 'Gửi duyệt'
           }
           confirmDisabled={
-            confirmation.action === 'return-rework' && !reason.trim()
+            staleConfirmation ||
+            (confirmation.action === 'return-rework' && !reason.trim())
           }
           onClose={() => setConfirmation(null)}
           onConfirm={confirm}
         >
+          {staleConfirmation && (
+            <p role="alert">
+              Chi tiết chưa đồng bộ hoặc đã thay đổi. Đóng hộp thoại và kiểm tra
+              lại trước khi xác nhận.
+            </p>
+          )}
           {confirmation.action === 'return-rework' ? (
             <label>
               Lý do cần làm lại

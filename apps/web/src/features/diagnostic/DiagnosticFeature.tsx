@@ -367,6 +367,7 @@ function Order({
   const mutation = useMutation();
   const [resultDirty, setResultDirty] = useState(false);
   const [resultPending, setResultPending] = useState(false);
+  const lastDetail = useRef<OrderDetail | undefined>(undefined);
   const latest = useRef({ locked: false, dirty: false });
   latest.current = {
     locked: mutation.locked || resultPending,
@@ -383,11 +384,34 @@ function Order({
   useEffect(() => {
     const abort = new AbortController();
     let active = true;
+    let failures = 0;
     async function load(quiet = false) {
       if (quiet && (latest.current.locked || latest.current.dirty)) return;
       if (!quiet) setLoading(true);
       try {
         const value = await api.detail(id, abort.signal);
+        if (!active) return false;
+        if (quiet && (latest.current.locked || latest.current.dirty)) return;
+        const previous = lastDetail.current;
+        const newest = (detail: OrderDetail) =>
+          detail.results?.reduce(
+            (max, row) => Math.max(max, row.revision),
+            0,
+          ) ?? 0;
+        if (
+          value.order.id !== id ||
+          (previous?.order.id === id &&
+            (value.order.version < previous.order.version ||
+              newest(value) < newest(previous) ||
+              value.results?.some((row) =>
+                previous.results?.some(
+                  (old) => old.id === row.id && old.version > row.version,
+                ),
+              )))
+        )
+          throw new Error('Chi tiết chưa đồng bộ.');
+        failures = 0;
+        lastDetail.current = value;
         if (active) {
           setDetail(value);
           setError(undefined);
@@ -408,12 +432,13 @@ function Order({
             e instanceof DiagnosticError &&
             [401, 403, 404].includes(e.status)
           ) {
+            lastDetail.current = undefined;
             setDetail(undefined);
             active = false;
             setLoading(false);
           }
         }
-        if (!active) return false;
+        if (!active || ++failures >= 3) return false;
         throw e;
       } finally {
         if (active && !quiet) setLoading(false);
@@ -514,7 +539,7 @@ function Order({
       </header>
       {error !== undefined && (
         <Notice tone="error">
-          {diagnosticMessage(error)}{' '}
+          Dữ liệu có thể đã cũ. {diagnosticMessage(error)}{' '}
           <button type="button" onClick={() => setReload((n) => n + 1)}>
             Tải lại chi tiết
           </button>
