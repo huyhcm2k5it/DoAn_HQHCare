@@ -1,0 +1,90 @@
+.workspace-switcher {
+  position: relative;
+}
+.workspace-switcher :is(button, a) {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  border-radius: 9px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.workspace-switcher button {
+  min-height: 40px;
+  padding: 0 12px;
+  color: var(--primary);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  cursor: pointer;
+}
+.workspace-switcher nav {
+  position: absolute;
+  z-index: 31;
+  top: calc(100% + 10px);
+  right: 0;
+  width: min(270px, calc(100vw - 32px));
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: 0 12px 32px rgb(20 45 77 / 14%);
+  max-height: 65dvh;
+  overflow: auto;
+}
+.workspace-switcher strong {
+  display: block;
+  padding: 10px 12px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.workspace-switcher a {
+  min-height: 44px;
+  padding: 0 12px;
+  color: var(--navy);
+  text-decoration: none;
+}
+.workspace-switcher a svg:nth-child(2) {
+  margin-left: auto;
+}
+.workspace-switcher :is(button, a):hover,
+.workspace-switcher :is([aria-current], [aria-expanded='true']) {
+  background: var(--primary-light);
+  color: var(--primary);
+}
+.workspace-switcher :is(button, a):focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+@media (max-width: 1200px) {
+  .header-right:has(.workspace-switcher) .header-date {
+    display: none;
+  }
+}
+@media (max-width: 1080px) {
+  .app-header:has(.workspace-switcher) .header-tagline {
+    display: none;
+  }
+  .header-right:has(.workspace-switcher) {
+    margin-left: auto;
+  }
+}
+@media (max-width: 900px) {
+  .workspace-switcher button span {
+    display: none;
+  }
+}
+@media (max-width: 768px) {
+  .header-right:has(.workspace-switcher) {
+    position: relative;
+    gap: 6px;
+  }
+  .workspace-switcher {
+    position: static;
+  }
+  .workspace-switcher button {
+    padding: 0 8px;
+    gap: 4px;
+  }
+}
