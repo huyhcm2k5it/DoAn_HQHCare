@@ -94,6 +94,7 @@ import { ForgotPasswordPage } from '../features/identity/ForgotPasswordPage';
 import { ResetPasswordPage } from '../features/identity/ResetPasswordPage';
 import { ChangePasswordPage } from '../features/identity/ChangePasswordPage';
 import { AccountMenu } from '../features/identity/AccountMenu';
+import { WorkspaceSwitcher } from './WorkspaceSwitcher';
 import { createIdentityAdminApi } from '../features/identity/adminApi';
 import { StaffPermissionsPage } from '../features/identity/StaffPermissionsPage';
 import { AuditPage } from '../features/identity/AuditPage';
@@ -636,6 +637,11 @@ function AppLayoutContent({
           <div className="header-right">
             <span className="header-date">{formatCurrentDateVi()}</span>
             <NotificationBell />
+            <WorkspaceSwitcher
+              key={location.key}
+              session={session}
+              adminWorkspace={adminWorkspace}
+            />
             <AccountMenu
               key={pathname}
               session={session}
