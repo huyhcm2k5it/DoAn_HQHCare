@@ -28,7 +28,7 @@ PR 3 chưa nối FSM hoặc mở API chat thật.
 
 ## Trích điều kiện trong PR 4
 
-[`extract_slots`](slots.py) dùng luật tiếng Việt có dấu và không dấu. Ngày tương đối tính theo giờ Việt Nam (UTC+7). Ngày dạng `21/5` lấy năm hiện tại. Nếu ngày đã qua, không hợp lệ hoặc có nhiều ngày khác nhau thì hỏi lại. Truyền đúng ý định để phân biệt “chọn lịch thứ hai” với “tìm lịch thứ hai”.
+[`extract_slots`](slots.py) dùng luật tiếng Việt có dấu và không dấu. Ngày tương đối tính theo giờ Việt Nam (UTC+7). Ngày dạng `21/5` lấy năm hiện tại. Nếu ngày đã qua, không hợp lệ hoặc có nhiều ngày khác nhau thì hỏi lại. Khi hội thoại đang chờ ngày, FSM nhận câu trả lời ngắn như `21/05` và `Ngày 21/05 nhé` theo ngữ cảnh. Nếu ngày không ghi năm đã qua, hỏi người dùng nhập đầy đủ ngày/tháng/năm. Truyền đúng ý định để phân biệt “chọn lịch thứ hai” với “tìm lịch thứ hai”.
 
 | Câu                    | Điều kiện                           |
 | ---------------------- | ----------------------------------- |

@@ -154,3 +154,59 @@ def test_pause_is_not_reset(cards):
     assert paused.action == Action.CANCEL and paused.slots == BASE
     reset = reply(cards, "Bỏ toàn bộ yêu cầu cũ")
     assert reset.action == Action.CANCEL and reset.slots == Slots()
+
+
+@pytest.mark.parametrize(
+    "text,position",
+    [
+        ("17:00 đi", 1),
+        ("17:00", 1),
+        ("17h15 nhé", 2),
+        ("giờ cuối cùng nhé", 3),
+        ("chọn lịch cuối", 3),
+        ("cái đầu tiên", 1),
+    ],
+)
+def test_short_choice_uses_current_cards_even_when_model_abstains(
+    cards, text, position
+):
+    result = reply(cards, text, lambda _: None)
+    assert result.action == Action.HANDOFF
+    assert result.cards == [cards[position - 1]]
+
+
+def test_duplicate_clock_requires_clarification(cards):
+    duplicate = cards[1].model_copy(update={"start_at": cards[0].start_at})
+    offered = (cards[0], duplicate, cards[2])
+    result = reply(offered, "17:00", lambda _: None)
+    assert result.action == Action.ASK_CLARIFICATION and not result.cards
+    assert result.slots == BASE
+
+
+def test_unavailable_clock_and_conflicting_click_do_not_handoff(cards):
+    assert reply(cards, "22:00", lambda _: None).action == Action.ASK_CLARIFICATION
+    result = reply(cards, "17:00", suggestion_id=cards[2].suggestion_id)
+    assert result.action == Action.ASK_CLARIFICATION
+
+
+def test_pasted_card_matches_date_doctor_and_price(cards):
+    from app.nlu.slots import local_time
+
+    card = cards[2]
+    text = (
+        f"{local_time(card.start_at):%d/%m/%Y %H:%M} · "
+        f"{card.doctor_name} · {card.price:,} đồng"
+    ).replace(",", ".")
+    for line in (text, f"3. {text}"):
+        result = reply(cards, line, lambda _: Intent.ASK_PRICE)
+        assert result.action == Action.HANDOFF and result.cards == [card]
+    for line in ("không chọn " + text, text.replace("280.000", "100.000")):
+        result = reply(cards, line, lambda _: Intent.SELECT_OPTION)
+        assert result.action == Action.ASK_CLARIFICATION
+
+
+@pytest.mark.parametrize(
+    "text", ["không chọn 17:00", "17:00 hay 17:30", "sau 17h", "17:00 đi hay thôi"]
+)
+def test_extra_clauses_do_not_become_time_selection(cards, text):
+    assert reply(cards, text, lambda _: Intent.SELECT_OPTION).action != Action.HANDOFF

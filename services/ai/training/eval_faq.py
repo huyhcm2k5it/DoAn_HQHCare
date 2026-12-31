@@ -19,13 +19,12 @@ from app.ml import encoder
 from app.nlu.departments import fold
 from app.retrieval.chunking import QueryTooLong, query_spans
 from app.retrieval.decision import Thresholds
-from app.retrieval.faq import FAQVersion, Text, tokens
+from app.retrieval.faq import BM25_PARAMETERS, FAQVersion, Text, tokens
 from app.retrieval.minilm import EncoderSpec
 from app.retrieval.scoring import Score, bm25_scores, cosine_scores, rrf_scores
 
 ROOT = Path(__file__).resolve().parents[1]
 DEMO = ROOT / "artifacts/demo/faq"
-BM25 = {"k1": 1.2, "b": 0.75}
 
 
 class Case(BaseModel):
@@ -117,12 +116,21 @@ def validate(docs: dict[str, tuple[str, str]], cases: list[Case]) -> None:
             raise ValueError(f"Unexpected choices: {case.id}")
 
 
+def trial(*, method, **options) -> Thresholds:
+    return Thresholds(
+        method=method,
+        vocabulary="vi-v1",
+        consensus="rank-margin-v1" if method == "hybrid" else None,
+        **options,
+    )
+
+
 def trials(version: str) -> list[Thresholds]:
     # Predefined probes, not calibrated thresholds or service defaults.
     return [
-        Thresholds(method="bm25", faq_version=version, min_score=3.0, min_gap=0.75),
-        Thresholds(method="minilm", faq_version=version, min_score=0.5, min_gap=0.05),
-        Thresholds(
+        trial(method="bm25", faq_version=version, min_score=3.0, min_gap=0.75),
+        trial(method="minilm", faq_version=version, min_score=0.5, min_gap=0.05),
+        trial(
             method="hybrid",
             faq_version=version,
             min_score=0.016,
@@ -160,7 +168,7 @@ class ValidationRun:
         self.matrix = (encode or encoder.encode)(texts)
 
     def lexical(self, query):
-        return ordered(bm25_scores(tokens(query), self.counts, **BM25))
+        return ordered(bm25_scores(tokens(query), self.counts, **BM25_PARAMETERS))
 
     def semantic(self, query: str):
         spans = query_spans(query, self.spec.max_sequence_length)
@@ -173,6 +181,7 @@ class ValidationRun:
             yield part, dense
 
     def rank(self, query: str, profile: Thresholds) -> list[tuple[Score, ...]]:
+        query = profile.prepare_query(query)
         if profile.method == "bm25":
             return [self.lexical(query)]
         return [
@@ -262,9 +271,12 @@ def summarize(rows: list[dict]) -> dict:
 
 def evaluate(docs, cases, version, *, profiles=None):
     validate(docs, cases)
-    run = ValidationRun(docs)
     if profiles is None:
         profiles = trials(version)
+    return measure_profiles(ValidationRun(docs), cases, profiles, split="validation")
+
+
+def measure_profiles(run, cases, profiles, *, split):
     results = {p.method: {"trial": p.model_dump(), "queries": []} for p in profiles}
     winners = {c.id: {} for c in cases}
     for profile in profiles:
@@ -281,7 +293,7 @@ def evaluate(docs, cases, version, *, profiles=None):
     for result in results.values():
         result["metrics"] = summarize(result["queries"])
     return {
-        "split": "validation",
+        "split": split,
         "model": run.spec.model_dump(),
         "timing": {
             "platform": platform.system(),
@@ -291,7 +303,7 @@ def evaluate(docs, cases, version, *, profiles=None):
             "order": "rotating",
             "n_per_method": len(cases),
         },
-        "bm25": BM25,
+        "bm25": BM25_PARAMETERS,
         "methods": results,
         "different_top1": {
             k: v for k, v in winners.items() if len(set(v.values())) > 1

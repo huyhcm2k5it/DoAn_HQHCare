@@ -10,10 +10,13 @@ from starlette.concurrency import run_in_threadpool
 from app.clients.catalog import CatalogClient, CatalogUnavailable
 from app.db.sessions import ChatError, Context, Decision, Snapshot
 from app.dialogue.dst import FAQ, update_state
-from app.dialogue.interrupt import information
+from app.dialogue.interrupt import catalog_listing, information
+from app.dialogue.prices import comparison
 from app.dialogue.requests import (
+    date_reply,
     declined_choice,
     interpret,
+    offered_choice,
     pair_choice,
     requested_doctors,
     search_prefix,
@@ -21,7 +24,7 @@ from app.dialogue.requests import (
     stop_request,
 )
 from app.dialogue.resolution import named, resolve
-from app.dialogue.safety import sensitive
+from app.dialogue.safety import booking_only, explicit_service, sensitive
 from app.dialogue.scope import ambiguous, outside
 from app.nlu.departments import canonical, fold
 from app.nlu.service_phrase import service_phrases, wants_search
@@ -99,7 +102,15 @@ class Dialogue:
                 context or Context(),
             )
 
-        if sensitive(text):
+        booking = False
+        if sensitive(text) and booking_only(text):
+            try:
+                booking = await explicit_service(
+                    text, self.catalog(meta.correlationId), now
+                )
+            except CatalogUnavailable:
+                return respond(UNAVAILABLE)
+        if sensitive(text) and not booking:
             return respond(
                 Answer(
                     Action.SAFETY_REDIRECT,
@@ -118,7 +129,7 @@ class Dialogue:
                 selection=state.pending_suggestion,
                 context=state.context,
             )
-        if ambiguous(text) or declined_choice(words):
+        if (ambiguous(text) and not comparison(text)) or declined_choice(words):
             return respond(CLARIFY)
         cid = meta.correlationId
         if words.startswith(
@@ -177,14 +188,28 @@ class Dialogue:
                 context=Context(rejected=state.pending_department, resume="service"),
             )
         selection = turn.suggestion_id or (state.pending_suggestion if yes else None)
+        offered = offered_choice(text, state.cards)
         accepting = state.pending_department and yes
         doctor_accept = state.context.doctor if yes else None
         multiple = "bao nhieu" in words and ("con gio" in words or "tim lich" in words)
         if stop or stop_request(words):
             intent = Intent.STOP_OR_RESET
-        elif accepting or doctor_accept:
+        elif comparison(text):
+            intent = Intent.ASK_PRICE
+        elif catalog_listing(text):
+            intent = Intent.ASK_SERVICE
+        elif (
+            accepting
+            or doctor_accept
+            or booking
+            or (state.context.resume == "date" and date_reply(text))
+        ):
             intent = Intent.FIND_SLOT
-        elif selection or words in {"cai thu hai", "gio thu hai", "chon gio dau tien"}:
+        elif (
+            offered
+            or selection
+            or words in {"cai thu hai", "gio thu hai", "chon gio dau tien"}
+        ):
             intent = Intent.SELECT_OPTION
         elif words == "thu hai" and state.cards:
             return respond(
@@ -280,7 +305,7 @@ class Dialogue:
                     c.suggestion_id == selection for c in state.cards
                 ):
                     raise ChatError(409, "STALE_SUGGESTION")
-                patch = pair_choice(words, state.cards) or patch
+                patch = offered or pair_choice(words, state.cards) or patch
                 update = update_state(
                     state.slots, intent, patch, offered_count=len(state.cards)
                 )
@@ -463,6 +488,7 @@ class Dialogue:
                 return respond(
                     Answer(Action.ASK_MISSING_SLOT, "Bạn muốn khám dịch vụ nào?"),
                     slots,
+                    context=Context(resume="service"),
                     invalidate=update.invalidate_cards,
                 )
             if len(matches) != 1:
@@ -491,6 +517,7 @@ class Dialogue:
                         "Bạn chọn dịch vụ nào? " + ", ".join(s.name for s in services),
                     ),
                     slots,
+                    context=Context(resume="service"),
                     invalidate=True,
                 )
             if multiple:
@@ -504,6 +531,7 @@ class Dialogue:
                 return respond(
                     Answer(Action.ASK_MISSING_SLOT, "Bạn muốn khám ngày nào?"),
                     slots,
+                    context=Context(resume="date"),
                     invalidate=slots != state.slots,
                 )
             answer = await self.options(slots, cid, now)

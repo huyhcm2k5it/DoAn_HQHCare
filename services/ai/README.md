@@ -1,5 +1,9 @@
 # HQH Care AI · Trợ lý tìm lịch khám
 
+**Thử chatbot trên terminal** · Xem [cách chuẩn bị máy và chạy M3 của nhóm](app/retrieval/README.md#team-preview). Bản thử dùng lịch mô phỏng và FAQ nháp, không cần kết nối Neon.
+
+Xem [cách chạy local với Neon và nhập FAQ nháp](docs/LOCAL_NEON.md). Trình chạy local và Compose dùng file riêng của AI.
+
 **SVM 1 đã chọn M3** · Trên [144 câu kiểm tra v1](docs/results/intent-v1/), MiniLM + LinearSVC dự đoán trực tiếp đúng 125 câu (Macro-F1 86,75%). Khi áp dụng ngưỡng hỏi lại, M3 trả lời đúng 113 câu, sai 8 và hỏi lại 23. Macro-F1 còn **84,33%**, thấp hơn mục tiêu 85%.
 
 **Cấu hình dùng chung** · Khi ghép AI bằng Docker Compose, cả nhóm sửa `pose.env` Huy đã gửi. Xem [vị trí tệp, các biến cần đặt và cách nạp](#docker-ai).
