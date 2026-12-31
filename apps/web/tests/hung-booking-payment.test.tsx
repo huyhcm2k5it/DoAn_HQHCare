@@ -399,6 +399,26 @@ function showPayment(
   );
 }
 
+it.each(['patient', 'assisted'] as const)(
+  'reads verified paid amount for confirmed %s booking',
+  async (mode) => {
+    const props = setup();
+    vi.mocked(props.api.getAppointment).mockResolvedValue({
+      ...confirmed,
+      chargeSync: { state: 'READY', chargeId: charge.id },
+    });
+    vi.mocked(props.billingApi.getCharge).mockResolvedValue({
+      charge: { ...charge, state: 'PAID', amountVnd: 123000 },
+    });
+    const { result } = renderHook(() => useBookingPayment({ ...props, mode }));
+    await flush(() => {
+      void result.current.pay();
+    });
+    expect(result.current.phase).toBe('confirmed');
+    expect(result.current.charge?.amountVnd).toBe(123000);
+    expect(props.billingApi.createStripeCheckoutSession).not.toHaveBeenCalled();
+  },
+);
 it('does not present a hold quote as a paid amount when Appointment is already confirmed', async () => {
   const props = setup();
   vi.mocked(props.api.getAppointment).mockResolvedValue(confirmed);

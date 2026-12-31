@@ -408,7 +408,8 @@ export function ReceptionWaitingQueue({
                       ?.displayName ?? 'Chưa có tên bác sĩ'}
                   </span>
                   <small>
-                    Lịch #{ticket.appointmentId.slice(0, 8).toUpperCase()}
+                    Lịch #{ticket.appointmentId.slice(0, 8).toUpperCase()} ·{' '}
+                    {ticket.room ? 'Phòng ' + ticket.room : 'Chưa có phòng'}
                   </small>
                 </button>
               ))

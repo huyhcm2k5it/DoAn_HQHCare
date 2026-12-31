@@ -1,3 +1,4 @@
+const { withRooms } = require('./appointment-rooms');
 const { businessDateRange } = require('../utils/business-date.js');
 const { getAppointmentRepository } = require('./appointment.repository');
 const { resolveScheduleMapping } = require('./doctor-mapping.service');
@@ -263,23 +264,6 @@ async function createAppointment({
   }
 }
 
-async function withRooms(connection, appointments) {
-  const slots = await getSlotModel(connection)
-    .find({ id: { $in: appointments.map((a) => a.slotId) } })
-    .select('id scheduleId')
-    .lean();
-  const schedules = await getScheduleModel(connection)
-    .find({ id: { $in: slots.map((s) => s.scheduleId) } })
-    .select('id room')
-    .lean();
-  return appointments.map((a) => ({
-    ...a,
-    room:
-      schedules.find(
-        (s) => s.id === slots.find((slot) => slot.id === a.slotId)?.scheduleId,
-      )?.room ?? null,
-  }));
-}
 async function getAppointment({ connection, appointmentId, principalId }) {
   const Appointment = getAppointmentRepository(connection);
   const appointment = await Appointment.findOne({

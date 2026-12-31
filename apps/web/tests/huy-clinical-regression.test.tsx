@@ -260,6 +260,74 @@ describe('clinical doctor workflow', () => {
     expect(patientApi.getById.mock.calls[0][0]).toBe('p');
   });
 
+  it.each(['FIRST', 'RETURN'] as const)(
+    'refreshes the selected %s ticket on conflict and waits for confirmation',
+    async (ticketType) => {
+      const client = api();
+      const queued = {
+        ticketId: ticket.ticketId,
+        appointmentId: 'a',
+        patientId: 'p',
+        doctorId: ticket.doctorId,
+        doctorUserId: uid,
+        departmentId: 'd',
+        ticketType,
+        state: 'WAITING' as const,
+        version: 7,
+      };
+      vi.mocked(client.worklist).mockResolvedValue({
+        items: [visit],
+        total: 1,
+        startRequest: null,
+        waitingTickets: [queued],
+        waitingTotal: 21,
+      });
+      vi.mocked(client.start).mockResolvedValue({
+        requestId: id,
+        operationId: id,
+        state: 'PENDING',
+        statusUrl: '/status',
+      });
+      vi.mocked(client.start).mockRejectedValueOnce(
+        new ApiError(409, 'TICKET_VERSION_CONFLICT', 'Vé đã thay đổi'),
+      );
+      render(
+        <ClinicalFeature
+          api={client}
+          session={session}
+          patients={{
+            p: { id: 'p', fullName: 'Nguyễn Minh An', birthDate: '1998-06-15' },
+          }}
+        />,
+      );
+      fireEvent.click(
+        await screen.findByRole('button', {
+          name: 'Chọn vé ' + ticket.ticketId,
+        }),
+      );
+      vi.mocked(client.worklist).mockResolvedValue({
+        items: [],
+        total: 0,
+        startRequest: null,
+        waitingTickets: [{ ...queued, state: 'CALLED', version: 8 }],
+      });
+      const accept = () =>
+        screen.getByRole('button', {
+          name: /Nhận lượt khám/,
+        }) as HTMLButtonElement;
+      fireEvent.click(accept());
+      await waitFor(() => expect(client.worklist).toHaveBeenCalledTimes(2));
+      await waitFor(() => expect(accept().disabled).toBe(false));
+      expect(client.start).toHaveBeenCalledTimes(1);
+      fireEvent.click(accept());
+      await waitFor(() =>
+        expect(
+          vi.mocked(client.start).mock.calls[1]?.[0].expectedTicketVersion,
+        ).toBe(8),
+      );
+    },
+  );
+
   it('separates waiting tickets from assigned visits and submits the exact selected ticket version', async () => {
     const client = api();
     const queued = {
