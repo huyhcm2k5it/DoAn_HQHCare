@@ -50,7 +50,12 @@ export function LoginPage() {
     setIsSubmitting(true);
 
     try {
-      const session = await loginUser(normalizedPhone, password, rememberMe);
+      const session = await loginUser(
+        normalizedPhone,
+        password,
+        rememberMe,
+        loginView,
+      );
 
       navigate(homeForSession(session));
     } catch (err: unknown) {
@@ -59,7 +64,16 @@ export function LoginPage() {
         code?: string;
         message?: string;
       };
-      if (errorObj?.code === 'UNAUTHENTICATED' || errorObj?.status === 401) {
+      if (errorObj?.code === 'LOGIN_VIEW_MISMATCH') {
+        setError(
+          loginView === 'patient'
+            ? 'Vui lòng chọn tab “Bác sĩ / Nhân viên y tế” để đăng nhập bằng tài khoản này.'
+            : 'Vui lòng chọn tab “Bệnh nhân” để đăng nhập bằng tài khoản này.',
+        );
+      } else if (
+        errorObj?.code === 'UNAUTHENTICATED' ||
+        errorObj?.status === 401
+      ) {
         setError('Số điện thoại hoặc mật khẩu không chính xác.');
       } else if (
         errorObj?.code === 'RATE_LIMITED' ||
@@ -104,10 +118,11 @@ export function LoginPage() {
           <p className="login-subtitle">
             {loginView === 'patient'
               ? 'Đăng nhập để bắt đầu hành trình chăm sóc sức khỏe.'
-              : 'Quyền được cấp từ tài khoản, không chọn quyền khi đăng nhập.'}
+              : 'Dành cho bác sĩ và nhân viên y tế của bệnh viện.'}
           </p>
 
           <fieldset
+            disabled={isSubmitting}
             className={`login-view-selector ${
               loginView === 'staff' ? 'is-staff' : ''
             }`}

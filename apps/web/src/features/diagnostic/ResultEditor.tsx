@@ -69,15 +69,33 @@ export function ResultEditor({
     onPending?.(mutation.busy || mutation.uncertain);
   }, [mutation.busy, mutation.uncertain, onPending]);
   useEffect(() => () => onPending?.(false), [onPending]);
-  const current = saved ?? result;
+  const current =
+    !dirty &&
+    result &&
+    (!saved ||
+      result.revision > saved.revision ||
+      (result.id === saved.id && result.version > saved.version))
+      ? result
+      : (saved ?? result);
   const published = current?.state === 'PUBLISHED';
   const editable =
     session.capabilities.includes('LAB_TECH') &&
     (!current || current.state === 'DRAFT' || current.state === 'REWORK');
   const reviewer = session.capabilities.includes('LAB_REVIEW');
   const ownResult = current?.enteredBy === session.userId;
-  const remoteChanged = dirty && !!result && result.version !== version;
+  const remoteChanged =
+    dirty && !!result && (result.id !== saved?.id || result.version > version);
   const locked = mutation.locked || unavailable || remoteChanged;
+  const versionChanged =
+    confirmation &&
+    (current?.id !== confirmation.id ||
+      current?.version !== confirmation.version);
+  useEffect(() => {
+    if (versionChanged) {
+      setConfirmation(null);
+      setReason('');
+    }
+  }, [versionChanged]);
   useEffect(() => {
     onDirty(dirty || mutation.uncertain);
   }, [dirty, mutation.uncertain, onDirty]);
@@ -89,13 +107,16 @@ export function ResultEditor({
       !dirty &&
       !mutation.busy &&
       result &&
-      (!saved || result.id !== saved.id || result.version >= saved.version)
+      (!saved ||
+        result.revision > saved.revision ||
+        (result.id === saved.id && result.version >= saved.version))
     ) {
+      if (current !== saved) mutation.clearNotice();
       setSaved(result);
       setItems(makeItems());
       setVersion(result.version);
     }
-  }, [result?.id, result?.version, dirty]);
+  }, [result?.id, result?.version, dirty, mutation.busy]);
   useEffect(() => {
     if (!dirty) return;
     const handler = (event: BeforeUnloadEvent) => {

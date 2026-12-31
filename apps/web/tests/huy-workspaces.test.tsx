@@ -652,6 +652,33 @@ it('prevents an author with both capabilities from reviewing their own result', 
   expect(screen.getByText(/Một nhân viên có quyền duyệt khác/)).toBeTruthy();
   expect(api.transitionResult).not.toHaveBeenCalled();
 });
+it('invalidates the review dialog when a newer result arrives', () => {
+  const api = lab();
+  const props = {
+    api,
+    order,
+    result,
+    session: {
+      userId: 'reviewer',
+      actorType: 'STAFF' as const,
+      capabilities: ['LAB_REVIEW' as const],
+    },
+    ...callbacks(),
+  };
+  const view = render(<ResultEditor {...props} />);
+  fireEvent.click(screen.getByRole('button', { name: 'Duyệt và công bố' }));
+  expect(screen.getByRole('dialog')).toBeTruthy();
+  view.rerender(<ResultEditor {...props} unavailable />);
+  expect(
+    within(screen.getByRole('dialog'))
+      .getByRole('button', { name: 'Duyệt và công bố' })
+      .hasAttribute('disabled'),
+  ).toBe(true);
+  view.rerender(<ResultEditor {...props} result={{ ...result, version: 3 }} />);
+  expect(screen.queryByRole('dialog')).toBeNull();
+  expect(api.transitionResult).not.toHaveBeenCalled();
+});
+
 it('independent reviewer publishes the confirmed version and sees read-only output', async () => {
   const api = lab();
   render(

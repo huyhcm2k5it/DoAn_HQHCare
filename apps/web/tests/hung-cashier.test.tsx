@@ -183,6 +183,10 @@ it('loads the real queue, selects a source-specific charge, and rejects insuffic
     screen.getByRole('button', { name: 'Xác nhận thu tại quầy' }),
   );
   expect(screen.getByRole('alert').textContent).toContain('đủ thanh toán');
+  fireEvent.change(screen.getByLabelText('Tiền khách đưa'), {
+    target: { value: '700000' },
+  });
+  expect(screen.queryByRole('alert')).toBeNull();
   expect(api.counterPayment).not.toHaveBeenCalled();
 });
 
@@ -589,6 +593,24 @@ it('uses a new intent only after a definitively FAILED counter attempt', async (
   expect(calls[1][0].transactionId).toBe('txn-2');
 });
 
+it('keeps the completed refund visible when it leaves the pending queue', async () => {
+  const api = mockApi();
+  vi.mocked(api.getCharge).mockResolvedValue(paidDetail);
+  render(
+    <MemoryRouter initialEntries={['/staff/cashier?tab=refunds']}>
+      <CashierPage api={api} session={session} />
+    </MemoryRouter>,
+  );
+  const checkbox = await screen.findByRole('checkbox', {}, { timeout: 5000 });
+  await waitFor(() => expect(checkbox.matches(':disabled')).toBe(false));
+  vi.mocked(api.listRefunds).mockResolvedValue({ items: [], total: 0 });
+  fireEvent.click(checkbox);
+  fireEvent.click(screen.getByRole('button', { name: 'Xác nhận hoàn tiền' }));
+  await screen.findByText('0 yêu cầu');
+  expect(screen.getByText(/Hoàn tiền thành công/)).toBeTruthy();
+  expect(api.executeRefund).toHaveBeenCalledTimes(1);
+});
+
 it('executes only the selected existing refund with current version and confirms SUCCEEDED', async () => {
   const api = mockApi();
   vi.mocked(api.getCharge).mockResolvedValue({
@@ -970,15 +992,14 @@ it('preserves the selected detail when the same exact search is submitted twice'
   });
   fireEvent.click(screen.getByRole('button', { name: 'Tìm kiếm' }));
   await screen.findByRole('button', { name: `Xem ${charge.id}` });
-  await screen.findByRole('heading', { name: 'Xét nghiệm' });
-  const calls = vi.mocked(api.getCharge).mock.calls.length;
+  const selected = await screen.findByRole('heading', { name: 'Xét nghiệm' });
+  const before = vi.mocked(api.getCharge).mock.calls.length;
   fireEvent.click(screen.getByRole('button', { name: 'Tìm kiếm' }));
   await waitFor(() =>
-    expect(vi.mocked(api.getCharge).mock.calls.length).toBeGreaterThan(calls),
+    expect(vi.mocked(api.getCharge).mock.calls.length).toBeGreaterThan(before),
   );
-  await waitFor(() =>
-    expect(screen.getByRole('heading', { name: 'Xét nghiệm' })).toBeTruthy(),
-  );
+  await screen.findByRole('button', { name: `Xem ${charge.id}` });
+  expect(screen.getByRole('heading', { name: 'Xét nghiệm' })).toBe(selected);
   expect(
     screen.getByRole('button', { name: 'Xác nhận thu tại quầy' }),
   ).toBeTruthy();

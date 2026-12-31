@@ -37,6 +37,7 @@ export type BookingPaymentState = {
   appointmentId?: string;
   charge?: Charge;
   deadline?: string;
+  confirmedAmount?: number;
   message?: string;
   error?: unknown;
 };
@@ -232,7 +233,18 @@ export function useBookingPayment({
           });
         else if (appointmentState === 'CONFIRMED') {
           await confirmedCharge(result.chargeSync);
+          if (signal.aborted) return;
+          const raw = result.appointment.priceSnapshotVnd;
+          const amount =
+            typeof raw === 'string' && /^\d+$/.test(raw) ? Number(raw) : raw;
           update({
+            confirmedAmount:
+              result.chargeStatus === 'PAID' &&
+              typeof amount === 'number' &&
+              Number.isSafeInteger(amount) &&
+              amount >= 0
+                ? amount
+                : undefined,
             phase: 'confirmed',
             message:
               'Hệ thống đã xác nhận lịch khám. Có thể tiếp nhận theo ngày hẹn.',

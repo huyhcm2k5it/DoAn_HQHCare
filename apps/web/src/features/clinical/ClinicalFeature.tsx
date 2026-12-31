@@ -589,7 +589,7 @@ function Workbench({
                 {errorMessage(listError)}
                 {listError instanceof ApiError &&
                   listError.status === 403 &&
-                  ' Nhờ quản trị viên kiểm tra liên kết tài khoản với bác sĩ đang hoạt động trong danh mục và phân công ca khám.'}
+                  ' Hãy làm mới sau khi đồng bộ quyền. Nếu lỗi tiếp diễn, nhờ quản trị viên kiểm tra quyền tại Clinical, hồ sơ bác sĩ trong danh mục và phân công ca khám.'}
               </Notice>
             ) : showingWaiting ? (
               waitingTickets.length ? (

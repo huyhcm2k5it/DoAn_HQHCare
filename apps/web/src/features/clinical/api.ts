@@ -168,6 +168,8 @@ export function errorMessage(error: unknown): string {
       AUTHZ_LEASE_EXPIRED:
         'Quyền ký đã hết hạn. Làm mới phiên quyền rồi thử lại cùng yêu cầu.',
       FORBIDDEN: 'Tài khoản hiện tại không có quyền thực hiện thao tác.',
+      TICKET_VERSION_CONFLICT:
+        'Vé khám đã thay đổi. Vui lòng chọn lại vé trong danh sách mới trước khi nhận lượt.',
       VISIT_VERSION_CONFLICT:
         'Lượt khám đã thay đổi. Giữ lại nội dung đang nhập và tải bản mới trước khi lưu.',
       VISIT_ALREADY_SIGNED: 'Lượt khám đã ký, không thể sửa nháp.',

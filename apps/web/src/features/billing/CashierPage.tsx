@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { RefreshCw, Search } from 'lucide-react';
 import type { WebSession } from '../../app/runtime';
@@ -67,6 +67,11 @@ function CashierWorkspace({
   const [revision, setRevision] = useState(0);
   const [queueOpen, setQueueOpen] = useState(false);
   const refresh = useCallback(() => setRevision((v) => v + 1), []);
+  const completionRefresh = useRef(false);
+  const refreshAfterCompletion = useCallback(() => {
+    completionRefresh.current = true;
+    refresh();
+  }, [refresh]);
   const choose = (id: string) => {
     setQueueOpen(false);
     setParams((previous) => {
@@ -91,6 +96,8 @@ function CashierWorkspace({
   }, [query, searchKind, tab]);
   useEffect(() => {
     const controller = new AbortController();
+    const keepConfirmation = completionRefresh.current;
+    completionRefresh.current = false;
     setLoading(true);
     setItems([]);
     setTotal(0);
@@ -132,6 +139,13 @@ function CashierWorkspace({
         throw new Error(
           'Danh sách trả về chưa đúng định dạng. Vui lòng tải lại.',
         );
+      // A finished payment leaves the open queue. Keep its receipt until the
+      // cashier navigates or explicitly refreshes the list.
+      if (keepConfirmation) {
+        setItems(result.items);
+        setTotal(result.total);
+        return;
+      }
       if (!(query && searchKind === 'id') && page > 1 && !result.items.length) {
         setParams(
           (previous) => {
@@ -438,6 +452,8 @@ function CashierWorkspace({
                       onClick={() =>
                         setParams((p) => {
                           const n = new URLSearchParams(p);
+                          n.delete('chargeId');
+                          n.delete('refundId');
                           n.set('page', String(page - 1));
                           return n;
                         })
@@ -450,6 +466,8 @@ function CashierWorkspace({
                       onClick={() =>
                         setParams((p) => {
                           const n = new URLSearchParams(p);
+                          n.delete('chargeId');
+                          n.delete('refundId');
                           n.set('page', String(page + 1));
                           return n;
                         })
@@ -470,7 +488,7 @@ function CashierWorkspace({
               api={api}
               id={selectedId}
               userId={userId}
-              onUpdated={refresh}
+              onUpdated={refreshAfterCompletion}
             />
           ) : (
             <ChargePanel
@@ -479,7 +497,7 @@ function CashierWorkspace({
               appointmentApi={appointmentApi}
               id={selectedId}
               userId={userId}
-              onUpdated={refresh}
+              onUpdated={refreshAfterCompletion}
             />
           )
         ) : (
