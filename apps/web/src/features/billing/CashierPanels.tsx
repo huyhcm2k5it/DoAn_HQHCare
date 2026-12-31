@@ -49,7 +49,7 @@ export function ChargePanel({
   const operation = useCashierOperation(options);
   const [cash, setCash] = useState('');
   const [reference, setReference] = useState('');
-  const [validation, setValidation] = useState('');
+  const [validation, setValidation] = useState<'' | 'cash' | 'reference'>('');
   const [showReceipt, setShowReceipt] = useState(false);
   const detail = operation.data;
   const charge = detail?.charge;
@@ -164,13 +164,11 @@ export function ChargePanel({
               !operation.pendingInput &&
               (!validMoney(cashValue) || cashValue < charge.amountVnd)
             ) {
-              setValidation(
-                'Tiền khách đưa phải là số nguyên VND và đủ thanh toán khoản thu.',
-              );
+              setValidation('cash');
               return;
             }
             if (!reference.trim() || reference.trim().length > 100) {
-              setValidation('Nhập nội dung thu từ 1 đến 100 ký tự.');
+              setValidation('reference');
               return;
             }
             void operation.submit((fresh) => {
@@ -198,7 +196,7 @@ export function ChargePanel({
               readOnly={lockedInput}
               onChange={(e) => {
                 setCash(e.target.value);
-                setValidation('');
+                if (validation === 'cash') setValidation('');
               }}
             />
           </label>
@@ -220,12 +218,17 @@ export function ChargePanel({
               value={reference}
               placeholder="Mã phiếu / nội dung thu"
               readOnly={lockedInput}
-              onChange={(e) => setReference(e.target.value)}
+              onChange={(e) => {
+                setReference(e.target.value);
+                if (validation === 'reference') setValidation('');
+              }}
             />
           </label>
           {validation && (
             <p className="hc-field-error" role="alert">
-              {validation}
+              {validation === 'cash'
+                ? 'Tiền khách đưa phải là số nguyên VND và đủ thanh toán khoản thu.'
+                : 'Nhập nội dung thu từ 1 đến 100 ký tự.'}
             </p>
           )}
           {!paid && operation.phase !== 'blocked' && (

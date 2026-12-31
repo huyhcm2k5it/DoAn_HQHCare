@@ -317,12 +317,18 @@ it('creates one assisted appointment, hands off without Billing and refreshes co
   expect(result.current.deadline).toBe('2099-01-01T00:00:00Z');
   vi.mocked(props.api.getAppointment).mockResolvedValue({
     ...pending,
-    appointment: { ...pending.appointment, state: 'CONFIRMED' },
+    chargeStatus: 'PAID',
+    appointment: {
+      ...pending.appointment,
+      state: 'CONFIRMED',
+      priceSnapshotVnd: 150000,
+    },
   });
   await act(async () => {
     await result.current.check();
   });
   expect(result.current.phase).toBe('confirmed');
+  expect(result.current.confirmedAmount).toBe(150000);
   expectNoBilling(props.billing);
 });
 

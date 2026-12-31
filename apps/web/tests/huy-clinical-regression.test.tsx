@@ -372,12 +372,29 @@ describe('clinical doctor workflow', () => {
         .disabled,
     ).toBe(false);
     expect(screen.getByText(/Đối chiếu họ tên và ngày sinh/)).toBeTruthy();
+    vi.mocked(client.worklist).mockResolvedValue({
+      items: [visit],
+      total: 1,
+      startRequest: null,
+      waitingTickets: [{ ...queued, state: 'CALLED', version: 8 }],
+      waitingTotal: 21,
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Làm mới' }));
+    await waitFor(() =>
+      expect(
+        (
+          screen.getByRole('button', {
+            name: /Nhận lượt khám/,
+          }) as HTMLButtonElement
+        ).disabled,
+      ).toBe(false),
+    );
     fireEvent.click(screen.getByRole('button', { name: /Nhận lượt khám/ }));
     await waitFor(() => expect(client.start).toHaveBeenCalled());
     expect(vi.mocked(client.start).mock.calls[0][0]).toEqual({
       ticketId: ticket.ticketId,
       doctorId: ticket.doctorId,
-      expectedTicketVersion: 7,
+      expectedTicketVersion: 8,
     });
   });
 

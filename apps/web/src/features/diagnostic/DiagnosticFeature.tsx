@@ -389,7 +389,30 @@ function Order({
       if (quiet && (latest.current.locked || latest.current.dirty)) return;
       if (!quiet) setLoading(true);
       try {
-        const value = await api.detail(id, abort.signal);
+        let value: OrderDetail;
+        try {
+          value = await api.detail(id, abort.signal);
+        } catch (failure) {
+          if (
+            !active ||
+            !(failure instanceof DiagnosticError) ||
+            failure.status !== 503
+          )
+            throw failure;
+          setError(failure);
+          // Retry only a read, once. Subsequent failures use the normal poll backoff.
+          await new Promise<void>((resolve) => {
+            const done = () => {
+              clearTimeout(timer);
+              abort.signal.removeEventListener('abort', done);
+              resolve();
+            };
+            const timer = setTimeout(done, 750);
+            abort.signal.addEventListener('abort', done, { once: true });
+          });
+          if (!active) return false;
+          value = await api.detail(id, abort.signal);
+        }
         if (!active) return false;
         if (quiet && (latest.current.locked || latest.current.dirty)) return;
         const previous = lastDetail.current;
@@ -539,7 +562,8 @@ function Order({
       </header>
       {error !== undefined && (
         <Notice tone="error">
-          Dữ liệu có thể đã cũ. {diagnosticMessage(error)}{' '}
+          Dữ liệu đang hiển thị có thể đã cũ. Tạm khóa thao tác cho đến khi tải
+          lại thành công. {diagnosticMessage(error)}{' '}
           <button type="button" onClick={() => setReload((n) => n + 1)}>
             Tải lại chi tiết
           </button>
@@ -632,7 +656,7 @@ function Order({
             <button
               className="huy-button"
               type="button"
-              disabled={mutation.locked || !!error}
+              disabled={loading || mutation.locked || !!error}
               onClick={() => sample(order.state === 'SPECIMEN_REJECTED')}
             >
               {mutation.busy
@@ -666,7 +690,7 @@ function Order({
                   <button
                     type="button"
                     className="huy-link danger"
-                    disabled={mutation.locked || !!error}
+                    disabled={loading || mutation.locked || !!error}
                     onClick={() => setRejecting(specimen)}
                   >
                     Từ chối mẫu
@@ -688,14 +712,21 @@ function Order({
             onChanged={update}
             onDirty={setResultDirty}
             onPending={setResultPending}
-            unavailable={!!error || mutation.locked}
+            unavailable={loading || !!error || mutation.locked}
           />
         )}
       {rejecting && (
         <ConfirmDialog
           title="Từ chối mẫu bệnh phẩm?"
           confirmLabel="Từ chối mẫu"
-          confirmDisabled={!reason.trim()}
+          confirmDisabled={
+            loading ||
+            !!error ||
+            mutation.locked ||
+            !reason.trim() ||
+            collected?.id !== rejecting.id ||
+            collected?.version !== rejecting.version
+          }
           onClose={() => setRejecting(null)}
           onConfirm={() => {
             const specimen = rejecting;
