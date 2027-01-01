@@ -1,0 +1,49 @@
+{
+  "run": "compact-01",
+  "encoder": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42",
+  "sklearn": "1.8.0",
+  "split_sha256": "db3efda3a0fe378fb1578d802570b287e35ccd9f17638bea78630e10e60fde5a",
+  "dataset": "10c6029521110fb112cd2ffec3930c5e042c174be3ecef711aee74e2469b5fd0",
+  "feedback_count": 0,
+  "feedback_sha256": null,
+  "selected": {
+    "S1": {
+      "params": {
+        "features__ngram_range": [
+          1,
+          1
+        ],
+        "classifier__alpha": 2.0
+      },
+      "cv_macro_f1": 0.8083548413010858
+    },
+    "S2": {
+      "params": {
+        "classifier__C": 1.0
+      },
+      "cv_macro_f1": 0.9042416563235661
+    },
+    "S3": {
+      "C": 1.0,
+      "minimum": 0.0,
+      "margin": 0.2,
+      "cv": {
+        "correct": 447,
+        "wrong": 28,
+        "asked": 281,
+        "macro_f1": 0.7238743582880279
+      },
+      "validation": {
+        "correct": 59,
+        "wrong": 3,
+        "asked": 46,
+        "macro_f1": 0.6775347459557985
+      }
+    }
+  },
+  "files": {
+    "approved-phrases.json": "64dae30aca32d617c4acdb104a91018cd1b577970eb4b42abe02c18ee3cd0676",
+    "development.json": "c723391578625fb6dbcc6d466c63beb2b94d5b340b3b9d9dc66457806f94a15f",
+    "specialty-model.json": "f7fed5480f8bfcd459bb3e6719bbb488fd51d0b07d783aed8c597f1bbddd01c2"
+  }
+}

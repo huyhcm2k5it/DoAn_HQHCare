@@ -4,6 +4,17 @@ from app.dialogue.resolution import named
 from app.nlu.departments import fold
 
 
+def priority_redirect(text: str) -> bool:
+    return bool(
+        re.search(
+            r"\b(?:cap cuu|kho tho|khong tho|dau nguc|nguc dau|bat tinh|"
+            r"tu tu|chay mau|chan doan|ke don|uong thuoc|lieu dung|"
+            r"tu van thuoc|bi benh gi|co nguy hiem|chua benh|nen lam gi|thuoc gi)\b",
+            fold(text),
+        )
+    )
+
+
 def booking_only(text: str) -> bool:
     """Allow an explicit booking task, without making a clinical inference."""
     words = fold(text)

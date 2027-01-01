@@ -46,7 +46,9 @@ ALIASES = {
 }
 
 
-def team_models():
+def team_models(
+    specialty_version="v2", specialty_root=None, symptoms=False, facility=""
+):
     """Load the locked team run and the specialty model locally, without Neon."""
     from app.ml.encoder import encode
     from training.prepare_specialty import MANIFEST, RELEASE
@@ -56,6 +58,24 @@ def team_models():
     model, _, _ = check_bundle(
         INTENT_V1.parent / "team", Dependencies("", "", revision)
     )
+    if specialty_version != "v2" or specialty_root is not None:
+        from types import SimpleNamespace
+
+        from app.bootstrap import load_specialty
+        from app.settings import Settings
+
+        special = load_specialty(
+            SimpleNamespace(root=specialty_root or RELEASE.parents[1]),
+            Settings(
+                specialty_version=specialty_version,
+                encoder_version=revision,
+                specialty_symptoms_enabled=symptoms,
+                facility_code=facility,
+            ),
+        )
+        if not special.classifier:
+            raise ValueError("Requested specialty package is unavailable")
+        return model, special
     weights = json.loads((RELEASE / "specialty-model.json").read_bytes())
     validate_model(weights, revision)
     phrases = json.loads(PHRASES.read_bytes())
@@ -261,7 +281,9 @@ async def run(args):
     specialty = None
     model = None
     if args.team:
-        model, specialty = team_models()
+        model, specialty = team_models(
+            args.specialty_version, args.specialty_root, args.symptoms, args.facility
+        )
         classify = specialty.classifier
 
         def trace_specialty(phrase):
@@ -270,7 +292,9 @@ async def run(args):
             return specialty_code
 
         if args.trace:
-            specialty = Specialty(specialty.phrases, trace_specialty)
+            from dataclasses import replace
+
+            specialty = replace(specialty, classifier=trace_specialty)
     elif args.model_dir or args.candidate:
         candidate = args.candidate or "M2"
         model = load_intent(
@@ -304,7 +328,7 @@ async def run(args):
     )
     print(f"CHAT MÔ PHỎNG · Ý định {version} · FAQ nháp {report['candidate']}.")
     print(
-        "Gợi ý khoa bằng từ điển và SVM 2 v2."
+        f"Gợi ý khoa bằng gói {args.specialty_version}."
         if args.team
         else "Gợi ý khoa bằng từ điển demo."
     )
@@ -376,6 +400,12 @@ def main():
         action="store_true",
         help="Use locked team intent and specialty v2 locally",
     )
+    parser.add_argument("--specialty-version", default="v2")
+    parser.add_argument("--specialty-root", type=Path)
+    parser.add_argument(
+        "--symptoms", action="store_true", help="Requires a current reviewed policy"
+    )
+    parser.add_argument("--facility", default="")
     parser.add_argument("--report", type=Path, default=DEFAULT_REPORT)
     parser.add_argument(
         "--model-dir", type=Path, help="Trusted local demo intent bundle"
@@ -392,6 +422,13 @@ def main():
     )
     parser.add_argument("questions", nargs="*")
     args = parser.parse_args()
+    if not args.team and (
+        args.specialty_version != "v2"
+        or args.specialty_root
+        or args.symptoms
+        or args.facility
+    ):
+        parser.error("Specialty package options require --team.")
     if args.team and (args.model_dir or args.candidate):
         parser.error("--team dùng gói đã khóa. Bỏ --candidate và --model-dir.")
     try:

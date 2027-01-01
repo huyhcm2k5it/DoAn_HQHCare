@@ -9,43 +9,45 @@ from training.prepare_specialty import RELEASE, checked_parts, manifest
 from training.train_specialty import options, predict
 
 
-def report(rows, model=None, encode=None, version=None):
-    texts, truth, groups = zip(*rows, strict=True)
+def measure(rows, pred):
+    _, truth, groups = zip(*rows, strict=True)
     labels = sorted(NAMES)
+    metrics = classification_report(
+        truth, pred, labels=labels, output_dict=True, zero_division=0
+    )
+    asked = pred.count("?")
+    wrong = [i for i, p in enumerate(pred) if p not in ("?", truth[i])]
+    correct = len(rows) - asked - len(wrong)
+    return {
+        "correct": correct,
+        "wrong": len(wrong),
+        "asked": asked,
+        "accuracy": correct / len(rows),
+        "answered_accuracy": correct / (len(rows) - asked)
+        if asked < len(rows)
+        else None,
+        "macro_f1": metrics["macro avg"]["f1-score"],
+        "per_class": {k: metrics[k] for k in labels},
+        "labels": [*labels, "?"],
+        "confusion_matrix": confusion_matrix(
+            truth, pred, labels=[*labels, "?"]
+        ).tolist(),
+        "ask_rate": asked / len(rows),
+        "wrong_groups": len({groups[i] for i in wrong}),
+        "test_groups": len(set(groups)),
+    }
 
-    def measure(pred):
-        metrics = classification_report(
-            truth, pred, labels=labels, output_dict=True, zero_division=0
-        )
-        asked = pred.count("?")
-        wrong = [i for i, p in enumerate(pred) if p not in ("?", truth[i])]
-        correct = len(rows) - asked - len(wrong)
-        return {
-            "correct": correct,
-            "wrong": len(wrong),
-            "asked": asked,
-            "accuracy": correct / len(rows),
-            "answered_accuracy": correct / (len(rows) - asked)
-            if asked < len(rows)
-            else None,
-            "macro_f1": metrics["macro avg"]["f1-score"],
-            "per_class": {k: metrics[k] for k in labels},
-            "labels": [*labels, "?"],
-            "confusion_matrix": confusion_matrix(
-                truth, pred, labels=[*labels, "?"]
-            ).tolist(),
-            "ask_rate": asked / len(rows),
-            "wrong_groups": len({groups[i] for i in wrong}),
-            "test_groups": len(set(groups)),
-        }
+
+def report(rows, model=None, encode=None, version=None):
+    texts, _, _ = zip(*rows, strict=True)
 
     direct = [dictionary(t) or "?" for t in texts]
-    out = {"dictionary": measure(direct)}
+    out = {"dictionary": measure(rows, direct)}
     if model is not None:
         svc = predict(model, encode, list(texts), version)
-        out["svc"] = measure(svc)
+        out["svc"] = measure(rows, svc)
         out["combined"] = measure(
-            [s if d == "?" else d for d, s in zip(direct, svc, strict=True)]
+            rows, [s if d == "?" else d for d, s in zip(direct, svc, strict=True)]
         )
     return out
 

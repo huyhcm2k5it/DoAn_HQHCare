@@ -165,6 +165,9 @@ Huy phụ trách `split.py`, `train_intent.py` và `eval_intent.py`. Dùng cùng
 
 ## Quân · Gợi ý chuyên khoa (SVM 2)
 
+[Kế hoạch mở rộng SVM 2](../docs/SVM2_MO_RONG_README.md) mô tả các task dự kiến cho tên dịch vụ và điều hướng triệu chứng. Đây là phạm vi chưa triển khai. Quy trình và số đo v2 dưới đây vẫn là mốc hiện tại.
+
+
 Chạy trong `services/ai` với Python 3.12 hoặc 3.13 trong môi trường ảo. Dùng [bộ chuyên khoa v2](../data/specialties/v2/). Bộ 160 câu cũ có mã khoa mô phỏng khác Catalog, chỉ giữ để kiểm tra dữ liệu lịch sử.
 
 ```powershell
@@ -180,6 +183,89 @@ python -m training.eval_specialty
 - `eval_specialty` kiểm tra phiên bản và mã kiểm tra dữ liệu rồi đo trên 216 câu. Xem `specialty-metrics.json` cùng thư mục để tra từng khoa, tỷ lệ hỏi lại và ma trận nhầm lẫn. Hàng là nhãn thật, cột là dự đoán, `?` là hỏi lại. [Bảng kết quả và giới hạn](../docs/QUAN_AI.md#svm-2).
 
 **Bật thử trên dịch vụ AI đã có cấu hình hợp lệ.** Mặc định để trống `AI_SPECIALTY_VERSION`. Nếu chạy Docker, đặt `AI_WITH_ENCODER=true` khi build. Đặt `AI_ENCODER_VERSION` bằng trường `revision` trong `app/ml/encoder-config.json` và `AI_SPECIALTY_VERSION=v2` khi chạy. Compose gắn `artifacts/releases` ở chế độ chỉ đọc. Cấu hình chung vẫn cần mô hình ý định, FAQ và cơ sở hợp lệ. Bản SVM 2 không tự kích hoạt SVM 1 hay xuất bản lên registry. Thiếu tệp hoặc sai phiên bản sẽ vô hiệu hóa gợi ý chuyên khoa, vẫn cho chọn khoa trực tiếp qua Catalog.
+
+### So sánh S0–S3 ngoại tuyến
+
+Sau khi chuẩn bị encoder và dữ liệu, chạy `python -m training.compare_specialty --run compact-01`. Mỗi lần dùng một mã mới. Thư mục `artifacts/specialty-experiments/<run>/` chứa tham số, kết quả, trọng số S3 và danh sách cụm đã duyệt. Lệnh này giữ nguyên bản đang chạy.
+
+| Phương án | Cấu hình | Đúng | Sai | Hỏi lại | Macro-F1 |
+| --- | --- | ---: | ---: | ---: | ---: |
+| S0 | Từ điển | 76 | 0 | 140 | 0,4683 |
+| S1 | TF-IDF từ + MultinomialNB, α = 2 | 184 | 32 | 0 | 0,8500 |
+| S2 | TF-IDF từ và ký tự + LinearSVC, C = 1 | 208 | 8 | 0 | 0,9619 |
+| S3 | MiniLM + LinearSVC, C = 1, điểm cao nhất > 0, chênh lệch ≥ 0,20 | 130 | 10 | 76 | 0,7209 |
+
+- [Kiểm định chéo](../docs/results/specialty-v2/development.json) chia 756 câu thành 5 phần theo họ câu, học lại TF-IDF trong từng phần. S1 thử α ∈ {0,1 / 0,5 / 1 / 2} với từ đơn hoặc từ đơn và cặp từ. S2 thử C ∈ {0,25 / 1 / 4}. Chọn theo Macro-F1 trên dự đoán ngoài phần huấn luyện.
+- S3 dùng chung vectơ MiniLM cố định, thử thêm C = 2 và 8. Với mỗi C, chọn một trong 18 cặp ngưỡng trên 108 câu hiệu chỉnh theo hiệu số đúng trừ sai, rồi ưu tiên ít sai và Macro-F1 cao. Chỉ xét C có số lỗi không vượt C = 1 ở cả kiểm định chéo và hiệu chỉnh. Xếp theo cùng quy tắc trên tập hiệu chỉnh, dùng Macro-F1 kiểm định chéo để phá hòa. [Cấu hình đã chọn](../docs/results/specialty-v2/selection.json) được ghi trước khi chấm tập kiểm tra.
+- [Kết quả](../docs/results/specialty-v2/evaluation.json) trên 216 câu mô phỏng tính hỏi lại là bỏ sót nhãn thật. S1 và S2 luôn trả một khoa. S3 trước ngưỡng đúng 162, sai 54. Tra từ điển rồi dùng S3 đã hiệu chỉnh cho 151 đúng, 9 sai và 56 hỏi lại. Hội thoại còn tra Catalog, giới hạn 13 cụm và yêu cầu xác nhận. Bộ kiểm tra từng được xem trong các lần thử trước, cần bộ độc lập để đánh giá trên người dùng thật.
+- Tùy chọn `--feedback <file.json>` dùng kết nối DB của AI để kiểm tra quyền. Tệp nội bộ là mảng gồm `review_id` (UUID), `text` (câu viết lại), `group_id` (họ mới bắt đầu bằng `FB-`), `department_code`, `deidentified: true` và `service_label_verified: true`. Người duyệt phải kiểm tra khử định danh, mã khoa và các biến thể cùng nghĩa. Lệnh kiểm tra trùng văn bản, mã họ, quyết định duyệt và hai quyền trước và sau huấn luyện. Chỉ bổ sung vào tập huấn luyện. Không đưa tệp này vào Git. Lần đo trên dùng 0 mẫu phản hồi.
+
+## Triển khai SVM 2 v3
+
+Phần này đã có code, nhưng gói mới vẫn là ứng viên. Xem [kết quả và giới hạn](../docs/results/specialty-v3/) trước khi bật thử. Giữ cấu hình môi trường đang chạy cho đến khi có quyết định phát hành.
+
+### Huấn luyện ứng viên
+
+Trong `services/ai`, dùng cùng môi trường Python và MiniLM đã chuẩn bị cho nhóm.
+
+```powershell
+python -m training.train_specialty_v3 --run quan-v3-thu-moi
+```
+
+Lệnh đọc bộ [v3 phát triển](../data/specialties/v3/), kiểm định chéo 5 phần theo họ, thử năm C, chọn ngưỡng trên validation rồi chấm test. Đầu ra mặc định là `artifacts/candidates/specialty/<run>/`. Mỗi lần chọn mã mới. Không ghi đè gói và không tự kích hoạt.
+
+Ở v3, mỗi C chọn một trong 18 cặp ngưỡng trên validation bằng số đúng trừ hai lần số gợi ý khoa sai, sau đó ưu tiên ít gợi ý sai và Macro-F1 cao. Chỉ xét C không tăng gợi ý sai so với C = 1 trên cả validation và dự đoán ngoài phần train của kiểm định chéo. Chọn ứng viên bằng cùng tiêu chí validation, dùng Macro-F1 kiểm định chéo để phá hòa. Số đúng bao gồm nhãn cần hỏi thêm và ngoài phạm vi đúng, nên báo riêng phần dịch vụ. Các điểm kiểm định chéo sau hiệu chỉnh ngưỡng không phải số đo độc lập.
+
+
+V3 giữ 1.080 câu dịch vụ, thêm 96 câu cần hỏi thêm hoặc ngoài phạm vi. Các phép khôi phục dấu và chuẩn hóa vector được học lại riêng trong từng nếp. Bộ nhãn gồm chín khoa, `ASK_MORE` và `OUT_OF_SCOPE`. Hai nhãn bổ sung là nhãn mô hình nội bộ, giữ nguyên hợp đồng ý định của API.
+
+### Chạy qua runtime chung
+
+Sau khi có gói hợp lệ, có thể chọn nó ở terminal bằng các tùy chọn sau. Cần có sẵn gói ý định team và FAQ preview.
+
+```powershell
+python -m training.preview_chat --team --specialty-version quan-v3-thu-moi --specialty-root artifacts/candidates --trace
+```
+
+Dùng `--trace` để biết lượt nào gọi mô hình và lượt nào dùng luật. Bản terminal vẫn dùng Catalog, giá và lịch mô phỏng. Web dùng cùng Dialogue qua FastAPI và các nguồn nghiệp vụ đã cấu hình.
+
+API nạp gói từ `<AI_RELEASE_DIR>/specialty/<AI_SPECIALTY_VERSION>/`. Việc chép ứng viên sang khu vực phát hành và chọn biến môi trường là bước triển khai riêng sau review. Gói gồm `specialty-model.json` và `manifest.json`. Khi kiểm tra checksum, schema hoặc encoder thất bại, tắt gợi ý chuyên khoa và giữ khả năng chọn danh mục thủ công.
+
+### Phạm vi triệu chứng
+
+`AI_SPECIALTY_SYMPTOMS_ENABLED` mặc định `false`, có trong Settings và Compose. Khi bật, cần gói v3 và `navigation-policy.json` có checksum trong manifest. Chưa có chính sách triệu chứng được duyệt đi kèm repo. Vì vậy hiện chỉ kiểm thử luồng bằng fixture giả lập.
+
+Dùng [mẫu chính sách chờ duyệt](../data/specialties/navigation-policy.template.json) để chuẩn bị nội dung. Điền cơ sở, nguồn, người duyệt có thật, thời gian hiệu lực và route sau khi rà soát. Định nghĩa chính xác trong `app/nlu/specialty_policy.py`.
+
+Mỗi route có `id`, các `phrases` đã rà soát và `source_ref`. Route trực tiếp có `code`. Route hỏi thêm có `question` và `choices` ánh xạ câu trả lời sang mã khoa. Cụm ban đầu và câu trả lời phải khớp nội dung đã duyệt. Chính sách hiện thực hiện phạm vi có kiểm soát này, chưa hiểu tự do mọi triệu chứng.
+
+Sau khi có gói được duyệt và dữ liệu được phép sử dụng, tạo ứng viên mới cùng chính sách.
+
+```powershell
+python -m training.train_specialty_v3 --run quan-v3-reviewed --policy artifacts/navigation-reviewed.json --facility MA_CO_SO
+```
+
+Chỉ các cụm và lựa chọn đã duyệt trong policy được thêm vào train, dưới các họ mới. Kiểm tra trùng văn bản với toàn bộ tập đã khóa. Việc chống trùng ý nghĩa cần người rà soát. Tùy chọn này không nhận trực tiếp phản hồi bệnh nhân. Muốn sử dụng phản hồi phải hoàn tất khử định danh và quyền trước khi biên soạn nội dung được duyệt.
+
+Runtime đọc lại checksum và hiệu lực policy mỗi lượt, kể cả lúc xác nhận khoa. Sai cơ sở, hết hạn, tệp thay đổi hoặc mất nguồn đều ngừng điều hướng triệu chứng. Không có route phù hợp thì hướng dẫn liên hệ nhân viên. Nếu model và route không cùng mã khoa thì không gợi ý. Tối đa hai lượt hỏi chưa giải quyết, sau đó đưa hướng dẫn liên hệ. Thông báo này chưa tạo livechat hoặc phiếu chuyển nhân viên.
+
+### Kiểm thử và rollback
+
+```powershell
+python -m pytest tests/test_specialty_navigation.py tests/test_specialty_api.py -q
+```
+
+Các test API dùng `AI_TEST_DATABASE_URL` trỏ tới PostgreSQL kiểm thử riêng. Không trỏ bộ test vào database demo đang dùng. Test luồng triệu chứng dùng fixture ghi rõ mô phỏng, không có giá trị xác minh nhãn y khoa.
+
+Context mới nằm trong JSONB hiện có, không thêm migration SQL. Đã kiểm tra tương thích với context cũ. Trước khi rollback về code chưa biết trường `navigation`, dừng ghi mới và chạy kiểm kê các phiên đang có ngữ cảnh mới.
+
+```powershell
+python -m training.reset_specialty_context
+```
+
+Sau khi kiểm tra đúng database và phạm vi, `--apply` cho hết hạn đúng các phiên còn hoạt động có navigation, giữ nguyên lịch sử tin nhắn. Lệnh ghi database chỉ dùng khi thực sự triển khai rollback và được người vận hành cho phép. Những phiên thường khác được giữ nguyên.
+
+Gói v2 tiếp tục nạp theo đường cũ. Thứ tự migration, endpoint, enum Intent và cấu trúc Reply công khai không đổi.
 
 ## Hưng · Truy xuất FAQ
 

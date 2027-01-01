@@ -90,7 +90,7 @@ def predict(model, encode, texts, version):
     return [p.code or "?" for p in classify(model, encode, texts, version)]
 
 
-def fit(train, validation, encode, version):
+def fit(train, validation, encode, version, *, c=1.0):
     if not version.strip():
         raise ValueError("Missing encoder version")
     x, y, groups = zip(*train, strict=True)
@@ -100,7 +100,7 @@ def fit(train, validation, encode, version):
         or set(groups).intersection(r[2] for r in validation)
     ):
         raise ValueError("Incomplete labels or overlapping validation groups")
-    clf = LinearSVC(random_state=17).fit(vectors(encode, list(x)), y)
+    clf = LinearSVC(C=c, random_state=17).fit(vectors(encode, list(x)), y)
     model = {
         "encoder": version,
         "labels": clf.classes_.tolist(),

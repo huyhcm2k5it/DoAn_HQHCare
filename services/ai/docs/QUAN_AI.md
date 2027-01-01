@@ -145,3 +145,10 @@ Trên Gateway test riêng ở 127.0.0.1:18080, dùng Catalog mẫu Nội tổng 
 Khi có dữ liệu thử và token còn hiệu lực, đặt `AI_LOCAL_BENCHMARK=1` rồi chạy `python -m pytest tests/test_chat_stack.py -q -s` để đo thêm 200 lượt sau 20 lượt làm nóng. Lần thử trên máy phát triển với M2 demo cho p95 134 ms và RAM đỉnh tiến trình kiểm thử 201,2 MB. FastAPI chạy trong tiến trình, gọi dịch vụ nghiệp vụ Docker qua Gateway. Phép đo chưa gồm giao diện, MiniLM hoặc chỉ mục FAQ thật.
 
 Đã thử PostgreSQL 18 cục bộ và đọc SELECT 1 qua hai URL Neon. Tài khoản Neon thiếu quyền CREATE SCHEMA trên ai_db nên chưa xác minh migration online. Không chạy DDL trong public thay thế. Chưa demo xuyên suốt bằng widget thật.
+
+
+## Ứng viên chuyên khoa v3 ngày 01/01/2027
+
+Đã bổ sung gói MiniLM + LinearSVC có biến đổi chung train/runtime, hai nhãn nội bộ ASK_MORE và OUT_OF_SCOPE, phân giải alias ngoài 13 cụm và nhánh triệu chứng theo policy đã duyệt. Cấu hình triệu chứng mặc định tắt. Repo chưa có policy được duyệt. Bản terminal --team có thể chọn cùng gói runtime với API.
+
+Xem [hướng dẫn chạy và rollback](../training/README.md), [trạng thái triển khai](SVM2_MO_RONG_README.md) và [kết quả thực nghiệm](results/specialty-v3/). Chưa đề nghị thay gói đang chạy vì ứng viên làm tăng gợi ý sai trên cùng tập dịch vụ từ 10 lên 11. Phần xử lý triệu chứng mới có kiểm chứng luồng phần mềm bằng fixture, chưa có đánh giá y khoa.

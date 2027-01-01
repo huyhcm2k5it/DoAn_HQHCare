@@ -1,0 +1,7 @@
+{
+  "warmup": 20,
+  "samples": 200,
+  "p95_ms": 219.77769999989505,
+  "source": "FastAPI TestClient, real PostgreSQL and MiniLM, HTTP fixtures",
+  "clinical_samples": 0
+}

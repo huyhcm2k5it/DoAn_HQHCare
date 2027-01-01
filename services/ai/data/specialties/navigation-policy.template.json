@@ -1,0 +1,11 @@
+{
+  "schema_version": "navigation-v1",
+  "version": "navigation-pending",
+  "facility_code": "",
+  "decision": "PENDING",
+  "reviewer_id": null,
+  "reviewed_at": null,
+  "valid_from": null,
+  "valid_to": null,
+  "routes": []
+}
