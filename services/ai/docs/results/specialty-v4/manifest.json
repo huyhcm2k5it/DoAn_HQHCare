@@ -1,0 +1,778 @@
+{
+  "schema_version": "specialty-release-v4",
+  "release": "quan-svm2-r4-20270101",
+  "model_sha256": "7dcba7e4cfc168628e76ff7101c9868a91dbb0dc52381fb86def04631a1cedd7",
+  "policy_sha256": "f29779f87e6582a83277486f1ceacb06d7042bb8e752a65140bc7b6736d5a948",
+  "dataset": "d5ddcac38cd57a6c95d7c48bc777cc2f1f4530036c4126ccaf67cb4ae6697d31",
+  "split_sha256": "131377434e52c833a39ad9ecb70c78aa48c8cc084662a8775901face71d6d832",
+  "clinical_samples": 0,
+  "symptom_eval_sha256": "58a3bf481eb34d9d8f9c627ae8e70699939a93a2a0e054285468283a1d2d4b43",
+  "independent": false,
+  "selected": {
+    "C": 2.0,
+    "class_weight": null,
+    "minimum": 0.0,
+    "margin": 0.75,
+    "validation": {
+      "total": 124,
+      "correct": 83,
+      "wrong_suggestions": 2,
+      "asked": 47,
+      "outside": 0,
+      "macro_f1": 0.6736046442330171,
+      "labels": [
+        "ASK_MORE",
+        "CXK",
+        "HOHAP",
+        "MAT",
+        "NGOAI",
+        "NHI",
+        "NOI",
+        "OUT_OF_SCOPE",
+        "TIEUHOA",
+        "TIM",
+        "TMH"
+      ],
+      "confusion_matrix": [
+        [
+          8,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          7,
+          5,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          5,
+          0,
+          7,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          8,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          11,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          0,
+          0,
+          0,
+          0,
+          8,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          8,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          6,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          12,
+          0,
+          0
+        ],
+        [
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          9,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          11
+        ]
+      ],
+      "departments": {
+        "correct": 75,
+        "wrong": 0,
+        "asked": 33,
+        "accuracy": 0.6944444444444444,
+        "answered_accuracy": 1.0,
+        "macro_f1": 0.7994737483093924,
+        "per_class": {
+          "CXK": {
+            "precision": 1.0,
+            "recall": 0.4166666666666667,
+            "f1-score": 0.5882352941176471,
+            "support": 12.0
+          },
+          "HOHAP": {
+            "precision": 1.0,
+            "recall": 0.5833333333333334,
+            "f1-score": 0.7368421052631579,
+            "support": 12.0
+          },
+          "MAT": {
+            "precision": 1.0,
+            "recall": 0.3333333333333333,
+            "f1-score": 0.5,
+            "support": 12.0
+          },
+          "NGOAI": {
+            "precision": 1.0,
+            "recall": 0.9166666666666666,
+            "f1-score": 0.9565217391304348,
+            "support": 12.0
+          },
+          "NHI": {
+            "precision": 1.0,
+            "recall": 0.6666666666666666,
+            "f1-score": 0.8,
+            "support": 12.0
+          },
+          "NOI": {
+            "precision": 1.0,
+            "recall": 0.6666666666666666,
+            "f1-score": 0.8,
+            "support": 12.0
+          },
+          "TIEUHOA": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 12.0
+          },
+          "TIM": {
+            "precision": 1.0,
+            "recall": 0.75,
+            "f1-score": 0.8571428571428571,
+            "support": 12.0
+          },
+          "TMH": {
+            "precision": 1.0,
+            "recall": 0.9166666666666666,
+            "f1-score": 0.9565217391304348,
+            "support": 12.0
+          }
+        },
+        "labels": [
+          "CXK",
+          "HOHAP",
+          "MAT",
+          "NGOAI",
+          "NHI",
+          "NOI",
+          "TIEUHOA",
+          "TIM",
+          "TMH",
+          "?"
+        ],
+        "confusion_matrix": [
+          [
+            5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            7
+          ],
+          [
+            0,
+            7,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            5
+          ],
+          [
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            8
+          ],
+          [
+            0,
+            0,
+            0,
+            11,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            8,
+            0,
+            0,
+            0,
+            0,
+            4
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            8,
+            0,
+            0,
+            0,
+            4
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            12,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            9,
+            0,
+            3
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            11,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "ask_rate": 0.3055555555555556,
+        "wrong_groups": 0,
+        "test_groups": 27
+      }
+    },
+    "cv": {
+      "total": 990,
+      "correct": 651,
+      "wrong_suggestions": 49,
+      "asked": 332,
+      "outside": 1,
+      "macro_f1": 0.6548384612185602,
+      "labels": [
+        "ASK_MORE",
+        "CXK",
+        "HOHAP",
+        "MAT",
+        "NGOAI",
+        "NHI",
+        "NOI",
+        "OUT_OF_SCOPE",
+        "TIEUHOA",
+        "TIM",
+        "TMH"
+      ],
+      "confusion_matrix": [
+        [
+          43,
+          2,
+          1,
+          2,
+          0,
+          0,
+          3,
+          0,
+          2,
+          1,
+          2
+        ],
+        [
+          22,
+          79,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          31,
+          1,
+          68,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          30,
+          0,
+          2,
+          62,
+          1,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          35,
+          0,
+          1,
+          0,
+          61,
+          0,
+          0,
+          0,
+          3,
+          0,
+          0
+        ],
+        [
+          11,
+          0,
+          0,
+          0,
+          0,
+          86,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          45,
+          3,
+          0,
+          1,
+          1,
+          0,
+          51,
+          0,
+          4,
+          0,
+          0
+        ],
+        [
+          29,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          3,
+          0,
+          0
+        ],
+        [
+          42,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          1,
+          53,
+          0,
+          0
+        ],
+        [
+          10,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          85,
+          0
+        ],
+        [
+          34,
+          0,
+          2,
+          0,
+          0,
+          1,
+          2,
+          0,
+          0,
+          0,
+          63
+        ]
+      ],
+      "departments": {
+        "correct": 608,
+        "wrong": 33,
+        "asked": 261,
+        "accuracy": 0.6740576496674058,
+        "answered_accuracy": 0.9485179407176287,
+        "macro_f1": 0.7833321588212661,
+        "per_class": {
+          "CXK": {
+            "precision": 0.9518072289156626,
+            "recall": 0.7745098039215687,
+            "f1-score": 0.8540540540540541,
+            "support": 102.0
+          },
+          "HOHAP": {
+            "precision": 0.9315068493150684,
+            "recall": 0.6476190476190476,
+            "f1-score": 0.7640449438202247,
+            "support": 105.0
+          },
+          "MAT": {
+            "precision": 0.9841269841269841,
+            "recall": 0.6391752577319587,
+            "f1-score": 0.775,
+            "support": 97.0
+          },
+          "NGOAI": {
+            "precision": 0.9384615384615385,
+            "recall": 0.61,
+            "f1-score": 0.7393939393939394,
+            "support": 100.0
+          },
+          "NHI": {
+            "precision": 0.9885057471264368,
+            "recall": 0.8865979381443299,
+            "f1-score": 0.9347826086956522,
+            "support": 97.0
+          },
+          "NOI": {
+            "precision": 0.864406779661017,
+            "recall": 0.4857142857142857,
+            "f1-score": 0.6219512195121951,
+            "support": 105.0
+          },
+          "TIEUHOA": {
+            "precision": 0.8548387096774194,
+            "recall": 0.5408163265306123,
+            "f1-score": 0.6625,
+            "support": 98.0
+          },
+          "TIM": {
+            "precision": 1.0,
+            "recall": 0.8854166666666666,
+            "f1-score": 0.9392265193370166,
+            "support": 96.0
+          },
+          "TMH": {
+            "precision": 0.984375,
+            "recall": 0.6176470588235294,
+            "f1-score": 0.7590361445783133,
+            "support": 102.0
+          }
+        },
+        "labels": [
+          "CXK",
+          "HOHAP",
+          "MAT",
+          "NGOAI",
+          "NHI",
+          "NOI",
+          "TIEUHOA",
+          "TIM",
+          "TMH",
+          "?"
+        ],
+        "confusion_matrix": [
+          [
+            79,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            22
+          ],
+          [
+            1,
+            68,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            1,
+            31
+          ],
+          [
+            0,
+            2,
+            62,
+            1,
+            0,
+            0,
+            2,
+            0,
+            0,
+            30
+          ],
+          [
+            0,
+            1,
+            0,
+            61,
+            0,
+            0,
+            3,
+            0,
+            0,
+            35
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            86,
+            0,
+            0,
+            0,
+            0,
+            11
+          ],
+          [
+            3,
+            0,
+            1,
+            1,
+            0,
+            51,
+            4,
+            0,
+            0,
+            45
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            0,
+            1,
+            53,
+            0,
+            0,
+            43
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            85,
+            0,
+            10
+          ],
+          [
+            0,
+            2,
+            0,
+            0,
+            1,
+            2,
+            0,
+            0,
+            63,
+            34
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "ask_rate": 0.2893569844789357,
+        "wrong_groups": 22,
+        "test_groups": 207
+      }
+    }
+  },
+  "created_at": "2027-01-01T05:49:23.142101+00:00",
+  "code_commit": "4d5e2188fb77cffaba4d2017374ca971c3e35678",
+  "source_dirty": true,
+  "navigation_training_samples": 170,
+  "repacked_from": "quan-v3-20270101-r3",
+  "source_model_sha256": "cfe4bdf6b9d008e4049311bf56c5c90fc1f84702630a3bc2312b2168ab7d8d24",
+  "repacked_at": "2027-01-01T06:58:55.895340+00:00",
+  "weights_retrained": false,
+  "preprocessing_version": "svm2-r3-v1",
+  "pipeline_sha256": "94d716f05837845ca9d1a52c66a76404f0f2336db84ccf48fff69ebc0a1d0523",
+  "python": "3.12.14",
+  "runtime_dependencies": {
+    "numpy": "2.4.4",
+    "scikit-learn": "1.8.0"
+  },
+  "encoder_revision": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42",
+  "files": {
+    "README.md": "cb73223ad06abd0863c42f7ce1ba786733f1448b7fc11fb44b96bea663993c76",
+    "development.json": "124eabaddbb3e75f1c46cd4659325cf56560760ea956567143161ab1da54a6b1",
+    "evaluation.json": "a655cef2d04f5c6809f9923b45d304770f9afbc887a3f4854ff38fc158098c5f",
+    "navigation-policy.json": "f29779f87e6582a83277486f1ceacb06d7042bb8e752a65140bc7b6736d5a948",
+    "specialty-model.json": "7dcba7e4cfc168628e76ff7101c9868a91dbb0dc52381fb86def04631a1cedd7",
+    "symptom-evaluation.json": "37b6ffc068da6b01a4db154c1918e79a07f93dc1c8d71669de236304fe352bf8"
+  },
+  "review_kind": "GROUP_AUTHORED_UNVALIDATED",
+  "clinically_validated": false,
+  "policy_decision": "DRAFT"
+}

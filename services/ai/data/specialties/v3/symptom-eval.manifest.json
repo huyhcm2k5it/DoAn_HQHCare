@@ -1,0 +1,10 @@
+{
+  "version": "v3-symptom-eval-dev-20270101",
+  "sha256": "58a3bf481eb34d9d8f9c627ae8e70699939a93a2a0e054285468283a1d2d4b43",
+  "count": 88,
+  "labels": 11,
+  "source": "group-dev-symptom-eval (non-clinical, awaiting clinician validation)",
+  "evaluation_status": "development_holdout_already_inspected",
+  "exact_text_disjoint_from_train": true,
+  "independent_evaluation": false
+}

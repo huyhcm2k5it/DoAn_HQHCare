@@ -9,6 +9,8 @@ services:
     environment:
       AI_DOCS_ENABLED: "false"
       AI_RELEASE_DIR: /srv/ai/releases
+      AI_INTENT_VERSION: ${AI_INTENT_VERSION:-}
+      AI_SPECIALTY_RESEARCH_ENABLED: ${AI_SPECIALTY_RESEARCH_ENABLED:-false}
       AI_RULES_VERSION: ${AI_RULES_VERSION:-}
       AI_FAQ_VERSION: ${AI_FAQ_VERSION:-}
       AI_FAQ_PREVIEW: ${AI_FAQ_PREVIEW:-false}

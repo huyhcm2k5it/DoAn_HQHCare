@@ -106,6 +106,8 @@ async def information(fsm, state, text, intent, cid, now):
             message += f" Bạn muốn xem dịch vụ của khoa {dept.name} phải không?"
     elif state.context.doctor:
         message += " Bạn có muốn giữ yêu cầu về bác sĩ vừa nêu không?"
+    elif state.context.navigation and not state.context.navigation.proposed_code:
+        message += " Bạn có thể trả lời tiếp câu hỏi chọn nơi khám ở trên nhé."
     elif state.cards:
         message += " Bạn có thể tiếp tục chọn trong các thẻ còn hiệu lực."
     elif state.context.resume == "date":

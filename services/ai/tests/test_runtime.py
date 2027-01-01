@@ -513,3 +513,18 @@ def test_partial_startup_closes_owned_resources(monkeypatch):
             == 503
         )
     owned.engine.dispose.assert_called_once()
+
+
+def test_pinned_model_keeps_readiness_without_changing_shared_active(
+    deployed, upstream
+):
+    configured = settings(intent_version="release-6")
+    with TestClient(create_app(configured, registry=deployed)) as api:
+        assert api.get("/ai/health").status_code == 200
+        with deployed.engine.begin() as conn:
+            conn.execute(text("UPDATE model_versions SET active=false"))
+        assert api.get("/ai/health").status_code == 200
+        with deployed.engine.connect() as conn:
+            assert not conn.scalar(
+                text("SELECT count(*) FROM model_versions WHERE active")
+            )

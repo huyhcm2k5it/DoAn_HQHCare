@@ -151,4 +151,18 @@ Khi có dữ liệu thử và token còn hiệu lực, đặt `AI_LOCAL_BENCHMAR
 
 Đã bổ sung gói MiniLM + LinearSVC có biến đổi chung train/runtime, hai nhãn nội bộ ASK_MORE và OUT_OF_SCOPE, phân giải alias ngoài 13 cụm và nhánh triệu chứng theo policy đã duyệt. Cấu hình triệu chứng mặc định tắt. Repo chưa có policy được duyệt. Bản terminal --team có thể chọn cùng gói runtime với API.
 
-Xem [hướng dẫn chạy và rollback](../training/README.md), [trạng thái triển khai](SVM2_MO_RONG_README.md) và [kết quả thực nghiệm](results/specialty-v3/). Chưa đề nghị thay gói đang chạy vì ứng viên làm tăng gợi ý sai trên cùng tập dịch vụ từ 10 lên 11. Phần xử lý triệu chứng mới có kiểm chứng luồng phần mềm bằng fixture, chưa có đánh giá y khoa.
+Xem [lệnh huấn luyện và cách bật thử](../training/README.md), [trạng thái triển khai](SVM2_MO_RONG_README.md) và [kết quả thực nghiệm](results/specialty-v3/). Bản `quan-v3-20270101` cũ làm tăng gợi ý sai trên tập dịch vụ từ 10 lên 11.
+
+## Ứng viên chuyên khoa v3-r3 (`quan-v3-20270101-r3`) ngày 01/01/2027
+
+- Bóc tiền tố đặt lịch/câu hỏi và cụm mở đầu triệu chứng ngôi thứ nhất người lớn (`tôi bị / mình bị / em bị`, giữ nguyên `bé bị / con bị`, phủ định và danh từ y khoa), chặn khôi phục 1-gram mơ hồ (`mat`, `mau`, `ho`, `tai`, `dang`, `ky`, ...) trong `app/nlu/specialty_model.py`, vẫn giữ cụm 2–3 từ và không đụng `app/nlu/accents.py` của SVM 1.
+- Bổ sung `data/specialties/v3/navigation-policy.json` (18 route nháp phát triển đủ 9 khoa trực tiếp + làm rõ 2 lượt), nâng cấp `route(text)` và `resolve_choice(text)` / `match_choice(text)` hỗ trợ có dấu/không dấu/số thứ tự với bảo vệ `eye_ambiguity` và `nhi_ambiguity`; hiển thị danh sách lựa chọn đánh số `1, 2, 3...` ngay dưới câu hỏi làm rõ.
+- Mở rộng `NavigationContext` (`symptom_text`, `clarified_answers`, tương thích ngược), ghép ngữ cảnh lượt 1 + nội dung lựa chọn lượt 2 khi gọi SVM 2 trong FSM và giữ ngữ cảnh kèm câu nhắc khi hỏi chen FAQ.
+- Tăng cường `safety.py` (cấp cứu/chẩn đoán/kê đơn), `symptom_request()`, và bổ sung `ReviewedSymptom` tách biệt với `service_label_verified` trong `training/specialty_feedback.py` (kiểm tra `APPROVED`, `consent_to_train`, `consent_to_review`, `policy_version`).
+- Trên **216 câu dịch vụ**: giảm gợi ý sai từ **11 xuống 3** (v2 là 10), Macro-F1 9 khoa tăng lên **83,31%** (11 nhãn: **76,25%**), tỷ lệ đúng trên lượt có gợi ý **98,17%** (161/164). Trên **88 câu triệu chứng độc lập nháp** (`symptom-eval.csv`): **42 đúng / 1 sai / 29 hỏi lại** ở 72 câu 9 khoa (đúng trên lượt gợi ý **97,67%**, Macro-F1 9 khoa **69,03%**). Xem [results/specialty-v3-r3/](results/specialty-v3-r3/).
+- `AI_SPECIALTY_SYMPTOMS_ENABLED` vẫn mặc định `false` cho đến khi có người có chuyên môn duyệt nội dung lâm sàng.
+
+
+## Gói tương thích r4 — 01/01/2027
+
+Xem [dữ liệu, xuất–nhập gói và rollback](MODEL_PACKAGING.md). r4 khóa tiền xử lý cùng mô hình và bổ sung ZIP chung M3/SVM 2/FAQ. Policy nghiên cứu là DRAFT, chưa kiểm định lâm sàng. AI_INTENT_VERSION chọn release đã đăng ký mà không đổi active chung. Số đo r3 giữ nguyên, r4 không train lại.

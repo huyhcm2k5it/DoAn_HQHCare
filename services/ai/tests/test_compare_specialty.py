@@ -6,7 +6,14 @@ import pytest
 from app.nlu.departments import NAMES
 from training.compare_specialty import evaluate, select, tune
 from training.prepare_specialty import checked_parts
-from training.specialty_feedback import ReviewedPhrase, from_reviews, load_reviews
+from training.specialty_feedback import (
+    ReviewedPhrase,
+    ReviewedSymptom,
+    from_reviews,
+    from_symptom_reviews,
+    load_reviews,
+    load_symptom_reviews,
+)
 
 
 def test_four_methods_keep_test_out_of_tuning_and_reuse_embeddings():
@@ -82,3 +89,84 @@ def test_invalid_review_does_not_echo_raw_input(tmp_path):
     with pytest.raises(ValueError) as exc:
         load_reviews(path, checked_parts())
     assert "private data" not in str(exc.value)
+    with pytest.raises(ValueError) as exc:
+        load_symptom_reviews(path, checked_parts(), active_policy_version="nav-v1")
+    assert "private data" not in str(exc.value)
+
+
+def test_reviewed_symptom_feedback_is_isolated_and_policy_checked():
+    from pydantic import ValidationError
+
+    parts = checked_parts()
+    sample = ReviewedSymptom(
+        review_id=uuid4(),
+        group_id="FB-SYM-eye-01",
+        target="MAT",
+        deidentified=True,
+        symptom_label_verified=True,
+        policy_version="nav-v3-2027",
+        text="nhìn mờ hai mắt khi đọc sách",
+    )
+    row = {
+        "review_id": sample.review_id,
+        "decision": "APPROVED",
+        "consent_to_review": True,
+        "consent_to_train": True,
+        "utterance": "câu triệu chứng riêng tư",
+    }
+    assert from_symptom_reviews(
+        [sample], [row], parts, active_policy_version="nav-v3-2027"
+    ) == [(sample.text, "MAT", "FB-SYM-eye-01")]
+    ask = sample.model_copy(update={"target": "ASK_MORE", "group_id": "FB-SYM-amb-01"})
+    assert from_symptom_reviews(
+        [ask], [row], parts, active_policy_version="nav-v3-2027"
+    ) == [(ask.text, "ASK_MORE", "FB-SYM-amb-01")]
+    # Mismatched policy_version or revoked consent/approval must fail closed.
+    with pytest.raises(ValueError):
+        from_symptom_reviews(
+            [sample], [row], parts, active_policy_version="nav-v3-other"
+        )
+    for override in (
+        {"decision": "REJECTED"},
+        {"consent_to_train": False},
+        {"consent_to_review": False},
+        {"utterance": parts["test"][0][0]},
+    ):
+        with pytest.raises(ValueError):
+            from_symptom_reviews(
+                [sample], [row | override], parts, active_policy_version="nav-v3-2027"
+            )
+    for change in (
+        {"group_id": "FB-service-prefix"},
+        {"target": "UNKNOWN"},
+        {"target": "OUT_OF_SCOPE"},
+        {"text": "Số điện thoại 0987654321"},
+    ):
+        with pytest.raises(ValueError):
+            from_symptom_reviews(
+                [sample.model_copy(update=change)],
+                [row],
+                parts,
+                active_policy_version="nav-v3-2027",
+            )
+    # service_label_verified cannot authorize ReviewedSymptom and FB-SYM- cannot enter ReviewedPhrase.
+    with pytest.raises(ValidationError):
+        ReviewedSymptom(
+            review_id=uuid4(),
+            group_id="FB-SYM-bad",
+            target="MAT",
+            deidentified=True,
+            service_label_verified=True,
+            policy_version="nav-v3-2027",
+            text="nhìn mờ hai mắt",
+        )
+    service_with_sym_group = ReviewedPhrase(
+        review_id=sample.review_id,
+        group_id="FB-SYM-wrong",
+        department_code="MAT",
+        deidentified=True,
+        service_label_verified=True,
+        text="xin khám thị giác mới",
+    )
+    with pytest.raises(ValueError):
+        from_reviews([service_with_sym_group], [row], parts)
