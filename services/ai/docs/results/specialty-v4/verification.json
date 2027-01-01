@@ -1,0 +1,15 @@
+{
+  "evaluation": {
+    "samples": 232,
+    "identical_to_r3": true,
+    "macro_f1": 0.7624585135785357
+  },
+  "symptom-evaluation": {
+    "samples": 88,
+    "identical_to_r3": true,
+    "macro_f1": 0.5859913704833489
+  },
+  "weights_retrained": false,
+  "package_sha256": "13ec0f5d69e0deb39728251f53010732e26ea64a925a6995275537f668891f7d",
+  "team_zip_sha256": "051110c54e58050b98f5d20f51e16e58bbc4b3955b6102c1609c52219526faaf"
+}

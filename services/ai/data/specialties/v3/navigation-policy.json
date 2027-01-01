@@ -1,0 +1,252 @@
+{
+  "schema_version": "navigation-v1",
+  "version": "navigation-v3-dev-20270101",
+  "facility_code": "HQH-DEV",
+  "decision": "DRAFT",
+  "valid_from": "2027-01-01T00:00:00+07:00",
+  "valid_to": "2028-01-01T00:00:00+07:00",
+  "routes": [
+    {
+      "id": "cxk-joint-direct",
+      "phrases": [
+        "đau mỏi khớp gối khi đi lại",
+        "sưng khớp cổ chân nhẹ",
+        "đau vai gáy kéo dài nhiều ngày",
+        "cứng khớp vào buổi sáng",
+        "đau thắt lưng khi cúi người",
+        "mỏi cơ xương khớp toàn thân"
+      ],
+      "code": "CXK",
+      "source_ref": "group-dev-draft: chờ cố vấn chuyên môn duyệt lâm sàng trước khi bật production"
+    },
+    {
+      "id": "cxk-tendon-direct",
+      "phrases": [
+        "đau cổ tay khi gõ máy tính",
+        "tê nhức các khớp ngón tay",
+        "đau gót chân vào buổi sáng",
+        "nhức mỏi khớp khuỷu tay"
+      ],
+      "code": "CXK",
+      "source_ref": "group-dev-draft: chờ cố vấn chuyên môn duyệt lâm sàng trước khi bật production"
+    },
+    {
+      "id": "hohap-cough-direct",
+      "phrases": [
+        "ho kéo dài nhiều ngày không dứt",
+        "ho khan nhiều vào ban đêm",
+        "ho có đờm trắng nhẹ",
+        "khò khè nhẹ khi thay đổi thời tiết",
+        "ngứa cổ kèm ho dai dẳng"
+      ],
+      "code": "HOHAP",
+      "source_ref": "group-dev-draft: chờ cố vấn chuyên môn duyệt lâm sàng trước khi bật production"
+    },
+    {
+      "id": "mat-vision-direct",
+      "phrases": [
+        "mờ mắt khi nhìn bảng từ xa",
+        "mắt khô rát và mỏi khi dùng máy tính",
+        "đỏ mắt kèm cảm giác cộm ngứa",
+        "chảy nước mắt sống khi ra gió",
+        "nhìn mờ dần cả hai mắt"
+      ],
+      "code": "MAT",
+      "source_ref": "group-dev-draft: chờ cố vấn chuyên môn duyệt lâm sàng trước khi bật production"
+    },
+    {
+      "id": "ngoai-lump-direct",
+      "phrases": [
+        "nổi khối nhỏ dưới da không đau",
+        "vết mổ cũ hơi sưng nhẹ",
+        "khối phồng vùng bẹn khi đứng lâu",
+        "đau âm ỉ vùng quanh rốn muốn khám ngoại"
+      ],
+      "code": "NGOAI",
+      "source_ref": "group-dev-draft: chờ cố vấn chuyên môn duyệt lâm sàng trước khi bật production"
+    },
+    {
+      "id": "nhi-routine-direct",
+      "phrases": [
+        "bé bị ho nhẹ và sổ mũi",
+        "trẻ biếng ăn chậm tăng cân",
+        "bé hay quấy khóc ban đêm",
+        "con bị sốt nhẹ mới từ sáng",
+        "trẻ nổi ban nhẹ kèm chảy nước mũi"
+      ],
+      "code": "NHI",
+      "source_ref": "group-dev-draft: chờ cố vấn chuyên môn duyệt lâm sàng trước khi bật production"
+    },
+    {
+      "id": "noi-general-direct",
+      "phrases": [
+        "mệt mỏi kéo dài không rõ lý do",
+        "ăn không ngon miệng và sụt cân nhẹ",
+        "ngủ không sâu giấc nhiều tuần",
+        "người uể oải và chóng mặt nhẹ khi đứng dậy",
+        "khó chịu âm ỉ muốn khám tổng quát"
+      ],
+      "code": "NOI",
+      "source_ref": "group-dev-draft: chờ cố vấn chuyên môn duyệt lâm sàng trước khi bật production"
+    },
+    {
+      "id": "tieuhoa-stomach-direct",
+      "phrases": [
+        "đau âm ỉ vùng thượng vị",
+        "ợ chua trào ngược sau bữa ăn",
+        "đầy hơi khó tiêu kéo dài",
+        "rối loạn tiêu hóa nhẹ mấy ngày",
+        "buồn nôn sau khi ăn đồ dầu mỡ",
+        "đi ngoài phân lỏng nhẹ vài ngày"
+      ],
+      "code": "TIEUHOA",
+      "source_ref": "group-dev-draft: chờ cố vấn chuyên môn duyệt lâm sàng trước khi bật production"
+    },
+    {
+      "id": "tim-palpitation-direct",
+      "phrases": [
+        "hồi hộp đánh trống ngực lúc nghỉ ngơi",
+        "nhịp tim đập nhanh từng cơn ngắn",
+        "huyết áp đo tại nhà hay tăng cao",
+        "mệt kèm hồi hộp khi leo cầu thang"
+      ],
+      "code": "TIM",
+      "source_ref": "group-dev-draft: chờ cố vấn chuyên môn duyệt lâm sàng trước khi bật production"
+    },
+    {
+      "id": "tmh-ent-direct",
+      "phrases": [
+        "đau rát họng khi nuốt",
+        "nghẹt mũi kéo dài một bên",
+        "ù tai và nghe kém nhẹ",
+        "đau tai nhẹ sau khi tắm xong",
+        "khàn tiếng kéo dài nhiều ngày",
+        "chảy nước mũi và hắt hơi liên tục"
+      ],
+      "code": "TMH",
+      "source_ref": "group-dev-draft: chờ cố vấn chuyên môn duyệt lâm sàng trước khi bật production"
+    },
+    {
+      "id": "clarify-fatigue-dizziness",
+      "phrases": [
+        "mệt mỏi kèm chóng mặt nhẹ",
+        "hay mệt người và choáng nhẹ",
+        "người mệt lả không rõ do đâu"
+      ],
+      "question": "Bạn chủ yếu thấy dấu hiệu nào rõ hơn để mình gợi ý khoa phù hợp?",
+      "choices": {
+        "hồi hộp và nhịp tim nhanh": "TIM",
+        "ăn kém và mệt mỏi chung kéo dài": "NOI",
+        "mệt kèm ho kéo dài nhiều ngày": "HOHAP"
+      },
+      "source_ref": "group-dev-draft: câu hỏi làm rõ 2 lượt chờ duyệt lâm sàng"
+    },
+    {
+      "id": "clarify-throat-cough",
+      "phrases": [
+        "khó chịu vùng cổ họng",
+        "rát họng kèm ho nhẹ",
+        "vướng cổ họng nhiều ngày"
+      ],
+      "question": "Triệu chứng khó chịu tập trung ở đâu rõ hơn?",
+      "choices": {
+        "đau rát họng hoặc khàn tiếng khi nuốt": "TMH",
+        "ho sâu kéo dài hoặc ho có đờm": "HOHAP",
+        "ợ chua nóng rát từ dạ dày lên cổ": "TIEUHOA"
+      },
+      "source_ref": "group-dev-draft: câu hỏi làm rõ 2 lượt chờ duyệt lâm sàng"
+    },
+    {
+      "id": "clarify-belly-pain",
+      "phrases": [
+        "đau bụng âm ỉ",
+        "khó chịu vùng bụng",
+        "tức vùng bụng mấy hôm nay"
+      ],
+      "question": "Bạn mô tả rõ hơn vị trí hoặc biểu hiện đi kèm nhé?",
+      "choices": {
+        "đau thượng vị ợ chua đầy hơi sau ăn": "TIEUHOA",
+        "khối phồng vùng bẹn hoặc sưng vết mổ": "NGOAI",
+        "trẻ nhỏ đau bụng và biếng ăn": "NHI"
+      },
+      "source_ref": "group-dev-draft: câu hỏi làm rõ 2 lượt chờ duyệt lâm sàng"
+    },
+    {
+      "id": "clarify-back-neck",
+      "phrases": [
+        "đau vùng cổ vai hoặc lưng",
+        "nhức mỏi lưng và tê tay",
+        "đau âm ỉ vùng sau lưng"
+      ],
+      "question": "Cơn đau của bạn giống mô tả nào hơn?",
+      "choices": {
+        "đau cứng khớp đốt sống và mỏi cơ": "CXK",
+        "khối sưng cục bộ dưới da vùng lưng": "NGOAI",
+        "mệt toàn thân không rõ vị trí khớp": "NOI"
+      },
+      "source_ref": "group-dev-draft: câu hỏi làm rõ 2 lượt chờ duyệt lâm sàng"
+    },
+    {
+      "id": "clarify-head-eye-ear",
+      "phrases": [
+        "nặng đầu và khó chịu quanh hốc mắt",
+        "nhức vùng mũi và mờ mắt nhẹ",
+        "choáng váng kèm mỏi mắt"
+      ],
+      "question": "Biểu hiện nổi bật nhất của bạn là gì?",
+      "choices": {
+        "nhìn mờ khô rát hoặc cộm mắt": "MAT",
+        "nghẹt mũi ù tai đau vùng xoang": "TMH",
+        "nhức đầu âm ỉ kèm mệt toàn thân": "NOI"
+      },
+      "source_ref": "group-dev-draft: câu hỏi làm rõ 2 lượt chờ duyệt lâm sàng"
+    },
+    {
+      "id": "clarify-child-vs-adult",
+      "phrases": [
+        "sốt nhẹ kèm mệt mỏi",
+        "ho và sổ mũi mấy hôm",
+        "khó chịu đường thở nhẹ"
+      ],
+      "question": "Người cần đi khám thuộc nhóm nào ạ?",
+      "choices": {
+        "trẻ em hoặc em bé": "NHI",
+        "người lớn bị ho kéo dài": "HOHAP",
+        "người lớn bị nghẹt mũi đau họng": "TMH"
+      },
+      "source_ref": "group-dev-draft: câu hỏi làm rõ 2 lượt chờ duyệt lâm sàng"
+    },
+    {
+      "id": "clarify-swelling-lump",
+      "phrases": [
+        "bị sưng ở một vùng",
+        "thấy sưng đau chưa rõ khoa",
+        "sưng âm ỉ vài ngày"
+      ],
+      "question": "Vùng bị sưng nằm ở đâu?",
+      "choices": {
+        "sưng quanh khớp gối hoặc cổ chân": "CXK",
+        "khối sưng dưới da hoặc vết mổ cũ": "NGOAI",
+        "sưng đỏ mí mắt hoặc quanh mắt": "MAT"
+      },
+      "source_ref": "group-dev-draft: câu hỏi làm rõ 2 lượt chờ duyệt lâm sàng"
+    },
+    {
+      "id": "clarify-sleep-palpitation",
+      "phrases": [
+        "khó ngủ và hay mệt",
+        "mất ngủ kèm hồi hộp",
+        "ngủ không ngon giấc về đêm"
+      ],
+      "question": "Khi khó ngủ bạn thường gặp thêm dấu hiệu nào?",
+      "choices": {
+        "tim đập nhanh hồi hộp": "TIM",
+        "ho khan làm tỉnh giấc về đêm": "HOHAP",
+        "trằn trọc mệt mỏi chung": "NOI"
+      },
+      "source_ref": "group-dev-draft: câu hỏi làm rõ 2 lượt chờ duyệt lâm sàng"
+    }
+  ],
+  "review_kind": "GROUP_AUTHORED_UNVALIDATED",
+  "clinically_validated": false
+}

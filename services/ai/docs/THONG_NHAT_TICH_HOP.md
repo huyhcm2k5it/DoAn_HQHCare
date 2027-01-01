@@ -83,3 +83,8 @@ Gói chuyên khoa mới có schema riêng, các phép biến đổi dùng chung 
 Context phiên có thêm navigation tùy chọn. Cần xử lý phiên navigation trước khi rollback code cũ, theo [hướng dẫn huấn luyện và rollback](../training/README.md). Không thêm bảng SQL. Luồng terminal --team có thể chọn cùng gói chuyên khoa với API, vẫn dùng lịch mô phỏng.
 
 [Ứng viên hiện tại](results/specialty-v3/) chưa đạt điều kiện không tăng lỗi gợi ý khoa. Chưa có policy triệu chứng được duyệt. Không tự kích hoạt AI hoặc coi đây là tính năng triệu chứng đã nghiệm thu trên Web.
+
+
+## Gói tương thích r4 — 01/01/2027
+
+Xem [dữ liệu, xuất–nhập gói và rollback](MODEL_PACKAGING.md). r4 khóa tiền xử lý cùng mô hình và bổ sung ZIP chung M3/SVM 2/FAQ. Policy nghiên cứu là DRAFT, chưa kiểm định lâm sàng. AI_INTENT_VERSION chọn release đã đăng ký mà không đổi active chung. Số đo r3 giữ nguyên, r4 không train lại.

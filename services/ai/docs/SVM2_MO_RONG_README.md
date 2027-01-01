@@ -212,3 +212,19 @@ Chưa có số đo nào trong tài liệu này xác nhận mô hình hiện tạ
 Hợp đồng nội bộ đã triển khai gọn gồm SpecialtyDecision với status và candidate_code. Nguồn triệu chứng, mã route và policy/model version được giữ trong NavigationContext, không đưa vào Reply công khai. Mẫu symptom ngoài policy không được suy luận tự do.
 
 Chưa thực hiện tự động commit, push, kích hoạt mô hình hoặc ghi database online trong lần triển khai này. Các bước còn chờ gồm rà nội dung triệu chứng, tập độc lập, giảm lỗi gợi ý khoa và nghiệm thu Web trên stack nghiệp vụ thật.
+
+## 12. Cập nhật cải tiến SVM 2 v3-r3 ngày 01/01/2027
+
+Đã triển khai bản cải tiến `quan-v3-20270101-r3` (giữ nguyên dữ liệu gốc `samples.csv`, kết quả v2/v3 cũ, SVM 1, encoder/FAQ và microservice):
+
+- Tiền xử lý an toàn cả có dấu/không dấu (kể cả cụm `"tôi bị / mình bị / em bị"`, giữ `"bé bị / con bị"`), bỏ khôi phục 1-gram mơ hồ trong `app/nlu/specialty_model.py`, giữ cụm 2–3 từ.
+- Chính sách điều hướng nháp phát triển `data/specialties/v3/navigation-policy.json` (18 route đủ 9 khoa, cả trực tiếp và hỏi làm rõ 2 lượt); nâng cấp `route(text)` và `PolicyItem.resolve_choice(text)` / `match_choice(text)` hỗ trợ có dấu/không dấu/số thứ tự, giữ `eye_ambiguity`/`nhi_ambiguity`, và hiển thị sẵn danh sách lựa chọn đánh số `1, 2, 3...` ở câu hỏi làm rõ.
+- Mở rộng `NavigationContext` (`symptom_text`, `clarified_answers`), ghép ngữ cảnh 2 lượt khi gọi SVM 2 và giữ ngữ cảnh qua hỏi chen FAQ.
+- Tăng cường `safety.py`, `symptom_request()`, và thêm `ReviewedSymptom` (tách khỏi `service_label_verified`, kiểm tra `policy_version`) trong `training/specialty_feedback.py`.
+- Kết quả huấn luyện thật với MiniLM: trên 216 câu dịch vụ giảm lỗi từ **11 xuống 3** (`Macro-F1` 9 khoa **83,31%**, 11 nhãn **76,25%**, đúng trên lượt gợi ý **98,17%**); trên 88 câu triệu chứng độc lập nháp (`symptom-eval.csv`) đạt **42 đúng / 1 sai / 29 hỏi lại** ở 72 câu thuộc 9 khoa (đúng trên lượt gợi ý **97,67%**, Macro-F1 **69,03%**). Chi tiết: [results/specialty-v3-r3/](results/specialty-v3-r3/).
+- Chưa bật mặc định `AI_SPECIALTY_SYMPTOMS_ENABLED` (giữ `false`) vì `navigation-policy.json` và `symptom-eval.csv` là dữ liệu phát triển của nhóm, cần duyệt lâm sàng trước khi dùng production.
+
+
+## Gói tương thích r4 — 01/01/2027
+
+Xem [dữ liệu, xuất–nhập gói và rollback](MODEL_PACKAGING.md). r4 khóa tiền xử lý cùng mô hình và bổ sung ZIP chung M3/SVM 2/FAQ. Policy nghiên cứu là DRAFT, chưa kiểm định lâm sàng. AI_INTENT_VERSION chọn release đã đăng ký mà không đổi active chung. Số đo r3 giữ nguyên, r4 không train lại.

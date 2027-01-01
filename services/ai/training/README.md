@@ -274,3 +274,8 @@ Gói v2 tiếp tục nạp theo đường cũ. Thứ tự migration, endpoint, e
 ## Phiên bản tích hợp
 
 V1 dùng cấu hình đã chọn. Với V2, xác định bước sai trước khi sửa nhãn, luật, FAQ hoặc mô hình. Chạy lại ca lỗi để kiểm tra hồi quy. Chỉ kết luận có cải thiện khi so V1 và V2 trên cùng bộ độc lập chưa dùng để sửa. Giữ V1 nếu chưa đủ bằng chứng hoặc V2 phát sinh lỗi an toàn. Xem [kế hoạch nghiệm thu](../docs/NGHIEM_THU.md).
+
+
+## Gói tương thích r4 — 01/01/2027
+
+Xem [dữ liệu, xuất–nhập gói và rollback](../docs/MODEL_PACKAGING.md). r4 khóa tiền xử lý cùng mô hình và bổ sung ZIP chung M3/SVM 2/FAQ. Policy nghiên cứu là DRAFT, chưa kiểm định lâm sàng. AI_INTENT_VERSION chọn release đã đăng ký mà không đổi active chung. Số đo r3 giữ nguyên, r4 không train lại.

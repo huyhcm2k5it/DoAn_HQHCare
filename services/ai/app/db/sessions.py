@@ -3,7 +3,7 @@
 from dataclasses import dataclass, field
 from uuid import UUID, uuid4
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 from sqlalchemy import Engine, text
 
 from app.retrieval.faq import FAQContext
@@ -24,6 +24,15 @@ class NavigationContext(BaseModel):
     model_version: str
     attempts: int = Field(ge=1, le=2)
     proposed_code: str | None = None
+    symptom_text: str | None = Field(default=None, max_length=500)
+    clarified_answers: list[str] = Field(default_factory=list, max_length=4)
+
+    @field_validator("clarified_answers")
+    @classmethod
+    def valid_answers(cls, value: list[str]) -> list[str]:
+        if any(len(item) > 300 for item in value):
+            raise ValueError("Clarified answer exceeds limit")
+        return value
 
 
 class Context(BaseModel):

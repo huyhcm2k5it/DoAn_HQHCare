@@ -176,3 +176,8 @@ Từ `services/ai/`, chạy các lệnh tương ứng với [workflow AI](../../
 ```
 
 Các bài kiểm tra ở giai đoạn 1 đối chiếu OpenAPI và Pydantic với các mẫu hợp lệ, mẫu sai, kiểm tra trạng thái phục vụ và phát lại mẫu. Kết quả này chưa đo độ chính xác của mô hình hoặc xác nhận việc lưu dữ liệu trên Neon.
+
+
+## Gói tương thích r4 — 01/01/2027
+
+Xem [dữ liệu, xuất–nhập gói và rollback](docs/MODEL_PACKAGING.md). r4 khóa tiền xử lý cùng mô hình và bổ sung ZIP chung M3/SVM 2/FAQ. Policy nghiên cứu là DRAFT, chưa kiểm định lâm sàng. AI_INTENT_VERSION chọn release đã đăng ký mà không đổi active chung. Số đo r3 giữ nguyên, r4 không train lại.

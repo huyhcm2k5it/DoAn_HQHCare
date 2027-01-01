@@ -1,6 +1,7 @@
 """Train a candidate package without activating it. Uses the shared real MiniLM."""
 
 import argparse
+import csv
 import hashlib
 import json
 from datetime import UTC, datetime
@@ -13,16 +14,29 @@ from sklearn.model_selection import StratifiedGroupKFold
 from sklearn.svm import LinearSVC
 
 from app.ml.registry import version_id
-from app.nlu.accents import RestoreAccents
+from app.nlu.departments import fold
 from app.nlu.features import minilm_features
-from app.nlu.specialty_model import LABELS, SpecialtyModel, features, prepare, restored
+from app.nlu.specialty_model import (
+    LABELS,
+    PREPROCESSING_VERSION,
+    SpecialtyModel,
+    features,
+    fit_accents,
+    prepare,
+    restored,
+)
 from app.nlu.specialty_policy import NavigationPolicy
 from app.retrieval.minilm import EncoderSpec
 from training.eval_specialty import measure as department_metrics
 from training.prepare_specialty_v3 import DATA, checked
 
-CS = (1.0, 0.25, 4.0, 2.0, 8.0)
-PAIRS = [(m, g) for m in (0.0, 0.25, 0.5) for g in (0.05, 0.1, 0.2, 0.3, 0.5, 0.75)]
+CS = (0.25, 0.5, 1.0, 2.0, 4.0, 8.0)
+CLASS_WEIGHTS = (None, "balanced")
+PAIRS = [
+    (m, g)
+    for m in (0.0, 0.1, 0.2, 0.25, 0.3, 0.4, 0.5)
+    for g in (0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.4, 0.5, 0.75)
+]
 
 
 def metrics(rows, pred):
@@ -65,7 +79,7 @@ def predictions(scores, minimum, gap):
 
 def fit_features(rows, encode):
     texts = [r[0] for r in rows]
-    accents = RestoreAccents().fit([prepare(t) for t in texts]).phrases_
+    accents = fit_accents([prepare(t) for t in texts])
     raw = np.asarray(encode(restored(texts, accents)))
     center = raw.mean(0)
     return accents, center, features(texts, accents, center, encode)
@@ -85,48 +99,58 @@ def tune(parts, encode, revision, dataset):
         folds.append((ti, vi, fx, features([texts[i] for i in vi], fa, fc, encode)))
     trials = []
     models = {}
-    for c in CS:
-        clf = LinearSVC(C=c, random_state=17, max_iter=5000).fit(x, y)
-        oof = np.zeros((len(train), len(LABELS)))
-        for ti, vi, fx, tx in folds:
-            fold_clf = LinearSVC(C=c, random_state=17, max_iter=5000).fit(
-                fx, [y[i] for i in ti]
+    for cw in CLASS_WEIGHTS:
+        for c in CS:
+            clf = LinearSVC(C=c, class_weight=cw, random_state=17, max_iter=5000).fit(
+                x, y
             )
-            if fold_clf.classes_.tolist() != LABELS:
-                raise ValueError("Missing fold labels")
-            oof[vi] = fold_clf.decision_function(tx)
-        scores = clf.decision_function(vx)
+            oof = np.zeros((len(train), len(LABELS)))
+            for ti, vi, fx, tx in folds:
+                fold_clf = LinearSVC(
+                    C=c, class_weight=cw, random_state=17, max_iter=5000
+                ).fit(fx, [y[i] for i in ti])
+                if fold_clf.classes_.tolist() != LABELS:
+                    raise ValueError("Missing fold labels")
+                oof[vi] = fold_clf.decision_function(tx)
+            scores = clf.decision_function(vx)
 
-        def quality(pair, scores=scores):
-            m = metrics(valid, predictions(scores, *pair))
-            return (
-                m["correct"] - 2 * m["wrong_suggestions"],
-                -m["wrong_suggestions"],
-                m["macro_f1"],
+            def quality(pair, scores=scores, oof=oof):
+                vm = metrics(valid, predictions(scores, *pair))
+                cm = metrics(train, predictions(oof, *pair))
+                return (
+                    vm["correct"] - 3 * vm["wrong_suggestions"],
+                    -vm["wrong_suggestions"],
+                    cm["correct"] - 3 * cm["wrong_suggestions"],
+                    -cm["wrong_suggestions"],
+                    vm["macro_f1"],
+                    cm["macro_f1"],
+                )
+
+            pair = max(PAIRS, key=quality)
+            key = (c, cw)
+            trial = {
+                "C": c,
+                "class_weight": cw,
+                "minimum": pair[0],
+                "margin": pair[1],
+                "validation": metrics(valid, predictions(scores, *pair)),
+                "cv": metrics(train, predictions(oof, *pair)),
+            }
+            trials.append(trial)
+            models[key] = SpecialtyModel(
+                preprocessing_version=PREPROCESSING_VERSION,
+                encoder=revision,
+                labels=LABELS,
+                weights=clf.coef_.tolist(),
+                bias=clf.intercept_.tolist(),
+                center=center.tolist(),
+                accents=accents,
+                c=c,
+                minimum=pair[0],
+                margin=pair[1],
+                dataset=dataset,
             )
-
-        pair = max(PAIRS, key=quality)
-        trial = {
-            "C": c,
-            "minimum": pair[0],
-            "margin": pair[1],
-            "validation": metrics(valid, predictions(scores, *pair)),
-            "cv": metrics(train, predictions(oof, *pair)),
-        }
-        trials.append(trial)
-        models[c] = SpecialtyModel(
-            encoder=revision,
-            labels=LABELS,
-            weights=clf.coef_.tolist(),
-            bias=clf.intercept_.tolist(),
-            center=center.tolist(),
-            accents=accents,
-            c=c,
-            minimum=pair[0],
-            margin=pair[1],
-            dataset=dataset,
-        )
-    base = trials[0]
+    base = next(t for t in trials if t["C"] == 1.0 and t["class_weight"] is None)
     eligible = [
         t
         for t in trials
@@ -138,20 +162,22 @@ def tune(parts, encode, revision, dataset):
     best = max(
         eligible,
         key=lambda t: (
-            t["validation"]["correct"] - 2 * t["validation"]["wrong_suggestions"],
+            t["validation"]["correct"] - 3 * t["validation"]["wrong_suggestions"],
             -t["validation"]["wrong_suggestions"],
+            t["cv"]["correct"] - 3 * t["cv"]["wrong_suggestions"],
             t["validation"]["macro_f1"],
             t["cv"]["macro_f1"],
         ),
     )
-    return models[best["C"]], {"selected": best, "trials": trials}
+    return models[(best["C"], best["class_weight"])], {
+        "selected": best,
+        "trials": trials,
+    }
 
 
 def clinical_rows(policy, parts):
     # Only text explicitly reviewed in this policy may enter the optional train batch.
     existing = {r[2] for v in parts.values() for r in v}
-    from app.nlu.departments import fold
-
     seen = {fold(r[0]) for v in parts.values() for r in v}
     result = []
     for route in policy.routes:
@@ -161,12 +187,54 @@ def clinical_rows(policy, parts):
         samples = [(p, route.code or "ASK_MORE", family) for p in route.phrases] + [
             (p, c, family) for p, c in route.choices.items()
         ]
+        # Include turn 1 + turn 2 clarification combinations so SVM 2 matches FSM input.
+        if route.choices:
+            for p in route.phrases:
+                for choice, code in route.choices.items():
+                    samples.append((f"{p}. {choice}", code, family))
         for row in samples:
             if fold(row[0]) in seen:
                 raise ValueError("Overlapping reviewed text")
             seen.add(fold(row[0]))
             result.append(row)
     return result
+
+
+def checked_symptom_eval(path: Path, parts, clinical=()):
+    with path.open(encoding="utf8", newline="") as stream:
+        raw_rows = list(csv.DictReader(stream))
+    if not raw_rows:
+        raise ValueError("Empty symptom evaluation file")
+    seen_train_eval = {fold(r[0]) for v in parts.values() for r in v} | {
+        fold(r[0]) for r in clinical
+    }
+    manifest = json.loads(path.with_suffix(".manifest.json").read_bytes())
+    if manifest["sha256"] != hashlib.sha256(path.read_bytes()).hexdigest() or manifest[
+        "count"
+    ] != len(raw_rows):
+        raise ValueError("Symptom evaluation manifest mismatch")
+    reserved_groups = {r[2] for rows in parts.values() for r in rows} | {
+        r[2] for r in clinical
+    }
+    eval_groups = {}
+    seen_eval = set()
+    rows = []
+    for r in raw_rows:
+        target = r["target"]
+        key = fold(r["text"])
+        if (
+            not r["family_id"].strip()
+            or r["family_id"] in reserved_groups
+            or eval_groups.setdefault(r["family_id"], target) != target
+            or target not in LABELS
+            or not key
+            or key in seen_train_eval
+            or key in seen_eval
+        ):
+            raise ValueError(f"Invalid or overlapping symptom eval row: {r['text']!r}")
+        seen_eval.add(key)
+        rows.append((r["text"], target, r["family_id"]))
+    return rows
 
 
 def main():
@@ -176,17 +244,32 @@ def main():
     p.add_argument("--root", type=Path, default=Path("artifacts/candidates/specialty"))
     p.add_argument("--policy", type=Path)
     p.add_argument("--facility")
+    p.add_argument(
+        "--research",
+        action="store_true",
+        help="Explicitly allow unvalidated development labels",
+    )
+    p.add_argument("--symptom-eval", type=Path)
     args = p.parse_args()
     dest = args.root / args.run
     if dest.exists():
         p.error("Run exists, choose a new ID")
     parts = checked(args.data)
     policy_raw = args.policy.read_bytes() if args.policy else None
+    clinical = []
     if policy_raw:
         policy = NavigationPolicy.model_validate_json(policy_raw)
+        if policy.decision == "DRAFT" and not args.research:
+            p.error("Draft data requires --research; no clinical validation is implied")
         if not policy.current(datetime.now(UTC), args.facility):
             p.error("Policy is not current for this facility")
-        parts["train"] += clinical_rows(policy, parts)
+        clinical = clinical_rows(policy, parts)
+        parts["train"] += clinical
+    symptom_eval_rows = (
+        checked_symptom_eval(args.symptom_eval, parts, clinical)
+        if args.symptom_eval
+        else None
+    )
     sha = hashlib.sha256(
         (args.data / "samples.csv").read_bytes() + (policy_raw or b"")
     ).hexdigest()
@@ -230,9 +313,19 @@ def main():
                 "split_sha256": hashlib.sha256(
                     (args.data / "manifest.json").read_bytes()
                 ).hexdigest(),
-                "clinical_samples": sum(
-                    r[2].startswith("NAV-") for r in parts["train"]
+                "clinical_samples": len(clinical)
+                if policy_raw and policy.clinically_validated
+                else 0,
+                "navigation_training_samples": len(clinical),
+                "review_kind": policy.review_kind if policy_raw else None,
+                "clinically_validated": bool(
+                    policy_raw and policy.clinically_validated
                 ),
+                "symptom_eval_sha256": hashlib.sha256(
+                    args.symptom_eval.read_bytes()
+                ).hexdigest()
+                if args.symptom_eval
+                else None,
                 "independent": False,
                 "selected": development["selected"],
                 "created_at": datetime.now(UTC).isoformat(),
@@ -245,18 +338,39 @@ def main():
                 parts["test"], model.predict([r[0] for r in parts["test"]], encode)
             ),
         )
+        if symptom_eval_rows is not None:
+            save(
+                "symptom-evaluation.json",
+                metrics(
+                    symptom_eval_rows,
+                    model.predict([r[0] for r in symptom_eval_rows], encode),
+                ),
+            )
         if args.policy and (
             args.policy.read_bytes() != policy_raw
             or not policy.current(datetime.now(UTC), args.facility)
         ):
             raise ValueError("Policy changed or expired during training")
-        folder.rename(dest)
+        from app.ml.specialty_package import seal
+
+        seal(folder)
+        import shutil
+
+        shutil.copytree(folder, dest)
     print(dest)
     print(
         json.dumps(
             json.loads((dest / "evaluation.json").read_text("utf8")), ensure_ascii=False
         )
     )
+    if (dest / "symptom-evaluation.json").exists():
+        print(
+            "SYMPTOM_EVAL:",
+            json.dumps(
+                json.loads((dest / "symptom-evaluation.json").read_text("utf8")),
+                ensure_ascii=False,
+            ),
+        )
 
 
 if __name__ == "__main__":

@@ -51,13 +51,31 @@ def load_specialty(registry: Registry, settings: Settings) -> Specialty:
             from training.prepare import digest
 
             if (
-                package.get("schema_version") != "specialty-release-v3"
+                package.get("schema_version")
+                not in {"specialty-release-v3", "specialty-release-v4"}
                 or package.get("model_sha256")
                 != digest(folder / "specialty-model.json")
                 or package.get("release") != settings.specialty_version
             ):
                 raise ValueError("Specialty package manifest mismatch")
+            if (
+                "preprocessing_version" not in model
+                and digest(folder / "specialty-model.json")
+                != "8aa8a00a92ef364c021f5ec13d048a254c404f5ec5ad0cba912621451e2667d1"
+            ):
+                raise ValueError(
+                    "Unversioned specialty preprocessing; repackage with verified provenance"
+                )
             checked = SpecialtyModel.model_validate(model)
+            if (
+                checked.preprocessing_version != "svm2-legacy-v3"
+                and package.get("schema_version") != "specialty-release-v4"
+            ):
+                raise ValueError("Current preprocessing requires sealed release")
+            if package.get("schema_version") == "specialty-release-v4":
+                from app.ml.specialty_package import verify_folder
+
+                verify_folder(folder, revision)
             if checked.encoder != revision:
                 raise ValueError("Specialty encoder mismatch")
             encode(["kiểm tra mô hình"])
@@ -69,6 +87,7 @@ def load_specialty(registry: Registry, settings: Settings) -> Specialty:
                     folder / "navigation-policy.json",
                     package.get("policy_sha256", ""),
                     settings.facility_code,
+                    allow_research=settings.specialty_research_enabled,
                 ),
                 release=settings.specialty_version,
             )
@@ -154,12 +173,18 @@ class Runtime:
     faq: FAQAdapter | PreviewFAQ
     version: str
     faq_version: str
+    pinned: bool = False
 
     def database_ready(self) -> bool:
         # Detect incomplete migrations and a release change after startup.
         with self.source.engine.connect() as conn:
             version = conn.scalar(
-                text("SELECT version FROM model_versions WHERE active")
+                text(
+                    "SELECT version FROM model_versions WHERE version=:v"
+                    if self.pinned
+                    else "SELECT version FROM model_versions WHERE active"
+                ),
+                {"v": self.version},
             )
             if version != self.version:
                 return False
@@ -237,4 +262,5 @@ async def connect(
         faq,
         model.version,
         settings.faq_version,
+        bool(settings.intent_version),
     )

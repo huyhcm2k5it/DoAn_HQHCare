@@ -48,7 +48,12 @@ def create_app(
                         settings.faq_version,
                         settings.encoder_version or None,
                     )
-                    model = await run_in_threadpool(state.registry.load, deps)
+                    if settings.intent_version:
+                        model = await run_in_threadpool(
+                            state.registry.load, deps, settings.intent_version
+                        )
+                    else:
+                        model = await run_in_threadpool(state.registry.load, deps)
                     if (
                         chat_service is None
                         and readiness is None

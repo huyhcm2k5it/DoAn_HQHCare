@@ -61,3 +61,8 @@ AI chỉ tra cứu qua API nghiệp vụ. [Web](../../../apps/web/src/features/c
 Dùng mẫu để ghép sớm. Khi nghiệm thu toàn luồng, ghi rõ dịch vụ nào đã gọi thật và dữ liệu nào vẫn mô phỏng.
 
 [Phân bổ dữ liệu](../data/) · [Kế hoạch thực nghiệm](../training/) · [Kịch bản kiểm thử](../tests/) · [Tổng quan AI Service](../)
+
+
+## Gói tương thích r4 — 01/01/2027
+
+Xem [dữ liệu, xuất–nhập gói và rollback](MODEL_PACKAGING.md). r4 khóa tiền xử lý cùng mô hình và bổ sung ZIP chung M3/SVM 2/FAQ. Policy nghiên cứu là DRAFT, chưa kiểm định lâm sàng. AI_INTENT_VERSION chọn release đã đăng ký mà không đổi active chung. Số đo r3 giữ nguyên, r4 không train lại.

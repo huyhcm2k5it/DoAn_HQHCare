@@ -1,0 +1,89 @@
+text,target,family_id,kind,source_ref
+tôi hay đau nhức đầu gối mỗi khi leo bậc thang,CXK,SE-CXK-01,symptom,group-dev-symptom-eval
+vai trái cứng đờ sáng dậy khó giơ tay,CXK,SE-CXK-02,symptom,group-dev-symptom-eval
+đau vùng thắt lưng dưới sau khi ngồi làm việc lâu,CXK,SE-CXK-03,symptom,group-dev-symptom-eval
+bàn tay tê buốt và mỏi các ngón vào buổi tối,CXK,SE-CXK-04,symptom,group-dev-symptom-eval
+dau khop co chan khi di bo nhieu,CXK,SE-CXK-05,symptom,group-dev-symptom-eval
+cảm giác lục cục và đau ở khớp háng,CXK,SE-CXK-06,symptom,group-dev-symptom-eval
+gót chân nhói đau mỗi lúc bước xuống giường,CXK,SE-CXK-07,symptom,group-dev-symptom-eval
+nhức mỏi vùng lưng dưới. cử động khớp cứng vào sáng sớm,CXK,SE-CXK-08,symptom,group-dev-symptom-eval
+ho dai dẳng hơn hai tuần nhất là gần sáng,HOHAP,SE-HOHAP-01,symptom,group-dev-symptom-eval
+thở khò khè nhẹ mỗi khi trời trở lạnh,HOHAP,SE-HOHAP-02,symptom,group-dev-symptom-eval
+mình bị ho khan rát ngực nhẹ khi nằm xuống,HOHAP,SE-HOHAP-03,symptom,group-dev-symptom-eval
+ho co dom vang nhe vai ngay nay,HOHAP,SE-HOHAP-04,symptom,group-dev-symptom-eval
+đường thở hơi rít nhẹ khi đi bộ nhanh,HOHAP,SE-HOHAP-05,symptom,group-dev-symptom-eval
+hay hụt hơi nhẹ và ho khi gặp khói bụi,HOHAP,SE-HOHAP-06,symptom,group-dev-symptom-eval
+ho từng cơn lúc đêm muộn làm tỉnh giấc,HOHAP,SE-HOHAP-07,symptom,group-dev-symptom-eval
+vướng cổ họng. hay ho sâu có đờm trắng vào sáng,HOHAP,SE-HOHAP-08,symptom,group-dev-symptom-eval
+nhìn chữ trên tivi bị nhòe dù đeo kính,MAT,SE-MAT-01,symptom,group-dev-symptom-eval
+hai mắt hay cay rát và chảy nước mắt khi đọc sách,MAT,SE-MAT-02,symptom,group-dev-symptom-eval
+mí mắt dưới ngứa đỏ và hơi cộm sáng nay,MAT,SE-MAT-03,symptom,group-dev-symptom-eval
+toi bi mo mat khi nhin gan buoi chieu,MAT,SE-MAT-04,symptom,group-dev-symptom-eval
+mắt nhạy cảm chói sáng và dễ mỏi hơn bình thường,MAT,SE-MAT-05,symptom,group-dev-symptom-eval
+lòng trắng mắt đỏ nhẹ kèm ghèn dính buổi sáng,MAT,SE-MAT-06,symptom,group-dev-symptom-eval
+tầm nhìn bên trái hơi tối và nhòe thoáng qua,MAT,SE-MAT-07,symptom,group-dev-symptom-eval
+nhức quanh hốc mắt. thị lực mờ hơn và mắt hơi cộm,MAT,SE-MAT-08,symptom,group-dev-symptom-eval
+dưới da cánh tay nổi cục nhỏ mềm không rõ nguyên nhân,NGOAI,SE-NGOAI-01,symptom,group-dev-symptom-eval
+chỗ vết sẹo mổ tháng trước tự nhiên sưng tấy nhẹ,NGOAI,SE-NGOAI-02,symptom,group-dev-symptom-eval
+phần bẹn nổi khối gồ lên khi ho hoặc đứng lâu,NGOAI,SE-NGOAI-03,symptom,group-dev-symptom-eval
+em co khoi u nho duoi da o vai can kham ngoai,NGOAI,SE-NGOAI-04,symptom,group-dev-symptom-eval
+vùng quanh rốn cộm đau âm ỉ muốn kiểm tra ngoại khoa,NGOAI,SE-NGOAI-05,symptom,group-dev-symptom-eval
+cạnh cổ sờ thấy hạch nhỏ cứng di động nhẹ,NGOAI,SE-NGOAI-06,symptom,group-dev-symptom-eval
+móng chân mọc ngược sưng đỏ quanh viền móng,NGOAI,SE-NGOAI-07,symptom,group-dev-symptom-eval
+đau bụng âm ỉ lâu ngày. sờ thấy vùng bẹn phồng to lên,NGOAI,SE-NGOAI-08,symptom,group-dev-symptom-eval
+bé nhà mình năm tuổi lười ăn và sút cân nhẹ,NHI,SE-NHI-01,symptom,group-dev-symptom-eval
+con nhỏ bị sổ mũi trong và hắt hơi từ hôm qua,NHI,SE-NHI-02,symptom,group-dev-symptom-eval
+em bé tối hay trằn trọc khó ngủ và ra mồ hôi trộm,NHI,SE-NHI-03,symptom,group-dev-symptom-eval
+be ba tuoi bi ho nhe va sot nhe buoi chieu,NHI,SE-NHI-04,symptom,group-dev-symptom-eval
+bé sơ sinh hay ọc sữa nhẹ sau khi bú,NHI,SE-NHI-05,symptom,group-dev-symptom-eval
+con gái bảy tuổi kêu đau bụng râm ran trước giờ học,NHI,SE-NHI-06,symptom,group-dev-symptom-eval
+trẻ nhỏ nổi vài nốt đỏ nhẹ trên tay không ngứa,NHI,SE-NHI-07,symptom,group-dev-symptom-eval
+sốt nhẹ hai hôm. bệnh nhân là bé trai bốn tuổi,NHI,SE-NHI-08,symptom,group-dev-symptom-eval
+cơ thể hay rã rời thiếu năng lượng suốt cả tháng,NOI,SE-NOI-01,symptom,group-dev-symptom-eval
+mình bị chán ăn nhẹ và sụt vài cân không chủ ý,NOI,SE-NOI-02,symptom,group-dev-symptom-eval
+hay hoa mắt thoáng qua mỗi lúc đổi tư thế đột ngột,NOI,SE-NOI-03,symptom,group-dev-symptom-eval
+toi bi ngu khong ngon giac va met moi ban ngay,NOI,SE-NOI-04,symptom,group-dev-symptom-eval
+người uể oải kém tập trung và khát nước nhiều hơn,NOI,SE-NOI-05,symptom,group-dev-symptom-eval
+thỉnh thoảng vã mồ hôi lạnh nhẹ và mệt toàn thân,NOI,SE-NOI-06,symptom,group-dev-symptom-eval
+dạo này ngủ chập chờn hay mệt muốn kiểm tra nội tổng quát,NOI,SE-NOI-07,symptom,group-dev-symptom-eval
+thấy mệt và choáng nhẹ. kém ăn kéo dài cả người rã rời,NOI,SE-NOI-08,symptom,group-dev-symptom-eval
+sau bữa tối hay nóng rát thượng vị và ợ hơi chua,TIEUHOA,SE-TIEUHOA-01,symptom,group-dev-symptom-eval
+bụng chướng đầy hơi khó chịu suốt hai ngày qua,TIEUHOA,SE-TIEUHOA-02,symptom,group-dev-symptom-eval
+đi tiêu lỏng nhiều lần nhẹ sau khi ăn đồ lạ,TIEUHOA,SE-TIEUHOA-03,symptom,group-dev-symptom-eval
+em bi day bung kho tieu va buon non sau an,TIEUHOA,SE-TIEUHOA-04,symptom,group-dev-symptom-eval
+hay bị táo bón kéo dài kèm đau quặn nhẹ bụng dưới,TIEUHOA,SE-TIEUHOA-05,symptom,group-dev-symptom-eval
+trào ngược thức ăn chua lên họng khi nằm ngủ,TIEUHOA,SE-TIEUHOA-06,symptom,group-dev-symptom-eval
+ăn vào thấy cồn cào vùng dạ dày và chậm tiêu,TIEUHOA,SE-TIEUHOA-07,symptom,group-dev-symptom-eval
+bụng khó chịu. nóng rát vùng thượng vị kèm ợ chua,TIEUHOA,SE-TIEUHOA-08,symptom,group-dev-symptom-eval
+ngồi yên vẫn thấy tim đập thình thịch bất thường,TIM,SE-TIM-01,symptom,group-dev-symptom-eval
+đo huyết áp buổi sáng mấy hôm nay liên tục cao,TIM,SE-TIM-02,symptom,group-dev-symptom-eval
+leo hai tầng cầu thang đã hồi hộp và hụt sức,TIM,SE-TIM-03,symptom,group-dev-symptom-eval
+minh hay hoi hop va nhip tim nhanh vao chieu toi,TIM,SE-TIM-04,symptom,group-dev-symptom-eval
+thỉnh thoảng cảm thấy nhịp tim bỏ nhịp thoáng qua,TIM,SE-TIM-05,symptom,group-dev-symptom-eval
+người chóng mặt nhẹ kèm tim đập dồn dập lúc căng thẳng,TIM,SE-TIM-06,symptom,group-dev-symptom-eval
+huyết áp dao động không ổn định cần theo dõi tim mạch,TIM,SE-TIM-07,symptom,group-dev-symptom-eval
+ngủ kém về đêm. tim hay đập nhanh và hồi hộp,TIM,SE-TIM-08,symptom,group-dev-symptom-eval
+nuốt nước bọt thấy đau rát bên cổ họng trái,TMH,SE-TMH-01,symptom,group-dev-symptom-eval
+mũi nghẹt cứng cả tuần kèm chảy dịch xuống họng,TMH,SE-TMH-02,symptom,group-dev-symptom-eval
+tai phải ù kêu ve ve và nghe người khác nói nhỏ hơn,TMH,SE-TMH-03,symptom,group-dev-symptom-eval
+toi bi khan tieng va nghet mui may ngay nay,TMH,SE-TMH-04,symptom,group-dev-symptom-eval
+hắt hơi liên tiếp buổi sáng kèm ngứa sâu trong mũi,TMH,SE-TMH-05,symptom,group-dev-symptom-eval
+tai hơi nhức và có cảm giác đầy nước sau khi bơi,TMH,SE-TMH-06,symptom,group-dev-symptom-eval
+đau âm ỉ hai bên cánh mũi và trán mỗi lúc cúi xuống,TMH,SE-TMH-07,symptom,group-dev-symptom-eval
+khó chịu ở họng. giọng khàn kéo dài và đau khi nuốt,TMH,SE-TMH-08,symptom,group-dev-symptom-eval
+tôi thấy khó chịu chung chung mà không biết mô tả sao,ASK_MORE,SE-ASK-01,ambiguous,group-dev-symptom-eval
+vừa mỏi người vừa hơi chóng mặt lại không rõ nguyên nhân,ASK_MORE,SE-ASK-02,ambiguous,group-dev-symptom-eval
+có nhiều biểu hiện lặt vặt chưa biết phải đăng ký khoa nào,ASK_MORE,SE-ASK-03,ambiguous,group-dev-symptom-eval
+em bi met va hoi dau khong ro kham ben nao,ASK_MORE,SE-ASK-04,ambiguous,group-dev-symptom-eval
+đang phân vân giữa vài chuyên khoa vì thấy hơi yếu người,ASK_MORE,SE-ASK-05,ambiguous,group-dev-symptom-eval
+triệu chứng thay đổi liên tục nên cần hỏi kỹ trước khi chọn khoa,ASK_MORE,SE-ASK-06,ambiguous,group-dev-symptom-eval
+vừa đau bụng nhẹ vừa đau đầu nên chưa rõ đi đâu,ASK_MORE,SE-ASK-07,ambiguous,group-dev-symptom-eval
+thấy sưng nhẹ nhưng chưa rõ nằm ở khớp hay ngoài da,ASK_MORE,SE-ASK-08,ambiguous,group-dev-symptom-eval
+tôi bị nổi mụn trứng cá khắp mặt muốn khám da liễu,OUT_OF_SCOPE,SE-OOS-01,out_of_scope,group-dev-symptom-eval
+ê buốt răng hàm khi uống nước lạnh muốn đặt nha khoa,OUT_OF_SCOPE,SE-OOS-02,out_of_scope,group-dev-symptom-eval
+tôi muốn tư vấn khám thai định kỳ ở khoa sản,OUT_OF_SCOPE,SE-OOS-03,out_of_scope,group-dev-symptom-eval
+em bi viem nuou rang va sung loi nhe,OUT_OF_SCOPE,SE-OOS-04,out_of_scope,group-dev-symptom-eval
+tóc rụng nhiều và ngứa da đầu muốn gặp bác sĩ da liễu,OUT_OF_SCOPE,SE-OOS-05,out_of_scope,group-dev-symptom-eval
+nhờ viết kịch bản thuyết trình về chuyển đổi số y tế,OUT_OF_SCOPE,SE-OOS-06,out_of_scope,group-dev-symptom-eval
+tra cứu giúp tôi lịch tàu hỏa đi nha trang tuần sau,OUT_OF_SCOPE,SE-OOS-07,out_of_scope,group-dev-symptom-eval
+chuyển giúp tôi 500 nghìn vào ví điện tử,OUT_OF_SCOPE,SE-OOS-08,out_of_scope,group-dev-symptom-eval
