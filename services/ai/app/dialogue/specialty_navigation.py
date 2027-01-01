@@ -16,7 +16,7 @@ def symptom_request(text):
         re.search(
             r"\b(?:toi bi|minh bi|em bi|be bi|dau|nhuc|ngua|te tay|te chan|sung|"
             r"chong mat|kho chiu|ho nhieu|nen kham khoa nao|trieu chung)\b",
-            fold(re.sub(r"\bđầu\b", "", canonical(text))),
+            fold(re.sub(r"\b(?:đầu|đâu)\b", "", canonical(text))),
         )
     )
 

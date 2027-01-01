@@ -25,6 +25,7 @@ from app.retrieval.decision import FAQSearch, Thresholds
 from app.retrieval.faq import BM25Index
 from app.retrieval.hybrid import HybridIndex
 from app.retrieval.minilm import EncoderSpec, MiniLMIndex
+from app.retrieval.preview import PreviewFAQ
 from app.retrieval.source import FAQSource
 from app.settings import Settings
 
@@ -150,7 +151,7 @@ class Runtime:
     feedback: FeedbackStore
     clients: tuple[httpx.AsyncClient, ...]
     source: FAQSource
-    faq: FAQAdapter
+    faq: FAQAdapter | PreviewFAQ
     version: str
     faq_version: str
 
@@ -169,6 +170,8 @@ class Runtime:
                      chat_suggestions c, chat_feedback f WHERE false
             """)
             )
+        if isinstance(self.faq, PreviewFAQ):
+            return self.faq.ready()
         return self.source.ready(self.faq.search, self.faq.facility, self.faq_version)
 
     async def ready(self) -> bool:
@@ -199,10 +202,17 @@ async def connect(
         or not settings.facility_name.strip()
     ):
         raise ValueError("Missing active model version or facility")
-    search = await run_in_threadpool(load_faq, registry, settings, model)
+    if settings.faq_preview:
+        if settings.encoder_version != EncoderSpec.local().revision:
+            raise ValueError("MiniLM revision mismatch")
+        faq = await run_in_threadpool(
+            PreviewFAQ, registry.root / "faq" / version_id(settings.faq_version)
+        )
+    else:
+        search = await run_in_threadpool(load_faq, registry, settings, model)
+        faq = FAQAdapter(search, settings.facility_code, FAQSource(registry.engine))
     specialty = await run_in_threadpool(load_specialty, registry, settings)
     source = FAQSource(registry.engine)
-    faq = FAQAdapter(search, settings.facility_code, source)
     # The patient token belongs only to Identity. Never share its HTTP client.
     identity_http = await stack.enter_async_context(http_client(settings.identity_url))
     catalog = await stack.enter_async_context(http_client(settings.catalog_url))

@@ -1,5 +1,28 @@
 # Chạy AI local với Neon
 
+## Web bản thử dùng FAQ nháp
+
+Theo yêu cầu bật Web để trải nghiệm trước khi bổ sung và duyệt nội dung, runtime có cờ `AI_FAQ_PREVIEW=true`, mặc định tắt. Chế độ này nạp riêng `drafts.json` và báo cáo hiệu chỉnh đã khớp checksum từ `artifacts/releases/faq/faq-web-draft-v1/`. Mỗi phản hồi FAQ có nhãn chưa được duyệt. Khi cần làm rõ, người dùng nhập lại câu hỏi được gợi ý. Bộ tra cứu không giữ lựa chọn giữa các phiên.
+
+Lệnh sau chạy trong `services/ai` chuẩn bị gói riêng, đăng ký và kích hoạt M3 `hung-m3-web-preview-v1`, cấu hình SVM2 v3 và lưu cấu hình cũ tại `artifacts/web-preview.env.backup`. Tệp sao lưu có bí mật, luôn giữ ngoài Git. Bản thử giữ nguyên trạng thái DRAFT và lịch sử duyệt trên Neon. Không đọc tập 96 câu kiểm thử.
+
+```bash
+./.venv/Scripts/python.exe -X utf8 -m training.enable_web_preview
+```
+
+Từ gốc repo, build rồi bật container AI.
+
+```bash
+services/ai/.venv/Scripts/python.exe tools/ai/run.py build
+services/ai/.venv/Scripts/python.exe tools/ai/run.py up
+```
+
+Web local ở `http://127.0.0.1:15173`. Đăng nhập vai trò bệnh nhân để mở trợ lý. API đọc danh mục, giá và lịch từ Catalog, Appointment đang chạy. Tên cơ sở trên thẻ có hậu tố bản thử. Chọn lịch chuyển tới luồng đặt lịch của Web, chưa tự tạo đặt hẹn.
+
+Đã nghiệm thu qua HTTP trên chính cổng Web ngày 01/01/2027. AI health trả READY, container healthy, đăng nhập bệnh nhân trả 200, tạo phiên trả 201. Các lượt liệt kê 9 khoa, tìm lịch khám mắt, hỏi giấy tờ và chọn lịch sau câu hỏi FAQ đều trả 200. Chọn lịch trả HANDOFF sau kiểm tra lại chỗ và giá. Không tạo đặt hẹn. Phản hồi đo khoảng 5–10 giây mỗi lượt. Bằng chứng cục bộ nằm trong `artifacts/web-preview-smoke.json`. Chưa kiểm tra tương tác bằng trình duyệt trong đợt này.
+
+Các phần bên dưới mô tả quy trình phát hành nội dung chính thức. Khi nhóm duyệt xong, tạo gói FAQ chính thức, cấu hình cơ sở và phiên bản tương ứng, tắt `AI_FAQ_PREVIEW`, kích hoạt bản M3 khớp phụ thuộc rồi khởi động lại AI.
+
 File riêng `services/ai/.env` chứa `DATABASE_URL` cho ứng dụng và `DATABASE_URL_UNPOOLED` cho migration. Trong Git Bash tại `services/ai`, chạy
 
 ```bash
@@ -48,3 +71,20 @@ Gói `hung-m3-team-v1-20261231` được đăng ký cùng dataset `intent-v1`, p
 Mỗi ứng viên được đo 200 lượt API sau 20 lượt làm nóng, dùng PostgreSQL tạm trên máy và HTTP giả lập. p95 của M1, M2, M3 lần lượt là 127,10 ms, 122,28 ms và 205,45 ms. Cả ba hoàn thành 100/100 hội thoại mô phỏng và không tạo thẻ sai. Các số này là kiểm thử phát triển cục bộ, chưa đo độ trễ Neon và các dịch vụ nhóm thật.
 
 API hiện trả `503 AI_NOT_READY`. Cần hoàn tất metadata, duyệt nội dung và tạo gói FAQ trước khi cấu hình cơ sở, bật mô hình và nghiệm thu toàn luồng.
+
+## Chuẩn bị triển khai với nội dung chính thức
+
+Nhóm chọn chờ duyệt FAQ chính thức trước khi kích hoạt. Giữ nguyên 48 DRAFT trên Neon và bản đăng ký M3 chưa active cho tới lúc có bản xuất đã duyệt. Việc build image Docker có thể thực hiện trước, chưa đồng nghĩa chatbot đã READY.
+
+- Rà [48 FAQ](../data/faq-review/faq_review.csv) và [60 nhãn hiệu chỉnh](../data/faq-review/validation_review.csv). Xác nhận nội dung, nguồn, mã cơ sở, hiệu lực và người duyệt. Điền theo [hướng dẫn](../data/faq-review/README.md).
+- Dùng quy trình review, tạo gói và xuất bản trong [hướng dẫn FAQ](../app/retrieval/README.md). Tập 96 câu kiểm thử được giữ riêng, không dùng để chọn ngưỡng hoặc sửa nội dung.
+- Khi có gói hợp lệ, đặt `AI_FACILITY_CODE`, `AI_FACILITY_NAME` theo cơ sở đã duyệt. Trong Compose, địa chỉ Identity, Catalog và Appointment dùng tên service cùng cổng nội bộ.
+- Chỉ kích hoạt M3 khi mã FAQ, rules và encoder khớp bản đăng ký. Kiểm tra `/ai/health` trả READY trước khi nghiệm thu qua Web.
+
+Gói chuyên khoa `quan-v3-20270101` được chuẩn bị cục bộ tại `artifacts/releases/specialty/quan-v3-20270101/` và cấu hình bằng `AI_SPECIALTY_VERSION`. Tính năng triệu chứng vẫn mặc định tắt.
+
+## Hội thoại dùng chung với terminal
+
+`app/dialogue/browsing.py` dùng chung thao tác tìm ngày gần nhất, xem thêm, xem lại và đổi buổi. API đọc dữ liệu qua Catalog, Appointment và lưu ngữ cảnh duyệt trong phiên PostgreSQL. Mỗi lượt tạo bộ duyệt riêng để tránh chia sẻ trạng thái giữa người dùng. Terminal dùng cùng mã điều phối với nguồn mô phỏng.
+
+API tìm trong bảy ngày từ hôm nay khi người dùng chưa chọn ngày. Ngày cụ thể và điều kiện ngân sách được giữ nguyên, không tự nới để trả kết quả. Các chức năng duyệt chỉ đọc lịch. Bước chọn vẫn kiểm tra lại giá và chỗ trống trước khi chuyển sang đặt lịch.

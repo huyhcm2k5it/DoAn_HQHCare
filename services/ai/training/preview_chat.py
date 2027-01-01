@@ -3,7 +3,6 @@
 import argparse
 import asyncio
 import json
-import re
 from datetime import datetime, time, timedelta
 from pathlib import Path
 from uuid import NAMESPACE_URL, uuid4, uuid5
@@ -12,9 +11,10 @@ from pydantic import ValidationError
 
 from app.clients.catalog import Department, Doctor, MedicalService
 from app.db.sessions import ChatError, Snapshot
+from app.dialogue.browsing import booking_text
 from app.dialogue.fsm import Dialogue
 from app.ml.registry import Dependencies, check_bundle
-from app.nlu.departments import NAMES, canonical
+from app.nlu.departments import NAMES
 from app.nlu.intent import load_intent, predict_intent
 from app.nlu.slots import VIETNAM
 from app.nlu.specialty import Specialty
@@ -206,21 +206,7 @@ class PreviewChat:
         self.version = 0
 
     async def send(self, text):
-        # Expand only a complete short reply to a pending service question.
-        if self.state.context.resume in {"department", "service"} or canonical(
-            text
-        ).startswith("khám "):
-            name = re.sub(r" (?:thôi|nhé|nha|ạ|đi)$", "", canonical(text)).removeprefix(
-                "dịch vụ "
-            )
-            phrase = "khám " + name
-            if phrase in self.source.specialty.phrases:
-                text = phrase
-            else:
-                for service in await self.source.services(None, self.source.now):
-                    if canonical(service.name) in {name, phrase}:
-                        text = "Tìm lịch " + service.name
-                        break
+        text = await booking_text(self.state, text, self.source, self.source.specialty)
         turn = Turn(
             text=text, locale="vi-VN", request_id=uuid4(), context_version=self.version
         )

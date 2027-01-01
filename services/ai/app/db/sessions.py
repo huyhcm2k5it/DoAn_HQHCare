@@ -35,6 +35,9 @@ class Context(BaseModel):
     doctor: UUID | None = None
     resume: str | None = None
     paused: bool = False
+    browse_period: str | None = None
+    browse_pages: list[list[SlotCard]] = Field(default_factory=list, max_length=20)
+    browse_query: str | None = Field(default=None, max_length=2000)
 
 
 @dataclass(frozen=True)

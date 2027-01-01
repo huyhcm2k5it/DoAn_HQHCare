@@ -36,6 +36,54 @@ def browser():
 
 
 @pytest.mark.anyio
+async def test_expanded_specialty_location_question_preserves_cards(browser):
+    from app.nlu.specialty import Specialty
+
+    browser.process.specialty = Specialty(expanded=True, classifier=lambda _: "MAT")
+    await browser.send("Tìm lịch khám mắt")
+    cards = browser.state.cards
+    reply = await browser.send("Quầy thu ngân nằm ở đâu?")
+    assert reply.action == Action.RETRIEVE_FAQ
+    assert browser.state.cards == cards
+    assert (await browser.send("giờ cuối cùng nhé")).action == Action.HANDOFF
+
+
+@pytest.mark.anyio
+async def test_api_browser_persists_pages_and_does_not_share_sessions():
+    from dataclasses import replace
+
+    from app.db.sessions import Context
+    from app.dialogue.browsing import BrowsingDialogue
+
+    source = DemoSource(NOW)
+    first = PreviewChat(source, lambda _: "FAQ")
+    shared = BrowsingDialogue(first.process, lambda _: source, "Cơ sở mô phỏng")
+    first.process = shared
+    second = PreviewChat(source, lambda _: "FAQ")
+    second.process = shared
+    reply = await first.send("tôi muốn khám mắt")
+    assert reply.cards and reply.slots.date == source.days[0]
+    original = first.state.cards
+    reply = await first.send("còn lịch nữa không?")
+    assert reply.cards and not {c.slot_id for c in original}.intersection(
+        c.slot_id for c in reply.cards
+    )
+    first.state = replace(
+        first.state,
+        context=Context.model_validate_json(first.state.context.model_dump_json()),
+    )
+    reply = await second.send("xem lại")
+    assert not reply.cards and not second.state.context.browse_pages
+    reply = await first.send("Quầy thu ngân nằm ở đâu?")
+    assert reply.action == Action.RETRIEVE_FAQ
+    reply = await first.send("xem lại")
+    assert tuple(reply.cards) == original
+    reply = await first.send("giờ cuối cùng nhé")
+    assert reply.action == Action.HANDOFF
+    assert not first.state.context.browse_pages
+
+
+@pytest.mark.anyio
 async def test_booking_declaration_combined_priority_and_listing(browser):
     first = await browser.send("tôi muốn khám mắt")
     assert first.cards and first.slots.specialty == "Mắt"
