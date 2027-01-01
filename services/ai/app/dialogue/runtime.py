@@ -2,6 +2,7 @@
 
 from app.clients.appointment import AppointmentClient
 from app.clients.catalog import CatalogClient
+from app.dialogue.browsing import BrowsingDialogue
 from app.dialogue.fsm import Dialogue
 from app.nlu.intent import predict_intent
 from app.nlu.specialty import Specialty
@@ -42,7 +43,7 @@ def dialogue(
             slots, card, catalog(cid), appointments(cid), now, facility
         )
 
-    return Dialogue(
+    process = Dialogue(
         predict,
         version,
         catalog,
@@ -51,3 +52,4 @@ def dialogue(
         faq=faq,
         specialty=specialty or Specialty(),
     )
+    return BrowsingDialogue(process, appointments, facility)

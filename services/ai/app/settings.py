@@ -7,6 +7,7 @@ class Settings(BaseSettings):
     docs_enabled: bool = True
     rules_version: str = ""
     faq_version: str = ""
+    faq_preview: bool = False
     encoder_version: str = ""
     specialty_version: str = ""
     specialty_symptoms_enabled: bool = False
