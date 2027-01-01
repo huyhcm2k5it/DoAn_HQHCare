@@ -2,6 +2,8 @@
 
 | Tài liệu                                                                        | Nội dung                                                                                |
 | ------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| [Kết quả ứng viên SVM 2 v3](results/specialty-v3/) | Dữ liệu phát triển, kết quả train, kiểm thử và giới hạn trước khi bật |
+| [Kế hoạch mở rộng SVM 2](SVM2_MO_RONG_README.md) | Phạm vi tên dịch vụ và triệu chứng, kiến trúc, dữ liệu, task, kiểm thử và điều kiện bật |
 | [Thỏa thuận tích hợp chung](THONG_NHAT_TICH_HOP.md) | Hợp đồng giữa ba phần, hành vi khi có lỗi, dữ liệu và phiên bản phải khớp từ PR 6 |
 | [Kiến trúc hệ thống (.docx)](HQH_Care_AI_Kien_truc.docx)                        | Luồng hội thoại, mô hình, 14 bảng PostgreSQL trên Neon, API, triển khai và khôi phục    |
 | [Phân công lập trình và nghiệm thu (.docx)](HQH_Care_AI_Phan_cong_cuoi_ky.docx) | Chủ sở hữu từng tệp, dữ liệu chung, lịch 5 tuần, thứ tự tích hợp và tiêu chí bàn giao   |

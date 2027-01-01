@@ -24,8 +24,14 @@ from app.dialogue.requests import (
     stop_request,
 )
 from app.dialogue.resolution import named, resolve
-from app.dialogue.safety import booking_only, explicit_service, sensitive
+from app.dialogue.safety import (
+    booking_only,
+    explicit_service,
+    priority_redirect,
+    sensitive,
+)
 from app.dialogue.scope import ambiguous, outside
+from app.dialogue.specialty_navigation import alias_request, navigate
 from app.nlu.departments import canonical, fold
 from app.nlu.service_phrase import service_phrases, wants_search
 from app.nlu.slots import SlotPatch, needs_clarification
@@ -102,6 +108,22 @@ class Dialogue:
                 context or Context(),
             )
 
+        if priority_redirect(text):
+            return respond(
+                Answer(
+                    Action.SAFETY_REDIRECT,
+                    "Hãy liên hệ nhân viên y tế hoặc dịch vụ cấp cứu khi khẩn cấp. Trợ lý không đánh giá mức độ bệnh.",
+                ),
+                Slots() if self.specialty.expanded else state.slots,
+                invalidate=True,
+            )
+        if self.specialty.expanded or state.context.navigation:
+            try:
+                navigation = await navigate(self, state, sid, turn, meta, now)
+                if navigation is not None:
+                    return navigation
+            except (CatalogUnavailable, TimeoutError, ConnectionError):
+                return respond(UNAVAILABLE, invalidate=True)
         booking = False
         if sensitive(text) and booking_only(text):
             try:
@@ -250,6 +272,7 @@ class Dialogue:
                     ("dung", "ngung", "huy", "khong", "cach", "sau khi ")
                 )
             )
+            or (self.specialty.expanded and alias_request(text))
             or service_phrases(text, self.specialty.phrases)
             and not any(
                 q in fold(text)
@@ -339,9 +362,45 @@ class Dialogue:
             catalog = self.catalog(cid)
             departments = await catalog.departments()
             if accepting:
+                nav = state.context.navigation
+                if nav:
+                    policy = (
+                        self.specialty.policy_loader(now)
+                        if self.specialty.policy_loader
+                        else None
+                    )
+                    route = (
+                        next((r for r in policy.routes if r.id == nav.route_id), None)
+                        if policy
+                        else None
+                    )
+                    valid_codes = (
+                        {route.code}
+                        if route and route.code
+                        else set(route.choices.values())
+                        if route
+                        else set()
+                    )
+                    if (
+                        not self.specialty.symptoms_enabled
+                        or not policy
+                        or policy.version != nav.policy_version
+                        or self.specialty.release != nav.model_version
+                        or nav.proposed_code not in valid_codes
+                    ):
+                        return respond(
+                            Answer(
+                                Action.SAFETY_REDIRECT,
+                                "Hướng dẫn gợi ý đã thay đổi. Bạn vui lòng chọn dịch vụ lại hoặc liên hệ nhân viên y tế.",
+                            ),
+                            Slots(),
+                            invalidate=True,
+                        )
                 dept = confirm(text, state.pending_department, departments)
                 if not dept:
                     return respond(CLARIFY)
+                if nav and dept.code != nav.proposed_code:
+                    return respond(CLARIFY, Slots(), invalidate=True)
                 patch = SlotPatch(Slots(specialty=dept.name, department_id=dept.id))
             elif "specialty" in patch.clear:
                 patch = SlotPatch(

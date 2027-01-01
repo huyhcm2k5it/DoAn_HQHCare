@@ -9,6 +9,7 @@ class Settings(BaseSettings):
     faq_version: str = ""
     encoder_version: str = ""
     specialty_version: str = ""
+    specialty_symptoms_enabled: bool = False
     facility_code: str = ""
     facility_name: str = ""
     identity_url: str = ""

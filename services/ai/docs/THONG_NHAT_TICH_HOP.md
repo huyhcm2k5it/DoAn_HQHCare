@@ -75,3 +75,11 @@ Xét ngày theo giờ Việt Nam, giá theo VND nguyên. Loại lịch đúng 17
 | Chất lượng toàn luồng | Dùng [checklist nghiệm thu](NGHIEM_THU.md) để tách 100 ca độc lập khỏi ca dùng khi sửa code. Ghi rõ khi dùng dịch vụ giả lập |
 
 Kiểm tra một thay đổi bằng [ca chọn thẻ và phủ định](../tests/test_selection_safety.py), [ca tích hợp FastAPI và PostgreSQL](../tests/test_runtime.py), [mẫu hợp đồng](../../../contracts/http/ai-examples/) và [ca giao diện](../../../apps/web/tests/hung-ai-chat.test.tsx). Khi phát hiện hai bên hiểu khác nhau, thêm một ca thể hiện hành vi thống nhất vào cùng PR.
+
+## Mở rộng SVM 2 v3 ngày 01/01/2027
+
+Gói chuyên khoa mới có schema riêng, các phép biến đổi dùng chung train/runtime và hai nhãn nội bộ cần hỏi thêm hoặc ngoài phạm vi. Không thêm nhãn vào Intent hoặc endpoint chat. Settings và Compose thêm AI_SPECIALTY_SYMPTOMS_ENABLED, mặc định false. Gói v2 vẫn nạp theo cách cũ.
+
+Context phiên có thêm navigation tùy chọn. Cần xử lý phiên navigation trước khi rollback code cũ, theo [hướng dẫn huấn luyện và rollback](../training/README.md). Không thêm bảng SQL. Luồng terminal --team có thể chọn cùng gói chuyên khoa với API, vẫn dùng lịch mô phỏng.
+
+[Ứng viên hiện tại](results/specialty-v3/) chưa đạt điều kiện không tăng lỗi gợi ý khoa. Chưa có policy triệu chứng được duyệt. Không tự kích hoạt AI hoặc coi đây là tính năng triệu chứng đã nghiệm thu trên Web.

@@ -3,7 +3,7 @@
 from dataclasses import dataclass, field
 from uuid import UUID, uuid4
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy import Engine, text
 
 from app.retrieval.faq import FAQContext
@@ -17,8 +17,18 @@ class ChatError(Exception):
         super().__init__(code)
 
 
+class NavigationContext(BaseModel):
+    model_config = ConfigDict(frozen=True, extra="forbid")
+    route_id: str
+    policy_version: str
+    model_version: str
+    attempts: int = Field(ge=1, le=2)
+    proposed_code: str | None = None
+
+
 class Context(BaseModel):
     model_config = ConfigDict(frozen=True, extra="forbid")
+    navigation: NavigationContext | None = None
     faq: FAQContext | None = None
     phrase: str | None = None
     rejected: UUID | None = None

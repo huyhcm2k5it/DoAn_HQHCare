@@ -30,6 +30,8 @@ async def resolve(text, slots, catalog, departments, specialty, now):
     # "Khám nội tổng quát" names a department. Only a separate match
     # against Catalog services can identify the billable service.
     words = " " + fold(text) + " "
+    if specialty.expanded and re.search(r"\b(?:hay|hoặc|hoac)\b", canonical(text)):
+        return Resolution(question="Bạn muốn tìm một dịch vụ nào trước?")
     explicit = [
         d
         for d in named(text, departments)
@@ -97,4 +99,12 @@ async def resolve(text, slots, catalog, departments, specialty, now):
             specialty.suggest, phrase, slots, departments
         )
         return Resolution(proposal=proposed, phrase=phrase)
+    if specialty.expanded:
+        from app.dialogue.specialty_navigation import alias_request
+
+        if alias_request(text):
+            proposed = await run_in_threadpool(
+                specialty.suggest, text, slots, departments
+            )
+            return Resolution(proposal=proposed, phrase=text)
     return Resolution()

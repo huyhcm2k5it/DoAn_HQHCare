@@ -42,6 +42,35 @@ def load_specialty(registry: Registry, settings: Settings) -> Specialty:
         if settings.encoder_version != revision:
             raise ValueError("MiniLM revision mismatch")
         model = read_json(folder / "specialty-model.json")
+        if model.get("schema_version") == "svm2-v3":
+            from app.nlu.specialty_model import SpecialtyModel
+            from app.nlu.specialty_policy import PolicyLoader
+
+            package = read_json(folder / "manifest.json")
+            from training.prepare import digest
+
+            if (
+                package.get("schema_version") != "specialty-release-v3"
+                or package.get("model_sha256")
+                != digest(folder / "specialty-model.json")
+                or package.get("release") != settings.specialty_version
+            ):
+                raise ValueError("Specialty package manifest mismatch")
+            checked = SpecialtyModel.model_validate(model)
+            if checked.encoder != revision:
+                raise ValueError("Specialty encoder mismatch")
+            encode(["kiểm tra mô hình"])
+            return Specialty(
+                classifier=lambda text: checked.predict([text], minilm_features)[0],
+                expanded=True,
+                symptoms_enabled=settings.specialty_symptoms_enabled,
+                policy_loader=PolicyLoader(
+                    folder / "navigation-policy.json",
+                    package.get("policy_sha256", ""),
+                    settings.facility_code,
+                ),
+                release=settings.specialty_version,
+            )
         validate_model(model, revision)
         # The approved list is deliberately separate from training examples.
         phrases = read_json(folder / "approved-phrases.json")

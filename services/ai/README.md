@@ -123,6 +123,7 @@ Mỗi ô đã đánh dấu biểu thị phần việc được triển khai và 
 | `AI_RULES_VERSION`, `AI_FAQ_VERSION` | Dùng mã luật và chỉ mục FAQ khớp với bản đang hoạt động trong [registry](app/ml/). |
 | `AI_FACILITY_CODE`, `AI_FACILITY_NAME` | Dùng cơ sở đã thống nhất cho Catalog và FAQ. |
 | `AI_SPECIALTY_VERSION` | Do Quân quản lý. Để trống nếu chưa bật SVM 2. |
+| `AI_SPECIALTY_SYMPTOMS_ENABLED` | Mặc định false. Chỉ bật với gói v3, policy đã duyệt đúng cơ sở và còn hiệu lực. |
 | `DATABASE_URL` | Dùng kết nối ứng dụng tới `ai_db` qua TLS. Giữ `DATABASE_URL_UNPOOLED` riêng cho migration. |
 
 Từ gốc repo, kiểm tra cấu hình mà không in giá trị bí mật. Chạy lệnh thứ hai sau khi đã có gói mô hình được kích hoạt, chỉ mục FAQ và các dịch vụ phụ thuộc.

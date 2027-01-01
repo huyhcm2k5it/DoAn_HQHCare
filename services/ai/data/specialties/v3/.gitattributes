@@ -1,0 +1,4 @@
+*.csv text eol=lf
+*.json text eol=lf
+# Preserve the measured split manifest byte for byte across checkouts.
+manifest.json -text !eol whitespace=cr-at-eol

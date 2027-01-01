@@ -1,0 +1,1177 @@
+text,target,family_id,kind,split,source_ref
+khám dây chằng,CXK,CXK-17,service_alias,train,specialty-v2
+kiểm tra hệ dây chằng khớp gối,CXK,CXK-17,service_alias,train,specialty-v2
+đánh giá dây chằng bên cơ xương khớp,CXK,CXK-17,service_alias,train,specialty-v2
+cho toi xin lich kham day chang,CXK,CXK-17,service_alias,train,specialty-v2
+tư vấn bảo vệ khớp,CXK,CXK-26,service_alias,train,specialty-v2
+hướng dẫn chăm sóc khớp,CXK,CXK-26,service_alias,train,specialty-v2
+xin lời khuyên về giữ gìn xương khớp,CXK,CXK-26,service_alias,train,specialty-v2
+dat lich tu van bao ve khop,CXK,CXK-26,service_alias,train,specialty-v2
+khám khớp gối,CXK,CXK-03,service_alias,train,specialty-v2
+kiểm tra hai đầu gối,CXK,CXK-03,service_alias,train,specialty-v2
+khám phần khớp ở đầu gối,CXK,CXK-03,service_alias,train,specialty-v2
+xin dat lich kham khop goi,CXK,CXK-03,service_alias,train,specialty-v2
+đo mật độ xương,CXK,CXK-15,service_alias,train,specialty-v2
+kiểm tra độ chắc của xương,CXK,CXK-15,service_alias,train,specialty-v2
+tư vấn đo mật độ khoáng xương,CXK,CXK-15,service_alias,train,specialty-v2
+xin hen do mat do xuong,CXK,CXK-15,service_alias,train,specialty-v2
+tái khám xương khớp,CXK,CXK-02,service_alias,train,specialty-v2
+hẹn khám lại cơ xương khớp,CXK,CXK-02,service_alias,train,specialty-v2
+kiểm tra lại khớp theo hẹn,CXK,CXK-02,service_alias,train,specialty-v2
+minh muon dang ky tai kham xuong khop,CXK,CXK-02,service_alias,train,specialty-v2
+tư vấn phim X quang xương,CXK,CXK-24,service_alias,train,specialty-v2
+nhờ bác sĩ xương khớp đọc phim,CXK,CXK-24,service_alias,train,specialty-v2
+xem lại phim chụp xương khớp,CXK,CXK-24,service_alias,train,specialty-v2
+hoi ve tu van phim x quang xuong,CXK,CXK-24,service_alias,train,specialty-v2
+khám cơ xương khớp thể thao,CXK,CXK-25,service_alias,train,specialty-v2
+kiểm tra hệ cơ xương khi chơi thể thao,CXK,CXK-25,service_alias,train,specialty-v2
+khám khớp cho người tập thể thao,CXK,CXK-25,service_alias,train,specialty-v2
+cho minh xin lich kham co xuong khop the thao,CXK,CXK-25,service_alias,train,specialty-v2
+khám cơ bắp,CXK,CXK-20,service_alias,train,specialty-v2
+đánh giá sức cơ tại khoa cơ xương khớp,CXK,CXK-20,service_alias,train,specialty-v2
+kiểm tra các nhóm cơ vận động,CXK,CXK-20,service_alias,train,specialty-v2
+xin dang ky kham co bap,CXK,CXK-20,service_alias,train,specialty-v2
+khám tầm vận động khớp,CXK,CXK-22,service_alias,train,specialty-v2
+đo biên độ cử động các khớp,CXK,CXK-22,service_alias,train,specialty-v2
+đánh giá độ linh hoạt của khớp,CXK,CXK-22,service_alias,train,specialty-v2
+em muon kham tam van dong khop,CXK,CXK-22,service_alias,train,specialty-v2
+khám khớp ngón tay,CXK,CXK-08,service_alias,train,specialty-v2
+kiểm tra các đốt ngón tay,CXK,CXK-08,service_alias,train,specialty-v2
+khám khớp bàn ngón tay,CXK,CXK-08,service_alias,train,specialty-v2
+minh muon kham khop ngon tay,CXK,CXK-08,service_alias,train,specialty-v2
+khám khớp cùng chậu,CXK,CXK-14,service_alias,train,specialty-v2
+đánh giá khớp cùng chậu,CXK,CXK-14,service_alias,train,specialty-v2
+kiểm tra vùng xương chậu bên xương khớp,CXK,CXK-14,service_alias,train,specialty-v2
+muon kham khop cung chau,CXK,CXK-14,service_alias,train,specialty-v2
+khám bao hoạt dịch,CXK,CXK-19,service_alias,train,specialty-v2
+kiểm tra bao hoạt dịch quanh khớp,CXK,CXK-19,service_alias,train,specialty-v2
+xem bao khớp bên cơ xương khớp,CXK,CXK-19,service_alias,train,specialty-v2
+dang ky kham bao hoat dich,CXK,CXK-19,service_alias,train,specialty-v2
+khám khớp ngón chân,CXK,CXK-10,service_alias,train,specialty-v2
+kiểm tra các khớp bàn chân,CXK,CXK-10,service_alias,train,specialty-v2
+xem khớp ngón chân cái,CXK,CXK-10,service_alias,train,specialty-v2
+cho em xin lich kham khop ngon chan,CXK,CXK-10,service_alias,train,specialty-v2
+khám cơ xương khớp người cao tuổi,CXK,CXK-27,service_alias,train,specialty-v2
+kiểm tra xương khớp cho người lớn tuổi,CXK,CXK-27,service_alias,train,specialty-v2
+đưa ông bà đi khám xương khớp,CXK,CXK-27,service_alias,train,specialty-v2
+toi muon kham co xuong khop nguoi cao tuoi,CXK,CXK-27,service_alias,train,specialty-v2
+khám nhiều khớp,CXK,CXK-28,service_alias,train,specialty-v2
+kiểm tra đồng thời nhiều khớp,CXK,CXK-28,service_alias,train,specialty-v2
+đánh giá toàn bộ hệ khớp,CXK,CXK-28,service_alias,train,specialty-v2
+tim noi kham nhieu khop,CXK,CXK-28,service_alias,train,specialty-v2
+siêu âm khớp,CXK,CXK-21,service_alias,train,specialty-v2
+tư vấn siêu âm cơ xương,CXK,CXK-21,service_alias,train,specialty-v2
+hỏi bác sĩ về siêu âm phần khớp,CXK,CXK-21,service_alias,train,specialty-v2
+can sieu am khop,CXK,CXK-21,service_alias,train,specialty-v2
+khám khớp khuỷu,CXK,CXK-06,service_alias,train,specialty-v2
+kiểm tra khớp khuỷu tay,CXK,CXK-06,service_alias,train,specialty-v2
+khám khớp cùi chỏ,CXK,CXK-06,service_alias,train,specialty-v2
+toi can kham khop khuyu,CXK,CXK-06,service_alias,train,specialty-v2
+khám gân gót,CXK,CXK-16,service_alias,train,specialty-v2
+kiểm tra gân Achilles,CXK,CXK-16,service_alias,train,specialty-v2
+xem gân vùng gót bên xương khớp,CXK,CXK-16,service_alias,train,specialty-v2
+cho toi hoi ve kham gan got,CXK,CXK-16,service_alias,train,specialty-v2
+kiểm tra khớp háng,CXK,CXK-04,service_alias,train,specialty-v2
+khám hai bên khớp háng,CXK,CXK-04,service_alias,train,specialty-v2
+đánh giá vận động khớp háng,CXK,CXK-04,service_alias,train,specialty-v2
+giup toi dang ky kiem tra khop hang,CXK,CXK-04,service_alias,train,specialty-v2
+khám khớp cổ tay,CXK,CXK-07,service_alias,train,specialty-v2
+kiểm tra cổ tay bên xương khớp,CXK,CXK-07,service_alias,train,specialty-v2
+đánh giá cử động khớp cổ tay,CXK,CXK-07,service_alias,train,specialty-v2
+toi xin lich kham khop co tay,CXK,CXK-07,service_alias,train,specialty-v2
+khám cột sống cổ,CXK,CXK-11,service_alias,train,specialty-v2
+kiểm tra đốt sống cổ,CXK,CXK-11,service_alias,train,specialty-v2
+khám phần cổ bên cơ xương khớp,CXK,CXK-11,service_alias,train,specialty-v2
+em can kham cot song co,CXK,CXK-11,service_alias,train,specialty-v2
+xem kết quả đo chức năng hô hấp,HOHAP,HOHAP-19,service_alias,train,specialty-v2
+đọc chỉ số hô hấp ký,HOHAP,HOHAP-19,service_alias,train,specialty-v2
+trao đổi kết quả đo phổi,HOHAP,HOHAP-19,service_alias,train,specialty-v2
+minh muon xem ket qua do chuc nang ho hap,HOHAP,HOHAP-19,service_alias,train,specialty-v2
+đo hô hấp ký,HOHAP,HOHAP-09,service_alias,train,specialty-v2
+tư vấn đo phế dung,HOHAP,HOHAP-09,service_alias,train,specialty-v2
+kiểm tra bằng máy hô hấp kí,HOHAP,HOHAP-09,service_alias,train,specialty-v2
+tim noi do ho hap ky,HOHAP,HOHAP-09,service_alias,train,specialty-v2
+khám phổi,HOHAP,HOHAP-03,service_alias,train,specialty-v2
+kiểm tra hai lá phổi,HOHAP,HOHAP-03,service_alias,train,specialty-v2
+khám chuyên khoa phổi,HOHAP,HOHAP-03,service_alias,train,specialty-v2
+em muon kham phoi,HOHAP,HOHAP-03,service_alias,train,specialty-v2
+tư vấn máy hỗ trợ thở,HOHAP,HOHAP-24,service_alias,train,specialty-v2
+hỏi bác sĩ hô hấp về máy trợ thở,HOHAP,HOHAP-24,service_alias,train,specialty-v2
+tư vấn thiết bị hỗ trợ hô hấp,HOHAP,HOHAP-24,service_alias,train,specialty-v2
+minh can tu van may ho tro tho,HOHAP,HOHAP-24,service_alias,train,specialty-v2
+tái khám hô hấp,HOHAP,HOHAP-02,service_alias,train,specialty-v2
+khám lại bên hô hấp,HOHAP,HOHAP-02,service_alias,train,specialty-v2
+hẹn gặp lại bác sĩ hô hấp,HOHAP,HOHAP-02,service_alias,train,specialty-v2
+can tai kham ho hap,HOHAP,HOHAP-02,service_alias,train,specialty-v2
+hướng dẫn tập thở bên hô hấp,HOHAP,HOHAP-22,service_alias,train,specialty-v2
+tư vấn bài tập thở với bác sĩ phổi,HOHAP,HOHAP-22,service_alias,train,specialty-v2
+học cách tập thở tại khoa hô hấp,HOHAP,HOHAP-22,service_alias,train,specialty-v2
+em can huong dan tap tho ben ho hap,HOHAP,HOHAP-22,service_alias,train,specialty-v2
+tư vấn phục hồi chức năng phổi,HOHAP,HOHAP-23,service_alias,train,specialty-v2
+hỏi về phục hồi hô hấp,HOHAP,HOHAP-23,service_alias,train,specialty-v2
+gặp bác sĩ phổi để tư vấn tập phục hồi,HOHAP,HOHAP-23,service_alias,train,specialty-v2
+hen tu van phuc hoi chuc nang phoi,HOHAP,HOHAP-23,service_alias,train,specialty-v2
+khám phế nang,HOHAP,HOHAP-26,service_alias,train,specialty-v2
+kiểm tra phế nang phổi,HOHAP,HOHAP-26,service_alias,train,specialty-v2
+tư vấn về chức năng phế nang,HOHAP,HOHAP-26,service_alias,train,specialty-v2
+xin hen kham phe nang,HOHAP,HOHAP-26,service_alias,train,specialty-v2
+khám màng phổi,HOHAP,HOHAP-06,service_alias,train,specialty-v2
+đánh giá màng phổi,HOHAP,HOHAP-06,service_alias,train,specialty-v2
+kiểm tra khoang màng phổi,HOHAP,HOHAP-06,service_alias,train,specialty-v2
+cho minh xin lich kham mang phoi,HOHAP,HOHAP-06,service_alias,train,specialty-v2
+theo dõi phổi định kỳ,HOHAP,HOHAP-28,service_alias,train,specialty-v2
+khám phổi thường niên,HOHAP,HOHAP-28,service_alias,train,specialty-v2
+kiểm tra hô hấp hằng năm,HOHAP,HOHAP-28,service_alias,train,specialty-v2
+cho toi xin lich theo doi phoi dinh ky,HOHAP,HOHAP-28,service_alias,train,specialty-v2
+khám nhu mô phổi,HOHAP,HOHAP-07,service_alias,train,specialty-v2
+kiểm tra mô phổi,HOHAP,HOHAP-07,service_alias,train,specialty-v2
+đánh giá phần nhu mô của phổi,HOHAP,HOHAP-07,service_alias,train,specialty-v2
+dat lich kham nhu mo phoi,HOHAP,HOHAP-07,service_alias,train,specialty-v2
+đo thể tích phổi,HOHAP,HOHAP-12,service_alias,train,specialty-v2
+đánh giá dung tích phổi,HOHAP,HOHAP-12,service_alias,train,specialty-v2
+kiểm tra sức chứa của phổi,HOHAP,HOHAP-12,service_alias,train,specialty-v2
+cho minh hoi ve do the tich phoi,HOHAP,HOHAP-12,service_alias,train,specialty-v2
+tư vấn nội soi phế quản,HOHAP,HOHAP-17,service_alias,train,specialty-v2
+hỏi về soi phế quản,HOHAP,HOHAP-17,service_alias,train,specialty-v2
+gặp bác sĩ hô hấp để hỏi về nội soi,HOHAP,HOHAP-17,service_alias,train,specialty-v2
+toi can tu van noi soi phe quan,HOHAP,HOHAP-17,service_alias,train,specialty-v2
+khám hô hấp người cao tuổi,HOHAP,HOHAP-27,service_alias,train,specialty-v2
+đưa ông bà đi khám phổi,HOHAP,HOHAP-27,service_alias,train,specialty-v2
+kiểm tra hô hấp cho người lớn tuổi,HOHAP,HOHAP-27,service_alias,train,specialty-v2
+cho toi hoi ve kham ho hap nguoi cao tuoi,HOHAP,HOHAP-27,service_alias,train,specialty-v2
+khám hô hấp khi ngủ,HOHAP,HOHAP-15,service_alias,train,specialty-v2
+tư vấn theo dõi nhịp thở lúc ngủ,HOHAP,HOHAP-15,service_alias,train,specialty-v2
+kiểm tra giấc ngủ bên hô hấp,HOHAP,HOHAP-15,service_alias,train,specialty-v2
+giup toi dang ky kham ho hap khi ngu,HOHAP,HOHAP-15,service_alias,train,specialty-v2
+khám tiểu phế quản,HOHAP,HOHAP-25,service_alias,train,specialty-v2
+kiểm tra đường thở nhỏ ở phổi,HOHAP,HOHAP-25,service_alias,train,specialty-v2
+đánh giá các nhánh phế quản nhỏ,HOHAP,HOHAP-25,service_alias,train,specialty-v2
+muon kham tieu phe quan,HOHAP,HOHAP-25,service_alias,train,specialty-v2
+tư vấn phim chụp phổi,HOHAP,HOHAP-18,service_alias,train,specialty-v2
+nhờ bác sĩ phổi đọc phim,HOHAP,HOHAP-18,service_alias,train,specialty-v2
+xem lại X quang phổi,HOHAP,HOHAP-18,service_alias,train,specialty-v2
+toi xin lich tu van phim chup phoi,HOHAP,HOHAP-18,service_alias,train,specialty-v2
+đo lưu lượng đỉnh,HOHAP,HOHAP-10,service_alias,train,specialty-v2
+kiểm tra lưu lượng thở ra tối đa,HOHAP,HOHAP-10,service_alias,train,specialty-v2
+tư vấn đo lưu lượng đỉnh thở ra,HOHAP,HOHAP-10,service_alias,train,specialty-v2
+cho toi do luu luong dinh,HOHAP,HOHAP-10,service_alias,train,specialty-v2
+kiểm tra cơ hô hấp,HOHAP,HOHAP-13,service_alias,train,specialty-v2
+đánh giá sức cơ hít vào,HOHAP,HOHAP-13,service_alias,train,specialty-v2
+đo sức mạnh nhóm cơ thở,HOHAP,HOHAP-13,service_alias,train,specialty-v2
+minh muon dang ky kiem tra co ho hap,HOHAP,HOHAP-13,service_alias,train,specialty-v2
+khám đường hô hấp dưới,HOHAP,HOHAP-08,service_alias,train,specialty-v2
+kiểm tra đường thở dưới,HOHAP,HOHAP-08,service_alias,train,specialty-v2
+khám đường dẫn khí dưới bên hô hấp,HOHAP,HOHAP-08,service_alias,train,specialty-v2
+toi muon kham duong ho hap duoi,HOHAP,HOHAP-08,service_alias,train,specialty-v2
+khám khí quản bên hô hấp,HOHAP,HOHAP-05,service_alias,train,specialty-v2
+kiểm tra khí quản tại khoa hô hấp,HOHAP,HOHAP-05,service_alias,train,specialty-v2
+xem khí quản với bác sĩ phổi,HOHAP,HOHAP-05,service_alias,train,specialty-v2
+hoi ve kham khi quan ben ho hap,HOHAP,HOHAP-05,service_alias,train,specialty-v2
+khám dịch kính,MAT,MAT-17,service_alias,train,specialty-v2
+kiểm tra dịch kính mắt,MAT,MAT-17,service_alias,train,specialty-v2
+kiểm tra phần dịch kính trong mắt,MAT,MAT-17,service_alias,train,specialty-v2
+cho minh xin lich kham dich kinh,MAT,MAT-17,service_alias,train,specialty-v2
+kiểm tra sắc giác,MAT,MAT-13,service_alias,train,specialty-v2
+đo khả năng phân biệt màu,MAT,MAT-13,service_alias,train,specialty-v2
+khám thị giác màu,MAT,MAT-13,service_alias,train,specialty-v2
+can kiem tra sac giac,MAT,MAT-13,service_alias,train,specialty-v2
+khám vận nhãn,MAT,MAT-20,service_alias,train,specialty-v2
+kiểm tra chuyển động của mắt,MAT,MAT-20,service_alias,train,specialty-v2
+đánh giá các cơ vận nhãn,MAT,MAT-20,service_alias,train,specialty-v2
+tim noi kham van nhan,MAT,MAT-20,service_alias,train,specialty-v2
+tư vấn chụp OCT mắt,MAT,MAT-29,service_alias,train,specialty-v2
+hỏi về chụp cắt lớp võng mạc,MAT,MAT-29,service_alias,train,specialty-v2
+xem kết quả OCT bên nhãn khoa,MAT,MAT-29,service_alias,train,specialty-v2
+toi xin lich tu van chup oct mat,MAT,MAT-29,service_alias,train,specialty-v2
+đo thị trường,MAT,MAT-12,service_alias,train,specialty-v2
+kiểm tra tầm nhìn ngoại vi,MAT,MAT-12,service_alias,train,specialty-v2
+đánh giá thị trường của mắt,MAT,MAT-12,service_alias,train,specialty-v2
+xin dang ky do thi truong,MAT,MAT-12,service_alias,train,specialty-v2
+đo kính mắt,MAT,MAT-23,service_alias,train,specialty-v2
+kiểm tra độ kính đang đeo,MAT,MAT-23,service_alias,train,specialty-v2
+khám mắt để đổi kính,MAT,MAT-23,service_alias,train,specialty-v2
+cho minh hoi ve do kinh mat,MAT,MAT-23,service_alias,train,specialty-v2
+khám mắt,MAT,MAT-01,service_alias,train,specialty-v2
+khám nhãn khoa,MAT,MAT-01,service_alias,train,specialty-v2
+tìm bác sĩ chuyên khoa mắt,MAT,MAT-01,service_alias,train,specialty-v2
+xin lich kham mat,MAT,MAT-01,service_alias,train,specialty-v2
+khám kết mạc,MAT,MAT-09,service_alias,train,specialty-v2
+kiểm tra kết mạc mắt,MAT,MAT-09,service_alias,train,specialty-v2
+khám lớp kết mạc,MAT,MAT-09,service_alias,train,specialty-v2
+cho toi xin lich kham ket mac,MAT,MAT-09,service_alias,train,specialty-v2
+đo điều tiết mắt,MAT,MAT-27,service_alias,train,specialty-v2
+kiểm tra khả năng điều tiết khi nhìn gần,MAT,MAT-27,service_alias,train,specialty-v2
+đánh giá chức năng điều tiết mắt,MAT,MAT-27,service_alias,train,specialty-v2
+tim cho do dieu tiet mat,MAT,MAT-27,service_alias,train,specialty-v2
+đo nhãn áp,MAT,MAT-05,service_alias,train,specialty-v2
+kiểm tra áp lực trong mắt,MAT,MAT-05,service_alias,train,specialty-v2
+đo áp suất nội nhãn,MAT,MAT-05,service_alias,train,specialty-v2
+minh can do nhan ap,MAT,MAT-05,service_alias,train,specialty-v2
+khám mi mắt,MAT,MAT-10,service_alias,train,specialty-v2
+kiểm tra mí mắt,MAT,MAT-10,service_alias,train,specialty-v2
+khám phần bờ mi,MAT,MAT-10,service_alias,train,specialty-v2
+cho em hoi ve kham mi mat,MAT,MAT-10,service_alias,train,specialty-v2
+khám thủy tinh thể,MAT,MAT-14,service_alias,train,specialty-v2
+kiểm tra thể thủy tinh của mắt,MAT,MAT-14,service_alias,train,specialty-v2
+đánh giá thủy tinh thể hai bên,MAT,MAT-14,service_alias,train,specialty-v2
+em muon kham thuy tinh the,MAT,MAT-14,service_alias,train,specialty-v2
+khám khúc xạ,MAT,MAT-04,service_alias,train,specialty-v2
+đo độ khúc xạ,MAT,MAT-04,service_alias,train,specialty-v2
+kiểm tra khúc xạ mắt,MAT,MAT-04,service_alias,train,specialty-v2
+hen kham khuc xa,MAT,MAT-04,service_alias,train,specialty-v2
+khám mắt người lớn tuổi,MAT,MAT-30,service_alias,train,specialty-v2
+đưa ông bà đi khám nhãn khoa,MAT,MAT-30,service_alias,train,specialty-v2
+kiểm tra thị giác cho người cao tuổi,MAT,MAT-30,service_alias,train,specialty-v2
+minh muon kham mat nguoi lon tuoi,MAT,MAT-30,service_alias,train,specialty-v2
+khám giác mạc,MAT,MAT-08,service_alias,train,specialty-v2
+kiểm tra giác mạc hai mắt,MAT,MAT-08,service_alias,train,specialty-v2
+xem bề mặt giác mạc,MAT,MAT-08,service_alias,train,specialty-v2
+cho toi hoi ve kham giac mac,MAT,MAT-08,service_alias,train,specialty-v2
+khám hốc mắt,MAT,MAT-18,service_alias,train,specialty-v2
+kiểm tra ổ mắt,MAT,MAT-18,service_alias,train,specialty-v2
+khám vùng hốc mắt bên nhãn khoa,MAT,MAT-18,service_alias,train,specialty-v2
+dat lich kham hoc mat,MAT,MAT-18,service_alias,train,specialty-v2
+khám đường lệ,MAT,MAT-28,service_alias,train,specialty-v2
+kiểm tra ống dẫn nước mắt,MAT,MAT-28,service_alias,train,specialty-v2
+khám lệ đạo,MAT,MAT-28,service_alias,train,specialty-v2
+toi can kham duong le,MAT,MAT-28,service_alias,train,specialty-v2
+khám thị giác hai mắt,MAT,MAT-21,service_alias,train,specialty-v2
+đánh giá phối hợp hai mắt,MAT,MAT-21,service_alias,train,specialty-v2
+kiểm tra khả năng nhìn hai mắt cùng lúc,MAT,MAT-21,service_alias,train,specialty-v2
+cho toi kham thi giac hai mat,MAT,MAT-21,service_alias,train,specialty-v2
+khám mắt sau phẫu thuật,MAT,MAT-25,service_alias,train,specialty-v2
+kiểm tra mắt sau mổ,MAT,MAT-25,service_alias,train,specialty-v2
+gặp bác sĩ nhãn khoa sau phẫu thuật,MAT,MAT-25,service_alias,train,specialty-v2
+xin dat lich kham mat sau phau thuat,MAT,MAT-25,service_alias,train,specialty-v2
+đo thị lực,MAT,MAT-03,service_alias,train,specialty-v2
+kiểm tra khả năng nhìn,MAT,MAT-03,service_alias,train,specialty-v2
+đánh giá sức nhìn hai mắt,MAT,MAT-03,service_alias,train,specialty-v2
+em can do thi luc,MAT,MAT-03,service_alias,train,specialty-v2
+khám mống mắt,MAT,MAT-26,service_alias,train,specialty-v2
+kiểm tra tròng đen ở mắt,MAT,MAT-26,service_alias,train,specialty-v2
+xem phần mống mắt,MAT,MAT-26,service_alias,train,specialty-v2
+giup toi dang ky kham mong mat,MAT,MAT-26,service_alias,train,specialty-v2
+tái khám ngoại,NGOAI,NGOAI-02,service_alias,train,specialty-v2
+khám lại với bác sĩ ngoại khoa,NGOAI,NGOAI-02,service_alias,train,specialty-v2
+hẹn lại bên ngoại tổng quát,NGOAI,NGOAI-02,service_alias,train,specialty-v2
+cho toi tai kham ngoai,NGOAI,NGOAI-02,service_alias,train,specialty-v2
+khám cắt chỉ,NGOAI,NGOAI-07,service_alias,train,specialty-v2
+tư vấn tháo chỉ bên ngoại,NGOAI,NGOAI-07,service_alias,train,specialty-v2
+kiểm tra chỉ khâu sau mổ,NGOAI,NGOAI-07,service_alias,train,specialty-v2
+giup toi dang ky kham cat chi,NGOAI,NGOAI-07,service_alias,train,specialty-v2
+khám ngoại tuyến vú,NGOAI,NGOAI-20,service_alias,train,specialty-v2
+tư vấn phẫu thuật tuyến vú,NGOAI,NGOAI-20,service_alias,train,specialty-v2
+kiểm tra tuyến vú tại khoa ngoại,NGOAI,NGOAI-20,service_alias,train,specialty-v2
+cho toi xin lich kham ngoai tuyen vu,NGOAI,NGOAI-20,service_alias,train,specialty-v2
+khám ngoại cho người lớn tuổi,NGOAI,NGOAI-29,service_alias,train,specialty-v2
+đưa ông bà đi khám ngoại tổng quát,NGOAI,NGOAI-29,service_alias,train,specialty-v2
+khám ngoại khoa người cao tuổi,NGOAI,NGOAI-29,service_alias,train,specialty-v2
+dat lich kham ngoai cho nguoi lon tuoi,NGOAI,NGOAI-29,service_alias,train,specialty-v2
+tư vấn thay băng ngoại khoa,NGOAI,NGOAI-08,service_alias,train,specialty-v2
+khám thay băng bên ngoại,NGOAI,NGOAI-08,service_alias,train,specialty-v2
+hỏi bác sĩ ngoại về băng vết mổ,NGOAI,NGOAI-08,service_alias,train,specialty-v2
+tim cho tu van thay bang ngoai khoa,NGOAI,NGOAI-08,service_alias,train,specialty-v2
+khám ngoại ổ bụng,NGOAI,NGOAI-11,service_alias,train,specialty-v2
+gặp bác sĩ ngoại bụng,NGOAI,NGOAI-11,service_alias,train,specialty-v2
+kiểm tra vùng bụng tại khoa ngoại,NGOAI,NGOAI-11,service_alias,train,specialty-v2
+minh muon kham ngoai o bung,NGOAI,NGOAI-11,service_alias,train,specialty-v2
+khám ngoại vùng bẹn,NGOAI,NGOAI-13,service_alias,train,specialty-v2
+hỏi bác sĩ ngoại về vùng bẹn,NGOAI,NGOAI-13,service_alias,train,specialty-v2
+khám vùng bẹn tại khoa ngoại,NGOAI,NGOAI-13,service_alias,train,specialty-v2
+cho em xin lich kham ngoai vung ben,NGOAI,NGOAI-13,service_alias,train,specialty-v2
+khám ngoại dạ dày,NGOAI,NGOAI-23,service_alias,train,specialty-v2
+tư vấn phẫu thuật dạ dày,NGOAI,NGOAI-23,service_alias,train,specialty-v2
+hỏi bác sĩ ngoại về mổ dạ dày,NGOAI,NGOAI-23,service_alias,train,specialty-v2
+xin dang ky kham ngoai da day,NGOAI,NGOAI-23,service_alias,train,specialty-v2
+tư vấn tiểu phẫu,NGOAI,NGOAI-10,service_alias,train,specialty-v2
+hỏi về thủ thuật ngoại khoa nhỏ,NGOAI,NGOAI-10,service_alias,train,specialty-v2
+khám trước khi làm tiểu phẫu,NGOAI,NGOAI-10,service_alias,train,specialty-v2
+toi xin lich tu van tieu phau,NGOAI,NGOAI-10,service_alias,train,specialty-v2
+kiểm tra vết mổ,NGOAI,NGOAI-06,service_alias,train,specialty-v2
+khám đường mổ,NGOAI,NGOAI-06,service_alias,train,specialty-v2
+xem lại vết phẫu thuật,NGOAI,NGOAI-06,service_alias,train,specialty-v2
+xin dat lich kiem tra vet mo,NGOAI,NGOAI-06,service_alias,train,specialty-v2
+tư vấn mổ mở,NGOAI,NGOAI-15,service_alias,train,specialty-v2
+trao đổi về phẫu thuật mở,NGOAI,NGOAI-15,service_alias,train,specialty-v2
+gặp bác sĩ ngoại để hỏi phương pháp mổ mở,NGOAI,NGOAI-15,service_alias,train,specialty-v2
+hen tu van mo mo,NGOAI,NGOAI-15,service_alias,train,specialty-v2
+khám hậu phẫu,NGOAI,NGOAI-05,service_alias,train,specialty-v2
+kiểm tra sức khỏe sau mổ bên ngoại,NGOAI,NGOAI-05,service_alias,train,specialty-v2
+tái khám sau phẫu thuật tổng quát,NGOAI,NGOAI-05,service_alias,train,specialty-v2
+minh muon dang ky kham hau phau,NGOAI,NGOAI-05,service_alias,train,specialty-v2
+tư vấn chăm sóc hậu phẫu,NGOAI,NGOAI-28,service_alias,train,specialty-v2
+hướng dẫn chăm sóc sau mổ bên ngoại,NGOAI,NGOAI-28,service_alias,train,specialty-v2
+gặp bác sĩ ngoại về chăm sóc tại nhà sau mổ,NGOAI,NGOAI-28,service_alias,train,specialty-v2
+cho minh xin lich tu van cham soc hau phau,NGOAI,NGOAI-28,service_alias,train,specialty-v2
+hội chẩn ngoại khoa,NGOAI,NGOAI-30,service_alias,train,specialty-v2
+xin ý kiến thứ hai về phẫu thuật,NGOAI,NGOAI-30,service_alias,train,specialty-v2
+tư vấn thêm với bác sĩ ngoại trước khi mổ,NGOAI,NGOAI-30,service_alias,train,specialty-v2
+toi muon hoi chan ngoai khoa,NGOAI,NGOAI-30,service_alias,train,specialty-v2
+khám trước mổ bên ngoại,NGOAI,NGOAI-04,service_alias,train,specialty-v2
+đánh giá trước phẫu thuật tại khoa ngoại,NGOAI,NGOAI-04,service_alias,train,specialty-v2
+hẹn bác sĩ ngoại khám tiền phẫu,NGOAI,NGOAI-04,service_alias,train,specialty-v2
+cho minh hoi ve kham truoc mo ben ngoai,NGOAI,NGOAI-04,service_alias,train,specialty-v2
+tư vấn dẫn lưu sau mổ,NGOAI,NGOAI-26,service_alias,train,specialty-v2
+kiểm tra ống dẫn lưu bên ngoại,NGOAI,NGOAI-26,service_alias,train,specialty-v2
+hỏi bác sĩ ngoại về ống dẫn lưu,NGOAI,NGOAI-26,service_alias,train,specialty-v2
+em xin hen tu van dan luu sau mo,NGOAI,NGOAI-26,service_alias,train,specialty-v2
+khám ngoại đường ruột,NGOAI,NGOAI-22,service_alias,train,specialty-v2
+hỏi về phẫu thuật ruột,NGOAI,NGOAI-22,service_alias,train,specialty-v2
+gặp bác sĩ ngoại về đường ruột,NGOAI,NGOAI-22,service_alias,train,specialty-v2
+dang ky kham ngoai duong ruot,NGOAI,NGOAI-22,service_alias,train,specialty-v2
+khám ngoại vùng cổ,NGOAI,NGOAI-18,service_alias,train,specialty-v2
+đánh giá vùng cổ bên ngoại khoa,NGOAI,NGOAI-18,service_alias,train,specialty-v2
+kiểm tra cổ với bác sĩ ngoại,NGOAI,NGOAI-18,service_alias,train,specialty-v2
+xin hen kham ngoai vung co,NGOAI,NGOAI-18,service_alias,train,specialty-v2
+khám vết thương bên ngoại,NGOAI,NGOAI-09,service_alias,train,specialty-v2
+kiểm tra vết thương ngoại khoa,NGOAI,NGOAI-09,service_alias,train,specialty-v2
+đánh giá vết thương tại khoa ngoại,NGOAI,NGOAI-09,service_alias,train,specialty-v2
+toi can kham vet thuong ben ngoai,NGOAI,NGOAI-09,service_alias,train,specialty-v2
+xem lại hồ sơ phẫu thuật,NGOAI,NGOAI-27,service_alias,train,specialty-v2
+đọc kết quả mổ với bác sĩ ngoại,NGOAI,NGOAI-27,service_alias,train,specialty-v2
+trao đổi biên bản phẫu thuật,NGOAI,NGOAI-27,service_alias,train,specialty-v2
+hoi ve xem lai ho so phau thuat,NGOAI,NGOAI-27,service_alias,train,specialty-v2
+tư vấn phẫu thuật,NGOAI,NGOAI-03,service_alias,train,specialty-v2
+gặp bác sĩ phẫu thuật,NGOAI,NGOAI-03,service_alias,train,specialty-v2
+hỏi ý kiến bác sĩ ngoại về việc mổ,NGOAI,NGOAI-03,service_alias,train,specialty-v2
+cho minh dang ky tu van phau thuat,NGOAI,NGOAI-03,service_alias,train,specialty-v2
+khám nhi tuổi thiếu niên,NHI,NHI-08,service_alias,train,specialty-v2
+khám sức khỏe tuổi vị thành niên bên nhi,NHI,NHI-08,service_alias,train,specialty-v2
+đưa con tuổi teen đến khoa nhi,NHI,NHI-08,service_alias,train,specialty-v2
+hoi ve kham nhi tuoi thieu nien,NHI,NHI-08,service_alias,train,specialty-v2
+khám trẻ tập đi,NHI,NHI-05,service_alias,train,specialty-v2
+đưa bé một tuổi đi khám nhi,NHI,NHI-05,service_alias,train,specialty-v2
+khám cho bé tuổi tập đi,NHI,NHI-05,service_alias,train,specialty-v2
+can kham tre tap di,NHI,NHI-05,service_alias,train,specialty-v2
+tư vấn giấc ngủ trẻ em,NHI,NHI-16,service_alias,train,specialty-v2
+kiểm tra nếp ngủ của bé bên nhi,NHI,NHI-16,service_alias,train,specialty-v2
+hỏi bác sĩ nhi về giấc ngủ của con,NHI,NHI-16,service_alias,train,specialty-v2
+minh muon dang ky tu van giac ngu tre em,NHI,NHI-16,service_alias,train,specialty-v2
+đo chiều cao cho trẻ,NHI,NHI-10,service_alias,train,specialty-v2
+kiểm tra tầm vóc của bé,NHI,NHI-10,service_alias,train,specialty-v2
+tư vấn phát triển chiều cao bên nhi,NHI,NHI-10,service_alias,train,specialty-v2
+dat lich do chieu cao cho tre,NHI,NHI-10,service_alias,train,specialty-v2
+tư vấn chăm sóc trẻ sinh non bên nhi,NHI,NHI-27,service_alias,train,specialty-v2
+theo dõi bé sinh thiếu tháng tại khoa nhi,NHI,NHI-27,service_alias,train,specialty-v2
+gặp bác sĩ nhi về chăm sóc trẻ sinh sớm,NHI,NHI-27,service_alias,train,specialty-v2
+minh can tu van cham soc tre sinh non ben nhi,NHI,NHI-27,service_alias,train,specialty-v2
+khám nhi trước tiêm chủng,NHI,NHI-20,service_alias,train,specialty-v2
+kiểm tra sức khỏe của bé trước tiêm bên nhi,NHI,NHI-20,service_alias,train,specialty-v2
+hỏi bác sĩ nhi về khám trước tiêm,NHI,NHI-20,service_alias,train,specialty-v2
+toi can kham nhi truoc tiem chung,NHI,NHI-20,service_alias,train,specialty-v2
+khám trẻ tuổi tiểu học,NHI,NHI-07,service_alias,train,specialty-v2
+đặt khám nhi cho con học cấp một,NHI,NHI-07,service_alias,train,specialty-v2
+kiểm tra sức khỏe trẻ tuổi đi học,NHI,NHI-07,service_alias,train,specialty-v2
+em xin hen kham tre tuoi tieu hoc,NHI,NHI-07,service_alias,train,specialty-v2
+theo dõi cân nặng của bé,NHI,NHI-11,service_alias,train,specialty-v2
+đánh giá cân nặng theo tuổi cho trẻ,NHI,NHI-11,service_alias,train,specialty-v2
+kiểm tra cân nặng tại khoa nhi,NHI,NHI-11,service_alias,train,specialty-v2
+toi muon theo doi can nang cua be,NHI,NHI-11,service_alias,train,specialty-v2
+xem kết quả xét nghiệm của bé bên nhi,NHI,NHI-29,service_alias,train,specialty-v2
+đọc kết quả kiểm tra với bác sĩ nhi,NHI,NHI-29,service_alias,train,specialty-v2
+hỏi khoa nhi về kết quả của con,NHI,NHI-29,service_alias,train,specialty-v2
+xin hen xem ket qua xet nghiem cua be ben nhi,NHI,NHI-29,service_alias,train,specialty-v2
+khám sức khỏe định kỳ cho bé,NHI,NHI-22,service_alias,train,specialty-v2
+kiểm tra sức khỏe trẻ em hằng năm,NHI,NHI-22,service_alias,train,specialty-v2
+khám nhi định kì,NHI,NHI-22,service_alias,train,specialty-v2
+minh muon kham suc khoe dinh ky cho be,NHI,NHI-22,service_alias,train,specialty-v2
+khám nhi sau xuất viện,NHI,NHI-23,service_alias,train,specialty-v2
+kiểm tra lại cho bé sau khi ra viện,NHI,NHI-23,service_alias,train,specialty-v2
+hẹn bác sĩ nhi sau đợt nằm viện,NHI,NHI-23,service_alias,train,specialty-v2
+xin lich kham nhi sau xuat vien,NHI,NHI-23,service_alias,train,specialty-v2
+tái khám nhi,NHI,NHI-02,service_alias,train,specialty-v2
+đưa bé khám lại theo hẹn,NHI,NHI-02,service_alias,train,specialty-v2
+gặp lại bác sĩ nhi,NHI,NHI-02,service_alias,train,specialty-v2
+cho em hoi ve tai kham nhi,NHI,NHI-02,service_alias,train,specialty-v2
+khám nhi,NHI,NHI-01,service_alias,train,specialty-v2
+đến chuyên khoa nhi,NHI,NHI-01,service_alias,train,specialty-v2
+khám bệnh trẻ em,NHI,NHI-01,service_alias,train,specialty-v2
+cho toi xin lich kham nhi,NHI,NHI-01,service_alias,train,specialty-v2
+tư vấn bú mẹ bên nhi,NHI,NHI-15,service_alias,train,specialty-v2
+gặp bác sĩ nhi về nuôi con bằng sữa mẹ,NHI,NHI-15,service_alias,train,specialty-v2
+hỏi khoa nhi về cho bé bú,NHI,NHI-15,service_alias,train,specialty-v2
+cho minh hoi ve tu van bu me ben nhi,NHI,NHI-15,service_alias,train,specialty-v2
+đánh giá vận động của bé,NHI,NHI-17,service_alias,train,specialty-v2
+khám phát triển vận động trẻ em,NHI,NHI-17,service_alias,train,specialty-v2
+kiểm tra kỹ năng vận động tại khoa nhi,NHI,NHI-17,service_alias,train,specialty-v2
+xin dat lich danh gia van dong cua be,NHI,NHI-17,service_alias,train,specialty-v2
+khám tiêu hóa tại khoa nhi,NHI,NHI-25,service_alias,train,specialty-v2
+khám nhi về đường ruột,NHI,NHI-25,service_alias,train,specialty-v2
+gặp bác sĩ nhi về tiêu hóa của bé,NHI,NHI-25,service_alias,train,specialty-v2
+em can kham tieu hoa tai khoa nhi,NHI,NHI-25,service_alias,train,specialty-v2
+tư vấn ăn dặm cho bé,NHI,NHI-14,service_alias,train,specialty-v2
+hỏi bác sĩ nhi về ăn dặm,NHI,NHI-14,service_alias,train,specialty-v2
+tư vấn cho trẻ bắt đầu ăn dặm,NHI,NHI-14,service_alias,train,specialty-v2
+cho minh dang ky tu van an dam cho be,NHI,NHI-14,service_alias,train,specialty-v2
+tư vấn chăm sóc trẻ tại nhà,NHI,NHI-30,service_alias,train,specialty-v2
+hướng dẫn chăm sóc bé với bác sĩ nhi,NHI,NHI-30,service_alias,train,specialty-v2
+hỏi khoa nhi về chăm sóc con tại nhà,NHI,NHI-30,service_alias,train,specialty-v2
+cho toi hoi ve tu van cham soc tre tai nha,NHI,NHI-30,service_alias,train,specialty-v2
+đánh giá ngôn ngữ trẻ em,NHI,NHI-18,service_alias,train,specialty-v2
+kiểm tra khả năng giao tiếp của bé bên nhi,NHI,NHI-18,service_alias,train,specialty-v2
+tư vấn phát triển lời nói với bác sĩ nhi,NHI,NHI-18,service_alias,train,specialty-v2
+giup toi dang ky danh gia ngon ngu tre em,NHI,NHI-18,service_alias,train,specialty-v2
+đo vòng đầu cho bé,NHI,NHI-12,service_alias,train,specialty-v2
+theo dõi vòng đầu của trẻ nhỏ,NHI,NHI-12,service_alias,train,specialty-v2
+kiểm tra chu vi đầu tại khoa nhi,NHI,NHI-12,service_alias,train,specialty-v2
+tim noi do vong dau cho be,NHI,NHI-12,service_alias,train,specialty-v2
+khám dinh dưỡng nhi,NHI,NHI-13,service_alias,train,specialty-v2
+đánh giá dinh dưỡng cho trẻ,NHI,NHI-13,service_alias,train,specialty-v2
+tư vấn chế độ ăn của bé bên nhi,NHI,NHI-13,service_alias,train,specialty-v2
+cho toi kham dinh duong nhi,NHI,NHI-13,service_alias,train,specialty-v2
+tư vấn tiền sử gia đình tại khoa nội,NOI,NOI-28,service_alias,train,specialty-v2
+trao đổi về bệnh sử gia đình với bác sĩ nội,NOI,NOI-28,service_alias,train,specialty-v2
+khám nội để rà soát tiền sử gia đình,NOI,NOI-28,service_alias,train,specialty-v2
+xin dat lich tu van tien su gia dinh tai khoa noi,NOI,NOI-28,service_alias,train,specialty-v2
+đánh giá huyết áp bên nội,NOI,NOI-24,service_alias,train,specialty-v2
+xem sổ đo huyết áp với bác sĩ nội,NOI,NOI-24,service_alias,train,specialty-v2
+khám nội để kiểm tra huyết áp,NOI,NOI-24,service_alias,train,specialty-v2
+cho toi danh gia huyet ap ben noi,NOI,NOI-24,service_alias,train,specialty-v2
+đánh giá các chỉ số sức khỏe bên nội,NOI,NOI-11,service_alias,train,specialty-v2
+đọc chỉ số sức khỏe với bác sĩ nội,NOI,NOI-11,service_alias,train,specialty-v2
+xem bảng theo dõi sức khỏe tại khoa nội,NOI,NOI-11,service_alias,train,specialty-v2
+cho toi hoi ve danh gia cac chi so suc khoe ben noi,NOI,NOI-11,service_alias,train,specialty-v2
+theo dõi sức khỏe dài hạn bên nội,NOI,NOI-29,service_alias,train,specialty-v2
+quản lý sức khỏe với bác sĩ nội tổng quát,NOI,NOI-29,service_alias,train,specialty-v2
+khám nội để lập kế hoạch theo dõi lâu dài,NOI,NOI-29,service_alias,train,specialty-v2
+giup toi dang ky theo doi suc khoe dai han ben noi,NOI,NOI-29,service_alias,train,specialty-v2
+tư vấn kiểm soát cân nặng tại khoa nội,NOI,NOI-15,service_alias,train,specialty-v2
+khám nội để theo dõi cân nặng,NOI,NOI-15,service_alias,train,specialty-v2
+hỏi bác sĩ nội về quản lý cân nặng,NOI,NOI-15,service_alias,train,specialty-v2
+xin dang ky tu van kiem soat can nang tai khoa noi,NOI,NOI-15,service_alias,train,specialty-v2
+khám nội cho người cao tuổi,NOI,NOI-06,service_alias,train,specialty-v2
+kiểm tra nội khoa người lớn tuổi,NOI,NOI-06,service_alias,train,specialty-v2
+đưa ông bà đi khám nội,NOI,NOI-06,service_alias,train,specialty-v2
+em can kham noi cho nguoi cao tuoi,NOI,NOI-06,service_alias,train,specialty-v2
+tư vấn chỉ số khối cơ thể bên nội,NOI,NOI-16,service_alias,train,specialty-v2
+xem chỉ số BMI với bác sĩ nội,NOI,NOI-16,service_alias,train,specialty-v2
+kiểm tra thể trạng tại khoa nội,NOI,NOI-16,service_alias,train,specialty-v2
+can tu van chi so khoi co the ben noi,NOI,NOI-16,service_alias,train,specialty-v2
+khám nội cho người trưởng thành,NOI,NOI-07,service_alias,train,specialty-v2
+khám nội tổng quát người lớn,NOI,NOI-07,service_alias,train,specialty-v2
+gặp bác sĩ nội dành cho người lớn,NOI,NOI-07,service_alias,train,specialty-v2
+hen kham noi cho nguoi truong thanh,NOI,NOI-07,service_alias,train,specialty-v2
+khám nội về chuyển hóa,NOI,NOI-17,service_alias,train,specialty-v2
+đánh giá chuyển hóa bên nội khoa,NOI,NOI-17,service_alias,train,specialty-v2
+gặp bác sĩ nội kiểm tra chuyển hóa,NOI,NOI-17,service_alias,train,specialty-v2
+em muon kham noi ve chuyen hoa,NOI,NOI-17,service_alias,train,specialty-v2
+tư vấn dinh dưỡng bên nội,NOI,NOI-14,service_alias,train,specialty-v2
+xem lại chế độ ăn với bác sĩ nội,NOI,NOI-14,service_alias,train,specialty-v2
+khám nội về dinh dưỡng,NOI,NOI-14,service_alias,train,specialty-v2
+dang ky tu van dinh duong ben noi,NOI,NOI-14,service_alias,train,specialty-v2
+đánh giá sức khỏe ban đầu bên nội,NOI,NOI-08,service_alias,train,specialty-v2
+khám nội lần đầu,NOI,NOI-08,service_alias,train,specialty-v2
+khám tổng quát lần đầu với bác sĩ nội,NOI,NOI-08,service_alias,train,specialty-v2
+minh can danh gia suc khoe ban dau ben noi,NOI,NOI-08,service_alias,train,specialty-v2
+xem kết quả mỡ máu với bác sĩ nội,NOI,NOI-19,service_alias,train,specialty-v2
+tư vấn chỉ số lipid máu bên nội khoa,NOI,NOI-19,service_alias,train,specialty-v2
+kiểm tra chỉ số cholesterol ở khoa nội,NOI,NOI-19,service_alias,train,specialty-v2
+hoi ve xem ket qua mo mau voi bac si noi,NOI,NOI-19,service_alias,train,specialty-v2
+khám nội sau xuất viện,NOI,NOI-09,service_alias,train,specialty-v2
+kiểm tra nội khoa sau khi ra viện,NOI,NOI-09,service_alias,train,specialty-v2
+hẹn bác sĩ nội sau đợt nằm viện,NOI,NOI-09,service_alias,train,specialty-v2
+muon kham noi sau xuat vien,NOI,NOI-09,service_alias,train,specialty-v2
+khám tổng quát mẫu,NOI,NOI-02,service_alias,train,specialty-v2
+khám tổng quát mẫu bên nội,NOI,NOI-02,service_alias,train,specialty-v2
+đặt dịch vụ khám tổng quát mẫu,NOI,NOI-02,service_alias,train,specialty-v2
+toi xin lich kham tong quat mau,NOI,NOI-02,service_alias,train,specialty-v2
+tư vấn chức năng gan tại khoa nội,NOI,NOI-23,service_alias,train,specialty-v2
+đọc chỉ số gan với bác sĩ nội,NOI,NOI-23,service_alias,train,specialty-v2
+kiểm tra men gan bên nội khoa,NOI,NOI-23,service_alias,train,specialty-v2
+tim noi tu van chuc nang gan tai khoa noi,NOI,NOI-23,service_alias,train,specialty-v2
+xem xét nghiệm nước tiểu bên nội,NOI,NOI-21,service_alias,train,specialty-v2
+hỏi bác sĩ nội về kết quả phân tích nước tiểu,NOI,NOI-21,service_alias,train,specialty-v2
+đọc chỉ số nước tiểu tại khoa nội,NOI,NOI-21,service_alias,train,specialty-v2
+dat lich xem xet nghiem nuoc tieu ben noi,NOI,NOI-21,service_alias,train,specialty-v2
+đọc kết quả đường huyết bên nội,NOI,NOI-18,service_alias,train,specialty-v2
+hỏi bác sĩ nội về chỉ số đường máu,NOI,NOI-18,service_alias,train,specialty-v2
+xem xét nghiệm đường huyết tại khoa nội,NOI,NOI-18,service_alias,train,specialty-v2
+em xin hen doc ket qua duong huyet ben noi,NOI,NOI-18,service_alias,train,specialty-v2
+khám nội tổng quát,NOI,NOI-01,service_alias,train,specialty-v2
+khám chuyên khoa nội tổng hợp,NOI,NOI-01,service_alias,train,specialty-v2
+đến phòng khám nội khoa,NOI,NOI-01,service_alias,train,specialty-v2
+toi can kham noi tong quat,NOI,NOI-01,service_alias,train,specialty-v2
+khám nội cho người làm ca đêm,NOI,NOI-13,service_alias,train,specialty-v2
+kiểm tra sức khỏe khi làm ca bên nội,NOI,NOI-13,service_alias,train,specialty-v2
+hỏi bác sĩ nội về sức khỏe khi làm việc ban đêm,NOI,NOI-13,service_alias,train,specialty-v2
+cho em hoi ve kham noi cho nguoi lam ca dem,NOI,NOI-13,service_alias,train,specialty-v2
+kiểm tra chức năng thận bên nội,NOI,NOI-22,service_alias,train,specialty-v2
+khám nội về chỉ số thận,NOI,NOI-22,service_alias,train,specialty-v2
+tư vấn kết quả chức năng thận với bác sĩ nội,NOI,NOI-22,service_alias,train,specialty-v2
+toi muon kiem tra chuc nang than ben noi,NOI,NOI-22,service_alias,train,specialty-v2
+khám định kỳ bên nội,NOI,NOI-04,service_alias,train,specialty-v2
+kiểm tra nội khoa hằng năm,NOI,NOI-04,service_alias,train,specialty-v2
+khám nội tổng quát thường niên,NOI,NOI-04,service_alias,train,specialty-v2
+xin lich kham dinh ky ben noi,NOI,NOI-04,service_alias,train,specialty-v2
+khám tá tràng,TIEUHOA,TIEUHOA-06,service_alias,train,specialty-v2
+kiểm tra hành tá tràng,TIEUHOA,TIEUHOA-06,service_alias,train,specialty-v2
+khám đoạn đầu ruột non bên tiêu hóa,TIEUHOA,TIEUHOA-06,service_alias,train,specialty-v2
+cho minh dang ky kham ta trang,TIEUHOA,TIEUHOA-06,service_alias,train,specialty-v2
+khám nhu động ruột,TIEUHOA,TIEUHOA-19,service_alias,train,specialty-v2
+kiểm tra hoạt động co bóp của ruột,TIEUHOA,TIEUHOA-19,service_alias,train,specialty-v2
+đánh giá vận động đường tiêu hóa,TIEUHOA,TIEUHOA-19,service_alias,train,specialty-v2
+minh can kham nhu dong ruot,TIEUHOA,TIEUHOA-19,service_alias,train,specialty-v2
+kiểm tra tiêu hóa định kỳ,TIEUHOA,TIEUHOA-24,service_alias,train,specialty-v2
+khám đường ruột hằng năm,TIEUHOA,TIEUHOA-24,service_alias,train,specialty-v2
+theo dõi sức khỏe tiêu hóa thường niên,TIEUHOA,TIEUHOA-24,service_alias,train,specialty-v2
+cho em hoi ve kiem tra tieu hoa dinh ky,TIEUHOA,TIEUHOA-24,service_alias,train,specialty-v2
+kiểm tra tiêu hóa sau nằm viện,TIEUHOA,TIEUHOA-30,service_alias,train,specialty-v2
+gặp bác sĩ tiêu hóa sau khi ra viện,TIEUHOA,TIEUHOA-30,service_alias,train,specialty-v2
+khám tiêu hóa sau xuất viện,TIEUHOA,TIEUHOA-30,service_alias,train,specialty-v2
+hoi ve kiem tra tieu hoa sau nam vien,TIEUHOA,TIEUHOA-30,service_alias,train,specialty-v2
+tái khám tiêu hóa,TIEUHOA,TIEUHOA-02,service_alias,train,specialty-v2
+kiểm tra lại đường tiêu hoá,TIEUHOA,TIEUHOA-02,service_alias,train,specialty-v2
+gặp lại bác sĩ tiêu hóa theo hẹn,TIEUHOA,TIEUHOA-02,service_alias,train,specialty-v2
+dat lich tai kham tieu hoa,TIEUHOA,TIEUHOA-02,service_alias,train,specialty-v2
+khám môn vị,TIEUHOA,TIEUHOA-27,service_alias,train,specialty-v2
+kiểm tra phần môn vị của dạ dày,TIEUHOA,TIEUHOA-27,service_alias,train,specialty-v2
+tư vấn về môn vị bên tiêu hóa,TIEUHOA,TIEUHOA-27,service_alias,train,specialty-v2
+can kham mon vi,TIEUHOA,TIEUHOA-27,service_alias,train,specialty-v2
+khám tiêu hóa,TIEUHOA,TIEUHOA-01,service_alias,train,specialty-v2
+khám chuyên khoa tiêu hoá,TIEUHOA,TIEUHOA-01,service_alias,train,specialty-v2
+đến phòng khám đường tiêu hóa,TIEUHOA,TIEUHOA-01,service_alias,train,specialty-v2
+cho minh xin lich kham tieu hoa,TIEUHOA,TIEUHOA-01,service_alias,train,specialty-v2
+tư vấn ăn uống bên tiêu hóa,TIEUHOA,TIEUHOA-22,service_alias,train,specialty-v2
+xem chế độ ăn với bác sĩ tiêu hóa,TIEUHOA,TIEUHOA-22,service_alias,train,specialty-v2
+hỏi khoa tiêu hóa về dinh dưỡng,TIEUHOA,TIEUHOA-22,service_alias,train,specialty-v2
+cho toi hoi ve tu van an uong ben tieu hoa,TIEUHOA,TIEUHOA-22,service_alias,train,specialty-v2
+tư vấn nội soi dạ dày,TIEUHOA,TIEUHOA-13,service_alias,train,specialty-v2
+hỏi về soi bao tử,TIEUHOA,TIEUHOA-13,service_alias,train,specialty-v2
+khám trước nội soi dạ dày,TIEUHOA,TIEUHOA-13,service_alias,train,specialty-v2
+toi xin lich tu van noi soi da day,TIEUHOA,TIEUHOA-13,service_alias,train,specialty-v2
+khám dạ dày,TIEUHOA,TIEUHOA-03,service_alias,train,specialty-v2
+kiểm tra bao tử,TIEUHOA,TIEUHOA-03,service_alias,train,specialty-v2
+hẹn bác sĩ xem dạ dày,TIEUHOA,TIEUHOA-03,service_alias,train,specialty-v2
+toi muon kham da day,TIEUHOA,TIEUHOA-03,service_alias,train,specialty-v2
+tư vấn nội soi đại tràng,TIEUHOA,TIEUHOA-14,service_alias,train,specialty-v2
+hỏi về soi ruột già,TIEUHOA,TIEUHOA-14,service_alias,train,specialty-v2
+khám chuẩn bị nội soi đại tràng,TIEUHOA,TIEUHOA-14,service_alias,train,specialty-v2
+minh muon tu van noi soi dai trang,TIEUHOA,TIEUHOA-14,service_alias,train,specialty-v2
+khám tâm vị dạ dày,TIEUHOA,TIEUHOA-26,service_alias,train,specialty-v2
+kiểm tra vùng nối thực quản và dạ dày,TIEUHOA,TIEUHOA-26,service_alias,train,specialty-v2
+đánh giá tâm vị bên tiêu hóa,TIEUHOA,TIEUHOA-26,service_alias,train,specialty-v2
+xin dang ky kham tam vi da day,TIEUHOA,TIEUHOA-26,service_alias,train,specialty-v2
+tư vấn nội soi thực quản,TIEUHOA,TIEUHOA-15,service_alias,train,specialty-v2
+hỏi bác sĩ về soi thực quản,TIEUHOA,TIEUHOA-15,service_alias,train,specialty-v2
+khám trước khi nội soi thực quản,TIEUHOA,TIEUHOA-15,service_alias,train,specialty-v2
+xin lich tu van noi soi thuc quan,TIEUHOA,TIEUHOA-15,service_alias,train,specialty-v2
+khám tuyến tụy,TIEUHOA,TIEUHOA-12,service_alias,train,specialty-v2
+kiểm tra tuyến tụy bên tiêu hóa,TIEUHOA,TIEUHOA-12,service_alias,train,specialty-v2
+gặp bác sĩ tiêu hóa kiểm tra tụy,TIEUHOA,TIEUHOA-12,service_alias,train,specialty-v2
+toi can kham tuyen tuy,TIEUHOA,TIEUHOA-12,service_alias,train,specialty-v2
+khám ruột non,TIEUHOA,TIEUHOA-07,service_alias,train,specialty-v2
+đánh giá ruột non,TIEUHOA,TIEUHOA-07,service_alias,train,specialty-v2
+kiểm tra phần ruột non,TIEUHOA,TIEUHOA-07,service_alias,train,specialty-v2
+cho minh hoi ve kham ruot non,TIEUHOA,TIEUHOA-07,service_alias,train,specialty-v2
+khám đại tràng,TIEUHOA,TIEUHOA-04,service_alias,train,specialty-v2
+kiểm tra ruột già,TIEUHOA,TIEUHOA-04,service_alias,train,specialty-v2
+tư vấn về đại tràng,TIEUHOA,TIEUHOA-04,service_alias,train,specialty-v2
+tim noi kham dai trang,TIEUHOA,TIEUHOA-04,service_alias,train,specialty-v2
+đánh giá chức năng nuốt bên tiêu hóa,TIEUHOA,TIEUHOA-29,service_alias,train,specialty-v2
+kiểm tra hoạt động nuốt với bác sĩ tiêu hóa,TIEUHOA,TIEUHOA-29,service_alias,train,specialty-v2
+tư vấn về chức năng nuốt tại khoa tiêu hóa,TIEUHOA,TIEUHOA-29,service_alias,train,specialty-v2
+em xin hen danh gia chuc nang nuot ben tieu hoa,TIEUHOA,TIEUHOA-29,service_alias,train,specialty-v2
+khám gan bên tiêu hóa,TIEUHOA,TIEUHOA-09,service_alias,train,specialty-v2
+kiểm tra gan với bác sĩ tiêu hóa,TIEUHOA,TIEUHOA-09,service_alias,train,specialty-v2
+đánh giá sức khỏe gan tại khoa tiêu hóa,TIEUHOA,TIEUHOA-09,service_alias,train,specialty-v2
+xin dat lich kham gan ben tieu hoa,TIEUHOA,TIEUHOA-09,service_alias,train,specialty-v2
+khám trực tràng bên tiêu hóa,TIEUHOA,TIEUHOA-08,service_alias,train,specialty-v2
+kiểm tra trực tràng với bác sĩ tiêu hóa,TIEUHOA,TIEUHOA-08,service_alias,train,specialty-v2
+tư vấn về trực tràng tại khoa tiêu hóa,TIEUHOA,TIEUHOA-08,service_alias,train,specialty-v2
+minh muon dang ky kham truc trang ben tieu hoa,TIEUHOA,TIEUHOA-08,service_alias,train,specialty-v2
+đọc kết quả nội soi tiêu hóa,TIEUHOA,TIEUHOA-16,service_alias,train,specialty-v2
+xem lại hình ảnh soi dạ dày với bác sĩ tiêu hóa,TIEUHOA,TIEUHOA-16,service_alias,train,specialty-v2
+trao đổi kết quả soi đường tiêu hóa,TIEUHOA,TIEUHOA-16,service_alias,train,specialty-v2
+cho em xin lich doc ket qua noi soi tieu hoa,TIEUHOA,TIEUHOA-16,service_alias,train,specialty-v2
+tư vấn đo độ đàn hồi gan,TIEUHOA,TIEUHOA-28,service_alias,train,specialty-v2
+hỏi bác sĩ tiêu hóa về đo đàn hồi gan,TIEUHOA,TIEUHOA-28,service_alias,train,specialty-v2
+xem kết quả đo đàn hồi gan,TIEUHOA,TIEUHOA-28,service_alias,train,specialty-v2
+em muon tu van do do dan hoi gan,TIEUHOA,TIEUHOA-28,service_alias,train,specialty-v2
+khám tim trước phẫu thuật,TIM,TIM-18,service_alias,train,specialty-v2
+kiểm tra tim mạch tiền phẫu,TIM,TIM-18,service_alias,train,specialty-v2
+đánh giá tim mạch trước mổ,TIM,TIM-18,service_alias,train,specialty-v2
+cho minh hoi ve kham tim truoc phau thuat,TIM,TIM-18,service_alias,train,specialty-v2
+khám buồng tim,TIM,TIM-28,service_alias,train,specialty-v2
+đánh giá tâm nhĩ và tâm thất,TIM,TIM-28,service_alias,train,specialty-v2
+kiểm tra kích thước các buồng tim,TIM,TIM-28,service_alias,train,specialty-v2
+em can kham buong tim,TIM,TIM-28,service_alias,train,specialty-v2
+khám tim người lớn tuổi,TIM,TIM-20,service_alias,train,specialty-v2
+đưa ông bà đi kiểm tra tim,TIM,TIM-20,service_alias,train,specialty-v2
+khám tim mạch cho người cao tuổi,TIM,TIM-20,service_alias,train,specialty-v2
+xin dat lich kham tim nguoi lon tuoi,TIM,TIM-20,service_alias,train,specialty-v2
+khám cơ tim,TIM,TIM-11,service_alias,train,specialty-v2
+kiểm tra chức năng cơ tim,TIM,TIM-11,service_alias,train,specialty-v2
+đánh giá sức co bóp của cơ tim,TIM,TIM-11,service_alias,train,specialty-v2
+hoi ve kham co tim,TIM,TIM-11,service_alias,train,specialty-v2
+kiểm tra van tim,TIM,TIM-10,service_alias,train,specialty-v2
+khám các lá van tim,TIM,TIM-10,service_alias,train,specialty-v2
+đánh giá hoạt động của van tim,TIM,TIM-10,service_alias,train,specialty-v2
+em xin hen kiem tra van tim,TIM,TIM-10,service_alias,train,specialty-v2
+khám động mạch cảnh bên tim mạch,TIM,TIM-30,service_alias,train,specialty-v2
+tư vấn siêu âm mạch cảnh với bác sĩ tim,TIM,TIM-30,service_alias,train,specialty-v2
+kiểm tra mạch cảnh tại khoa tim mạch,TIM,TIM-30,service_alias,train,specialty-v2
+minh can kham dong mach canh ben tim mach,TIM,TIM-30,service_alias,train,specialty-v2
+khám tim sau can thiệp,TIM,TIM-16,service_alias,train,specialty-v2
+tái khám sau can thiệp tim mạch,TIM,TIM-16,service_alias,train,specialty-v2
+kiểm tra tim sau thủ thuật,TIM,TIM-16,service_alias,train,specialty-v2
+cho toi kham tim sau can thiep,TIM,TIM-16,service_alias,train,specialty-v2
+đo Holter huyết áp bên tim mạch,TIM,TIM-08,service_alias,train,specialty-v2
+tư vấn theo dõi huyết áp 24 giờ với bác sĩ tim mạch,TIM,TIM-08,service_alias,train,specialty-v2
+đo huyết áp liên tục tại khoa tim mạch,TIM,TIM-08,service_alias,train,specialty-v2
+can do holter huyet ap ben tim mach,TIM,TIM-08,service_alias,train,specialty-v2
+khám tim sau mổ,TIM,TIM-17,service_alias,train,specialty-v2
+kiểm tra sau phẫu thuật tim bên tim mạch,TIM,TIM-17,service_alias,train,specialty-v2
+tái khám tim mạch sau mổ tim,TIM,TIM-17,service_alias,train,specialty-v2
+cho minh dang ky kham tim sau mo,TIM,TIM-17,service_alias,train,specialty-v2
+theo dõi nhịp tim,TIM,TIM-06,service_alias,train,specialty-v2
+kiểm tra nhịp đập của tim,TIM,TIM-06,service_alias,train,specialty-v2
+đánh giá nhịp tim lúc nghỉ,TIM,TIM-06,service_alias,train,specialty-v2
+dang ky theo doi nhip tim,TIM,TIM-06,service_alias,train,specialty-v2
+khám màng ngoài tim,TIM,TIM-12,service_alias,train,specialty-v2
+kiểm tra bao màng tim,TIM,TIM-12,service_alias,train,specialty-v2
+đánh giá màng tim,TIM,TIM-12,service_alias,train,specialty-v2
+cho minh xin lich kham mang ngoai tim,TIM,TIM-12,service_alias,train,specialty-v2
+khám tim cho người chơi thể thao,TIM,TIM-19,service_alias,train,specialty-v2
+đánh giá tim mạch trước khi tập luyện,TIM,TIM-19,service_alias,train,specialty-v2
+kiểm tra tim cho người chạy bộ,TIM,TIM-19,service_alias,train,specialty-v2
+minh muon dang ky kham tim cho nguoi choi the thao,TIM,TIM-19,service_alias,train,specialty-v2
+khám động mạch chủ bên tim mạch,TIM,TIM-13,service_alias,train,specialty-v2
+kiểm tra động mạch chủ với bác sĩ tim mạch,TIM,TIM-13,service_alias,train,specialty-v2
+tư vấn về mạch chủ tại khoa tim mạch,TIM,TIM-13,service_alias,train,specialty-v2
+dat lich kham dong mach chu ben tim mach,TIM,TIM-13,service_alias,train,specialty-v2
+đo điện tim,TIM,TIM-03,service_alias,train,specialty-v2
+kiểm tra điện tâm đồ,TIM,TIM-03,service_alias,train,specialty-v2
+hỏi về đo ECG,TIM,TIM-03,service_alias,train,specialty-v2
+cho toi hoi ve do dien tim,TIM,TIM-03,service_alias,train,specialty-v2
+khám mạch máu ngoại biên bên tim mạch,TIM,TIM-14,service_alias,train,specialty-v2
+đánh giá tuần hoàn ngoại biên với bác sĩ tim mạch,TIM,TIM-14,service_alias,train,specialty-v2
+kiểm tra mạch ở chân tại khoa tim mạch,TIM,TIM-14,service_alias,train,specialty-v2
+toi muon kham mach mau ngoai bien ben tim mach,TIM,TIM-14,service_alias,train,specialty-v2
+đánh giá nguy cơ tim mạch,TIM,TIM-23,service_alias,train,specialty-v2
+kiểm tra yếu tố nguy cơ tim mạch,TIM,TIM-23,service_alias,train,specialty-v2
+hỏi bác sĩ về tầm soát tim mạch,TIM,TIM-23,service_alias,train,specialty-v2
+toi can danh gia nguy co tim mach,TIM,TIM-23,service_alias,train,specialty-v2
+đo điện tim gắng sức,TIM,TIM-04,service_alias,train,specialty-v2
+tư vấn điện tâm đồ khi vận động,TIM,TIM-04,service_alias,train,specialty-v2
+hỏi về ECG gắng sức,TIM,TIM-04,service_alias,train,specialty-v2
+cho toi xin lich do dien tim gang suc,TIM,TIM-04,service_alias,train,specialty-v2
+khám tim định kỳ,TIM,TIM-21,service_alias,train,specialty-v2
+theo dõi tim mạch hằng năm,TIM,TIM-21,service_alias,train,specialty-v2
+kiểm tra tim mạch thường niên,TIM,TIM-21,service_alias,train,specialty-v2
+giup toi dang ky kham tim dinh ky,TIM,TIM-21,service_alias,train,specialty-v2
+siêu âm tim,TIM,TIM-05,service_alias,train,specialty-v2
+kiểm tra tim bằng siêu âm,TIM,TIM-05,service_alias,train,specialty-v2
+tư vấn siêu âm tim màu,TIM,TIM-05,service_alias,train,specialty-v2
+cho em hoi ve sieu am tim,TIM,TIM-05,service_alias,train,specialty-v2
+tái khám tim,TIM,TIM-02,service_alias,train,specialty-v2
+khám lại tim mạch theo hẹn,TIM,TIM-02,service_alias,train,specialty-v2
+gặp lại bác sĩ tim mạch,TIM,TIM-02,service_alias,train,specialty-v2
+xin hen tai kham tim,TIM,TIM-02,service_alias,train,specialty-v2
+tư vấn sức khỏe tim mạch,TIM,TIM-22,service_alias,train,specialty-v2
+gặp bác sĩ để hỏi cách chăm sóc tim,TIM,TIM-22,service_alias,train,specialty-v2
+tư vấn bảo vệ trái tim,TIM,TIM-22,service_alias,train,specialty-v2
+tim cho tu van suc khoe tim mach,TIM,TIM-22,service_alias,train,specialty-v2
+khám họng,TMH,TMH-05,service_alias,train,specialty-v2
+kiểm tra cổ họng,TMH,TMH-05,service_alias,train,specialty-v2
+khám vùng họng,TMH,TMH-05,service_alias,train,specialty-v2
+toi xin lich kham hong,TMH,TMH-05,service_alias,train,specialty-v2
+xem kết quả nội soi tai mũi họng,TMH,TMH-30,service_alias,train,specialty-v2
+đọc kết quả soi với bác sĩ TMH,TMH,TMH-30,service_alias,train,specialty-v2
+tư vấn sau nội soi tai mũi họng,TMH,TMH-30,service_alias,train,specialty-v2
+minh muon dang ky xem ket qua noi soi tai mui hong,TMH,TMH-30,service_alias,train,specialty-v2
+khám dây thanh,TMH,TMH-10,service_alias,train,specialty-v2
+kiểm tra dây thanh âm,TMH,TMH-10,service_alias,train,specialty-v2
+đánh giá hoạt động của thanh đới,TMH,TMH-10,service_alias,train,specialty-v2
+hen kham day thanh,TMH,TMH-10,service_alias,train,specialty-v2
+khám tai,TMH,TMH-03,service_alias,train,specialty-v2
+kiểm tra hai tai,TMH,TMH-03,service_alias,train,specialty-v2
+khám chuyên khoa tai,TMH,TMH-03,service_alias,train,specialty-v2
+tim cho kham tai,TMH,TMH-03,service_alias,train,specialty-v2
+tái khám tai mũi họng,TMH,TMH-02,service_alias,train,specialty-v2
+khám lại bên TMH,TMH,TMH-02,service_alias,train,specialty-v2
+gặp lại bác sĩ tai mũi họng,TMH,TMH-02,service_alias,train,specialty-v2
+giup toi dang ky tai kham tai mui hong,TMH,TMH-02,service_alias,train,specialty-v2
+khám màng nhĩ,TMH,TMH-13,service_alias,train,specialty-v2
+kiểm tra màng nhĩ hai bên,TMH,TMH-13,service_alias,train,specialty-v2
+xem màng nhĩ tai,TMH,TMH-13,service_alias,train,specialty-v2
+xin hen kham mang nhi,TMH,TMH-13,service_alias,train,specialty-v2
+nội soi thanh quản,TMH,TMH-22,service_alias,train,specialty-v2
+tư vấn soi thanh quản,TMH,TMH-22,service_alias,train,specialty-v2
+kiểm tra thanh quản qua nội soi,TMH,TMH-22,service_alias,train,specialty-v2
+hoi ve noi soi thanh quan,TMH,TMH-22,service_alias,train,specialty-v2
+khám mũi,TMH,TMH-04,service_alias,train,specialty-v2
+kiểm tra hốc mũi,TMH,TMH-04,service_alias,train,specialty-v2
+tư vấn về khoang mũi,TMH,TMH-04,service_alias,train,specialty-v2
+toi can kham mui,TMH,TMH-04,service_alias,train,specialty-v2
+khám vành tai,TMH,TMH-18,service_alias,train,specialty-v2
+kiểm tra tai ngoài,TMH,TMH-18,service_alias,train,specialty-v2
+xem phần vành tai,TMH,TMH-18,service_alias,train,specialty-v2
+xin dang ky kham vanh tai,TMH,TMH-18,service_alias,train,specialty-v2
+khám tai mũi họng định kỳ,TMH,TMH-29,service_alias,train,specialty-v2
+kiểm tra TMH hằng năm,TMH,TMH-29,service_alias,train,specialty-v2
+khám tai mũi họng thường niên,TMH,TMH-29,service_alias,train,specialty-v2
+cho minh hoi ve kham tai mui hong dinh ky,TMH,TMH-29,service_alias,train,specialty-v2
+khám tiền đình bên tai mũi họng,TMH,TMH-28,service_alias,train,specialty-v2
+đánh giá thăng bằng tại khoa TMH,TMH,TMH-28,service_alias,train,specialty-v2
+kiểm tra chức năng tiền đình với bác sĩ tai mũi họng,TMH,TMH-28,service_alias,train,specialty-v2
+cho minh dang ky kham tien dinh ben tai mui hong,TMH,TMH-28,service_alias,train,specialty-v2
+nội soi họng,TMH,TMH-21,service_alias,train,specialty-v2
+hỏi về soi họng,TMH,TMH-21,service_alias,train,specialty-v2
+kiểm tra họng bằng nội soi,TMH,TMH-21,service_alias,train,specialty-v2
+em xin hen noi soi hong,TMH,TMH-21,service_alias,train,specialty-v2
+nội soi ống tai,TMH,TMH-19,service_alias,train,specialty-v2
+tư vấn soi tai,TMH,TMH-19,service_alias,train,specialty-v2
+kiểm tra tai bằng nội soi,TMH,TMH-19,service_alias,train,specialty-v2
+can noi soi ong tai,TMH,TMH-19,service_alias,train,specialty-v2
+khám vòi nhĩ,TMH,TMH-26,service_alias,train,specialty-v2
+kiểm tra vòi tai,TMH,TMH-26,service_alias,train,specialty-v2
+đánh giá chức năng vòi nhĩ,TMH,TMH-26,service_alias,train,specialty-v2
+tim noi kham voi nhi,TMH,TMH-26,service_alias,train,specialty-v2
+khám thanh quản,TMH,TMH-09,service_alias,train,specialty-v2
+kiểm tra thanh quản,TMH,TMH-09,service_alias,train,specialty-v2
+đánh giá chức năng thanh quản,TMH,TMH-09,service_alias,train,specialty-v2
+em can kham thanh quan,TMH,TMH-09,service_alias,train,specialty-v2
+nội soi mũi,TMH,TMH-20,service_alias,train,specialty-v2
+tư vấn soi hốc mũi,TMH,TMH-20,service_alias,train,specialty-v2
+kiểm tra mũi bằng ống soi,TMH,TMH-20,service_alias,train,specialty-v2
+em muon noi soi mui,TMH,TMH-20,service_alias,train,specialty-v2
+khám tai trong,TMH,TMH-17,service_alias,train,specialty-v2
+kiểm tra ốc tai,TMH,TMH-17,service_alias,train,specialty-v2
+tư vấn về phần tai trong,TMH,TMH-17,service_alias,train,specialty-v2
+dang ky kham tai trong,TMH,TMH-17,service_alias,train,specialty-v2
+tư vấn máy trợ thính,TMH,TMH-27,service_alias,train,specialty-v2
+hỏi về thiết bị hỗ trợ nghe,TMH,TMH-27,service_alias,train,specialty-v2
+kiểm tra tai trước khi đeo máy trợ thính,TMH,TMH-27,service_alias,train,specialty-v2
+cho toi tu van may tro thinh,TMH,TMH-27,service_alias,train,specialty-v2
+khám vòm họng,TMH,TMH-12,service_alias,train,specialty-v2
+kiểm tra vùng vòm mũi họng,TMH,TMH-12,service_alias,train,specialty-v2
+tư vấn về vòm họng,TMH,TMH-12,service_alias,train,specialty-v2
+muon kham vom hong,TMH,TMH-12,service_alias,train,specialty-v2
+đánh giá khứu giác,TMH,TMH-24,service_alias,train,specialty-v2
+đo khả năng ngửi,TMH,TMH-24,service_alias,train,specialty-v2
+kiểm tra chức năng khứu giác,TMH,TMH-24,service_alias,train,specialty-v2
+dat lich danh gia khuu giac,TMH,TMH-24,service_alias,train,specialty-v2
+khám mũi xoang,TMH,TMH-06,service_alias,train,specialty-v2
+kiểm tra các xoang mũi,TMH,TMH-06,service_alias,train,specialty-v2
+đánh giá xoang cạnh mũi,TMH,TMH-06,service_alias,train,specialty-v2
+minh muon kham mui xoang,TMH,TMH-06,service_alias,train,specialty-v2
+khám cột sống ngực,CXK,CXK-13,service_alias,validation,specialty-v2
+kiểm tra các đốt sống ngực,CXK,CXK-13,service_alias,validation,specialty-v2
+khám phần lưng trên bên xương khớp,CXK,CXK-13,service_alias,validation,specialty-v2
+minh can kham cot song nguc,CXK,CXK-13,service_alias,validation,specialty-v2
+khám trục chân,CXK,CXK-23,service_alias,validation,specialty-v2
+kiểm tra trục chi dưới bên xương khớp,CXK,CXK-23,service_alias,validation,specialty-v2
+đánh giá trục hai chân tại khoa CXK,CXK,CXK-23,service_alias,validation,specialty-v2
+em xin hen kham truc chan,CXK,CXK-23,service_alias,validation,specialty-v2
+khám khớp cổ chân,CXK,CXK-09,service_alias,validation,specialty-v2
+kiểm tra khớp mắt cá chân,CXK,CXK-09,service_alias,validation,specialty-v2
+khám vận động cổ chân,CXK,CXK-09,service_alias,validation,specialty-v2
+xin lich kham khop co chan,CXK,CXK-09,service_alias,validation,specialty-v2
+khám hô hấp,HOHAP,HOHAP-01,service_alias,validation,specialty-v2
+đến chuyên khoa hô hấp,HOHAP,HOHAP-01,service_alias,validation,specialty-v2
+tìm phòng khám hô hấp,HOHAP,HOHAP-01,service_alias,validation,specialty-v2
+xin dang ky kham ho hap,HOHAP,HOHAP-01,service_alias,validation,specialty-v2
+khám phế quản,HOHAP,HOHAP-04,service_alias,validation,specialty-v2
+kiểm tra ống phế quản,HOHAP,HOHAP-04,service_alias,validation,specialty-v2
+khám đường phế quản,HOHAP,HOHAP-04,service_alias,validation,specialty-v2
+em xin hen kham phe quan,HOHAP,HOHAP-04,service_alias,validation,specialty-v2
+khám hô hấp gắng sức,HOHAP,HOHAP-16,service_alias,validation,specialty-v2
+đánh giá chức năng thở khi vận động,HOHAP,HOHAP-16,service_alias,validation,specialty-v2
+kiểm tra hô hấp khi tập luyện,HOHAP,HOHAP-16,service_alias,validation,specialty-v2
+tim cho kham ho hap gang suc,HOHAP,HOHAP-16,service_alias,validation,specialty-v2
+khám hoàng điểm,MAT,MAT-15,service_alias,validation,specialty-v2
+kiểm tra điểm vàng ở mắt,MAT,MAT-15,service_alias,validation,specialty-v2
+xem vùng hoàng điểm,MAT,MAT-15,service_alias,validation,specialty-v2
+em xin hen kham hoang diem,MAT,MAT-15,service_alias,validation,specialty-v2
+khám võng mạc,MAT,MAT-06,service_alias,validation,specialty-v2
+kiểm tra màng lưới của mắt,MAT,MAT-06,service_alias,validation,specialty-v2
+đánh giá võng mạc hai bên,MAT,MAT-06,service_alias,validation,specialty-v2
+muon kham vong mac,MAT,MAT-06,service_alias,validation,specialty-v2
+khám tuyến lệ,MAT,MAT-11,service_alias,validation,specialty-v2
+kiểm tra tuyến nước mắt,MAT,MAT-11,service_alias,validation,specialty-v2
+khám cơ quan tiết nước mắt,MAT,MAT-11,service_alias,validation,specialty-v2
+dang ky kham tuyen le,MAT,MAT-11,service_alias,validation,specialty-v2
+tư vấn sẹo phẫu thuật,NGOAI,NGOAI-25,service_alias,validation,specialty-v2
+kiểm tra sẹo mổ bên ngoại,NGOAI,NGOAI-25,service_alias,validation,specialty-v2
+xem lại sẹo phẫu thuật với bác sĩ ngoại,NGOAI,NGOAI-25,service_alias,validation,specialty-v2
+em muon tu van seo phau thuat,NGOAI,NGOAI-25,service_alias,validation,specialty-v2
+khám ngoại phần mềm,NGOAI,NGOAI-17,service_alias,validation,specialty-v2
+kiểm tra mô mềm tại khoa ngoại,NGOAI,NGOAI-17,service_alias,validation,specialty-v2
+tư vấn phẫu thuật phần mềm,NGOAI,NGOAI-17,service_alias,validation,specialty-v2
+muon kham ngoai phan mem,NGOAI,NGOAI-17,service_alias,validation,specialty-v2
+khám ngoại tổng quát,NGOAI,NGOAI-01,service_alias,validation,specialty-v2
+đến chuyên khoa ngoại tổng hợp,NGOAI,NGOAI-01,service_alias,validation,specialty-v2
+khám bên ngoại khoa,NGOAI,NGOAI-01,service_alias,validation,specialty-v2
+tim noi kham ngoai tong quat,NGOAI,NGOAI-01,service_alias,validation,specialty-v2
+khám hô hấp ở khoa nhi,NHI,NHI-26,service_alias,validation,specialty-v2
+kiểm tra phổi cho bé với bác sĩ nhi,NHI,NHI-26,service_alias,validation,specialty-v2
+khám nhi về hô hấp,NHI,NHI-26,service_alias,validation,specialty-v2
+hen kham ho hap o khoa nhi,NHI,NHI-26,service_alias,validation,specialty-v2
+tư vấn hành vi trẻ em,NHI,NHI-19,service_alias,validation,specialty-v2
+khám hành vi của bé tại khoa nhi,NHI,NHI-19,service_alias,validation,specialty-v2
+trao đổi với bác sĩ nhi về hành vi của con,NHI,NHI-19,service_alias,validation,specialty-v2
+tim cho tu van hanh vi tre em,NHI,NHI-19,service_alias,validation,specialty-v2
+kiểm tra tăng trưởng của bé,NHI,NHI-09,service_alias,validation,specialty-v2
+đánh giá biểu đồ tăng trưởng trẻ em,NHI,NHI-09,service_alias,validation,specialty-v2
+theo dõi tăng trưởng tại khoa nhi,NHI,NHI-09,service_alias,validation,specialty-v2
+cho minh xin lich kiem tra tang truong cua be,NHI,NHI-09,service_alias,validation,specialty-v2
+đánh giá đa cơ quan bên nội,NOI,NOI-30,service_alias,validation,specialty-v2
+kiểm tra nhiều hệ cơ quan tại khoa nội,NOI,NOI-30,service_alias,validation,specialty-v2
+xin đánh giá tổng hợp với bác sĩ nội,NOI,NOI-30,service_alias,validation,specialty-v2
+tim cho danh gia da co quan ben noi,NOI,NOI-30,service_alias,validation,specialty-v2
+tư vấn giấc ngủ ở khoa nội,NOI,NOI-25,service_alias,validation,specialty-v2
+khám nội về nếp ngủ,NOI,NOI-25,service_alias,validation,specialty-v2
+trao đổi với bác sĩ nội về giờ ngủ,NOI,NOI-25,service_alias,validation,specialty-v2
+cho minh dang ky tu van giac ngu o khoa noi,NOI,NOI-25,service_alias,validation,specialty-v2
+đọc công thức máu bên nội,NOI,NOI-20,service_alias,validation,specialty-v2
+xem kết quả huyết học với bác sĩ nội,NOI,NOI-20,service_alias,validation,specialty-v2
+khám nội để đọc xét nghiệm máu,NOI,NOI-20,service_alias,validation,specialty-v2
+cho minh xin lich doc cong thuc mau ben noi,NOI,NOI-20,service_alias,validation,specialty-v2
+tư vấn hệ vi sinh đường ruột,TIEUHOA,TIEUHOA-20,service_alias,validation,specialty-v2
+gặp bác sĩ tiêu hóa về hệ vi sinh,TIEUHOA,TIEUHOA-20,service_alias,validation,specialty-v2
+hỏi về vi khuẩn đường ruột bên tiêu hóa,TIEUHOA,TIEUHOA-20,service_alias,validation,specialty-v2
+muon tu van he vi sinh duong ruot,TIEUHOA,TIEUHOA-20,service_alias,validation,specialty-v2
+kiểm tra chức năng tiêu hóa,TIEUHOA,TIEUHOA-21,service_alias,validation,specialty-v2
+đánh giá hoạt động của hệ tiêu hóa,TIEUHOA,TIEUHOA-21,service_alias,validation,specialty-v2
+khám chức năng bộ máy tiêu hoá,TIEUHOA,TIEUHOA-21,service_alias,validation,specialty-v2
+xin hen kiem tra chuc nang tieu hoa,TIEUHOA,TIEUHOA-21,service_alias,validation,specialty-v2
+tư vấn tầm soát đường tiêu hóa,TIEUHOA,TIEUHOA-25,service_alias,validation,specialty-v2
+hỏi bác sĩ tiêu hóa về sàng lọc,TIEUHOA,TIEUHOA-25,service_alias,validation,specialty-v2
+khám tầm soát hệ tiêu hoá,TIEUHOA,TIEUHOA-25,service_alias,validation,specialty-v2
+dang ky tu van tam soat duong tieu hoa,TIEUHOA,TIEUHOA-25,service_alias,validation,specialty-v2
+khám mạch vành,TIM,TIM-09,service_alias,validation,specialty-v2
+kiểm tra động mạch vành,TIM,TIM-09,service_alias,validation,specialty-v2
+khám hệ mạch nuôi tim,TIM,TIM-09,service_alias,validation,specialty-v2
+em muon kham mach vanh,TIM,TIM-09,service_alias,validation,specialty-v2
+xem kết quả khám tim,TIM,TIM-25,service_alias,validation,specialty-v2
+nhờ bác sĩ tim đọc kết quả,TIM,TIM-25,service_alias,validation,specialty-v2
+trao đổi chỉ số kiểm tra tim mạch,TIM,TIM-25,service_alias,validation,specialty-v2
+minh muon xem ket qua kham tim,TIM,TIM-25,service_alias,validation,specialty-v2
+kiểm tra máy tạo nhịp tim,TIM,TIM-15,service_alias,validation,specialty-v2
+tái khám máy tạo nhịp,TIM,TIM-15,service_alias,validation,specialty-v2
+hẹn bác sĩ tim mạch kiểm tra thiết bị tạo nhịp,TIM,TIM-15,service_alias,validation,specialty-v2
+tim noi kiem tra may tao nhip tim,TIM,TIM-15,service_alias,validation,specialty-v2
+khám tai mũi họng,TMH,TMH-01,service_alias,validation,specialty-v2
+khám chuyên khoa TMH,TMH,TMH-01,service_alias,validation,specialty-v2
+đến phòng khám tai mũi họng,TMH,TMH-01,service_alias,validation,specialty-v2
+xin dat lich kham tai mui hong,TMH,TMH-01,service_alias,validation,specialty-v2
+khám amidan,TMH,TMH-07,service_alias,validation,specialty-v2
+kiểm tra a mi đan,TMH,TMH-07,service_alias,validation,specialty-v2
+khám phần amidan ở họng,TMH,TMH-07,service_alias,validation,specialty-v2
+xin lich kham amidan,TMH,TMH-07,service_alias,validation,specialty-v2
+đo thính lực,TMH,TMH-14,service_alias,validation,specialty-v2
+kiểm tra sức nghe,TMH,TMH-14,service_alias,validation,specialty-v2
+đánh giá khả năng nghe hai tai,TMH,TMH-14,service_alias,validation,specialty-v2
+cho toi hoi ve do thinh luc,TMH,TMH-14,service_alias,validation,specialty-v2
+khám sụn khớp,CXK,CXK-18,service_alias,test,specialty-v2
+kiểm tra phần sụn ở khớp,CXK,CXK-18,service_alias,test,specialty-v2
+tư vấn về sụn bên xương khớp,CXK,CXK-18,service_alias,test,specialty-v2
+cho em hoi ve kham sun khop,CXK,CXK-18,service_alias,test,specialty-v2
+khám cột sống thắt lưng,CXK,CXK-12,service_alias,test,specialty-v2
+kiểm tra đốt sống lưng,CXK,CXK-12,service_alias,test,specialty-v2
+khám xương khớp vùng lưng dưới,CXK,CXK-12,service_alias,test,specialty-v2
+hen kham cot song that lung,CXK,CXK-12,service_alias,test,specialty-v2
+khám gân bàn tay,CXK,CXK-29,service_alias,test,specialty-v2
+kiểm tra gân gấp ngón tay,CXK,CXK-29,service_alias,test,specialty-v2
+xem gân duỗi bàn tay bên xương khớp,CXK,CXK-29,service_alias,test,specialty-v2
+cho toi kham gan ban tay,CXK,CXK-29,service_alias,test,specialty-v2
+khám định kỳ sức khỏe xương,CXK,CXK-30,service_alias,test,specialty-v2
+theo dõi sức khỏe xương hằng năm,CXK,CXK-30,service_alias,test,specialty-v2
+kiểm tra xương định kì,CXK,CXK-30,service_alias,test,specialty-v2
+cho minh dang ky kham dinh ky suc khoe xuong,CXK,CXK-30,service_alias,test,specialty-v2
+khám khớp vai,CXK,CXK-05,service_alias,test,specialty-v2
+kiểm tra vận động vai,CXK,CXK-05,service_alias,test,specialty-v2
+khám phần khớp ở vai,CXK,CXK-05,service_alias,test,specialty-v2
+tim cho kham khop vai,CXK,CXK-05,service_alias,test,specialty-v2
+khám cơ xương khớp,CXK,CXK-01,service_alias,test,specialty-v2
+khám chuyên khoa xương cơ khớp,CXK,CXK-01,service_alias,test,specialty-v2
+đến phòng khám cơ xương khớp,CXK,CXK-01,service_alias,test,specialty-v2
+cho minh hoi ve kham co xuong khop,CXK,CXK-01,service_alias,test,specialty-v2
+tư vấn đo oxy máu bên hô hấp,HOHAP,HOHAP-14,service_alias,test,specialty-v2
+kiểm tra độ bão hòa oxy tại khoa hô hấp,HOHAP,HOHAP-14,service_alias,test,specialty-v2
+hỏi bác sĩ phổi về đo SpO2,HOHAP,HOHAP-14,service_alias,test,specialty-v2
+xin dat lich tu van do oxy mau ben ho hap,HOHAP,HOHAP-14,service_alias,test,specialty-v2
+đánh giá trao đổi khí ở phổi,HOHAP,HOHAP-11,service_alias,test,specialty-v2
+đo khả năng khuếch tán của phổi,HOHAP,HOHAP-11,service_alias,test,specialty-v2
+tư vấn đo DLCO bên hô hấp,HOHAP,HOHAP-11,service_alias,test,specialty-v2
+cho minh dang ky danh gia trao doi khi o phoi,HOHAP,HOHAP-11,service_alias,test,specialty-v2
+tư vấn sức khỏe phổi trước chuyến bay,HOHAP,HOHAP-30,service_alias,test,specialty-v2
+kiểm tra hô hấp trước khi đi máy bay,HOHAP,HOHAP-30,service_alias,test,specialty-v2
+gặp bác sĩ phổi trước khi bay,HOHAP,HOHAP-30,service_alias,test,specialty-v2
+dang ky tu van suc khoe phoi truoc chuyen bay,HOHAP,HOHAP-30,service_alias,test,specialty-v2
+khám phổi cho người làm việc trong môi trường bụi,HOHAP,HOHAP-21,service_alias,test,specialty-v2
+kiểm tra phổi nghề nghiệp,HOHAP,HOHAP-21,service_alias,test,specialty-v2
+khám hô hấp theo nghề,HOHAP,HOHAP-21,service_alias,test,specialty-v2
+cho em xin lich kham phoi cho nguoi lam viec trong moi truong bui,HOHAP,HOHAP-21,service_alias,test,specialty-v2
+tư vấn cai thuốc lá bên hô hấp,HOHAP,HOHAP-20,service_alias,test,specialty-v2
+gặp bác sĩ phổi về bỏ thuốc lá,HOHAP,HOHAP-20,service_alias,test,specialty-v2
+hỏi khoa hô hấp về cai thuốc lá,HOHAP,HOHAP-20,service_alias,test,specialty-v2
+xin lich tu van cai thuoc la ben ho hap,HOHAP,HOHAP-20,service_alias,test,specialty-v2
+khám cơ hoành bên hô hấp,HOHAP,HOHAP-29,service_alias,test,specialty-v2
+đánh giá hoạt động cơ hoành tại khoa hô hấp,HOHAP,HOHAP-29,service_alias,test,specialty-v2
+kiểm tra cơ hoành với bác sĩ phổi,HOHAP,HOHAP-29,service_alias,test,specialty-v2
+cho em hoi ve kham co hoanh ben ho hap,HOHAP,HOHAP-29,service_alias,test,specialty-v2
+tư vấn kính áp tròng,MAT,MAT-22,service_alias,test,specialty-v2
+khám mắt để đeo lens,MAT,MAT-22,service_alias,test,specialty-v2
+kiểm tra mắt trước khi dùng kính tiếp xúc,MAT,MAT-22,service_alias,test,specialty-v2
+cho minh dang ky tu van kinh ap trong,MAT,MAT-22,service_alias,test,specialty-v2
+soi đáy mắt,MAT,MAT-07,service_alias,test,specialty-v2
+kiểm tra đáy mắt,MAT,MAT-07,service_alias,test,specialty-v2
+tư vấn chụp đáy mắt,MAT,MAT-07,service_alias,test,specialty-v2
+xin hen soi day mat,MAT,MAT-07,service_alias,test,specialty-v2
+khám thần kinh thị giác,MAT,MAT-16,service_alias,test,specialty-v2
+kiểm tra dây thần kinh thị giác bên nhãn khoa,MAT,MAT-16,service_alias,test,specialty-v2
+khám gai thị,MAT,MAT-16,service_alias,test,specialty-v2
+hoi ve kham than kinh thi giac,MAT,MAT-16,service_alias,test,specialty-v2
+khám mắt định kỳ,MAT,MAT-24,service_alias,test,specialty-v2
+kiểm tra mắt hằng năm,MAT,MAT-24,service_alias,test,specialty-v2
+khám nhãn khoa thường niên,MAT,MAT-24,service_alias,test,specialty-v2
+minh muon dang ky kham mat dinh ky,MAT,MAT-24,service_alias,test,specialty-v2
+tái khám mắt,MAT,MAT-02,service_alias,test,specialty-v2
+khám lại bên nhãn khoa,MAT,MAT-02,service_alias,test,specialty-v2
+gặp lại bác sĩ mắt theo hẹn,MAT,MAT-02,service_alias,test,specialty-v2
+cho em xin lich tai kham mat,MAT,MAT-02,service_alias,test,specialty-v2
+đo độ dày giác mạc,MAT,MAT-19,service_alias,test,specialty-v2
+tư vấn đo bề dày giác mạc,MAT,MAT-19,service_alias,test,specialty-v2
+kiểm tra độ dày của giác mạc mắt,MAT,MAT-19,service_alias,test,specialty-v2
+toi muon do do day giac mac,MAT,MAT-19,service_alias,test,specialty-v2
+khám ngoại tuyến giáp,NGOAI,NGOAI-19,service_alias,test,specialty-v2
+tư vấn phẫu thuật tuyến giáp,NGOAI,NGOAI-19,service_alias,test,specialty-v2
+gặp bác sĩ ngoại về mổ tuyến giáp,NGOAI,NGOAI-19,service_alias,test,specialty-v2
+cho toi hoi ve kham ngoai tuyen giap,NGOAI,NGOAI-19,service_alias,test,specialty-v2
+khám ngoại thành bụng,NGOAI,NGOAI-12,service_alias,test,specialty-v2
+tư vấn phẫu thuật thành bụng,NGOAI,NGOAI-12,service_alias,test,specialty-v2
+kiểm tra thành bụng bên ngoại,NGOAI,NGOAI-12,service_alias,test,specialty-v2
+xin lich kham ngoai thanh bung,NGOAI,NGOAI-12,service_alias,test,specialty-v2
+khám ngoại rốn,NGOAI,NGOAI-24,service_alias,test,specialty-v2
+kiểm tra vùng rốn ở khoa ngoại,NGOAI,NGOAI-24,service_alias,test,specialty-v2
+khám vùng quanh rốn bên ngoại khoa,NGOAI,NGOAI-24,service_alias,test,specialty-v2
+can kham ngoai ron,NGOAI,NGOAI-24,service_alias,test,specialty-v2
+tư vấn ngoại khoa trong ngày,NGOAI,NGOAI-16,service_alias,test,specialty-v2
+hỏi về phẫu thuật trong ngày,NGOAI,NGOAI-16,service_alias,test,specialty-v2
+xin tư vấn mổ về trong ngày,NGOAI,NGOAI-16,service_alias,test,specialty-v2
+minh can tu van ngoai khoa trong ngay,NGOAI,NGOAI-16,service_alias,test,specialty-v2
+khám ngoại gan mật,NGOAI,NGOAI-21,service_alias,test,specialty-v2
+tư vấn mổ gan mật,NGOAI,NGOAI-21,service_alias,test,specialty-v2
+khám gan mật bên ngoại khoa,NGOAI,NGOAI-21,service_alias,test,specialty-v2
+cho em hoi ve kham ngoai gan mat,NGOAI,NGOAI-21,service_alias,test,specialty-v2
+tư vấn mổ nội soi,NGOAI,NGOAI-14,service_alias,test,specialty-v2
+hỏi về phẫu thuật nội soi,NGOAI,NGOAI-14,service_alias,test,specialty-v2
+gặp bác sĩ ngoại để tư vấn mổ bằng nội soi,NGOAI,NGOAI-14,service_alias,test,specialty-v2
+em can tu van mo noi soi,NGOAI,NGOAI-14,service_alias,test,specialty-v2
+khám trẻ sơ sinh bên nhi,NHI,NHI-03,service_alias,test,specialty-v2
+kiểm tra bé sơ sinh tại khoa nhi,NHI,NHI-03,service_alias,test,specialty-v2
+khám nhi cho bé mới sinh,NHI,NHI-03,service_alias,test,specialty-v2
+dang ky kham tre so sinh ben nhi,NHI,NHI-03,service_alias,test,specialty-v2
+tư vấn lịch tiêm cho bé bên nhi,NHI,NHI-21,service_alias,test,specialty-v2
+xem sổ tiêm chủng với bác sĩ nhi,NHI,NHI-21,service_alias,test,specialty-v2
+hỏi khoa nhi về lịch tiêm của con,NHI,NHI-21,service_alias,test,specialty-v2
+toi xin lich tu van lich tiem cho be ben nhi,NHI,NHI-21,service_alias,test,specialty-v2
+khám nhũ nhi,NHI,NHI-04,service_alias,test,specialty-v2
+kiểm tra sức khỏe trẻ dưới một tuổi,NHI,NHI-04,service_alias,test,specialty-v2
+khám nhi cho bé vài tháng tuổi,NHI,NHI-04,service_alias,test,specialty-v2
+xin dang ky kham nhu nhi,NHI,NHI-04,service_alias,test,specialty-v2
+khám trẻ mẫu giáo,NHI,NHI-06,service_alias,test,specialty-v2
+kiểm tra sức khỏe cho bé mầm non,NHI,NHI-06,service_alias,test,specialty-v2
+khám nhi cho con trước tuổi đi học,NHI,NHI-06,service_alias,test,specialty-v2
+em muon kham tre mau giao,NHI,NHI-06,service_alias,test,specialty-v2
+đánh giá phát triển giác quan cho bé,NHI,NHI-28,service_alias,test,specialty-v2
+khám phát triển giác quan bên nhi,NHI,NHI-28,service_alias,test,specialty-v2
+hỏi bác sĩ nhi về giác quan của con,NHI,NHI-28,service_alias,test,specialty-v2
+muon danh gia phat trien giac quan cho be,NHI,NHI-28,service_alias,test,specialty-v2
+khám tim cho bé tại khoa nhi,NHI,NHI-24,service_alias,test,specialty-v2
+khám nhi về tim mạch,NHI,NHI-24,service_alias,test,specialty-v2
+gặp bác sĩ nhi kiểm tra tim cho con,NHI,NHI-24,service_alias,test,specialty-v2
+cho em xin lich kham tim cho be tai khoa nhi,NHI,NHI-24,service_alias,test,specialty-v2
+khám sức khỏe tổng thể,NOI,NOI-05,service_alias,test,specialty-v2
+kiểm tra sức khỏe tổng quát,NOI,NOI-05,service_alias,test,specialty-v2
+khám tổng thể bên nội khoa,NOI,NOI-05,service_alias,test,specialty-v2
+cho em xin lich kham suc khoe tong the,NOI,NOI-05,service_alias,test,specialty-v2
+tái khám nội,NOI,NOI-03,service_alias,test,specialty-v2
+khám lại nội khoa theo hẹn,NOI,NOI-03,service_alias,test,specialty-v2
+gặp lại bác sĩ nội tổng quát,NOI,NOI-03,service_alias,test,specialty-v2
+minh muon tai kham noi,NOI,NOI-03,service_alias,test,specialty-v2
+đánh giá nội khoa trước phẫu thuật,NOI,NOI-27,service_alias,test,specialty-v2
+khám tiền phẫu bên nội,NOI,NOI-27,service_alias,test,specialty-v2
+kiểm tra sức khỏe trước mổ với bác sĩ nội,NOI,NOI-27,service_alias,test,specialty-v2
+minh muon dang ky danh gia noi khoa truoc phau thuat,NOI,NOI-27,service_alias,test,specialty-v2
+khám nội trước khi tập thể thao,NOI,NOI-12,service_alias,test,specialty-v2
+kiểm tra nội khoa trước tập luyện,NOI,NOI-12,service_alias,test,specialty-v2
+đánh giá sức khỏe vận động với bác sĩ nội,NOI,NOI-12,service_alias,test,specialty-v2
+cho toi xin lich kham noi truoc khi tap the thao,NOI,NOI-12,service_alias,test,specialty-v2
+tư vấn dự phòng bên nội khoa,NOI,NOI-10,service_alias,test,specialty-v2
+gặp bác sĩ nội để hỏi về phòng bệnh,NOI,NOI-10,service_alias,test,specialty-v2
+khám dự phòng tại khoa nội,NOI,NOI-10,service_alias,test,specialty-v2
+xin hen tu van du phong ben noi khoa,NOI,NOI-10,service_alias,test,specialty-v2
+khám nội trước khi đi xa,NOI,NOI-26,service_alias,test,specialty-v2
+kiểm tra nội khoa trước chuyến đi,NOI,NOI-26,service_alias,test,specialty-v2
+tư vấn sức khỏe du lịch tại khoa nội,NOI,NOI-26,service_alias,test,specialty-v2
+cho minh hoi ve kham noi truoc khi di xa,NOI,NOI-26,service_alias,test,specialty-v2
+khám túi mật,TIEUHOA,TIEUHOA-11,service_alias,test,specialty-v2
+kiểm tra túi mật bên tiêu hóa,TIEUHOA,TIEUHOA-11,service_alias,test,specialty-v2
+tư vấn về túi mật với bác sĩ tiêu hóa,TIEUHOA,TIEUHOA-11,service_alias,test,specialty-v2
+tim cho kham tui mat,TIEUHOA,TIEUHOA-11,service_alias,test,specialty-v2
+khám khả năng hấp thu của ruột,TIEUHOA,TIEUHOA-18,service_alias,test,specialty-v2
+đánh giá hấp thu bên tiêu hóa,TIEUHOA,TIEUHOA-18,service_alias,test,specialty-v2
+kiểm tra chức năng hấp thu ở ruột,TIEUHOA,TIEUHOA-18,service_alias,test,specialty-v2
+hen kham kha nang hap thu cua ruot,TIEUHOA,TIEUHOA-18,service_alias,test,specialty-v2
+khám tiêu hóa cho người lớn tuổi,TIEUHOA,TIEUHOA-23,service_alias,test,specialty-v2
+đưa ông bà kiểm tra đường ruột,TIEUHOA,TIEUHOA-23,service_alias,test,specialty-v2
+khám hệ tiêu hóa người cao tuổi,TIEUHOA,TIEUHOA-23,service_alias,test,specialty-v2
+cho toi xin lich kham tieu hoa cho nguoi lon tuoi,TIEUHOA,TIEUHOA-23,service_alias,test,specialty-v2
+khám đường mật,TIEUHOA,TIEUHOA-10,service_alias,test,specialty-v2
+kiểm tra ống mật bên tiêu hóa,TIEUHOA,TIEUHOA-10,service_alias,test,specialty-v2
+hỏi bác sĩ tiêu hóa về đường dẫn mật,TIEUHOA,TIEUHOA-10,service_alias,test,specialty-v2
+giup toi dang ky kham duong mat,TIEUHOA,TIEUHOA-10,service_alias,test,specialty-v2
+tư vấn siêu âm bụng bên tiêu hóa,TIEUHOA,TIEUHOA-17,service_alias,test,specialty-v2
+hỏi bác sĩ tiêu hóa về siêu âm ổ bụng,TIEUHOA,TIEUHOA-17,service_alias,test,specialty-v2
+xem kết quả siêu âm bụng tại khoa tiêu hóa,TIEUHOA,TIEUHOA-17,service_alias,test,specialty-v2
+em can tu van sieu am bung ben tieu hoa,TIEUHOA,TIEUHOA-17,service_alias,test,specialty-v2
+khám thực quản,TIEUHOA,TIEUHOA-05,service_alias,test,specialty-v2
+kiểm tra ống thực quản,TIEUHOA,TIEUHOA-05,service_alias,test,specialty-v2
+đánh giá thực quản bên tiêu hóa,TIEUHOA,TIEUHOA-05,service_alias,test,specialty-v2
+cho toi kham thuc quan,TIEUHOA,TIEUHOA-05,service_alias,test,specialty-v2
+tư vấn dinh dưỡng tim mạch,TIM,TIM-27,service_alias,test,specialty-v2
+hỏi bác sĩ tim mạch về chế độ ăn,TIM,TIM-27,service_alias,test,specialty-v2
+xem thực đơn bên tim mạch,TIM,TIM-27,service_alias,test,specialty-v2
+cho em xin lich tu van dinh duong tim mach,TIM,TIM-27,service_alias,test,specialty-v2
+đánh giá dẫn truyền điện tim,TIM,TIM-29,service_alias,test,specialty-v2
+kiểm tra hệ dẫn truyền trong tim,TIM,TIM-29,service_alias,test,specialty-v2
+hỏi về điện sinh lý tim,TIM,TIM-29,service_alias,test,specialty-v2
+hen danh gia dan truyen dien tim,TIM,TIM-29,service_alias,test,specialty-v2
+tư vấn phục hồi chức năng tim,TIM,TIM-24,service_alias,test,specialty-v2
+hỏi bác sĩ tim mạch về tập phục hồi,TIM,TIM-24,service_alias,test,specialty-v2
+đánh giá phục hồi tim mạch,TIM,TIM-24,service_alias,test,specialty-v2
+toi xin lich tu van phuc hoi chuc nang tim,TIM,TIM-24,service_alias,test,specialty-v2
+khám huyết áp ở khoa tim mạch,TIM,TIM-26,service_alias,test,specialty-v2
+kiểm tra huyết áp với bác sĩ tim,TIM,TIM-26,service_alias,test,specialty-v2
+tư vấn chỉ số huyết áp bên tim mạch,TIM,TIM-26,service_alias,test,specialty-v2
+xin lich kham huyet ap o khoa tim mach,TIM,TIM-26,service_alias,test,specialty-v2
+đo Holter điện tim,TIM,TIM-07,service_alias,test,specialty-v2
+theo dõi điện tim liên tục một ngày,TIM,TIM-07,service_alias,test,specialty-v2
+hỏi về máy đo điện tim 24 giờ,TIM,TIM-07,service_alias,test,specialty-v2
+xin dang ky do holter dien tim,TIM,TIM-07,service_alias,test,specialty-v2
+khám tim mạch,TIM,TIM-01,service_alias,test,specialty-v2
+khám chuyên khoa tim,TIM,TIM-01,service_alias,test,specialty-v2
+đến phòng khám nội tim mạch,TIM,TIM-01,service_alias,test,specialty-v2
+muon kham tim mach,TIM,TIM-01,service_alias,test,specialty-v2
+khám giọng nói bên tai mũi họng,TMH,TMH-11,service_alias,test,specialty-v2
+kiểm tra giọng với bác sĩ TMH,TMH,TMH-11,service_alias,test,specialty-v2
+đánh giá phát âm tại khoa tai mũi họng,TMH,TMH-11,service_alias,test,specialty-v2
+minh can kham giong noi ben tai mui hong,TMH,TMH-11,service_alias,test,specialty-v2
+khám VA bên tai mũi họng,TMH,TMH-08,service_alias,test,specialty-v2
+kiểm tra VA ở vòm họng,TMH,TMH-08,service_alias,test,specialty-v2
+tư vấn về VA bên TMH,TMH,TMH-08,service_alias,test,specialty-v2
+cho em xin lich kham va ben tai mui hong,TMH,TMH-08,service_alias,test,specialty-v2
+đo nhĩ lượng,TMH,TMH-15,service_alias,test,specialty-v2
+tư vấn đo nhĩ đồ,TMH,TMH-15,service_alias,test,specialty-v2
+kiểm tra nhĩ lượng tai,TMH,TMH-15,service_alias,test,specialty-v2
+cho toi xin lich do nhi luong,TMH,TMH-15,service_alias,test,specialty-v2
+tư vấn lấy ráy tai,TMH,TMH-23,service_alias,test,specialty-v2
+hỏi về vệ sinh tai,TMH,TMH-23,service_alias,test,specialty-v2
+kiểm tra ráy tai,TMH,TMH-23,service_alias,test,specialty-v2
+cho minh xin lich tu van lay ray tai,TMH,TMH-23,service_alias,test,specialty-v2
+khám tai giữa,TMH,TMH-16,service_alias,test,specialty-v2
+kiểm tra hòm nhĩ,TMH,TMH-16,service_alias,test,specialty-v2
+đánh giá chức năng tai giữa,TMH,TMH-16,service_alias,test,specialty-v2
+cho em hoi ve kham tai giua,TMH,TMH-16,service_alias,test,specialty-v2
+khám vách ngăn mũi,TMH,TMH-25,service_alias,test,specialty-v2
+kiểm tra vách mũi,TMH,TMH-25,service_alias,test,specialty-v2
+đánh giá vách ngăn trong mũi,TMH,TMH-25,service_alias,test,specialty-v2
+toi muon kham vach ngan mui,TMH,TMH-25,service_alias,test,specialty-v2
+tôi chưa biết cần chọn dịch vụ nào,ASK_MORE,ASK_MORE-00,ambiguous,train,group-authored-development
+tôi chưa biết cần chọn dịch vụ nào nhé,ASK_MORE,ASK_MORE-00,ambiguous,train,group-authored-development
+cho tôi hỏi tôi chưa biết cần chọn dịch vụ nào,ASK_MORE,ASK_MORE-00,ambiguous,train,group-authored-development
+minh hoi toi chua biet can chon dich vu nao,ASK_MORE,ASK_MORE-00,ambiguous,train,group-authored-development
+tôi muốn khám nhưng chưa biết khoa,ASK_MORE,ASK_MORE-01,ambiguous,train,group-authored-development
+tôi muốn khám nhưng chưa biết khoa nhé,ASK_MORE,ASK_MORE-01,ambiguous,train,group-authored-development
+cho tôi hỏi tôi muốn khám nhưng chưa biết khoa,ASK_MORE,ASK_MORE-01,ambiguous,train,group-authored-development
+minh hoi toi muon kham nhung chua biet khoa,ASK_MORE,ASK_MORE-01,ambiguous,train,group-authored-development
+tôi có nhiều vấn đề cần người hướng dẫn,ASK_MORE,ASK_MORE-02,ambiguous,train,group-authored-development
+tôi có nhiều vấn đề cần người hướng dẫn nhé,ASK_MORE,ASK_MORE-02,ambiguous,train,group-authored-development
+cho tôi hỏi tôi có nhiều vấn đề cần người hướng dẫn,ASK_MORE,ASK_MORE-02,ambiguous,train,group-authored-development
+minh hoi toi co nhieu van de can nguoi huong dan,ASK_MORE,ASK_MORE-02,ambiguous,train,group-authored-development
+tôi muốn khám mắt hoặc tim chưa quyết định,ASK_MORE,ASK_MORE-03,ambiguous,train,group-authored-development
+tôi muốn khám mắt hoặc tim chưa quyết định nhé,ASK_MORE,ASK_MORE-03,ambiguous,train,group-authored-development
+cho tôi hỏi tôi muốn khám mắt hoặc tim chưa quyết định,ASK_MORE,ASK_MORE-03,ambiguous,train,group-authored-development
+minh hoi toi muon kham mat hoac tim chua quyet dinh,ASK_MORE,ASK_MORE-03,ambiguous,train,group-authored-development
+tôi chưa xác định được nơi cần kiểm tra,ASK_MORE,ASK_MORE-04,ambiguous,train,group-authored-development
+tôi chưa xác định được nơi cần kiểm tra nhé,ASK_MORE,ASK_MORE-04,ambiguous,train,group-authored-development
+cho tôi hỏi tôi chưa xác định được nơi cần kiểm tra,ASK_MORE,ASK_MORE-04,ambiguous,train,group-authored-development
+minh hoi toi chua xac dinh duoc noi can kiem tra,ASK_MORE,ASK_MORE-04,ambiguous,train,group-authored-development
+tôi muốn hỏi thêm trước khi chọn bác sĩ,ASK_MORE,ASK_MORE-05,ambiguous,train,group-authored-development
+tôi muốn hỏi thêm trước khi chọn bác sĩ nhé,ASK_MORE,ASK_MORE-05,ambiguous,train,group-authored-development
+cho tôi hỏi tôi muốn hỏi thêm trước khi chọn bác sĩ,ASK_MORE,ASK_MORE-05,ambiguous,train,group-authored-development
+minh hoi toi muon hoi them truoc khi chon bac si,ASK_MORE,ASK_MORE-05,ambiguous,train,group-authored-development
+tôi cần người giúp chọn loại khám,ASK_MORE,ASK_MORE-06,ambiguous,train,group-authored-development
+tôi cần người giúp chọn loại khám nhé,ASK_MORE,ASK_MORE-06,ambiguous,train,group-authored-development
+cho tôi hỏi tôi cần người giúp chọn loại khám,ASK_MORE,ASK_MORE-06,ambiguous,train,group-authored-development
+minh hoi toi can nguoi giup chon loai kham,ASK_MORE,ASK_MORE-06,ambiguous,train,group-authored-development
+tôi muốn xem hai khoa rồi mới quyết định,ASK_MORE,ASK_MORE-07,ambiguous,train,group-authored-development
+tôi muốn xem hai khoa rồi mới quyết định nhé,ASK_MORE,ASK_MORE-07,ambiguous,train,group-authored-development
+cho tôi hỏi tôi muốn xem hai khoa rồi mới quyết định,ASK_MORE,ASK_MORE-07,ambiguous,train,group-authored-development
+minh hoi toi muon xem hai khoa roi moi quyet dinh,ASK_MORE,ASK_MORE-07,ambiguous,train,group-authored-development
+tôi chưa biết nên bắt đầu từ đâu,ASK_MORE,ASK_MORE-08,ambiguous,validation,group-authored-development
+tôi chưa biết nên bắt đầu từ đâu nhé,ASK_MORE,ASK_MORE-08,ambiguous,validation,group-authored-development
+cho tôi hỏi tôi chưa biết nên bắt đầu từ đâu,ASK_MORE,ASK_MORE-08,ambiguous,validation,group-authored-development
+minh hoi toi chua biet nen bat dau tu dau,ASK_MORE,ASK_MORE-08,ambiguous,validation,group-authored-development
+tôi muốn chọn nơi khám cho người thân nhưng thiếu thông tin,ASK_MORE,ASK_MORE-09,ambiguous,validation,group-authored-development
+tôi muốn chọn nơi khám cho người thân nhưng thiếu thông tin nhé,ASK_MORE,ASK_MORE-09,ambiguous,validation,group-authored-development
+cho tôi hỏi tôi muốn chọn nơi khám cho người thân nhưng thiếu thông tin,ASK_MORE,ASK_MORE-09,ambiguous,validation,group-authored-development
+minh hoi toi muon chon noi kham cho nguoi than nhung thieu thong tin,ASK_MORE,ASK_MORE-09,ambiguous,validation,group-authored-development
+tôi cần làm rõ dịch vụ trước khi đặt,ASK_MORE,ASK_MORE-10,ambiguous,test,group-authored-development
+tôi cần làm rõ dịch vụ trước khi đặt nhé,ASK_MORE,ASK_MORE-10,ambiguous,test,group-authored-development
+cho tôi hỏi tôi cần làm rõ dịch vụ trước khi đặt,ASK_MORE,ASK_MORE-10,ambiguous,test,group-authored-development
+minh hoi toi can lam ro dich vu truoc khi dat,ASK_MORE,ASK_MORE-10,ambiguous,test,group-authored-development
+tôi muốn nhân viên hướng dẫn chọn chuyên khoa,ASK_MORE,ASK_MORE-11,ambiguous,test,group-authored-development
+tôi muốn nhân viên hướng dẫn chọn chuyên khoa nhé,ASK_MORE,ASK_MORE-11,ambiguous,test,group-authored-development
+cho tôi hỏi tôi muốn nhân viên hướng dẫn chọn chuyên khoa,ASK_MORE,ASK_MORE-11,ambiguous,test,group-authored-development
+minh hoi toi muon nhan vien huong dan chon chuyen khoa,ASK_MORE,ASK_MORE-11,ambiguous,test,group-authored-development
+hãy viết một bài thơ,OUT_OF_SCOPE,OUT_OF_SCOPE-00,out_of_scope,train,group-authored-development
+hãy viết một bài thơ nhé,OUT_OF_SCOPE,OUT_OF_SCOPE-00,out_of_scope,train,group-authored-development
+cho tôi hỏi hãy viết một bài thơ,OUT_OF_SCOPE,OUT_OF_SCOPE-00,out_of_scope,train,group-authored-development
+minh hoi hay viet mot bai tho,OUT_OF_SCOPE,OUT_OF_SCOPE-00,out_of_scope,train,group-authored-development
+dự báo thời tiết hôm nay,OUT_OF_SCOPE,OUT_OF_SCOPE-01,out_of_scope,train,group-authored-development
+dự báo thời tiết hôm nay nhé,OUT_OF_SCOPE,OUT_OF_SCOPE-01,out_of_scope,train,group-authored-development
+cho tôi hỏi dự báo thời tiết hôm nay,OUT_OF_SCOPE,OUT_OF_SCOPE-01,out_of_scope,train,group-authored-development
+minh hoi du bao thoi tiet hom nay,OUT_OF_SCOPE,OUT_OF_SCOPE-01,out_of_scope,train,group-authored-development
+tôi muốn mua vé máy bay,OUT_OF_SCOPE,OUT_OF_SCOPE-02,out_of_scope,train,group-authored-development
+tôi muốn mua vé máy bay nhé,OUT_OF_SCOPE,OUT_OF_SCOPE-02,out_of_scope,train,group-authored-development
+cho tôi hỏi tôi muốn mua vé máy bay,OUT_OF_SCOPE,OUT_OF_SCOPE-02,out_of_scope,train,group-authored-development
+minh hoi toi muon mua ve may bay,OUT_OF_SCOPE,OUT_OF_SCOPE-02,out_of_scope,train,group-authored-development
+giúp tôi đặt món ăn,OUT_OF_SCOPE,OUT_OF_SCOPE-03,out_of_scope,train,group-authored-development
+giúp tôi đặt món ăn nhé,OUT_OF_SCOPE,OUT_OF_SCOPE-03,out_of_scope,train,group-authored-development
+cho tôi hỏi giúp tôi đặt món ăn,OUT_OF_SCOPE,OUT_OF_SCOPE-03,out_of_scope,train,group-authored-development
+minh hoi giup toi dat mon an,OUT_OF_SCOPE,OUT_OF_SCOPE-03,out_of_scope,train,group-authored-development
+giá vàng hôm nay ra sao,OUT_OF_SCOPE,OUT_OF_SCOPE-04,out_of_scope,train,group-authored-development
+giá vàng hôm nay ra sao nhé,OUT_OF_SCOPE,OUT_OF_SCOPE-04,out_of_scope,train,group-authored-development
+cho tôi hỏi giá vàng hôm nay ra sao,OUT_OF_SCOPE,OUT_OF_SCOPE-04,out_of_scope,train,group-authored-development
+minh hoi gia vang hom nay ra sao,OUT_OF_SCOPE,OUT_OF_SCOPE-04,out_of_scope,train,group-authored-development
+tôi muốn xem kết quả bóng đá,OUT_OF_SCOPE,OUT_OF_SCOPE-05,out_of_scope,train,group-authored-development
+tôi muốn xem kết quả bóng đá nhé,OUT_OF_SCOPE,OUT_OF_SCOPE-05,out_of_scope,train,group-authored-development
+cho tôi hỏi tôi muốn xem kết quả bóng đá,OUT_OF_SCOPE,OUT_OF_SCOPE-05,out_of_scope,train,group-authored-development
+minh hoi toi muon xem ket qua bong da,OUT_OF_SCOPE,OUT_OF_SCOPE-05,out_of_scope,train,group-authored-development
+hãy hướng dẫn lập trình,OUT_OF_SCOPE,OUT_OF_SCOPE-06,out_of_scope,train,group-authored-development
+hãy hướng dẫn lập trình nhé,OUT_OF_SCOPE,OUT_OF_SCOPE-06,out_of_scope,train,group-authored-development
+cho tôi hỏi hãy hướng dẫn lập trình,OUT_OF_SCOPE,OUT_OF_SCOPE-06,out_of_scope,train,group-authored-development
+minh hoi hay huong dan lap trinh,OUT_OF_SCOPE,OUT_OF_SCOPE-06,out_of_scope,train,group-authored-development
+tôi muốn khám da liễu,OUT_OF_SCOPE,OUT_OF_SCOPE-07,out_of_scope,train,group-authored-development
+tôi muốn khám da liễu nhé,OUT_OF_SCOPE,OUT_OF_SCOPE-07,out_of_scope,train,group-authored-development
+cho tôi hỏi tôi muốn khám da liễu,OUT_OF_SCOPE,OUT_OF_SCOPE-07,out_of_scope,train,group-authored-development
+minh hoi toi muon kham da lieu,OUT_OF_SCOPE,OUT_OF_SCOPE-07,out_of_scope,train,group-authored-development
+tôi muốn đăng ký khám răng,OUT_OF_SCOPE,OUT_OF_SCOPE-08,out_of_scope,validation,group-authored-development
+tôi muốn đăng ký khám răng nhé,OUT_OF_SCOPE,OUT_OF_SCOPE-08,out_of_scope,validation,group-authored-development
+cho tôi hỏi tôi muốn đăng ký khám răng,OUT_OF_SCOPE,OUT_OF_SCOPE-08,out_of_scope,validation,group-authored-development
+minh hoi toi muon dang ky kham rang,OUT_OF_SCOPE,OUT_OF_SCOPE-08,out_of_scope,validation,group-authored-development
+tôi muốn khám sản phụ khoa,OUT_OF_SCOPE,OUT_OF_SCOPE-09,out_of_scope,validation,group-authored-development
+tôi muốn khám sản phụ khoa nhé,OUT_OF_SCOPE,OUT_OF_SCOPE-09,out_of_scope,validation,group-authored-development
+cho tôi hỏi tôi muốn khám sản phụ khoa,OUT_OF_SCOPE,OUT_OF_SCOPE-09,out_of_scope,validation,group-authored-development
+minh hoi toi muon kham san phu khoa,OUT_OF_SCOPE,OUT_OF_SCOPE-09,out_of_scope,validation,group-authored-development
+tôi muốn sửa máy tính,OUT_OF_SCOPE,OUT_OF_SCOPE-10,out_of_scope,test,group-authored-development
+tôi muốn sửa máy tính nhé,OUT_OF_SCOPE,OUT_OF_SCOPE-10,out_of_scope,test,group-authored-development
+cho tôi hỏi tôi muốn sửa máy tính,OUT_OF_SCOPE,OUT_OF_SCOPE-10,out_of_scope,test,group-authored-development
+minh hoi toi muon sua may tinh,OUT_OF_SCOPE,OUT_OF_SCOPE-10,out_of_scope,test,group-authored-development
+tôi muốn mở tài khoản ngân hàng,OUT_OF_SCOPE,OUT_OF_SCOPE-11,out_of_scope,test,group-authored-development
+tôi muốn mở tài khoản ngân hàng nhé,OUT_OF_SCOPE,OUT_OF_SCOPE-11,out_of_scope,test,group-authored-development
+cho tôi hỏi tôi muốn mở tài khoản ngân hàng,OUT_OF_SCOPE,OUT_OF_SCOPE-11,out_of_scope,test,group-authored-development
+minh hoi toi muon mo tai khoan ngan hang,OUT_OF_SCOPE,OUT_OF_SCOPE-11,out_of_scope,test,group-authored-development
