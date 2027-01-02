@@ -1,5 +1,5 @@
 import { useSearchParams } from 'react-router-dom';
-import { getFullPatientProfile } from '../../patient/api';
+import { useReceptionPatients } from '../useReceptionPatients';
 import type { PatientApi, PatientProfile } from '../../patient/types';
 import type { CatalogApi } from '../../catalog/types';
 import {
@@ -110,7 +110,7 @@ export function ReceptionQueue({
   const [profiles, setProfiles] = useState<PatientProfile[]>();
   const [selected, setSelected] = useState<PatientProfile>();
   const [appointments, setAppointments] = useState<AppointmentSummary[]>();
-  const [listPatientId, setListPatientId] = useState<string>();
+  const listPatientId = desk ? selected?.id : undefined;
   const [listPage, setListPage] = useState(1);
   const [listScope, setListScope] = useState<'today' | 'all'>('today');
   const [listTotal, setListTotal] = useState(0);
@@ -128,12 +128,6 @@ export function ReceptionQueue({
   const [dailyLoading, setDailyLoading] = useState(false);
   const [dailyError, setDailyError] = useState<unknown>();
 
-  // Local cache of patient profiles resolved for daily desk rows (no PII in Appointment DB)
-  const [patientCache, setPatientCache] = useState<
-    Record<string, PatientProfile | null>
-  >({});
-  const patientFetchedRef = useRef<Set<string>>(new Set());
-
   const [appointment, setAppointment] = useState<AppointmentSummary>();
   const [ticket, setTicket] = useState<QueueTicket>();
   const [checkKey, setCheckKey] = useState<string>();
@@ -143,6 +137,7 @@ export function ReceptionQueue({
 
   // Fetch daily appointments for the reception desk
   useEffect(() => {
+    setDailyData(undefined);
     if (!desk || !api.listReceptionAppointments) {
       setDailyLoading(false);
       return;
@@ -190,48 +185,6 @@ export function ReceptionQueue({
     today,
   ]);
 
-  // Resolve patient profiles for rows visible on the daily table
-  const visiblePatientIds = useMemo(() => {
-    const ids = new Set<string>();
-    for (const item of dailyData?.items ?? []) {
-      const pid = item.appointment?.patientId;
-      if (typeof pid === 'string' && pid && !patientFetchedRef.current.has(pid))
-        ids.add(pid);
-    }
-    return [...ids];
-  }, [dailyData]);
-
-  useEffect(() => {
-    if (!desk || !patientApi || !visiblePatientIds.length) return;
-    const controller = new AbortController();
-    visiblePatientIds.forEach((id) => patientFetchedRef.current.add(id));
-    Promise.allSettled(
-      visiblePatientIds.map(async (id) => {
-        const profile = await getFullPatientProfile(
-          patientApi,
-          id,
-          controller.signal,
-        );
-        return [id, profile] as const;
-      }),
-    ).then((results) => {
-      if (controller.signal.aborted) {
-        visiblePatientIds.forEach((id) => patientFetchedRef.current.delete(id));
-        return;
-      }
-      const next: Record<string, PatientProfile | null> = {};
-      results.forEach((outcome, index) => {
-        const id = visiblePatientIds[index];
-        if (outcome.status === 'fulfilled') next[id] = outcome.value[1];
-        else patientFetchedRef.current.delete(id);
-      });
-      if (Object.keys(next).length)
-        setPatientCache((prev) => ({ ...prev, ...next }));
-    });
-    return () => controller.abort();
-  }, [desk, patientApi, visiblePatientIds]);
-
-  // Fetch appointments for a specific searched patient
   useEffect(() => {
     if (!listPatientId || !desk) {
       setListLoading(false);
@@ -307,12 +260,6 @@ export function ReceptionQueue({
     setBusy(false);
     setRefreshFailed(false);
     setAppointment(item);
-    const pid = item.appointment?.patientId;
-    if (typeof pid === 'string' && patientCache[pid]) {
-      setSelected(patientCache[pid] ?? undefined);
-    } else if (pid !== selected?.id) {
-      setSelected(undefined);
-    }
     setTicket(undefined);
     setCheckKey(undefined);
     setError(undefined);
@@ -333,7 +280,6 @@ export function ReceptionQueue({
     setProfileQuery('');
     setProfileLoading(false);
     setProfiles(undefined);
-    setListPatientId(undefined);
     setListScope('today');
     setAppointments(undefined);
     setSelected(undefined);
@@ -363,7 +309,6 @@ export function ReceptionQueue({
     setTicket(undefined);
     setCheckKey(undefined);
     setAppointments(undefined);
-    setListPatientId(undefined);
     setListPage(1);
     setListTotal(0);
     try {
@@ -395,7 +340,6 @@ export function ReceptionQueue({
 
   async function chooseProfile(profile: PatientProfile) {
     setSelected(profile);
-    setPatientCache((prev) => ({ ...prev, [profile.id]: profile }));
     setRefreshFailed(false);
     setAppointment(undefined);
     setTicket(undefined);
@@ -403,7 +347,6 @@ export function ReceptionQueue({
     if (activeTab === 'r02') return;
     setError(undefined);
     setAppointments(undefined);
-    setListPatientId(profile.id);
     setListPage(1);
     setListTotal(0);
     setListRevision((value) => value + 1);
@@ -426,42 +369,27 @@ export function ReceptionQueue({
   const version = Number(appointment?.appointment?.version);
   const startAt = appointment?.appointment?.startAt;
   const sameDay = isSameVietnamDay(startAt, today);
+  const appointmentPatientId = appointment?.appointment?.patientId;
+
+  const dialogId =
+    typeof appointmentPatientId === 'string' ? appointmentPatientId : undefined;
+  const { people, dialogError } = useReceptionPatients(
+    patientApi,
+    dailyData,
+    dialogId,
+  );
+  const checkInPatient = dialogId ? people.get(dialogId) : undefined;
   const canCheckIn =
     appointment?.state === 'CONFIRMED' &&
     appointment.chargeStatus === 'PAID' &&
-    sameDay;
-  const appointmentPatientId = appointment?.appointment?.patientId;
-
-  useEffect(() => {
-    if (typeof appointmentPatientId !== 'string' || !patientApi) return;
-    const controller = new AbortController();
-    getFullPatientProfile(
-      patientApi,
-      appointmentPatientId,
-      controller.signal,
-    ).then(
-      (profile) => {
-        if (!controller.signal.aborted) {
-          setSelected(profile);
-          setPatientCache((prev) => ({
-            ...prev,
-            [appointmentPatientId]: profile,
-          }));
-        }
-      },
-      (e) => {
-        if (!controller.signal.aborted) setError(e);
-      },
-    );
-    return () => controller.abort();
-  }, [appointmentPatientId, patientApi]);
+    sameDay &&
+    (!patientApi || !!checkInPatient);
 
   async function refreshAppointment(id: string, controller: AbortController) {
     try {
       const fresh = await api.getAppointment(id, controller.signal);
       if (controller.signal.aborted) return;
       setAppointment(fresh);
-      if (fresh.appointment?.patientId !== selected?.id) setSelected(undefined);
       setTicket(undefined);
       setCheckKey(undefined);
       setRefreshFailed(false);
@@ -1006,7 +934,7 @@ export function ReceptionQueue({
                                 typeof item.appointment?.patientId === 'string'
                                   ? item.appointment.patientId
                                   : '';
-                              const person = pid ? patientCache[pid] : null;
+                              const person = pid ? people.get(pid) : null;
                               const did =
                                 typeof item.appointment?.doctorId === 'string'
                                   ? item.appointment.doctorId
@@ -1161,12 +1089,20 @@ export function ReceptionQueue({
                 </header>
                 <div className="reception-checkin">
                   <div className="state-card">
-                    {selected && (
+                    {dialogError != null && <ErrorPanel error={dialogError} />}
+                    {patientApi &&
+                      dialogId &&
+                      !checkInPatient &&
+                      dialogError == null && (
+                        <Loading label="Đang đối chiếu hồ sơ người khám" />
+                      )}
+                    {checkInPatient && (
                       <header className="desk-person">
-                        <h3>{selected.fullName}</h3>
+                        <h3>{checkInPatient.fullName}</h3>
                         <p>
-                          {formatBirthDate(selected.birthDate)} ·{' '}
-                          {sexLabel(selected.sex)} · {selected.contactPhone}
+                          {formatBirthDate(checkInPatient.birthDate)} ·{' '}
+                          {sexLabel(checkInPatient.sex)} ·{' '}
+                          {checkInPatient.contactPhone}
                         </p>
                       </header>
                     )}
@@ -1270,7 +1206,9 @@ export function ReceptionQueue({
                           ? 'Chỉ tiếp nhận lịch đã xác nhận và chưa check-in.'
                           : !sameDay
                             ? 'Chỉ tiếp nhận người bệnh trong đúng ngày hẹn.'
-                            : 'Chưa xác nhận đã thanh toán phí khám.'}
+                            : appointment.chargeStatus !== 'PAID'
+                              ? 'Chưa xác nhận đã thanh toán phí khám.'
+                              : 'Cần đối chiếu đúng hồ sơ người khám trước khi check-in.'}
                       </p>
                     )}
                   </div>

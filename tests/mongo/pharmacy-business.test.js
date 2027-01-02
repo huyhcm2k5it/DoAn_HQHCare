@@ -20,6 +20,7 @@ const {
   reconcileMedicationHold,
 } = require('../../services/pharmacy/src/services/settlement.service');
 const { dispenseMedication } = require('../../services/pharmacy/src/services/dispenses.service');
+const { listPrescriptions } = require('../../services/pharmacy/src/services/prescriptions.service');
 const h = mongoHarness(ensurePharmacyStorage);
 const staff = '00000000-0000-4000-8000-000000000902';
 const owner = '00000000-0000-4000-8000-000000000901';
@@ -599,4 +600,55 @@ test('receipt mutation rollback also removes stock increment when audit write fa
   } finally {
     await audit.dropIndex('test_audit_fault');
   }
+});
+
+test('PH-003 filters before paging, keeps the latest revision and separates dispensed prescriptions', async () => {
+  const queue = (options = {}) => listPrescriptions({ connection: h.connection, ...options });
+  const ids = [rx, key(), key(), key()];
+  for (const [i, id] of ids.entries()) {
+    const event = finalized(id);
+    event.payload.finalizedAt = new Date(+now - (4 - i) * 1000).toISOString();
+    await project(event);
+  }
+  const updated = finalized(ids[3], 2);
+  updated.aggregateVersion = updated.payload.revision = 2;
+  await project(updated);
+  const reserved = await hold(ids[0]);
+  const held = await queue({ holdState: 'HELD' });
+  assert.equal(held.total, 1);
+  assert.equal(held.items[0].id, ids[0]);
+  assert.deepEqual(held.items[0].holdExpiresAt, (await row(reserved.holdId)).expiresAt);
+  assert.equal(held.items[0].dispensedAt, null);
+  const filtered = await queue({ holdState: 'NOT_HELD', page: 2, limit: 2 });
+  assert.equal(filtered.total, 3);
+  assert.deepEqual(filtered.items.map((p) => [p.id, p.revision, p.itemsSnapshot[0].quantity]), [
+    [ids[3], 2, 2],
+  ]);
+  assert.equal(filtered.items[0].holdExpiresAt, null);
+  assert.equal((await queue({ scope: 'dispensed' })).total, 0);
+
+  const second = await hold(ids[1]);
+  for (const [i, { holdId }] of [reserved, second].entries()) {
+    await paid(holdId);
+    const ready = await queue({ holdState: 'COMMITTED' });
+    assert.equal(ready.total, 1);
+    assert.equal(ready.items[0].holdExpiresAt, null);
+    await dispenseMedication({
+      ...ctx(),
+      holdId,
+      expectedVersion: (await row(holdId)).version,
+      idempotencyKey: key(),
+      now: new Date(+now + (i + 1) * 1000),
+    });
+  }
+  assert.deepEqual((await queue()).items.map((p) => p.id), ids.slice(2));
+  assert.equal((await queue({ holdState: 'DISPENSED' })).total, 0);
+  const history = await queue({ scope: 'dispensed', holdState: 'DISPENSED', limit: 1 });
+  assert.equal(history.total, 2);
+  assert.equal(history.items[0].id, ids[1]);
+  assert.deepEqual(history.items[0].dispensedAt, new Date(+now + 2000));
+  assert.equal(history.items[0].holdExpiresAt, null);
+  assert.equal(history.items[0].latestHoldState, 'DISPENSED');
+  const next = await queue({ scope: 'dispensed', page: 2, limit: 1 });
+  assert.equal(next.items[0].id, ids[0]);
 });

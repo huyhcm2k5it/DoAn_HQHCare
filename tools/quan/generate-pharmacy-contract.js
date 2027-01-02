@@ -21,6 +21,10 @@ const states = [
   'RELEASED',
   'EXPIRED',
 ];
+const queueHoldState = {
+  type: 'string',
+  enum: [...states.filter((state) => state !== 'DISPENSED'), 'DISPENSED'],
+};
 const schemas = {
   Meta: object({ correlationId: { type: 'string' } }),
   ErrorResponse: object({
@@ -55,6 +59,9 @@ const schemas = {
       patientId: id,
       visitId: id,
       state: { const: 'FINAL' },
+      latestHoldState: queueHoldState,
+      holdExpiresAt: { type: ['string', 'null'], format: 'date-time' },
+      dispensedAt: { type: ['string', 'null'], format: 'date-time' },
       itemsSnapshot: {
         type: 'array',
         minItems: 1,
@@ -169,7 +176,31 @@ const definitions = [
     [...pagination, query('code', { type: 'string' }), query('name', { type: 'string' })],
   ],
   ['PH-002', 'post', '/stock/receipts', 201, 'Receipt', ref('ReceiptInput'), []],
-  ['PH-003', 'get', '/prescriptions/queue', 200, 'PrescriptionPage', undefined, pagination],
+  [
+    'PH-003',
+    'get',
+    '/prescriptions/queue',
+    200,
+    'PrescriptionPage',
+    undefined,
+    [
+      ...pagination,
+      {
+        in: 'query',
+        name: 'scope',
+        required: false,
+        description: 'Phạm vi danh sách toa: pending (chưa cấp, mặc định) hoặc dispensed (đã cấp phát).',
+        schema: { type: 'string', enum: ['pending', 'dispensed'], default: 'pending' },
+      },
+      {
+        in: 'query',
+        name: 'holdState',
+        required: false,
+        description: 'Lọc theo trạng thái giữ/cấp phát mới nhất của toa.',
+        schema: queueHoldState,
+      },
+    ],
+  ],
   [
     'PH-004',
     'get',

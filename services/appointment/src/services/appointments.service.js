@@ -1,6 +1,9 @@
 const { withRooms } = require('./appointment-rooms');
 const { businessDateRange } = require('../utils/business-date.js');
-const { getAppointmentRepository } = require('./appointment.repository');
+const {
+  getAppointmentRepository,
+  receptionPage,
+} = require('./appointment.repository');
 const { resolveScheduleMapping } = require('./doctor-mapping.service');
 const { createHash, randomUUID } = require('node:crypto');
 const { refreshPatientIntervals } = require('./patient-time-lock.service');
@@ -403,43 +406,33 @@ async function listReceptionAppointments({
   if (state !== undefined && state !== '' && !RECEPTION_STATES.has(state))
     throw new ApiError(400, 'VALIDATION_ERROR', 'state is invalid.');
   const { date: targetDate, range } = parseReceptionDate(date, now);
-  const baseQuery = {
-    startAt: range,
-    ...(doctorId ? { doctorId } : {}),
-  };
-  const Appointment = getAppointmentRepository(connection);
-  const allRows = await Appointment.find(baseQuery)
-    .select('-_id')
-    .sort({ startAt: 1, id: 1 })
-    .lean();
+  const { counts, items } = await receptionPage(connection, {
+    range,
+    doctorId,
+    state,
+    skip: (parsedPage - 1) * parsedLimit,
+    limit: parsedLimit,
+  });
   const byState = {};
   const summary = {
-    total: allRows.length,
+    total: 0,
     waitingArrival: 0,
     checkedIn: 0,
     noShow: 0,
     byState,
   };
-  for (const row of allRows) {
-    byState[row.state] = (byState[row.state] || 0) + 1;
-    if (
-      ['PENDING_PAYMENT', 'SETTLEMENT_LOCKED', 'CONFIRMED'].includes(row.state)
-    )
-      summary.waitingArrival += 1;
-    else if (['CHECKED_IN', 'IN_SERVICE', 'COMPLETED'].includes(row.state))
-      summary.checkedIn += 1;
-    else if (row.state === 'NO_SHOW') summary.noShow += 1;
+  for (const { _id: status, count } of counts) {
+    byState[status] = count;
+    summary.total += count;
+    if (['PENDING_PAYMENT', 'SETTLEMENT_LOCKED', 'CONFIRMED'].includes(status))
+      summary.waitingArrival += count;
+    else if (['CHECKED_IN', 'IN_SERVICE', 'COMPLETED'].includes(status))
+      summary.checkedIn += count;
+    else if (status === 'NO_SHOW') summary.noShow += count;
   }
-  const filtered = state
-    ? allRows.filter((row) => row.state === state)
-    : allRows;
-  const pageItems = filtered.slice(
-    (parsedPage - 1) * parsedLimit,
-    parsedPage * parsedLimit,
-  );
   return {
-    items: await withRooms(connection, pageItems),
-    total: filtered.length,
+    items: await withRooms(connection, items),
+    total: state ? (byState[state] ?? 0) : summary.total,
     page: parsedPage,
     limit: parsedLimit,
     date: targetDate,
