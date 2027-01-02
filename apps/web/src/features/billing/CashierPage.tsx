@@ -3,6 +3,8 @@ import { useSearchParams } from 'react-router-dom';
 import { RefreshCw, Search } from 'lucide-react';
 import type { WebSession } from '../../app/runtime';
 import type { AppointmentApi } from '../appointment/types';
+import type { PatientApi } from '../patient/types';
+import { CashierPatientSearch } from './CashierPatientSearch';
 import type { BillingApi, Charge, Refund } from './types';
 import {
   chargeNames,
@@ -16,6 +18,7 @@ import './cashier.css';
 
 export function CashierPage(props: {
   api: BillingApi;
+  patientApi?: PatientApi;
   appointmentApi?: AppointmentApi;
   session?: WebSession;
 }) {
@@ -39,9 +42,11 @@ export function CashierPage(props: {
 function CashierWorkspace({
   api,
   appointmentApi,
+  patientApi,
   userId,
 }: {
   api: BillingApi;
+  patientApi?: PatientApi;
   appointmentApi?: AppointmentApi;
   userId: string;
 }) {
@@ -60,6 +65,11 @@ function CashierWorkspace({
   const selectedId = params.get(refundTab ? 'refundId' : 'chargeId') || '';
   const [searchText, setSearchText] = useState(query);
   const [kind, setKind] = useState(searchKind);
+  const [nameSearch, setNameSearch] = useState(false);
+  const [chosenPatient, setChosenPatient] = useState<{
+    id: string;
+    fullName: string;
+  }>();
   const [items, setItems] = useState<Array<Charge | Refund>>([]);
   const [total, setTotal] = useState(0);
   const [loading, setLoading] = useState(true);
@@ -93,6 +103,7 @@ function CashierWorkspace({
   useEffect(() => {
     setSearchText(query);
     setKind(searchKind);
+    setNameSearch(false);
   }, [query, searchKind, tab]);
   useEffect(() => {
     const controller = new AbortController();
@@ -276,39 +287,71 @@ function CashierWorkspace({
           {!refundTab && (
             <select
               aria-label="Tìm theo"
-              value={kind}
-              onChange={(e) =>
-                setKind(e.target.value === 'patient' ? 'patient' : 'id')
-              }
+              value={nameSearch ? 'name' : kind}
+              onChange={(e) => {
+                setNameSearch(e.target.value === 'name');
+                if (e.target.value !== 'name')
+                  setKind(e.target.value === 'patient' ? 'patient' : 'id');
+              }}
             >
               <option value="id">Mã khoản thu</option>
               <option value="patient">Mã hồ sơ bệnh nhân</option>
+              <option value="name">Tên bệnh nhân</option>
             </select>
           )}
-          <input
-            aria-label={
-              refundTab
-                ? 'Mã yêu cầu hoàn tiền'
-                : kind === 'patient'
-                  ? 'Mã hồ sơ bệnh nhân'
-                  : 'Mã khoản thu'
-            }
-            placeholder={
-              refundTab
-                ? 'Tìm mã yêu cầu hoàn tiền…'
-                : kind === 'patient'
-                  ? 'Tìm mã hồ sơ bệnh nhân…'
-                  : 'Tìm mã khoản thu…'
-            }
-            value={searchText}
-            onChange={(e) => setSearchText(e.target.value)}
-          />
-          <button className="hc-button" type="submit">
-            <Search size={15} aria-hidden="true" />
-            Tìm kiếm
-          </button>
+          {!nameSearch && (
+            <>
+              <input
+                aria-label={
+                  refundTab
+                    ? 'Mã yêu cầu hoàn tiền'
+                    : kind === 'patient'
+                      ? 'Mã hồ sơ bệnh nhân'
+                      : 'Mã khoản thu'
+                }
+                placeholder={
+                  refundTab
+                    ? 'Tìm mã yêu cầu hoàn tiền…'
+                    : kind === 'patient'
+                      ? 'Tìm mã hồ sơ bệnh nhân…'
+                      : 'Tìm mã khoản thu…'
+                }
+                value={searchText}
+                onChange={(e) => setSearchText(e.target.value)}
+              />
+              <button className="hc-button" type="submit">
+                <Search size={15} aria-hidden="true" />
+                Tìm kiếm
+              </button>
+            </>
+          )}
         </form>
       </div>
+      {!refundTab && nameSearch && (
+        <CashierPatientSearch
+          api={patientApi}
+          onSelect={(patient) => {
+            setParams((previous) => {
+              const next = new URLSearchParams(previous);
+              next.set('q', patient.id);
+              next.set('kind', 'patient');
+              next.set('page', '1');
+              next.delete('chargeId');
+              next.delete('refundId');
+              return next;
+            });
+            setChosenPatient(patient);
+          }}
+        />
+      )}
+      {!refundTab &&
+        searchKind === 'patient' &&
+        chosenPatient?.id === query && (
+          <p>
+            Khoản thu của <strong>{chosenPatient.fullName}</strong> · Mã hồ sơ{' '}
+            {query}
+          </p>
+        )}
       <div
         id="hc-workspace"
         role="tabpanel"

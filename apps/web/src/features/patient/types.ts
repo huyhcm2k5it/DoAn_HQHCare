@@ -52,6 +52,14 @@ export interface PatientApiOptions {
 }
 
 export interface PatientApi {
+  searchForBilling?(
+    name: string,
+    page: number,
+    signal?: AbortSignal,
+  ): Promise<{
+    items: Pick<PatientProfile, 'id' | 'fullName'>[];
+    total: number;
+  }>;
   search?(
     query: string,
     signal?: AbortSignal,

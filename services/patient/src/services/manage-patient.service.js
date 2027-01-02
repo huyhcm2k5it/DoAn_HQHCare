@@ -563,15 +563,29 @@ async function searchPatients({
   query,
   name,
   phone,
+  scope,
   page = 1,
   limit = 20,
 }) {
   assertProjection(authContext, projection);
+  if (scope !== undefined && scope !== 'billing')
+    throw new ApiError(400, 'VALIDATION_ERROR', 'Invalid search scope.');
+  const billing = scope === 'billing';
   if (
     authContext.actorType !== 'STAFF' ||
-    !projection.capabilities?.includes('RECEPTION')
+    !projection.capabilities?.includes(billing ? 'CASHIER' : 'RECEPTION')
   )
-    throw new ApiError(403, 'FORBIDDEN', 'RECEPTION capability is required.');
+    throw new ApiError(
+      403,
+      'FORBIDDEN',
+      `${billing ? 'CASHIER' : 'RECEPTION'} capability is required.`,
+    );
+  if (billing && (query !== undefined || phone !== undefined))
+    throw new ApiError(
+      400,
+      'VALIDATION_ERROR',
+      'Billing search requires name only.',
+    );
   const filters = [query, name, phone].filter((value) => value !== undefined);
   if (
     !filters.length ||
@@ -608,13 +622,19 @@ async function searchPatients({
     parsedLimit > 100
   )
     throw new ApiError(400, 'VALIDATION_ERROR', 'page/limit is invalid.');
-  return repository.search(
+  const result = await repository.search(
     { q, name: name?.trim(), phoneDigits },
     {
       skip: (parsedPage - 1) * parsedLimit,
       limit: parsedLimit,
     },
   );
+  return billing
+    ? {
+        items: result.items.map(({ id, fullName }) => ({ id, fullName })),
+        total: result.total,
+      }
+    : result;
 }
 
 module.exports = {

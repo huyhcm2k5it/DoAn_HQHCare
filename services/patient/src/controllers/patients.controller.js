@@ -100,6 +100,7 @@ function createPatientsController(dependencies) {
           query: req.query.q,
           name: req.query.name,
           phone: req.query.phone,
+          scope: req.query.scope,
           page: req.query.page,
           limit: req.query.limit,
         });

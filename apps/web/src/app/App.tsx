@@ -1021,6 +1021,7 @@ function AppRoutes({
           element={
             <CashierPage
               api={billingApi}
+              patientApi={patientApi}
               appointmentApi={appointmentApi}
               session={session}
             />
