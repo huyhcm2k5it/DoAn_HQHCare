@@ -45,7 +45,7 @@ def main():
         "AI_ENCODER_VERSION": deps.encoder,
         "AI_FACILITY_CODE": "HQH_LOCAL",
         "AI_FACILITY_NAME": "HQH Care (bản thử)",
-        "AI_SPECIALTY_VERSION": "quan-v3-20270101",
+        "AI_SPECIALTY_VERSION": "quan-svm2-r4-20270101",
     }.items():
         set_key(env, key, value)
     registry.activate(version, deps)
