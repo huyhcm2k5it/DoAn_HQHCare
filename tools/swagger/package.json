@@ -1,0 +1,16 @@
+{
+  "name": "@hqh-care/swagger",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "dependencies": {
+    "swagger-ui-dist": "5.36.0"
+  }
+}
