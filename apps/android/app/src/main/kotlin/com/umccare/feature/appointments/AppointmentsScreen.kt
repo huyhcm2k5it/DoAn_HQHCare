@@ -615,7 +615,7 @@ private fun CancelAppointmentDialog(
     var submitting by remember { mutableStateOf(false) }
     var errorMessage by remember { mutableStateOf<String?>(null) }
 
-    AlertDialog(
+    com.umccare.feature.chat.AssistantAlertDialog(
         onDismissRequest = { if (!submitting) onDismiss() },
         containerColor = Color.White,
         title = {
@@ -768,7 +768,7 @@ private fun RescheduleAppointmentDialog(
         slotsLoading = false
     }
 
-    AlertDialog(
+    com.umccare.feature.chat.AssistantAlertDialog(
         onDismissRequest = { if (!submitting) onDismiss() },
         containerColor = Color.White,
         title = {

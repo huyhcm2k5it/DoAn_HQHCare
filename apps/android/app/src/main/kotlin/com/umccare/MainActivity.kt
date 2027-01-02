@@ -8,7 +8,6 @@ import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -18,29 +17,23 @@ import androidx.compose.material.icons.filled.FolderShared
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.Icon
-import androidx.compose.material3.NavigationBar
-import androidx.compose.material3.NavigationBarItem
-import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.key
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.sp
 import com.umccare.core.network.ApiClient
 import com.umccare.core.network.PatientDto
 import com.umccare.core.session.SessionManager
 import com.umccare.core.ui.UMCCareTheme
+import com.umccare.core.ui.BottomBarItem
+import com.umccare.core.ui.SlidingBottomBar
 import com.umccare.feature.account.AccountScreen
 import com.umccare.feature.account.AuthController
 import com.umccare.feature.account.AuthOutcome
@@ -143,6 +136,7 @@ class MainActivity : ComponentActivity() {
                 }
 
                 val authApi = remember { ApiClient.createAuthApi(sessionManager, onSessionExpired) }
+                val chatApi = remember { ApiClient.createChatApi(sessionManager, onSessionExpired) }
                 val patientApi = remember { ApiClient.createPatientApi(sessionManager, onSessionExpired) }
                 val catalogApi = remember { ApiClient.createCatalogApi(sessionManager, onSessionExpired) }
                 val appointmentApi = remember { ApiClient.createAppointmentApi(sessionManager, onSessionExpired) }
@@ -225,6 +219,22 @@ class MainActivity : ComponentActivity() {
                     resetSessionToLogin()
                 }
 
+                com.umccare.feature.chat.PatientAssistant(
+                    enabled = isLoggedIn,
+                    sessionManager = sessionManager,
+                    api = chatApi,
+                    onTransfer = { card ->
+                        if (bookingRoute is BookingRoute.Confirm || bookingRoute is BookingRoute.Payment) {
+                            "Bạn đang giữ chỗ hoặc thanh toán. Hãy hoàn tất hoặc hủy qua màn hình hiện tại trước khi đặt lịch mới."
+                        } else {
+                            profileFormMode = null
+                            recordsRoute = null
+                            showNotifications = false
+                            bookingRoute = BookingRoute.SlotPicker(card)
+                            null
+                        }
+                    }
+                ) {
                 when {
                     checkingSession -> {
                         Box(
@@ -259,10 +269,11 @@ class MainActivity : ComponentActivity() {
 
                     isLoggedIn && bookingRoute != null -> {
                         when (val route = bookingRoute!!) {
-                            BookingRoute.SlotPicker -> SlotPickerScreen(
+                            is BookingRoute.SlotPicker -> key(route.suggestion?.suggestionId) { SlotPickerScreen(
                                 profiles = profiles,
                                 initialPatientId = selectedPatientId,
                                 bookingController = bookingController,
+                                initialSuggestion = route.suggestion,
                                 onBack = { bookingRoute = null },
                                 onCreateProfile = {
                                     bookingRoute = null
@@ -273,12 +284,12 @@ class MainActivity : ComponentActivity() {
                                     selectedPatientId = confirmRoute.patient.id
                                     bookingRoute = confirmRoute
                                 }
-                            )
+                            ) }
 
                             is BookingRoute.Confirm -> BookingConfirmScreen(
                                 route = route,
                                 bookingController = bookingController,
-                                onBackAndRelease = { bookingRoute = BookingRoute.SlotPicker },
+                                onBackAndRelease = { bookingRoute = BookingRoute.SlotPicker() },
                                 onUnauthorized = onUnauthorized,
                                 onProceedPayment = { paymentRoute ->
                                     bookingRoute = paymentRoute
@@ -383,32 +394,11 @@ class MainActivity : ComponentActivity() {
 
                         Scaffold(
                             bottomBar = {
-                                Column {
-                                    HorizontalDivider(color = Color(0xFFE2E8F1))
-                                    NavigationBar(containerColor = Color.White) {
-                                        MainTab.entries.forEach { tab ->
-                                            NavigationBarItem(
-                                                selected = selectedTab == tab,
-                                                onClick = { selectedTab = tab },
-                                                icon = { Icon(tab.icon, contentDescription = tab.label) },
-                                                label = {
-                                                    Text(
-                                                        tab.label,
-                                                        fontSize = 11.sp,
-                                                        fontWeight = if (selectedTab == tab) FontWeight.SemiBold else FontWeight.Normal
-                                                    )
-                                                },
-                                                colors = NavigationBarItemDefaults.colors(
-                                                    selectedIconColor = Color(0xFF1764D5),
-                                                    selectedTextColor = Color(0xFF1764D5),
-                                                    indicatorColor = Color(0xFFEFF6FF),
-                                                    unselectedIconColor = Color(0xFF64748B),
-                                                    unselectedTextColor = Color(0xFF64748B)
-                                                )
-                                            )
-                                        }
-                                    }
-                                }
+                                SlidingBottomBar(
+                                    items = remember { MainTab.entries.map { BottomBarItem(it.label, it.icon) } },
+                                    selectedIndex = selectedTab.ordinal,
+                                    onSelect = { selectedTab = MainTab.entries[it] }
+                                )
                             }
                         ) { innerPadding ->
                             Box(
@@ -429,7 +419,7 @@ class MainActivity : ComponentActivity() {
                                         onRefreshProfiles = { profileReloadTick += 1 },
                                         onOpenProfiles = { selectedTab = MainTab.PROFILE },
                                         onCreateProfile = { profileFormMode = ProfileFormMode.Create },
-                                        onStartBooking = { bookingRoute = BookingRoute.SlotPicker },
+                                        onStartBooking = { bookingRoute = BookingRoute.SlotPicker() },
                                         onOpenAppointments = { selectedTab = MainTab.APPOINTMENTS },
                                         onOpenNotifications = { showNotifications = true },
                                         onOpenLabResults = { recordsRoute = RecordsRoute.LabResults() },
@@ -573,4 +563,5 @@ class MainActivity : ComponentActivity() {
             }
         }
     }
+}
 }

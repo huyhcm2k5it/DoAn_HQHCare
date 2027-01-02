@@ -189,7 +189,7 @@ class BookingControllerTest {
         )
         val charge = ChargeDto("chg-1", "pt-1", "APPOINTMENT", "appt-1", 150000L, "PAID")
 
-        override suspend fun getPatientCharges(patientId: String): Response<ChargeListResponse> =
+        override suspend fun getPatientCharges(patientId: String, page: Int, limit: Int): Response<ChargeListResponse> =
             Response.success(ChargeListResponse(ChargeListData(listOf(charge), 1), null, ApiMeta("c-bc")))
 
         override suspend fun getChargeDetail(chargeId: String): Response<ApiEnvelope<ChargeDetailData>> =
@@ -237,6 +237,7 @@ class BookingControllerTest {
         }
 
         override suspend fun confirmStripePayment(
+            idempotencyKey: String,
             authorizationLease: String,
             req: StripeConfirmRequest
         ): Response<ApiEnvelope<StripeConfirmData>> {

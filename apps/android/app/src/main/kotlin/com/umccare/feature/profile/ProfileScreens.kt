@@ -492,7 +492,7 @@ fun PatientProfileFormScreen(
     BackHandler(onBack = handleBack)
 
     if (showDiscardDialog) {
-        AlertDialog(
+        com.umccare.feature.chat.AssistantAlertDialog(
             onDismissRequest = { showDiscardDialog = false },
             title = { Text("Thay đổi chưa được lưu") },
             text = { Text("Các thông tin bạn vừa nhập sẽ bị mất nếu rời khỏi màn hình này.") },
@@ -525,7 +525,7 @@ fun PatientProfileFormScreen(
                 }
         }
         val datePickerState = rememberDatePickerState(initialSelectedDateMillis = initialMillis)
-        DatePickerDialog(
+        com.umccare.feature.chat.AssistantDatePickerDialog(
             onDismissRequest = { showDatePicker = false },
             confirmButton = {
                 TextButton(onClick = {

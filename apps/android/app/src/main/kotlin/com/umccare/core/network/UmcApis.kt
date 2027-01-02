@@ -228,7 +228,8 @@ interface DiagnosticApi {
     @GET("/api/v1/patients/{patientId}/published-results")
     suspend fun getPublishedResults(
         @Path("patientId") patientId: String,
-        @Header("X-Authorization-Lease") authorizationLease: String
+        @Header("X-Authorization-Lease") authorizationLease: String,
+        @Query("page") page: Int = 1
     ): Response<ApiEnvelope<PublishedResultsData>>
 }
 

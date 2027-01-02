@@ -24,6 +24,7 @@ import com.umccare.core.network.StripeConfirmData
 import com.umccare.core.network.StripeConfirmRequest
 import com.umccare.feature.account.AuthController
 import retrofit2.Response
+import kotlinx.coroutines.CancellationException
 import java.time.Instant
 import java.util.UUID
 
@@ -100,6 +101,8 @@ class BookingController(
             !svcRes.isSuccessful || svcs == null -> failureFrom(svcRes)
             else -> BookingOutcome.Success(CatalogBundle(deps, docs, svcs))
         }
+    } catch (e: CancellationException) {
+        throw e
     } catch (e: Exception) {
         BookingOutcome.Failure("Không tải được danh mục khám: ${e.localizedMessage ?: "Lỗi mạng"}")
     }
@@ -116,6 +119,8 @@ class BookingController(
         } else {
             failureFrom(res)
         }
+    } catch (e: CancellationException) {
+        throw e
     } catch (e: Exception) {
         BookingOutcome.Failure("Không tải được lịch trống: ${e.localizedMessage ?: "Lỗi mạng"}")
     }

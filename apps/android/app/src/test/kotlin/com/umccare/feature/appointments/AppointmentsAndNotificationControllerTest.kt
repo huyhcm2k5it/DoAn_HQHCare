@@ -100,7 +100,7 @@ class AppointmentsAndNotificationControllerTest {
     }
 
     private class FakeBillingApi : BillingApi {
-        override suspend fun getPatientCharges(patientId: String) = Response.success(
+        override suspend fun getPatientCharges(patientId: String, page: Int, limit: Int) = Response.success(
             ChargeListResponse(
                 ChargeListData(listOf(ChargeDto("chg-1", patientId, "APPOINTMENT", "appt-1", 150000L, "PAID")), 1),
                 null,
@@ -110,7 +110,7 @@ class AppointmentsAndNotificationControllerTest {
         override suspend fun getChargeDetail(chargeId: String): Response<ApiEnvelope<ChargeDetailData>> = error("unused")
         override suspend fun simulatePayment(idempotencyKey: String, authorizationLease: String, req: PaymentSimulateRequest): Response<PaymentSimulateResponse> = error("unused")
         override suspend fun createStripeCheckoutSession(idempotencyKey: String, authorizationLease: String, req: StripeCheckoutSessionRequest): Response<ApiEnvelope<StripeCheckoutSessionData>> = error("unused")
-        override suspend fun confirmStripePayment(authorizationLease: String, req: StripeConfirmRequest): Response<ApiEnvelope<StripeConfirmData>> = error("unused")
+        override suspend fun confirmStripePayment(idempotencyKey: String, authorizationLease: String, req: StripeConfirmRequest): Response<ApiEnvelope<StripeConfirmData>> = error("unused")
         override suspend fun getReceipt(receiptId: String): Response<ApiEnvelope<ReceiptSingleData>> = error("unused")
     }
 

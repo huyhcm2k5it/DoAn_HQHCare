@@ -47,7 +47,7 @@ async def recheck(
         ):
             return Answer(
                 Action.HANDOFF,
-                "Giờ khám còn trống. Tiếp tục chọn hồ sơ trên Web. Chưa giữ chỗ.",
+                "Giờ khám còn trống. Bạn hãy tiếp tục chọn hồ sơ để đặt khám. Lịch này chưa được giữ chỗ.",
                 (card,),
             )
     raise ChatError(409, "STALE_SUGGESTION")
