@@ -85,6 +85,7 @@ const appointmentStorage = [
   entity(
     'appointments',
     [
+      { name: 'ix_appointment_slot_doctor', key: { slotId: 1, doctorId: 1 } },
       { name: 'uq_appointment_hold', key: { holdId: 1 }, unique: true },
       {
         name: 'ix_appointment_patient_slot_state',

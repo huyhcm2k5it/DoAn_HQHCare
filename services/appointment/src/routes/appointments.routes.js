@@ -1,5 +1,6 @@
 const { requireLease } = require('../auth/lease.middleware');
 const express = require('express');
+const { currentIdentity } = require('../auth/current-identity.middleware.js');
 const { createAuthContext } = require('../auth/auth.middleware.js');
 const {
   createAppointmentsController,
@@ -12,6 +13,7 @@ function appointmentsRoutes(dependencies) {
   });
   const controller = createAppointmentsController(dependencies);
   const queueController = createQueueController(dependencies);
+  router.get('/', authenticate, currentIdentity(dependencies), controller.list);
   router.post(
     '/',
     authenticate,

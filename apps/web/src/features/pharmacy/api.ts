@@ -74,8 +74,13 @@ export function createPharmacyApi(
       return request('/stock?' + params, { signal });
     },
     receiveStock: (input, key) => request('/stock/receipts', post(input, key)),
-    queue: (page = 1, signal) =>
-      request('/prescriptions/queue?page=' + page + '&limit=20', { signal }),
+    queue: (page = 1, signal, options) => {
+      const params = new URLSearchParams({ page: String(page), limit: '20' });
+      if (options?.scope && options.scope !== 'pending')
+        params.set('scope', options.scope);
+      if (options?.holdState) params.set('holdState', options.holdState);
+      return request('/prescriptions/queue?' + params, { signal });
+    },
     detail: (id, revision, signal) =>
       request(
         '/prescriptions/' +

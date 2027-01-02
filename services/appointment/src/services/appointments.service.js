@@ -1,6 +1,9 @@
 const { withRooms } = require('./appointment-rooms');
 const { businessDateRange } = require('../utils/business-date.js');
-const { getAppointmentRepository } = require('./appointment.repository');
+const {
+  getAppointmentRepository,
+  receptionPage,
+} = require('./appointment.repository');
 const { resolveScheduleMapping } = require('./doctor-mapping.service');
 const { createHash, randomUUID } = require('node:crypto');
 const { refreshPatientIntervals } = require('./patient-time-lock.service');
@@ -327,6 +330,114 @@ async function listPatientAppointments({
     Appointment.countDocuments(query),
   ]);
   return { items: await withRooms(connection, items), total };
+}
+
+const RECEPTION_STATES = new Set([
+  'PENDING_PAYMENT',
+  'SETTLEMENT_LOCKED',
+  'CONFIRMED',
+  'CHECKED_IN',
+  'IN_SERVICE',
+  'COMPLETED',
+  'CANCELLED',
+  'EXPIRED',
+  'NO_SHOW',
+]);
+
+function vietnamDateString(value) {
+  const date = value instanceof Date ? value : new Date(value);
+  if (!Number.isFinite(date.getTime())) return null;
+  return new Date(date.getTime() + 7 * 60 * 60 * 1000)
+    .toISOString()
+    .slice(0, 10);
+}
+
+function parseReceptionDate(value, now) {
+  const target =
+    value !== undefined && value !== '' ? value : vietnamDateString(now);
+  if (
+    typeof target !== 'string' ||
+    !/^\d{4}-\d{2}-\d{2}$/.test(target) ||
+    target.startsWith('0000')
+  )
+    throw new ApiError(400, 'VALIDATION_ERROR', 'date must be YYYY-MM-DD.');
+  const utc = new Date(target + 'T00:00:00Z');
+  if (!Number.isFinite(+utc) || utc.toISOString().slice(0, 10) !== target)
+    throw new ApiError(
+      400,
+      'VALIDATION_ERROR',
+      'date must be a valid calendar day.',
+    );
+  const nextDay = new Date(utc.getTime() + 86400000).toISOString().slice(0, 10);
+  return {
+    date: target,
+    range: businessDateRange({ from: target, to: nextDay, required: true }),
+  };
+}
+
+async function listReceptionAppointments({
+  connection,
+  authContext,
+  date,
+  doctorId,
+  state,
+  page = 1,
+  limit = 20,
+  now = new Date(),
+}) {
+  if (
+    authContext?.actorType !== 'STAFF' ||
+    !Array.isArray(authContext.capabilities) ||
+    !authContext.capabilities.includes('RECEPTION')
+  )
+    throw new ApiError(403, 'FORBIDDEN', 'RECEPTION capability is required.');
+  const parsedPage = Number(page);
+  const parsedLimit = Number(limit);
+  if (
+    !Number.isInteger(parsedPage) ||
+    parsedPage < 1 ||
+    !Number.isInteger(parsedLimit) ||
+    parsedLimit < 1 ||
+    parsedLimit > 100
+  )
+    throw new ApiError(400, 'VALIDATION_ERROR', 'page/limit invalid.');
+  if (doctorId !== undefined && doctorId !== '')
+    assertUuid(doctorId, 'doctorId');
+  if (state !== undefined && state !== '' && !RECEPTION_STATES.has(state))
+    throw new ApiError(400, 'VALIDATION_ERROR', 'state is invalid.');
+  const { date: targetDate, range } = parseReceptionDate(date, now);
+  const { counts, items } = await receptionPage(connection, {
+    range,
+    doctorId,
+    state,
+    skip: (parsedPage - 1) * parsedLimit,
+    limit: parsedLimit,
+  });
+  const byState = {};
+  const summary = {
+    total: 0,
+    waitingArrival: 0,
+    checkedIn: 0,
+    noShow: 0,
+    byState,
+  };
+  for (const { _id: status, count } of counts) {
+    byState[status] = count;
+    summary.total += count;
+    if (['PENDING_PAYMENT', 'SETTLEMENT_LOCKED', 'CONFIRMED'].includes(status))
+      summary.waitingArrival += count;
+    else if (['CHECKED_IN', 'IN_SERVICE', 'COMPLETED'].includes(status))
+      summary.checkedIn += count;
+    else if (status === 'NO_SHOW') summary.noShow += count;
+  }
+  return {
+    items: await withRooms(connection, items),
+    total: state ? (byState[state] ?? 0) : summary.total,
+    page: parsedPage,
+    limit: parsedLimit,
+    date: targetDate,
+    summary,
+  };
 }
 
 function assertExpectedVersion(value) {
@@ -836,6 +947,7 @@ module.exports = {
   createAppointment,
   getAppointment,
   listPatientAppointments,
+  listReceptionAppointments,
   rescheduleAppointment,
   cancelAppointment,
 };

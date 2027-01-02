@@ -62,6 +62,21 @@ export type AdminSummary = {
   asOf: string;
   syncStatus: 'PENDING' | 'DEGRADED' | 'UNKNOWN';
 };
+export type ReceptionAppointmentsSummary = {
+  total: number;
+  waitingArrival: number;
+  checkedIn: number;
+  noShow: number;
+  byState: Record<string, number>;
+};
+export type ReceptionAppointmentsResult = {
+  items: AppointmentSummary[];
+  total: number;
+  page: number;
+  limit: number;
+  date: string;
+  summary: ReceptionAppointmentsSummary;
+};
 export interface AppointmentApi {
   listAvailable(
     input: { doctorId: string; serviceId: string; date: string },
@@ -152,4 +167,14 @@ export interface AppointmentApi {
     input?: { from?: string; to?: string; page?: number; limit?: number },
     signal?: AbortSignal,
   ): Promise<{ items: Array<ScheduleResult['schedule']>; total: number }>;
+  listReceptionAppointments?(
+    input?: {
+      date?: string;
+      doctorId?: string;
+      state?: string;
+      page?: number;
+      limit?: number;
+    },
+    signal?: AbortSignal,
+  ): Promise<ReceptionAppointmentsResult>;
 }

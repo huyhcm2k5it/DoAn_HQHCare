@@ -300,6 +300,55 @@ async function ticketReadContext(connection, rows, session) {
   context.ticketEvents = groupRows(events, (row) => row.aggregate_id);
   return context;
 }
+// The appointment time is owned by slots. Page before loading projection and billing history.
+async function receptionPage(
+  connection,
+  { range, doctorId, state, skip, limit },
+) {
+  const [page] = await connection
+    .collection('slots')
+    .aggregate([
+      { $match: { startAt: range } },
+      {
+        $lookup: {
+          from: 'appointments',
+          localField: 'id',
+          foreignField: 'slotId',
+          as: 'appointment',
+        },
+      },
+      { $unwind: '$appointment' },
+      ...(doctorId ? [{ $match: { 'appointment.doctorId': doctorId } }] : []),
+      {
+        $facet: {
+          counts: [
+            { $group: { _id: '$appointment.state', count: { $sum: 1 } } },
+          ],
+          items: [
+            ...(state ? [{ $match: { 'appointment.state': state } }] : []),
+            { $sort: { startAt: 1, 'appointment.id': 1 } },
+            { $skip: skip },
+            { $limit: limit },
+            { $replaceRoot: { newRoot: '$appointment' } },
+            { $project: { _id: 0 } },
+          ],
+        },
+      },
+    ])
+    .toArray();
+  const { counts, items } = page;
+  if (!items.length) return { counts, items };
+  const context = await appointmentReadContext(connection, items);
+  return {
+    counts,
+    items: await Promise.all(
+      items.map((row) =>
+        hydrateAppointment(connection, row, undefined, context),
+      ),
+    ),
+  };
+}
+
 async function narrowReadFilter(repo, filter, session) {
   let result = persistedFilter(filter, repo.fields);
   if (repo.name === 'appointments' && (filter.startAt || filter.endAt)) {
@@ -548,6 +597,7 @@ const getQueueTicketRepository = (connection) =>
     hydrateTicket,
   );
 module.exports = {
+  receptionPage,
   getAppointmentRepository,
   getQueueTicketRepository,
   hydrateAppointment,

@@ -1,13 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import type { PharmacyApi, PrescriptionDetail as Detail } from '../types';
-import { statusLabel } from '../status';
+import { shortCode, statusLabel, statusTone } from '../status';
 import { useMedicationPolling } from '../hooks/useMedicationPolling';
 import { ErrorPanel } from '../../../shared/ui/ErrorPanel';
 import { Loading } from '../../../shared/ui/Loading';
 import '../pharmacy.css';
 import type { PatientApi, PatientRead } from '../../patient/types';
 import { formatBirthDate, sexLabel } from '../../patient/display';
+
 export function PrescriptionDetail({
   api,
   prescriptionId,
@@ -156,6 +157,7 @@ export function PrescriptionDetail({
       setBusy(false);
     }
   }
+  const shortRxId = shortCode(prescriptionId);
   return (
     <section className="page-content pharmacy quan-workflow">
       <Link className="back-link" to="/staff/pharmacy">
@@ -173,7 +175,10 @@ export function PrescriptionDetail({
                   ? 'Phiếu giữ thuốc đang hiệu lực'
                   : 'Kiểm tra khả dụng và giữ thuốc'}
           </h1>
-          <p className="pharmacy-id">{prescriptionId}</p>
+          <details className="pharmacy-id-details">
+            <summary title={prescriptionId}>Mã toa {shortRxId}</summary>
+            <p className="pharmacy-id">{prescriptionId}</p>
+          </details>
           {patient && (
             <p>
               <strong>{patient.fullName}</strong> · {sexLabel(patient.sex)} ·{' '}
@@ -181,7 +186,11 @@ export function PrescriptionDetail({
             </p>
           )}
         </div>
-        <span className="status-pill" role="status">
+        <span
+          className="status-pill"
+          data-tone={statusTone(data.latestHoldState)}
+          role="status"
+        >
           {statusLabel[data.latestHoldState]}
         </span>
       </header>
@@ -199,20 +208,31 @@ export function PrescriptionDetail({
                   </tr>
                 </thead>
                 <tbody>
-                  {data.prescription.itemsSnapshot.map((item) => (
-                    <tr key={item.medicineCode}>
-                      <th scope="row">
-                        {item.nameSnapshot || item.medicineCode}
-                        {item.doseText && <small>{item.doseText}</small>}
-                      </th>
-                      <td>{item.quantity}</td>
-                      <td>
-                        {data.stock?.find(
-                          (stock) => stock.medicineCode === item.medicineCode,
-                        )?.available ?? '—'}
-                      </td>
-                    </tr>
-                  ))}
+                  {data.prescription.itemsSnapshot.map((item) => {
+                    const stockRow = matchedStock(item.medicineCode);
+                    const isShort =
+                      !stockRow || stockRow.available < item.quantity;
+                    return (
+                      <tr
+                        key={item.medicineCode}
+                        className={isShort ? 'is-shortage' : undefined}
+                      >
+                        <th scope="row">
+                          {item.nameSnapshot || item.medicineCode}
+                          {item.doseText && <small>{item.doseText}</small>}
+                        </th>
+                        <td>{item.quantity}</td>
+                        <td>
+                          <span
+                            className="status-pill"
+                            data-tone={isShort ? 'danger' : 'success'}
+                          >
+                            {stockRow ? stockRow.available : '—'}
+                          </span>
+                        </td>
+                      </tr>
+                    );
+                  })}
                 </tbody>
               </table>
             </div>
@@ -237,7 +257,9 @@ export function PrescriptionDetail({
               </div>
               <div>
                 <dt>Khoản thu</dt>
-                <dd>{hold.chargeId || 'Đang đồng bộ'}</dd>
+                <dd title={hold.chargeId || undefined}>
+                  {hold.chargeId ? shortCode(hold.chargeId) : 'Đang đồng bộ'}
+                </dd>
               </div>
             </dl>
           )}

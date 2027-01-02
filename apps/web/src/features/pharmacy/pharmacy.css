@@ -10,6 +10,56 @@
 }
 .pharmacy .pharmacy-id {
   overflow-wrap: anywhere;
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+.pharmacy-id-details {
+  margin: 6px 0 8px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.pharmacy-id-details summary {
+  cursor: pointer;
+  color: #006699;
+  font-weight: 600;
+}
+.pharmacy .status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.35;
+  white-space: nowrap;
+  background: #eef3f7;
+  color: #355068;
+}
+.pharmacy .status-pill::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  flex: none;
+}
+.pharmacy .status-pill[data-tone='success'] {
+  background: #e6f7ef;
+  color: #067359;
+}
+.pharmacy .status-pill[data-tone='warning'] {
+  background: #fef3e2;
+  color: #a8560a;
+}
+.pharmacy .status-pill[data-tone='danger'] {
+  background: #fdecec;
+  color: #b42318;
+}
+.pharmacy .status-pill[data-tone='info'] {
+  background: #e8f3fc;
+  color: #006699;
 }
 .pharmacy-actions {
   display: flex;
@@ -38,6 +88,10 @@
   padding: 14px;
   text-align: left;
   border-top: 1px solid var(--line);
+  vertical-align: middle;
+}
+.pharmacy tr.is-shortage {
+  background: #fff7f7;
 }
 .pharmacy thead {
   background: var(--soft);
@@ -52,6 +106,25 @@
 .pharmacy .state-card ul {
   padding-left: 22px;
   line-height: 1.7;
+}
+.inline-receipt-panel {
+  border-left: 4px solid #006699;
+  background: #f5fafe;
+}
+.inline-receipt-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.inline-receipt-header h2 {
+  margin: 0;
+  font-size: 17px;
+}
+.inline-receipt-header .field-hint {
+  margin: 4px 0 0;
 }
 .pharmacy button:focus-visible,
 .pharmacy a:focus-visible,

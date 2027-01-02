@@ -148,6 +148,11 @@ AP-020,query,from,string:date,Không,YYYY-MM-DD,Từ đầu ngày này theo UTC+
 AP-020,query,to,string:date,Không,YYYY-MM-DD sau from,Đến trước đầu ngày này theo UTC+07.
 AP-020,query,page,integer,Không,Từ 1 mặc định 1,Số trang.
 AP-020,query,limit,integer,Không,1–100 mặc định 50,Số ca tối đa mỗi trang.
+AP-021,query,date,string:date,Không,YYYY-MM-DD mặc định hôm nay UTC+07,Ngày khám theo Asia/Ho_Chi_Minh.
+AP-021,query,doctorId,string:uuid,Không,UUID bác sĩ,Lọc lịch hẹn theo bác sĩ phụ trách.
+AP-021,query,state,string,Không,AppointmentState,Lọc lịch hẹn theo trạng thái nghiệp vụ.
+AP-021,query,page,integer,Không,Từ 1 mặc định 1,Số trang.
+AP-021,query,limit,integer,Không,1–100 mặc định 20,Số lịch tối đa mỗi trang.
 CL-001,query,date,string:date,Không,,Ngày bắt đầu lượt khám theo Asia/Ho_Chi_Minh; chỉ lọc items đã nhận và không lọc waitingTickets.
 CL-001,query,state,string,Không,,Trạng thái lượt khám dùng lọc items đã nhận; waitingTickets chỉ gồm WAITING/CALLED của bác sĩ đang đăng nhập.
 CL-001,query,page,integer,Không,minimum=1; default=1,Số trang bắt đầu từ 1; bỏ qua dùng mặc định trong schema.
@@ -269,6 +274,8 @@ PH-002,body,quantity,integer:int32,Có,,Số đơn vị thuốc nhập thêm và
 PH-002,body,batchRef,string,Không,,Mã lô chứng từ nhập tồn để truy vết.
 PH-003,query,page,integer,Không,minimum=1; default=1,Số trang bắt đầu từ 1; bỏ qua dùng mặc định trong schema.
 PH-003,query,limit,integer,Không,minimum=1; maximum=100; default=20,Số bản ghi tối đa mỗi trang; tuân theo giới hạn và mặc định trong schema.
+PH-003,query,scope,string,Không,pending | dispensed; default=pending,Phạm vi hàng chờ: toa chưa cấp (pending) hoặc đã cấp phát (dispensed).
+PH-003,query,holdState,string,Không,NOT_HELD | HELD | SETTLEMENT_LOCKED | COMMITTED | RELEASED | EXPIRED | DISPENSED,Lọc theo trạng thái giữ/cấp phát mới nhất của toa.
 PH-004,path,prescriptionId,string:uuid,Có,,"ID toa thuốc cần xem, sửa hoặc giữ toàn bộ thuốc."
 PH-004,query,revision,integer:int32,Không,,Revision của toa FINAL cần xem; bỏ qua để lấy revision hiện hành theo quyền.
 PH-005,path,prescriptionId,string:uuid,Có,,"ID toa thuốc cần xem, sửa hoặc giữ toàn bộ thuốc."

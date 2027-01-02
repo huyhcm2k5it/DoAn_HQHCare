@@ -6,6 +6,7 @@ import type {
   AppointmentSummary,
   AvailableSlot,
   QueueTicket,
+  ReceptionAppointmentsResult,
   ScheduleInput,
   ScheduleResult,
 } from './types';
@@ -261,6 +262,29 @@ export function createAppointmentApi(
         items: Array<ScheduleResult['schedule']>;
         total: number;
       }>(`/api/v1/schedules${query.toString() ? `?${query}` : ''}`, { signal });
+    },
+    async listReceptionAppointments(input = {}, signal) {
+      const query = new URLSearchParams();
+      for (const [key, value] of Object.entries(input))
+        if (value !== undefined && value !== '') query.set(key, String(value));
+      const result = await request<{
+        items: (AppointmentSummary & { id?: string })[];
+        total: number;
+        page: number;
+        limit: number;
+        date: string;
+        summary: ReceptionAppointmentsResult['summary'];
+      }>(`/api/v1/appointments${query.toString() ? `?${query}` : ''}`, {
+        signal,
+      });
+      return {
+        ...result,
+        items: result.items.map((row) => ({
+          ...row,
+          appointmentId: row.appointmentId ?? row.id ?? '',
+          appointment: row.appointment ?? row,
+        })),
+      };
     },
   };
 }

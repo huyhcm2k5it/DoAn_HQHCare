@@ -6,9 +6,38 @@ const {
 const { uuid, integer, staffAccess, failure } = require('./common');
 const { prescriptionLines } = require('./prescription-projection.service');
 
-async function listPrescriptions({ connection, page = 1, limit = 20 }) {
+const QUEUE_SCOPES = new Set(['pending', 'dispensed']);
+const QUEUE_HOLD_STATES = new Set([
+  'NOT_HELD',
+  'HELD',
+  'SETTLEMENT_LOCKED',
+  'COMMITTED',
+  'RELEASED',
+  'EXPIRED',
+  'DISPENSED',
+]);
+
+async function listPrescriptions({
+  connection,
+  page = 1,
+  limit = 20,
+  scope = 'pending',
+  holdState,
+}) {
   integer(page, 'page');
   integer(limit, 'limit', 100);
+  if (typeof scope !== 'string' || !QUEUE_SCOPES.has(scope))
+    throw failure(
+      400,
+      'VALIDATION_ERROR',
+      'scope must be pending or dispensed.',
+    );
+  if (
+    holdState !== undefined &&
+    holdState !== '' &&
+    (typeof holdState !== 'string' || !QUEUE_HOLD_STATES.has(holdState))
+  )
+    throw failure(400, 'VALIDATION_ERROR', 'holdState is invalid.');
   const pipeline = [
     {
       $match: {
@@ -29,12 +58,77 @@ async function listPrescriptions({ connection, page = 1, limit = 20 }) {
         as: 'dispenses',
       },
     },
-    { $match: { dispenses: { $size: 0 } } },
-    { $project: { _id: 0, dispenses: 0, payloadHash: 0 } },
+    {
+      $match:
+        scope === 'dispensed'
+          ? { 'dispenses.0': { $exists: true } }
+          : { dispenses: { $size: 0 } },
+    },
+    {
+      $lookup: {
+        from: 'medication_holds',
+        let: { pid: '$prescriptionId', rev: '$revision' },
+        pipeline: [
+          {
+            $match: {
+              $expr: {
+                $and: [
+                  { $eq: ['$prescriptionId', '$$pid'] },
+                  { $eq: ['$revision', '$$rev'] },
+                ],
+              },
+            },
+          },
+          { $sort: { attemptNo: -1, version: -1 } },
+          { $limit: 1 },
+          { $project: { _id: 0, status: 1, expiresAt: 1 } },
+        ],
+        as: 'latestHolds',
+      },
+    },
     {
       $set: {
         id: '$prescriptionId',
         itemsSnapshot: { $ifNull: ['$linesSnapshot', '$itemsSnapshot'] },
+        latestHoldState: {
+          $cond: [
+            { $gt: [{ $size: '$dispenses' }, 0] },
+            'DISPENSED',
+            {
+              $ifNull: [
+                { $arrayElemAt: ['$latestHolds.status', 0] },
+                'NOT_HELD',
+              ],
+            },
+          ],
+        },
+        holdExpiresAt: {
+          $cond: [
+            {
+              $and: [
+                { $eq: [{ $size: '$dispenses' }, 0] },
+                {
+                  $eq: [{ $arrayElemAt: ['$latestHolds.status', 0] }, 'HELD'],
+                },
+              ],
+            },
+            {
+              $ifNull: [{ $arrayElemAt: ['$latestHolds.expiresAt', 0] }, null],
+            },
+            null,
+          ],
+        },
+        dispensedAt: {
+          $ifNull: [{ $arrayElemAt: ['$dispenses.dispensedAt', 0] }, null],
+        },
+      },
+    },
+    {
+      $project: {
+        _id: 0,
+        dispenses: 0,
+        latestHolds: 0,
+        payloadHash: 0,
       },
     },
     {
@@ -57,7 +151,13 @@ async function listPrescriptions({ connection, page = 1, limit = 20 }) {
       },
     },
     { $project: { delivery: 0 } },
-    { $sort: { finalizedAt: 1, prescriptionId: 1 } },
+    ...(holdState ? [{ $match: { latestHoldState: holdState } }] : []),
+    {
+      $sort:
+        scope === 'dispensed'
+          ? { dispensedAt: -1, prescriptionId: 1 }
+          : { finalizedAt: 1, prescriptionId: 1 },
+    },
     {
       $facet: {
         items: [{ $skip: (page - 1) * limit }, { $limit: limit }],
@@ -69,7 +169,7 @@ async function listPrescriptions({ connection, page = 1, limit = 20 }) {
     .collection('prescription_projection')
     .aggregate(pipeline)
     .toArray();
-  return { items: result.items, total: result.total[0]?.count || 0 };
+  return { items: result?.items || [], total: result?.total?.[0]?.count || 0 };
 }
 async function prescriptionDetail({
   connection,

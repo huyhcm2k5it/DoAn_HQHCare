@@ -218,6 +218,11 @@ AP-020,400,Lỗi,VALIDATION_ERROR,Ngày hoặc phân trang không hợp lệ.,Er
 AP-020,401,Lỗi,UNAUTHENTICATED,Thiếu hoặc sai thông tin xác thực.,ErrorResponse
 AP-020,403,Lỗi,FORBIDDEN,Không có quyền quản trị hiện hành.,ErrorResponse
 AP-020,503,Lỗi,AUTH_PROJECTION_UNAVAILABLE,Chưa có dữ liệu xác minh quyền.,ErrorResponse
+AP-021,200,Thành công,,Danh sách lịch hẹn của ngày chọn (kèm phòng khám) và thống kê số lượng theo trạng thái trong ngày (trước khi lọc state).,"items: Appointment[], total: integer, page: integer, limit: integer, date: string:date, summary: ReceptionAppointmentsSummary"
+AP-021,400,Lỗi,VALIDATION_ERROR,"Ngày khám, doctorId, state hoặc phân trang không hợp lệ.",ErrorResponse
+AP-021,401,Lỗi,UNAUTHENTICATED,Thiếu hoặc sai thông tin xác thực.,ErrorResponse
+AP-021,403,Lỗi,FORBIDDEN,Không có quyền RECEPTION hiện hành.,ErrorResponse
+AP-021,503,Lỗi,AUTH_PROJECTION_UNAVAILABLE,Chưa có dữ liệu xác minh quyền.,ErrorResponse
 CL-001,200,Thành công,,Danh sách riêng bác sĩ: items/total là lượt đã nhận; waitingTickets/waitingTotal là vé WAITING/CALLED đã đồng bộ. Appointment xác nhận nhận vé. Thứ tự dòng không phải số gọi khám.,"items: Visit[], total: integer:int32, startRequest: StartRequestStatus|null, waitingTickets?: WaitingTicket[], waitingTotal: integer:int32"
 CL-001,400,Lỗi,VALIDATION_ERROR,"VALIDATION_ERROR: Request sai kiểu, thiếu trường hoặc vi phạm ràng buộc đầu vào.",ErrorResponse
 CL-001,401,Lỗi,UNAUTHENTICATED,UNAUTHENTICATED: Thiếu hoặc hết hạn thông tin xác thực.,ErrorResponse
