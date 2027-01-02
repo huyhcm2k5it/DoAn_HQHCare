@@ -2,6 +2,10 @@
 
 ## Web bản thử dùng FAQ nháp
 
+SVM2 hiện dùng `quan-svm2-r4-20270101`. Cài gói portable bằng `python -m training.package_specialty install <duong-dan-zip>` trong `services/ai`, rồi đặt `AI_SPECIALTY_VERSION=quan-svm2-r4-20270101`. Gói ZIP này có SHA256 `13ec0f5d69e0deb39728251f53010732e26ea64a925a6995275537f668891f7d`. Runtime cần mã nguồn hỗ trợ hợp đồng r4 và các thư viện khớp manifest. Giữ gói cũ để có thể đổi cấu hình về bản trước. Hai cờ triệu chứng và nghiên cứu tiếp tục mặc định tắt.
+
+Máy này pin `AI_INTENT_VERSION=hung-m3-web-preview-v1`, đã xác minh khớp registry, trọng số và phụ thuộc FAQ. Neon có thể active một gói của thành viên khác chưa cài trên máy. Pin chỉ chọn gói đã đăng ký cho máy này, không đổi active chung. Trước khi bỏ pin, cần cài đúng gói M3 đang active hoặc chọn phiên bản đã có bằng quy trình bàn giao của nhóm.
+
 Theo yêu cầu bật Web để trải nghiệm trước khi bổ sung và duyệt nội dung, runtime có cờ `AI_FAQ_PREVIEW=true`, mặc định tắt. Chế độ này nạp riêng `drafts.json` và báo cáo hiệu chỉnh đã khớp checksum từ `artifacts/releases/faq/faq-web-draft-v1/`. Mỗi phản hồi FAQ có nhãn chưa được duyệt. Khi cần làm rõ, người dùng nhập lại câu hỏi được gợi ý. Bộ tra cứu không giữ lựa chọn giữa các phiên.
 
 Lệnh sau chạy trong `services/ai` chuẩn bị gói riêng, đăng ký và kích hoạt M3 `hung-m3-web-preview-v1`, cấu hình SVM2 v3 và lưu cấu hình cũ tại `artifacts/web-preview.env.backup`. Tệp sao lưu có bí mật, luôn giữ ngoài Git. Bản thử giữ nguyên trạng thái DRAFT và lịch sử duyệt trên Neon. Không đọc tập 96 câu kiểm thử.

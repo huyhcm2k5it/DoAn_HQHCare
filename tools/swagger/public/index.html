@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <title>HQH Care · Swagger API cả nhóm</title>
+    <link rel="stylesheet" href="/swagger-ui.css" />
+    <link rel="stylesheet" href="/portal.css" />
+    <script defer src="/swagger-ui-bundle.js"></script>
+    <script defer src="/portal.js"></script>
+  </head>
+  <body>
+    <header class="portal-header">
+      <div class="portal-heading">
+        <span class="brand">HQH CARE</span>
+        <h1>Swagger API cả nhóm</h1>
+        <p>Hợp đồng OpenAPI từ repo · Gọi thử qua Gateway localhost</p>
+      </div>
+      <a href="http://127.0.0.1:15173" target="_blank" rel="noopener">Mở web ↗</a>
+    </header>
+    <main>
+      <section class="portal-controls" aria-label="Chọn tài liệu API">
+        <label for="service">Service / hợp đồng</label>
+        <select id="service" disabled>
+          <option>Đang tải danh sách…</option>
+        </select>
+        <p id="service-info" role="status"></p>
+        <p id="readonly-note" class="readonly-note" hidden>
+          Hợp đồng nội bộ — chỉ xem tài liệu. Cổng Swagger không chuyển tiếp các tuyến nội bộ.
+        </p>
+        <div class="portal-links">
+          <a id="raw-spec" href="/catalog.json" target="_blank" rel="noopener">Mở OpenAPI JSON</a
+          ><span id="totals"></span>
+        </div>
+      </section>
+      <details class="portal-help">
+        <summary>Cách đăng nhập và gọi API đúng quyền</summary>
+        <ol>
+          <li>
+            Chọn <strong>Identity</strong>, mở <code>POST /api/v1/auth/login</code>, chọn
+            <strong>Try it out</strong> rồi nhập tài khoản. <code>loginView</code> là
+            <code>patient</code> cho bệnh nhân, <code>staff</code> cho bác sĩ/nhân viên.
+          </li>
+          <li>
+            Sao chép <code>data.accessToken</code> từ phản hồi. Chọn service muốn thử, bấm
+            <strong>Authorize</strong> và dán token, không thêm chữ <code>Bearer</code>. Token chỉ
+            giữ trong trang hiện tại; đổi service hoặc tải lại trang cần Authorize lại.
+          </li>
+          <li>
+            Với API yêu cầu <code>Idempotency-Key</code>, dùng UUID riêng cho mỗi ý định ghi. Khi
+            thử lại một yêu cầu chưa rõ kết quả, giữ nguyên UUID và nội dung.
+          </li>
+          <li>
+            Với API yêu cầu <code>X-Authorization-Lease</code>, dùng token đúng vai trò gọi
+            <code>GET /api/v1/auth/session?action=CL-010</code> (thay bằng action của API cần gọi),
+            rồi dán <code>data.authorizationLease</code> còn hạn vào header tương ứng.
+          </li>
+        </ol>
+        <div class="uuid-tools">
+          <label for="uuid">UUID cho ý định mới</label><input id="uuid" readonly /><button
+            id="new-uuid"
+            type="button"
+          >
+            Tạo UUID mới</button
+          ><button id="copy-uuid" type="button">Sao chép</button
+          ><span id="copy-status" role="status"></span>
+        </div>
+        <p>
+          Gateway vẫn kiểm tra vai trò, quyền, phiên bản và trạng thái nghiệp vụ. AI cần được bật
+          riêng để thử hội thoại. Tài liệu hợp đồng không tự xác nhận mọi endpoint đã sẵn sàng trên
+          môi trường đang chạy.
+        </p>
+      </details>
+      <p id="load-error" role="alert" hidden></p>
+      <div id="swagger-ui"></div>
+    </main>
+  </body>
+</html>
