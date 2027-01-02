@@ -1,0 +1,386 @@
+{
+  "IA_001": [
+    "Tạo tài khoản bệnh nhân",
+    "Đăng ký tài khoản bệnh nhân mới và gửi mã OTP xác minh. Tài khoản chỉ được đăng nhập sau khi xác minh thành công."
+  ],
+  "IA_002": [
+    "Xác minh mã OTP",
+    "Kiểm tra mã OTP theo đúng mục đích đăng ký hoặc đặt lại mật khẩu. Mã phải còn hạn, chưa sử dụng và chưa vượt số lần thử."
+  ],
+  "IA_003": [
+    "Gửi lại mã OTP",
+    "Gửi lại mã xác minh theo mục đích yêu cầu, có thời gian chờ và giới hạn tần suất. Phản hồi tiếp nhận không đồng nghĩa email đã được gửi thành công."
+  ],
+  "IA_004": [
+    "Đăng nhập tài khoản",
+    "Xác thực số điện thoại và mật khẩu, trả token truy cập cùng token làm mới. Chọn loginView=patient cho bệnh nhân; staff cho bác sĩ và nhân viên y tế."
+  ],
+  "IA_005": [
+    "Làm mới token truy cập",
+    "Đổi token làm mới còn hiệu lực lấy token truy cập mới và xoay vòng phiên. Token đã hết hạn hoặc bị thu hồi sẽ bị từ chối."
+  ],
+  "IA_006": [
+    "Đăng xuất và thu hồi phiên",
+    "Thu hồi phiên làm mới của người gọi. Sau phản hồi, ứng dụng phía người dùng xóa thông tin đăng nhập đã lưu."
+  ],
+  "IA_007": [
+    "Yêu cầu đặt lại mật khẩu",
+    "Tiếp nhận yêu cầu quên mật khẩu và xử lý OTP theo chính sách. Phản hồi không tiết lộ số điện thoại có tài khoản hay không."
+  ],
+  "IA_008": [
+    "Đặt lại mật khẩu bằng OTP",
+    "Xác minh mã OTP đặt lại mật khẩu, đánh dấu mã đã dùng rồi lưu mật khẩu mới theo quy tắc của Identity."
+  ],
+  "IA_009": [
+    "Đổi mật khẩu đang sử dụng",
+    "Kiểm tra mật khẩu hiện tại trước khi đổi mật khẩu mới và thu hồi các phiên theo chính sách hệ thống."
+  ],
+  "IA_010": [
+    "Xem phiên đăng nhập và lấy quyền thao tác ngắn hạn",
+    "Trả người dùng, vai trò và các quyền hiện tại. Khi có tham số action hợp lệ, trả authorizationLease ngắn hạn cho đúng API; không tự cấp thêm quyền."
+  ],
+  "IA_011": [
+    "Xem danh sách tài khoản nhân viên",
+    "Quản trị viên xem danh sách nhân viên có phân trang, kèm quyền và phạm vi được cấp để quản lý truy cập."
+  ],
+  "IA_012": [
+    "Cập nhật quyền và phạm vi của nhân viên",
+    "Quản trị viên cập nhật quyền theo expectedVersion, lưu nhật ký và ngăn thu hồi quyền của quản trị viên cuối cùng."
+  ],
+  "IA_013": [
+    "Tra cứu nhật ký thao tác hệ thống",
+    "Quản trị viên tìm các thao tác nhạy cảm theo thời gian, người thực hiện và hành động trong phạm vi được phép xem."
+  ],
+  "IA_014": [
+    "Phân giải tài khoản cho phục hồi nội bộ",
+    "Adapter nội bộ tra userId theo số điện thoại khi phục hồi dữ liệu đồng bộ. Tuyến này không dùng trong luồng quầy chuẩn và không được mở qua Gateway."
+  ],
+  "PT_001": [
+    "Xem các hồ sơ bệnh nhân của tài khoản",
+    "Liệt kê hồ sơ bản thân và người thân mà tài khoản hiện tại sở hữu để chọn người đi khám. Không trả hồ sơ của tài khoản khác."
+  ],
+  "PT_002": [
+    "Tìm kiếm hồ sơ bệnh nhân",
+    "Lễ tân tìm hồ sơ đang hoạt động theo mã, họ tên hoặc số điện thoại liên hệ. Các điều kiện được chuẩn hóa và kiểm tra theo hợp đồng."
+  ],
+  "PT_003": [
+    "Tạo hồ sơ người khám",
+    "Tạo hồ sơ bản thân hoặc người thân. Chủ hồ sơ được xác định từ phiên bệnh nhân, hoặc từ ownerPhone hợp lệ khi lễ tân thực hiện."
+  ],
+  "PT_004": [
+    "Xem thông tin một hồ sơ bệnh nhân",
+    "Chủ hồ sơ và lễ tân được đọc hồ sơ đầy đủ theo quyền. Bác sĩ, xét nghiệm và nhà thuốc chỉ nhận thông tin nhận diện tối thiểu khi có quan hệ chăm sóc được xác minh."
+  ],
+  "PT_005": [
+    "Cập nhật hồ sơ bệnh nhân",
+    "Sửa những trường được phép trên hồ sơ theo quyền của chủ hồ sơ hoặc nhân viên, đồng thời giữ thông tin cần thiết cho kiểm toán."
+  ],
+  "AP_004": [
+    "Tìm khung giờ khám còn trống",
+    "Tra cứu lịch có chỗ theo ngày, bác sĩ và dịch vụ. Chỉ trả khung giờ có liên kết danh mục phù hợp và đang hoạt động."
+  ],
+  "AP_005": [
+    "Tạo ca khám cho bác sĩ",
+    "Tạo ca khám với bác sĩ, dịch vụ, phòng, thời gian và sức chứa hợp lệ. Hệ thống kiểm tra trùng lịch và tình trạng đồng bộ danh mục."
+  ],
+  "AP_006": [
+    "Cập nhật ca khám",
+    "Sửa ca theo phiên bản đã đọc. Không được thay đổi ranh giới khung giờ hoặc giảm sức chứa làm ảnh hưởng các lịch đã đặt."
+  ],
+  "AP_008": [
+    "Giữ chỗ tạm thời cho người khám",
+    "Giữ một chỗ còn trống trong thời hạn cho phép. Hệ thống kiểm tra quyền trên hồ sơ, sức chứa và trùng giờ của người khám."
+  ],
+  "AP_009": [
+    "Hủy vé giữ chỗ tạm thời",
+    "Giải phóng vé giữ chỗ theo quyền và trạng thái hiện tại để chỗ có thể được sử dụng lại."
+  ],
+  "AP_010": [
+    "Tạo lịch hẹn từ vé giữ chỗ",
+    "Sử dụng vé giữ chỗ hợp lệ để tạo lịch hẹn và khởi tạo luồng khoản thu. Việc tạo lịch chưa đồng nghĩa đã thanh toán hoặc đã xác nhận lịch."
+  ],
+  "AP_011": [
+    "Xem chi tiết một lịch khám",
+    "Đọc lịch hẹn, trạng thái và thông tin liên quan của lịch mà người gọi được phép truy cập."
+  ],
+  "AP_012": [
+    "Xem danh sách lịch khám của một hồ sơ",
+    "Liệt kê các lịch hẹn thuộc hồ sơ được phép xem, có phân trang và điều kiện theo hợp đồng."
+  ],
+  "AP_013": [
+    "Đổi khung giờ của lịch khám",
+    "Chuyển lịch sang khung giờ còn chỗ khi lịch còn được phép đổi. Kiểm tra phiên bản, thời hạn và trùng giờ trước khi cập nhật."
+  ],
+  "AP_014": [
+    "Hủy lịch khám",
+    "Hủy lịch theo trạng thái và thời hạn cho phép. Nếu đã thu tiền, xử lý hoàn phí đi qua Billing; không tự đánh dấu đã hoàn."
+  ],
+  "AP_015": [
+    "Tiếp nhận bệnh nhân đến khám",
+    "Lễ tân xác nhận người bệnh đến khám khi lịch đáp ứng điều kiện, bao gồm thanh toán, rồi tạo vé hàng chờ phù hợp."
+  ],
+  "AP_016": [
+    "Xem hàng chờ khám trong ngày",
+    "Đọc các vé hàng chờ theo phạm vi công việc để tiếp nhận và điều phối người khám."
+  ],
+  "AP_017": [
+    "Gọi bệnh nhân tiếp theo",
+    "Chọn vé chờ hợp lệ theo quy tắc hàng chờ và đánh dấu đã gọi. Thứ tự dòng trên giao diện không phải số gọi khám."
+  ],
+  "AP_018": [
+    "Đánh dấu người bệnh vắng mặt",
+    "Ghi nhận vắng mặt cho vé hợp lệ theo phiên bản hiện tại và lý do nghiệp vụ."
+  ],
+  "AP_019": [
+    "Xem báo cáo tổng hợp lịch khám",
+    "Quản trị viên xem các số liệu lịch hẹn theo kỳ và mốc đọc báo cáo. Tình trạng đồng bộ chung được trình bày riêng với số liệu từng ngày."
+  ],
+  "AP_020": [
+    "Xem danh sách ca khám",
+    "Quản trị viên tra ca theo khoảng thời gian, có phân trang. Kết quả được sắp theo thời điểm bắt đầu rồi đến mã ca."
+  ],
+  "AP_021": [
+    "Xem lịch khám trong ngày tại quầy tiếp nhận",
+    "Lễ tân tra lịch theo ngày Việt Nam, mặc định hôm nay; có thể lọc bác sĩ và trạng thái, có phân trang. Kết quả sắp theo giờ bắt đầu rồi mã lịch. Số lượng tổng hợp từng trạng thái được tính trước khi lọc trạng thái."
+  ],
+  "CA_001": [
+    "Xem danh sách chuyên khoa",
+    "Trả các chuyên khoa đang hoạt động, sắp xếp ổn định theo tên và mã định danh để dùng trong chọn lịch khám."
+  ],
+  "CA_002": [
+    "Xem danh sách bác sĩ",
+    "Trả các bác sĩ đang hoạt động theo điều kiện và phân trang. Mã bác sĩ thuộc Catalog; không trả mã tài khoản Identity."
+  ],
+  "CA_003": [
+    "Xem dịch vụ khám và giá đang có hiệu lực",
+    "Tra dịch vụ y tế cùng giá có hiệu lực tại thời điểm at; nếu không truyền thì dùng giờ máy chủ. Giá chưa có là null và chỉ là giá tham khảo trước khi Billing chốt khoản thu."
+  ],
+  "CA_004": [
+    "Tạo hoặc thay thế phiên bản giá",
+    "Quản trị viên tạo giá có hiệu lực trong tương lai với quyền thao tác CA-004 còn hạn. Các khoảng giá không được chồng nhau. Muốn thay giá phải chỉ rõ phiên bản nguồn; giá và thông tin đối soát được lưu trong cùng giao dịch."
+  ],
+  "CA_005": [
+    "Tra cứu danh mục thuốc",
+    "Bác sĩ hoặc nhân viên có quyền dược/quản trị tra tên, mã và thông tin thuốc. API này không cung cấp số lượng tồn kho."
+  ],
+  "CA_006": [
+    "Tra cứu danh mục xét nghiệm",
+    "Bác sĩ hoặc nhân viên có quyền xét nghiệm/quản trị tra các xét nghiệm, thông tin mẫu và phiên bản đang áp dụng."
+  ],
+  "CA_007": [
+    "Xem lịch sử phiên bản giá",
+    "Quản trị viên đọc các phiên bản giá quá khứ, hiện tại và tương lai. Dữ liệu lịch sử không bị sửa thành giá hiện hành; API này chỉ đọc và không yêu cầu lease."
+  ],
+  "CA_008": [
+    "Xem hồ sơ Catalog của bác sĩ đang đăng nhập",
+    "Xác minh tài khoản bác sĩ rồi trả hồ sơ bác sĩ đang hoạt động được liên kết. Không nhận userId tự nhập; trả data=null nếu chưa có liên kết."
+  ],
+  "CL_001": [
+    "Xem hàng chờ và các lượt khám của bác sĩ",
+    "Trả riêng các lượt đã nhận và các vé chờ nhận của đúng bác sĩ. Ngày và trạng thái chỉ lọc các lượt đã nhận; vé chờ nhận có phân trang riêng trong cùng phản hồi."
+  ],
+  "CL_002": [
+    "Nhận lượt khám lần đầu hoặc khám lại",
+    "Gửi yêu cầu nhận vé cho Appointment xác nhận. Phản hồi 202 chỉ là đã tiếp nhận; theo dõi operationId/statusUrl đến khi ACCEPTED có visitId mới mở lượt khám. Vé quay lại tiếp tục đúng lượt cũ."
+  ],
+  "CL_003": [
+    "Xem chi tiết lượt khám",
+    "Đọc bệnh án, toa và chỉ định của lượt được phép xem. Bác sĩ cần quyền chăm sóc hiện hành; bệnh nhân chỉ được đọc dữ liệu đã ký theo quyền sở hữu hồ sơ."
+  ],
+  "CL_004": [
+    "Lưu bệnh án nháp",
+    "Lưu lý do khám, triệu chứng, đánh giá và chẩn đoán theo expectedVersion. Chỉ bác sĩ được phân công mới được sửa; bệnh án đã ký là bất biến."
+  ],
+  "CL_005": [
+    "Gửi chỉ định xét nghiệm",
+    "Gửi danh sách testId và revision từ Catalog để tạo chỉ định bất đồng bộ. Yêu cầu có thể còn PENDING; bác sĩ theo dõi trạng thái thay vì tự đánh dấu đã tạo hoặc đã thu tiền."
+  ],
+  "CL_006": [
+    "Tạo toa thuốc nháp",
+    "Tạo toa với thuốc đang hoạt động, liều dùng và số lượng hợp lệ. Máy chủ lưu thông tin thuốc tại thời điểm tạo để giữ lịch sử."
+  ],
+  "CL_007": [
+    "Cập nhật toa thuốc nháp",
+    "Sửa các dòng thuốc của toa DRAFT theo expectedVersion. Toa thuộc lượt đã ký kết luận bị đóng băng để chờ ký toa."
+  ],
+  "CL_008": [
+    "Xóa toa thuốc nháp",
+    "Xóa toa còn ở trạng thái nháp theo phiên bản đã đọc. Không được xóa toa đã ký hoặc sửa toa của lượt đã ký kết luận."
+  ],
+  "CL_009": [
+    "Ký và phát hành toa thuốc",
+    "Chuyển toa nháp sang FINAL khi lượt đã SIGNED, toa có thuốc hợp lệ và chưa có toa FINAL khác. Phát sự kiện để nhà thuốc tiếp nhận; chưa đồng nghĩa thuốc đã được cấp."
+  ],
+  "CL_010": [
+    "Ký kết luận khám",
+    "Ký lượt đang khám khi đã lưu chẩn đoán và mọi chỉ định xét nghiệm đã kết thúc hợp lệ. Lượt sau xét nghiệm phải được bác sĩ nhận lại trước khi ký."
+  ],
+  "CL_011": [
+    "Xem lịch sử khám đã ký của bệnh nhân",
+    "Trả bệnh án SIGNED, toa FINAL và tham chiếu xét nghiệm đã công bố theo hồ sơ, có phân trang. Kiểm tra chủ hồ sơ hoặc quyền điều trị hiện hành trước mỗi lần đọc."
+  ],
+  "DI_001": [
+    "Tiếp nhận chỉ định cho phục hồi nội bộ",
+    "Adapter phục hồi chỉ nhận lệnh Clinical đã được xác minh theo cấu hình nội bộ. Luồng chính tạo chỉ định qua hàng đợi thông điệp; không dùng API này để bỏ qua quy trình."
+  ],
+  "DI_002": [
+    "Xem hàng chờ xét nghiệm",
+    "Liệt kê các chỉ định theo trạng thái và phân trang để nhân viên xử lý. Trạng thái REVIEW/REWORK thuộc kết quả, không phải trạng thái chỉ định."
+  ],
+  "DI_003": [
+    "Xem chi tiết chỉ định xét nghiệm",
+    "Đọc chỉ định, các lần lấy mẫu, kết quả và thông tin liên quan theo quyền. Bác sĩ cần quan hệ chăm sóc hiện hành với đúng lượt khám."
+  ],
+  "DI_004": [
+    "Ghi nhận lấy mẫu xét nghiệm",
+    "Ghi nhận mẫu hợp lệ cho chỉ định đã xác nhận thanh toán và chưa có mẫu tương ứng. Có thể để hệ thống cấp mã mẫu theo hợp đồng."
+  ],
+  "DI_005": [
+    "Từ chối mẫu không đạt",
+    "Ghi lý do từ chối mẫu còn được phép xử lý, trước khi có kết quả. Kiểm tra phiên bản mẫu để tránh sửa trạng thái cũ."
+  ],
+  "DI_006": [
+    "Lấy lại mẫu xét nghiệm",
+    "Tạo lần lấy mẫu tiếp theo cho chỉ định có mẫu bị từ chối và đã thanh toán. Tiếp tục cùng chỉ định, không tự tạo khoản thu xét nghiệm mới."
+  ],
+  "DI_007": [
+    "Nhập kết quả xét nghiệm nháp",
+    "Tạo kết quả nháp từ mẫu hợp lệ và danh sách chỉ số của chỉ định. Đơn vị, khoảng tham chiếu được đối chiếu với thông tin đã lưu của chỉ định."
+  ],
+  "DI_008": [
+    "Sửa kết quả nháp hoặc được yêu cầu làm lại",
+    "Cập nhật các chỉ số khi kết quả còn DRAFT hoặc REWORK, có expectedVersion phù hợp. Không sửa trực tiếp kết quả đã công bố."
+  ],
+  "DI_009": [
+    "Gửi kết quả xét nghiệm để duyệt",
+    "Chuyển bản kết quả đã nhập đầy đủ sang REVIEW để người có quyền duyệt độc lập kiểm tra. Gửi duyệt chưa phải công bố cho bệnh nhân."
+  ],
+  "DI_010": [
+    "Yêu cầu làm lại kết quả xét nghiệm",
+    "Người duyệt độc lập trả kết quả REVIEW về REWORK với lý do bắt buộc, để kỹ thuật viên chỉnh sửa và gửi duyệt lại."
+  ],
+  "DI_011": [
+    "Duyệt và công bố kết quả xét nghiệm",
+    "Người duyệt độc lập công bố kết quả đang REVIEW. Người đã tham gia nhập/sửa không được tự duyệt; sau thành công bệnh nhân và bác sĩ được phép mới đọc được kết quả."
+  ],
+  "DI_012": [
+    "Hủy chỉ định xét nghiệm",
+    "Bác sĩ có quyền hủy trước khi từng lấy mẫu, khi thanh toán chưa thu hoặc đã đối soát xong. Hủy không đồng nghĩa hoàn tiền thành công; Billing xử lý hủy khoản thu hoặc hoàn phí."
+  ],
+  "DI_013": [
+    "Xem kết quả xét nghiệm đã công bố",
+    "Trả các kết quả PUBLISHED của hồ sơ theo quyền bệnh nhân hoặc bác sĩ được phép, có phân trang. Không để lộ kết quả nháp hoặc chưa duyệt."
+  ],
+  "PH_001": [
+    "Xem tồn kho thuốc",
+    "Tra số lượng thực có, đã giữ và còn khả dụng của thuốc theo quyền nhà thuốc và điều kiện phân trang."
+  ],
+  "PH_002": [
+    "Ghi nhận nhập kho thuốc",
+    "Nhân viên có quyền ghi nhận số lượng thuốc nhập kho và thông tin lô theo quy tắc kho, kèm quyền thao tác còn hạn."
+  ],
+  "PH_003": [
+    "Xem hàng chờ toa thuốc",
+    "Liệt kê các toa đã ký được nhà thuốc tiếp nhận để kiểm tra và giữ thuốc theo đúng phiên bản toa."
+  ],
+  "PH_004": [
+    "Xem chi tiết toa và trạng thái cấp thuốc",
+    "Đọc toa, các lần giữ và tình trạng cấp phát theo quyền người gọi. Nếu truyền holdId thì mã giữ phải thuộc đúng toa và revision."
+  ],
+  "PH_005": [
+    "Giữ thuốc theo toa đã ký",
+    "Kiểm tra toa và tồn khả dụng rồi tạo lần giữ thuốc có thời hạn. Khoản thu tiền thuốc được xử lý theo luồng liên dịch vụ, không tự coi là đã thanh toán."
+  ],
+  "PH_006": [
+    "Giải phóng thuốc đang giữ",
+    "Hủy lần giữ còn được phép giải phóng theo trạng thái và phiên bản, trả số lượng về tồn khả dụng."
+  ],
+  "PH_007": [
+    "Đối soát và chốt lần giữ thuốc",
+    "Kiểm tra bằng chứng thanh toán để xác định trạng thái lần giữ. Nếu đã có bản ghi cấp thuốc, phản hồi mới có thể là DISPENSED; gọi lại cùng khóa trả phản hồi đã lưu của lần đầu."
+  ],
+  "PH_008": [
+    "Xác nhận cấp thuốc cho bệnh nhân",
+    "Ghi nhận cấp thuốc từ lần giữ đã được chốt thanh toán, theo phiên bản hiện tại. Ngăn cấp lặp và cập nhật trạng thái để bệnh nhân theo dõi."
+  ],
+  "BI_001": [
+    "Dựng khoản thu cho phục hồi nội bộ",
+    "Adapter nội bộ tạo khoản thu từ nguồn đã được đối soát. Luồng chuẩn nhận RequestCharge qua hàng đợi; adapter phục hồi mặc định tắt."
+  ],
+  "BI_002": [
+    "Xem chi tiết khoản thu và tiến độ thanh toán",
+    "Trả khoản thu cùng lần thanh toán mới nhất, tiến độ đối soát và hoàn tiền theo quyền. Chỉ kết luận đã thu khi giao dịch thành công."
+  ],
+  "BI_003": [
+    "Xem các khoản thu của bệnh nhân",
+    "Bệnh nhân hoặc nhân viên được phép xem phí khám, xét nghiệm và tiền thuốc của đúng hồ sơ."
+  ],
+  "BI_004": [
+    "Mô phỏng thanh toán khoản thu",
+    "Tạo giao dịch đang xử lý và yêu cầu đối soát theo kịch bản mô phỏng. Phản hồi 202 chưa xác nhận thu tiền thành công; cần theo dõi khoản thu đến kết quả cuối."
+  ],
+  "BI_005": [
+    "Ghi nhận thu tiền tại quầy",
+    "Thu ngân tạo giao dịch tại quầy với mã tham chiếu chống thu lặp. Theo dõi kết quả đối soát trước khi xác nhận biên nhận thành công."
+  ],
+  "BI_006": [
+    "Xem biên nhận thanh toán",
+    "Đọc biên nhận đã phát hành cho giao dịch thành công. Bệnh nhân chỉ xem biên nhận của mình; thu ngân đọc theo quyền công việc."
+  ],
+  "BI_007": [
+    "Tạo yêu cầu hoàn tiền",
+    "Tạo yêu cầu hoàn có căn cứ từ nguồn nghiệp vụ và kiểm tra tổng số tiền hoàn không vượt số tiền đã thu."
+  ],
+  "BI_008": [
+    "Thực hiện hoàn tiền mô phỏng",
+    "Thu ngân xử lý yêu cầu hoàn bằng adapter mô phỏng với mã giao dịch riêng. Chỉ ghi thành công khi có bằng chứng thực hiện phù hợp."
+  ],
+  "BI_009": [
+    "Xem trạng thái yêu cầu hoàn tiền",
+    "Đọc yêu cầu hoàn cùng trạng thái và bằng chứng thực hiện để bệnh nhân hoặc thu ngân theo dõi."
+  ],
+  "BI_010": [
+    "Xem báo cáo thu và hoàn tiền",
+    "Quản trị viên tổng hợp số tiền thu, hoàn và các trạng thái chưa chốt theo kỳ. Phản hồi có asOf để nhận biết thời điểm đọc dữ liệu."
+  ],
+  "BI_013": [
+    "Xem hàng chờ thu tiền",
+    "Thu ngân tìm các khoản thu theo trạng thái và ngày để xử lý những khoản còn chờ tại quầy."
+  ],
+  "BI_014": [
+    "Xem hàng chờ hoàn tiền",
+    "Thu ngân tra các yêu cầu hoàn theo trạng thái và ngày để đối soát, rồi thực hiện hoàn theo quy trình."
+  ],
+  "NO_001": [
+    "Xem thông báo của tài khoản",
+    "Trả thông báo thuộc tài khoản đang đăng nhập theo thời gian, có phân trang và tùy chọn chỉ lấy thông báo chưa đọc."
+  ],
+  "NO_002": [
+    "Đánh dấu thông báo đã đọc",
+    "Đánh dấu một thông báo của đúng tài khoản đã đọc. Gọi lặp không tạo thêm thông báo mới."
+  ],
+  "createChatSession": [
+    "Tạo phiên trò chuyện với trợ lý AI",
+    "Mở phiên hội thoại cho bệnh nhân đang đăng nhập. Máy chủ xác định chủ phiên từ Identity và khởi tạo context_version=0."
+  ],
+  "sendTurn": [
+    "Gửi tin nhắn hoặc chọn lịch AI gợi ý",
+    "Xử lý ý định và điều kiện tìm lịch trong phiên. Gửi lại cùng request_id và nội dung để nhận kết quả cũ; tin mới dùng phiên bản ngữ cảnh mới nhất. Chọn lịch chỉ chuyển sang bước đặt khám sau khi kiểm tra lại giá và chỗ."
+  ],
+  "submitFeedback": [
+    "Gửi đánh giá câu trả lời AI",
+    "Ghi nhận phản hồi cho lượt hội thoại thuộc người dùng. Đồng ý rà soát và đồng ý dùng huấn luyện được lưu riêng; dữ liệu huấn luyện còn cần khử định danh và phê duyệt."
+  ],
+  "healthAI": [
+    "Kiểm tra khả năng phục vụ của AI",
+    "Tuyến vận hành nội bộ trả trạng thái sẵn sàng. Trả 503 nếu mô hình hoặc dịch vụ phụ thuộc bắt buộc chưa sẵn sàng."
+  ],
+  "getModels": [
+    "Xem phiên bản và đánh giá mô hình AI",
+    "Tuyến nội bộ dành cho nhân viên có quyền quản trị để xem các mô hình và kết quả đánh giá đã có. Chỉ số chưa đo nhận giá trị null."
+  ],
+  "verifyPatientSummaryCareAccess": [
+    "Xác minh quyền đọc thông tin bệnh nhân cho chăm sóc",
+    "Quyết định quyền nội bộ, chỉ đọc, phục vụ Patient PT-004. Dịch vụ kiểm tra quan hệ chăm sóc hiện hành của đúng bệnh nhân; không trả thông tin nhân khẩu hoặc bệnh án trong phản hồi quyền."
+  ]
+}
