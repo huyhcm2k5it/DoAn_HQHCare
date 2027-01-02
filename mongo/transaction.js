@@ -5,7 +5,9 @@ async function withMongoTransaction(connection, work) {
     writeConcern: { w: 'majority' },
     readPreference: 'primary',
     maxCommitTimeMS: 5000,
-    timeoutMS: 15000,
+    // Do not enable transaction-wide CSOT with the current driver: it adds
+    // maxTimeMS to non-tailable getMore commands and breaks multi-batch reads.
+    // Keep the commit limit; connection socket/server limits remain in effect.
   });
 }
 
