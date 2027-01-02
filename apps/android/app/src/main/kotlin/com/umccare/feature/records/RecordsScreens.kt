@@ -69,13 +69,13 @@ fun LabResultScreen(
 ) {
     var loading by remember { mutableStateOf(false) }
     var errorMessage by remember { mutableStateOf<String?>(null) }
-    var results by remember { mutableStateOf<List<EnrichedLabResult>>(emptyList()) }
+    var results by remember(selectedPatient?.id, initialOrderId) { mutableStateOf<List<EnrichedLabResult>>(emptyList()) }
     var selectedIndex by remember { mutableIntStateOf(0) }
     var reloadTick by remember { mutableIntStateOf(0) }
 
     BackHandler(onBack = onBack)
 
-    LaunchedEffect(selectedPatient?.id, reloadTick) {
+    LaunchedEffect(selectedPatient?.id, initialOrderId, reloadTick) {
         results = emptyList()
         selectedIndex = 0
         errorMessage = null
@@ -85,9 +85,10 @@ fun LabResultScreen(
             is RecordsOutcome.Success -> {
                 results = res.data
                 val matchIdx = if (!initialOrderId.isNullOrBlank()) {
-                    res.data.indexOfFirst { it.result.orderId == initialOrderId }.takeIf { it >= 0 } ?: 0
+                    res.data.indexOfFirst { it.result.orderId == initialOrderId }
                 } else 0
                 selectedIndex = matchIdx
+                if (matchIdx < 0) errorMessage = "Không tìm thấy kết quả đã công bố cho hồ sơ này. Hãy kiểm tra lại người khám."
             }
             is RecordsOutcome.Failure -> {
                 if (res.httpStatus == 401 && res.errorCode != "AUTHZ_LEASE_EXPIRED") {
@@ -231,7 +232,7 @@ fun LabResultScreen(
                             )
                             if (hasAbnormal) {
                                 Text(
-                                    text = "↑ Cao / bất thường tham chiếu",
+                                    text = "↑ Cao · ↓ Thấp · ! Khác",
                                     fontSize = 12.sp,
                                     fontWeight = FontWeight.Medium,
                                     color = AbnormalRed
@@ -377,8 +378,8 @@ fun LabResultScreen(
             }
         }
 
-        if (current != null) {
-            DisabledPdfBottomBar()
+        if (current != null && selectedPatient != null) {
+            PdfBottomBar(labPdf(selectedPatient, current))
         }
     }
 }
@@ -395,13 +396,13 @@ fun PrescriptionScreen(
 ) {
     var loading by remember { mutableStateOf(false) }
     var errorMessage by remember { mutableStateOf<String?>(null) }
-    var prescriptions by remember { mutableStateOf<List<EnrichedPrescription>>(emptyList()) }
+    var prescriptions by remember(selectedPatient?.id, initialPrescriptionId, initialAppointmentId) { mutableStateOf<List<EnrichedPrescription>>(emptyList()) }
     var selectedIndex by remember { mutableIntStateOf(0) }
     var reloadTick by remember { mutableIntStateOf(0) }
 
     BackHandler(onBack = onBack)
 
-    LaunchedEffect(selectedPatient?.id, reloadTick) {
+    LaunchedEffect(selectedPatient?.id, initialPrescriptionId, initialAppointmentId, reloadTick) {
         prescriptions = emptyList()
         selectedIndex = 0
         errorMessage = null
@@ -415,9 +416,10 @@ fun PrescriptionScreen(
                         res.data.indexOfFirst { it.prescription.id == initialPrescriptionId }
                     !initialAppointmentId.isNullOrBlank() ->
                         res.data.indexOfFirst { it.visit.appointmentId == initialAppointmentId }
-                    else -> -1
+                    else -> 0
                 }
-                selectedIndex = if (matchIdx >= 0) matchIdx else 0
+                selectedIndex = matchIdx
+                if (matchIdx < 0) errorMessage = "Không tìm thấy đơn thuốc đã ký cho hồ sơ này."
             }
             is RecordsOutcome.Failure -> {
                 if (res.httpStatus == 401 && res.errorCode != "AUTHZ_LEASE_EXPIRED") {
@@ -638,8 +640,8 @@ fun PrescriptionScreen(
             }
         }
 
-        if (current != null) {
-            DisabledPdfBottomBar()
+        if (current != null && selectedPatient != null && current.prescription.patientId == selectedPatient.id) {
+            PdfBottomBar(prescriptionPdf(selectedPatient, current))
         }
     }
 }
@@ -906,7 +908,8 @@ private fun RecordsTopBar(title: String, onBack: () -> Unit) {
 }
 
 @Composable
-private fun DisabledPdfBottomBar() {
+private fun PdfBottomBar(document: RecordPdf) {
+    val export = rememberPdfExport(document)
     Surface(color = Color.White) {
         Column {
             Canvas(
@@ -924,19 +927,18 @@ private fun DisabledPdfBottomBar() {
             }
             Box(modifier = Modifier.padding(horizontal = 16.dp, vertical = 14.dp)) {
                 Button(
-                    onClick = {},
-                    enabled = false,
+                    onClick = { export?.invoke() },
+                    enabled = export != null,
                     shape = RoundedCornerShape(12.dp),
                     colors = ButtonDefaults.buttonColors(
-                        disabledContainerColor = AuthBrandBlue.copy(alpha = 0.55f),
-                        disabledContentColor = Color.White
+                        containerColor = AuthBrandBlue
                     ),
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(50.dp)
                 ) {
                     Text(
-                        text = "Xuất PDF · Chưa hỗ trợ",
+                        text = if (export == null) "Đang xuất PDF…" else "Xuất PDF",
                         fontSize = 14.sp,
                         fontWeight = FontWeight.SemiBold,
                         color = Color.White

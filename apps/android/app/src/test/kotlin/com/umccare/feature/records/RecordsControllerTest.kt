@@ -110,11 +110,14 @@ class RecordsControllerTest {
             ApiEnvelope(PublishedResultsData(emptyList(), 0), null, ApiMeta("c"))
         )
 
+        val pages = mutableMapOf<Int, PublishedResultsData>()
         override suspend fun getPublishedResults(
             patientId: String,
-            authorizationLease: String
+            authorizationLease: String,
+            page: Int
         ): Response<ApiEnvelope<PublishedResultsData>> {
             lastLease = authorizationLease
+            pages[page]?.let { return Response.success(ApiEnvelope(it, null, ApiMeta("c"))) }
             return response
         }
     }
@@ -133,6 +136,18 @@ class RecordsControllerTest {
             lastLease = authorizationLease
             return response
         }
+    }
+
+    @Test
+    fun publishedResultsIncludeOlderPagesWithoutDuplicates() = runTest {
+        val diagnostic = FakeDiagnosticApi()
+        val newest = LabResultDto("a", "order1", "s1", state = "PUBLISHED", publishedAt = "2027-01-02")
+        val older = newest.copy(id = "b", orderId = "order2", publishedAt = "2027-01-01")
+        diagnostic.pages[1] = PublishedResultsData(listOf(newest), 3)
+        diagnostic.pages[2] = PublishedResultsData(listOf(newest, older), 3)
+        val controller = RecordsController(FakeClinicalApi(), diagnostic, FakePharmacyApi(), FakeCatalogApi(), FakeAuthApi())
+        val outcome = controller.loadPublishedLabResults("pt-1") as RecordsOutcome.Success
+        assertEquals(listOf("a", "b"), outcome.data.map { it.result.id })
     }
 
     @Test

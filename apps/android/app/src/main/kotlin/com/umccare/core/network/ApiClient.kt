@@ -12,6 +12,8 @@ import java.util.UUID
 import java.util.concurrent.TimeUnit
 
 object ApiClient {
+    fun createChatApi(sessionManager: SessionManager, onSessionExpired: () -> Unit = {}): com.umccare.feature.chat.ChatApi =
+        getRetrofit(sessionManager, onSessionExpired).create(com.umccare.feature.chat.ChatApi::class.java)
     private val GATEWAY_URL: String
         get() = if (BuildConfig.GATEWAY_URL.endsWith("/")) BuildConfig.GATEWAY_URL else "${BuildConfig.GATEWAY_URL}/"
 

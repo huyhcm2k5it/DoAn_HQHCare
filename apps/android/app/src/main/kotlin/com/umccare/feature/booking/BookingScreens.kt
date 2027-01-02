@@ -15,6 +15,8 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -26,11 +28,11 @@ import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.automirrored.filled.ReceiptLong
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.ErrorOutline
 import androidx.compose.material.icons.filled.LocalHospital
 import androidx.compose.material.icons.filled.QrCode2
 import androidx.compose.material.icons.filled.Schedule
-import androidx.compose.material.icons.outlined.AccountBalanceWallet
 import androidx.compose.material.icons.outlined.CalendarMonth
 import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material.icons.outlined.CreditCard
@@ -44,6 +46,9 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -84,7 +89,7 @@ import java.util.Locale
 import java.util.UUID
 
 sealed interface BookingRoute {
-    data object SlotPicker : BookingRoute
+    data class SlotPicker(val suggestion: com.umccare.feature.chat.ChatCard? = null) : BookingRoute
     data class Confirm(
         val patient: PatientDto,
         val department: DepartmentDto,
@@ -189,6 +194,7 @@ fun SlotPickerScreen(
     profiles: List<PatientDto>,
     initialPatientId: String?,
     bookingController: BookingController,
+    initialSuggestion: com.umccare.feature.chat.ChatCard? = null,
     onBack: () -> Unit,
     onCreateProfile: () -> Unit,
     onUnauthorized: () -> Unit,
@@ -206,17 +212,18 @@ fun SlotPickerScreen(
     var catalog by remember { mutableStateOf<CatalogBundle?>(null) }
     var reloadTick by remember { mutableIntStateOf(0) }
 
-    var selectedDeptId by remember { mutableStateOf<String?>(null) }
-    var selectedDoctorId by remember { mutableStateOf<String?>(null) }
-    var selectedServiceId by remember { mutableStateOf<String?>(null) }
+    var selectedDeptId by remember { mutableStateOf(initialSuggestion?.departmentId) }
+    var selectedDoctorId by remember { mutableStateOf(initialSuggestion?.doctorId) }
+    var selectedServiceId by remember { mutableStateOf(initialSuggestion?.serviceId) }
 
-    var weekOffset by remember { mutableIntStateOf(0) }
     val today = remember { LocalDate.now() }
+    val suggestionDate = remember(initialSuggestion) { initialSuggestion?.let { runCatching { Instant.parse(it.startAt).atZone(ZoneId.of("Asia/Ho_Chi_Minh")).toLocalDate() }.getOrNull() } }
+    var weekOffset by remember { mutableIntStateOf(suggestionDate?.let { bookingWeekOffset(today, it) } ?: 0) }
     val weekDates = remember(weekOffset, today) {
         val start = today.plusWeeks(weekOffset.toLong())
         (0L..6L).map { start.plusDays(it) }
     }
-    var selectedDate by remember { mutableStateOf(today.toString()) }
+    var selectedDate by remember { mutableStateOf((suggestionDate ?: today).toString()) }
 
     var slotsLoading by remember { mutableStateOf(false) }
     var slotsError by remember { mutableStateOf<String?>(null) }
@@ -224,9 +231,11 @@ fun SlotPickerScreen(
     var selectedSlotId by remember { mutableStateOf<String?>(null) }
 
     var holding by remember { mutableStateOf(false) }
+    com.umccare.feature.chat.AssistantOperation(holding)
     var holdError by remember { mutableStateOf<String?>(null) }
     var showCatalogPicker by remember { mutableStateOf(false) }
     var showProfilePicker by remember { mutableStateOf(false) }
+    var showMonthYearPicker by remember { mutableStateOf(false) }
 
     BackHandler(enabled = !holding, onBack = onBack)
 
@@ -236,6 +245,15 @@ fun SlotPickerScreen(
         when (val res = bookingController.loadCatalog()) {
             is BookingOutcome.Success -> {
                 catalog = res.data
+                if (initialSuggestion != null && (
+                    res.data.departments.none { it.id == initialSuggestion.departmentId } ||
+                    res.data.doctors.none { it.id == initialSuggestion.doctorId && it.departmentId == initialSuggestion.departmentId } ||
+                    res.data.services.none { it.id == initialSuggestion.serviceId && it.departmentId == initialSuggestion.departmentId }
+                )) {
+                    catalogError = "Dịch vụ hoặc bác sĩ của lịch gợi ý không còn hoạt động. Hãy quay lại tra lịch mới."
+                    catalogLoading = false
+                    return@LaunchedEffect
+                }
                 if (selectedDeptId == null || res.data.departments.none { it.id == selectedDeptId }) {
                     selectedDeptId = res.data.departments.firstOrNull()?.id
                 }
@@ -259,27 +277,38 @@ fun SlotPickerScreen(
     }
 
     LaunchedEffect(filteredDoctors) {
+        if (catalog == null || catalogError != null) return@LaunchedEffect
         if (filteredDoctors.none { it.id == selectedDoctorId }) {
             selectedDoctorId = filteredDoctors.firstOrNull()?.id
         }
     }
     LaunchedEffect(filteredServices) {
+        if (catalog == null || catalogError != null) return@LaunchedEffect
         if (filteredServices.none { it.id == selectedServiceId }) {
             selectedServiceId = filteredServices.firstOrNull()?.id
         }
     }
 
-    LaunchedEffect(selectedDoctorId, selectedServiceId, selectedDate) {
+    LaunchedEffect(selectedDoctorId, selectedServiceId, selectedDate, catalog, catalogError) {
         slots = emptyList()
         selectedSlotId = null
         slotsError = null
+        slotsLoading = false
+        if (catalog == null || catalogError != null) return@LaunchedEffect
         val docId = selectedDoctorId ?: return@LaunchedEffect
         val svcId = selectedServiceId ?: return@LaunchedEffect
         slotsLoading = true
         when (val res = bookingController.loadAvailableSlots(docId, svcId, selectedDate)) {
             is BookingOutcome.Success -> {
                 slots = res.data
-                selectedSlotId = res.data.firstOrNull { it.remainingCapacity > 0 }?.slotId
+                val isSuggestedQuery = initialSuggestion != null && docId == initialSuggestion.doctorId && svcId == initialSuggestion.serviceId && selectedDate == suggestionDate?.toString()
+                if (isSuggestedQuery) {
+                    val target = res.data.firstOrNull { it.slotId == initialSuggestion!!.slotId }
+                    val price = catalog?.services?.firstOrNull { it.id == svcId }?.price?.amountVnd
+                    val issue = com.umccare.feature.chat.validateSuggestedSlot(initialSuggestion!!, target, price)
+                    selectedSlotId = if (issue == null) target?.slotId else null
+                    slotsError = issue
+                } else selectedSlotId = res.data.firstOrNull { it.remainingCapacity > 0 }?.slotId
             }
             is BookingOutcome.Failure -> {
                 if (res.httpStatus == 401) {
@@ -303,7 +332,7 @@ fun SlotPickerScreen(
     val availableSlotCount = remember(slots) { slots.count { it.remainingCapacity > 0 } }
 
     if (showCatalogPicker && catalog != null) {
-        AlertDialog(
+        com.umccare.feature.chat.AssistantAlertDialog(
             onDismissRequest = { showCatalogPicker = false },
             title = { Text("Chọn khoa, bác sĩ & dịch vụ", fontSize = 17.sp, fontWeight = FontWeight.Bold) },
             text = {
@@ -367,12 +396,21 @@ fun SlotPickerScreen(
     }
 
     if (showProfilePicker) {
-        AlertDialog(
+        val profileListState = rememberLazyListState(
+            initialFirstVisibleItemIndex = profiles.indexOfFirst { it.id == selectedPatientId }.coerceAtLeast(0)
+        )
+        val profileListMaxHeight = LocalConfiguration.current.screenHeightDp.dp * .55f
+        com.umccare.feature.chat.AssistantAlertDialog(
             onDismissRequest = { showProfilePicker = false },
             title = { Text("Chọn hồ sơ người khám", fontSize = 17.sp, fontWeight = FontWeight.Bold) },
             text = {
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    profiles.forEach { p ->
+                LazyColumn(
+                    modifier = Modifier.fillMaxWidth().heightIn(max = profileListMaxHeight)
+                        .semantics { contentDescription = "Danh sách hồ sơ người khám" },
+                    state = profileListState,
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    items(profiles, key = { it.id }) { p ->
                         val chosen = p.id == selectedPatientId
                         Surface(
                             shape = RoundedCornerShape(12.dp),
@@ -398,13 +436,29 @@ fun SlotPickerScreen(
                 }
             },
             confirmButton = {
-                TextButton(onClick = {
+                FilledTonalButton(onClick = {
                     showProfilePicker = false
                     onCreateProfile()
-                }) { Text("+ Tạo hồ sơ mới") }
+                }, shape = RoundedCornerShape(12.dp), colors = ButtonDefaults.filledTonalButtonColors(containerColor = SoftBlueBg, contentColor = AuthBrandBlue)) {
+                    Icon(Icons.Default.Add, contentDescription = null, modifier = Modifier.size(18.dp))
+                    Spacer(Modifier.width(6.dp))
+                    Text("Tạo hồ sơ mới", fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                }
             },
             dismissButton = {
-                TextButton(onClick = { showProfilePicker = false }) { Text("Đóng") }
+                TextButton(onClick = { showProfilePicker = false }) { Text("Đóng", color = AuthTextMuted, fontSize = 13.sp) }
+            }
+        )
+    }
+
+    if (showMonthYearPicker) {
+        BookingMonthPicker(
+            initialDate = LocalDate.parse(selectedDate), today = today,
+            onDismiss = { showMonthYearPicker = false },
+            onSelect = { date ->
+                weekOffset = bookingWeekOffset(today, date)
+                selectedDate = date.toString()
+                showMonthYearPicker = false
             }
         )
     }
@@ -560,12 +614,12 @@ fun SlotPickerScreen(
                                         tint = if (weekOffset > 0) AuthTextDark else DisabledChipText
                                     )
                                 }
-                                Text(
-                                    text = "Tháng ${headerDate.monthValue}, ${headerDate.year}",
-                                    fontSize = 13.sp,
-                                    fontWeight = FontWeight.SemiBold,
-                                    color = AuthTextDark
-                                )
+                                TextButton(onClick = { showMonthYearPicker = true }, contentPadding = PaddingValues(horizontal = 4.dp, vertical = 4.dp)) {
+                                    Text(
+                                        text = "Tháng ${headerDate.monthValue}, ${headerDate.year}",
+                                        fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = AuthBrandBlue
+                                    )
+                                }
                                 IconButton(
                                     onClick = {
                                         weekOffset += 1
@@ -1229,13 +1283,12 @@ fun PaymentScreen(
     var chargeDetail by remember { mutableStateOf<ChargeDetailData?>(null) }
     var appointmentState by remember { mutableStateOf("PENDING_PAYMENT") }
     var preparingCharge by remember { mutableStateOf(true) }
-    var selectedMethod by remember { mutableStateOf("STRIPE") } // STRIPE | SIMULATE | COUNTER
+    var selectedMethod by remember { mutableStateOf("STRIPE") } // STRIPE | COUNTER
     var processingPayment by remember { mutableStateOf(false) }
     var errorMessage by remember { mutableStateOf<String?>(null) }
     var statusMessage by remember { mutableStateOf<String?>(null) }
     var reloadTick by remember { mutableIntStateOf(0) }
 
-    var attemptKey by remember(route.appointmentId) { mutableStateOf<Pair<String, String>?>(null) }
     var stripeIdemKey by remember(route.appointmentId) { mutableStateOf<String?>(null) }
     var activeStripeSession by remember { mutableStateOf<StripeCheckoutSessionData?>(null) }
     var pendingStripeSessionId by remember(route.appointmentId) { mutableStateOf<String?>(null) }
@@ -1320,7 +1373,6 @@ fun PaymentScreen(
             if (pState == "FAILED") {
                 errorMessage = "Thanh toán thất bại. Vui lòng thử lại."
                 statusMessage = null
-                attemptKey = null
                 finished = true
                 break
             }
@@ -1472,7 +1524,6 @@ fun PaymentScreen(
                     }
                 }
             } else {
-                // 3. Payment Method Selector (Stripe + Mô phỏng + Tại quầy)
                 item {
                     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                         Text("Hình thức thanh toán", fontSize = 15.sp, fontWeight = FontWeight.Bold, color = AuthTextDark)
@@ -1484,14 +1535,6 @@ fun PaymentScreen(
                             selected = selectedMethod == "STRIPE",
                             enabled = !processingPayment,
                             onClick = { selectedMethod = "STRIPE" }
-                        )
-                        PaymentMethodCard(
-                            icon = Icons.Outlined.AccountBalanceWallet,
-                            title = "Thanh toán mô phỏng",
-                            subtitle = "Mô phỏng thu phí, không dùng tiền thật",
-                            selected = selectedMethod == "SIMULATE",
-                            enabled = !processingPayment,
-                            onClick = { selectedMethod = "SIMULATE" }
                         )
                         PaymentMethodCard(
                             icon = Icons.Outlined.Payments,
@@ -1627,69 +1670,6 @@ fun PaymentScreen(
                                     Text("Kiểm tra xác nhận Stripe")
                                 }
                             } else if (!processingPayment && (charge.state == "PAID" || latestPaymentState == "PENDING" || latestPaymentState == "IN_DOUBT")) {
-                                OutlinedButton(
-                                    onClick = {
-                                        scope.launch {
-                                            processingPayment = true
-                                            syncOnce()
-                                            processingPayment = false
-                                        }
-                                    },
-                                    modifier = Modifier.fillMaxWidth()
-                                ) {
-                                    Text("Kiểm tra lại trạng thái")
-                                }
-                            }
-                        } else if (selectedMethod == "SIMULATE") {
-                            Button(
-                                onClick = {
-                                    processingPayment = true
-                                    errorMessage = null
-                                    statusMessage = "Đang gửi yêu cầu thanh toán..."
-                                    val (idemKey, txId) = attemptKey ?: (
-                                        UUID.randomUUID().toString() to "SIM-APP-${System.currentTimeMillis()}"
-                                        ).also { attemptKey = it }
-
-                                    scope.launch {
-                                        when (val res = bookingController.simulatePayment(charge.id, idemKey, txId)) {
-                                            is BookingOutcome.Success -> {
-                                                pollAfterPaymentAccepted()
-                                            }
-                                            is BookingOutcome.Failure -> {
-                                                if (res.httpStatus == 401 && res.errorCode != "AUTHZ_LEASE_EXPIRED") {
-                                                    onUnauthorized()
-                                                } else {
-                                                    errorMessage = res.message
-                                                    statusMessage = null
-                                                    if (res.errorCode == "CHARGE_NOT_PAYABLE") {
-                                                        attemptKey = null
-                                                    }
-                                                }
-                                            }
-                                        }
-                                        processingPayment = false
-                                    }
-                                },
-                                enabled = !processingPayment && isChargePayable(charge.state, charge.settlementState, latestPaymentState),
-                                shape = RoundedCornerShape(12.dp),
-                                colors = ButtonDefaults.buttonColors(containerColor = AuthBrandBlue),
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .height(50.dp)
-                            ) {
-                                if (processingPayment) {
-                                    CircularProgressIndicator(color = Color.White, modifier = Modifier.size(22.dp), strokeWidth = 2.dp)
-                                } else {
-                                    Text(
-                                        text = if (charge.state == "PAID") "Đã thu — Chờ xác nhận lịch"
-                                        else "Thanh toán ${formatVnd(charge.amountVnd)}",
-                                        color = Color.White,
-                                        fontWeight = FontWeight.SemiBold
-                                    )
-                                }
-                            }
-
-                            if (!processingPayment && (charge.state == "PAID" || latestPaymentState == "PENDING" || latestPaymentState == "IN_DOUBT")) {
                                 OutlinedButton(
                                     onClick = {
                                         scope.launch {
@@ -2220,7 +2200,7 @@ internal fun StripeCheckoutDialog(
         return true
     }
 
-    Dialog(
+    com.umccare.feature.chat.AssistantDialog(
         onDismissRequest = onDismissed,
         properties = DialogProperties(usePlatformDefaultWidth = false)
     ) {

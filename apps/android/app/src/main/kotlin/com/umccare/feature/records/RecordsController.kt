@@ -70,19 +70,27 @@ class RecordsController(
             is RecordsOutcome.Failure -> return res
         }
 
-        val diagRes = try {
-            diagnosticApi.getPublishedResults(patientId = patientId, authorizationLease = diagLease)
-        } catch (e: Exception) {
-            return RecordsOutcome.Failure("Không tải được kết quả xét nghiệm: ${e.localizedMessage ?: "Lỗi mạng"}")
-        }
-
-        val items = diagRes.body()?.data?.items
-        if (!diagRes.isSuccessful || items == null) {
-            return failureFrom(diagRes)
+        val items = mutableListOf<LabResultDto>()
+        var page = 1
+        while (true) {
+            val response = try {
+                diagnosticApi.getPublishedResults(patientId, diagLease, page)
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                return RecordsOutcome.Failure("Không tải được kết quả xét nghiệm. Vui lòng thử lại.")
+            }
+            val data = response.body()?.data
+            if (!response.isSuccessful || data == null) return failureFrom(response)
+            if (data.items.isEmpty()) break
+            items.addAll(data.items)
+            if (items.size >= data.total) break
+            page++
         }
 
         val published = items
             .filter { it.state.equals("PUBLISHED", ignoreCase = true) }
+            .distinctBy { it.id }
             .sortedByDescending { it.publishedAt ?: it.submittedAt ?: "" }
 
         if (published.isEmpty()) {
