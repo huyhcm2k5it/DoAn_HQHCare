@@ -115,6 +115,18 @@ export function createPatientApi(
   }
 
   return {
+    searchForBilling(name, page, signal) {
+      return request(
+        '/api/v1/patients/search?' +
+          new URLSearchParams({
+            name,
+            scope: 'billing',
+            page: String(page),
+            limit: '10',
+          }),
+        signal,
+      );
+    },
     search(query, signal, options = {}) {
       return request<PatientPage>(
         '/api/v1/patients/search?' +

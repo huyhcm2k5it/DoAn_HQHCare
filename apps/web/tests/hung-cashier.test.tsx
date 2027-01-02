@@ -28,6 +28,100 @@ import type {
   Receipt,
 } from '../src/features/billing/types';
 import type { WebSession } from '../src/app/runtime';
+import type { PatientApi } from '../src/features/patient/types';
+import { CashierPatientSearch } from '../src/features/billing/CashierPatientSearch';
+
+it('finds duplicate names and loads charges only after choosing a profile', async () => {
+  const api = mockApi();
+  const searchForBilling = vi.fn().mockResolvedValue({
+    items: [
+      { id: 'patient-1', fullName: 'Nguyễn An' },
+      { id: 'patient-2', fullName: 'Nguyễn An' },
+    ],
+    total: 2,
+  });
+  render(
+    <MemoryRouter>
+      <CashierPage
+        api={api}
+        session={session}
+        patientApi={{ searchForBilling } as unknown as PatientApi}
+      />
+    </MemoryRouter>,
+  );
+  await screen.findByRole('heading', { name: 'Xét nghiệm' });
+  fireEvent.change(screen.getByRole('combobox', { name: 'Tìm theo' }), {
+    target: { value: 'name' },
+  });
+  fireEvent.change(screen.getByRole('textbox', { name: 'Tên bệnh nhân' }), {
+    target: { value: 'Nguyễn An' },
+  });
+  fireEvent.click(screen.getByRole('button', { name: 'Tìm bệnh nhân' }));
+  const choices = await screen.findAllByRole('button', {
+    name: /Nguyễn An Mã hồ sơ/,
+  });
+  expect(choices).toHaveLength(2);
+  expect(api.getPatientCharges).not.toHaveBeenCalled();
+  expect(searchForBilling).toHaveBeenCalledWith(
+    'Nguyễn An',
+    1,
+    expect.any(AbortSignal),
+  );
+  fireEvent.click(choices[1]);
+  await waitFor(() =>
+    expect(api.getPatientCharges).toHaveBeenCalledWith(
+      'patient-2',
+      { state: 'OPEN', page: 1, limit: 10 },
+      expect.any(AbortSignal),
+    ),
+  );
+  expect(screen.queryByText(/Ngày sinh|Số điện thoại/)).toBeNull();
+});
+
+it('ignores outdated patient search responses and supports pagination', async () => {
+  let resolveFirst!: (data: unknown) => void;
+  const searchForBilling = vi
+    .fn()
+    .mockImplementationOnce(
+      () =>
+        new Promise((r) => {
+          resolveFirst = r;
+        }),
+    )
+    .mockResolvedValue({
+      items: [{ id: 'p2', fullName: 'Trần Bình' }],
+      total: 11,
+    });
+  const onSelect = vi.fn();
+  render(
+    <CashierPatientSearch
+      api={{ searchForBilling } as unknown as PatientApi}
+      onSelect={onSelect}
+    />,
+  );
+  const input = screen.getByRole('textbox', { name: 'Tên bệnh nhân' });
+  fireEvent.change(input, { target: { value: 'Nguyễn An' } });
+  fireEvent.click(screen.getByRole('button', { name: 'Tìm bệnh nhân' }));
+  await waitFor(() => expect(searchForBilling).toHaveBeenCalledTimes(1));
+  fireEvent.change(input, { target: { value: 'Trần Bình' } });
+  fireEvent.click(screen.getByRole('button', { name: 'Tìm bệnh nhân' }));
+  await screen.findByRole('button', { name: /Trần Bình Mã hồ sơ/ });
+  await act(async () =>
+    resolveFirst({ items: [{ id: 'p1', fullName: 'Nguyễn An' }], total: 1 }),
+  );
+  expect(
+    screen.queryByRole('button', { name: /Nguyễn An Mã hồ sơ/ }),
+  ).toBeNull();
+  fireEvent.click(screen.getByRole('button', { name: 'Sau' }));
+  await waitFor(() =>
+    expect(searchForBilling).toHaveBeenLastCalledWith(
+      'Trần Bình',
+      2,
+      expect.any(AbortSignal),
+    ),
+  );
+  expect(onSelect).not.toHaveBeenCalled();
+});
 
 const charge: Charge = {
   id: 'charge-1',
