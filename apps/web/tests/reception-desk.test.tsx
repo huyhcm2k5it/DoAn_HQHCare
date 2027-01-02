@@ -333,13 +333,16 @@ it('removes stale rows and counters after a filter error and retries the current
 it('limits profile reads, deduplicates a full page and retries failed reads on refresh', async () => {
   let active = 0;
   let peak = 0;
+  let firstRead = true;
   const getById = vi.fn(async (id: string) => {
     active++;
     peak = Math.max(peak, active);
     await new Promise((resolve) => setTimeout(resolve, 5));
     active--;
-    if (id === 'id-0' && getById.mock.calls.length <= 4)
+    if (id === 'id-0' && firstRead) {
+      firstRead = false;
       throw new Error('offline');
+    }
     return { ...patientB, id, fullName: 'Tên ' + id };
   });
   const ids = Array.from({ length: 19 }, (_, i) => 'id-' + i);
@@ -404,4 +407,24 @@ it('expires cached names on reload and ignores an earlier filter response arrivi
   await delayed;
   expect(listReceptionAppointments.mock.calls[2][1].aborted).toBe(true);
   expect(screen.queryByText('P999')).toBeNull();
+});
+
+it('waits for the matching patient before allowing a slow check-in', async () => {
+  let finish!: (value: PatientProfile) => void;
+  const slowRead = new Promise<PatientProfile>((resolve) => {
+    finish = resolve;
+  });
+  const { checkIn } = renderDesk(
+    [patientB.id],
+    vi.fn().mockReturnValue(slowRead),
+  );
+  fireEvent.click(await screen.findByRole('button', { name: 'Check-in' }));
+  const dialog = within(await screen.findByRole('dialog'));
+  const confirm = dialog.getByRole('button', { name: 'Xác nhận check-in' });
+  expect(confirm.hasAttribute('disabled')).toBe(true);
+  fireEvent.click(confirm);
+  expect(checkIn).not.toHaveBeenCalled();
+  finish(patientB);
+  await dialog.findByRole('heading', { name: patientB.fullName });
+  expect(confirm.hasAttribute('disabled')).toBe(false);
 });

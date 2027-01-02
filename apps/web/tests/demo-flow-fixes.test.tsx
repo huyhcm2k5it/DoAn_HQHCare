@@ -512,6 +512,7 @@ it.each([
     );
     fireEvent.change(screen.getByRole('textbox'), { target: { value: id } });
     fireEvent.click(screen.getByRole('button', { name: 'Tra cứu' }));
+    await screen.findByRole('heading', { name: patient.fullName });
     const button = await screen.findByRole('button', {
       name: 'Xác nhận check-in',
     });
@@ -552,6 +553,7 @@ it('looks up directly on Check-in and clears the issued ticket before serving an
   );
   fireEvent.change(screen.getByRole('textbox'), { target: { value: id } });
   fireEvent.click(screen.getByRole('button', { name: 'Tra cứu' }));
+  await screen.findByRole('heading', { name: patient.fullName });
   fireEvent.click(
     await screen.findByRole('button', { name: 'Xác nhận check-in' }),
   );
