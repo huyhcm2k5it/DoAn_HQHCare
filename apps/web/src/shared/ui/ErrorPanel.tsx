@@ -1,3 +1,5 @@
+import { AlertCircle, ShieldAlert } from 'lucide-react';
+
 export type ApiFailure = {
   status?: number;
   code?: string;
@@ -34,7 +36,7 @@ export function ErrorPanel({
   return (
     <section className="state-card state-error" role="alert">
       <span className="state-icon" aria-hidden="true">
-        !
+        {status === 403 ? <ShieldAlert size={22} /> : <AlertCircle size={22} />}
       </span>
       <h2>
         {title ?? (status === 403 ? 'Không đủ quyền' : 'Chưa tải được dữ liệu')}

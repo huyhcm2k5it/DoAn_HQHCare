@@ -128,9 +128,12 @@
   overflow-wrap: anywhere;
   font-size: 12px;
 }
-@media (max-width: 900px) {
+@media (max-width: 1080px) {
   :is(.patient-shell, .staff-shell) .app-sidebar {
-    min-height: 72px;
+    min-height: 68px;
+  }
+  :is(.patient-shell, .staff-shell) .app-sidebar::before {
+    display: none;
   }
   :is(.patient-shell, .staff-shell) .app-sidebar .sidebar-nav {
     display: none;
@@ -139,11 +142,11 @@
   :is(.patient-shell, .staff-shell).mobile-menu-open .app-sidebar .sidebar-nav {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 4px;
+    gap: 6px;
   }
   :is(.patient-shell, .staff-shell) .app-sidebar .sidebar-nav-item {
     white-space: normal;
-    padding: 12px;
+    padding: 11px 12px;
     min-width: 0;
   }
   :is(.patient-shell, .staff-shell) .mobile-menu-toggle {
@@ -151,25 +154,28 @@
     align-items: center;
     gap: 6px;
     position: absolute;
-    top: 18px;
-    right: 110px;
+    top: 16px;
+    right: 124px;
     border: 1px solid var(--line);
-    border-radius: 8px;
-    background: white;
+    border-radius: 10px;
+    background: var(--surface);
     color: var(--primary);
-    min-height: 40px;
-    padding: 8px;
+    min-height: 36px;
+    padding: 7px 11px;
     font: inherit;
     font-size: 13px;
+    font-weight: 600;
     cursor: pointer;
   }
   :is(.patient-shell, .staff-shell) .brand-section {
     left: 20px;
   }
   :is(.patient-shell, .staff-shell) .sidebar-logout-btn {
-    top: 18px;
-    right: 18px;
-    padding: 10px 4px;
+    top: 16px;
+    right: 16px;
+    min-height: 36px;
+    padding: 6px 12px;
+    font-size: 12.5px;
   }
   :is(.patient-shell, .staff-shell) .app-header {
     height: 52px;
@@ -177,6 +183,8 @@
   :is(.patient-shell, .staff-shell) .app-content {
     padding-top: 20px;
   }
+}
+@media (max-width: 900px) {
   .family-panel .family-picker-toggle,
   .booking-profile-toggle {
     display: flex;

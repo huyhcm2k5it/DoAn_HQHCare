@@ -49,8 +49,8 @@
   gap: 12px;
   align-items: end;
   padding: 18px;
-  background: #f5f8fc;
-  border-radius: 12px;
+  background: var(--soft);
+  border-radius: var(--radius-panel);
   border: 1px solid var(--line);
 }
 .reschedule-date-form label {
@@ -116,11 +116,18 @@
   gap: 8px;
   text-align: left;
   padding: 14px;
-  border: 1px solid #d7e2ed;
-  border-radius: 10px;
-  background: white;
-  color: #29465e;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--navy);
   font: inherit;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition:
+    border-color 0.16s ease,
+    background 0.16s ease,
+    transform 0.16s var(--ease-ui),
+    box-shadow 0.16s ease;
 }
 .reschedule-slot > span {
   display: flex;
@@ -135,12 +142,14 @@
 }
 .reschedule-slot:hover {
   border-color: var(--primary);
-  background: #f5fbff;
+  background: #f4fafe;
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
 }
 .reschedule-slot.is-selected {
   border-color: var(--primary);
-  background: #eaf5fb;
-  box-shadow: 0 0 0 1px var(--primary);
+  background: var(--primary-light);
+  box-shadow: 0 0 0 2px rgba(0, 102, 153, 0.22);
   color: var(--primary);
 }
 .reschedule-selection {

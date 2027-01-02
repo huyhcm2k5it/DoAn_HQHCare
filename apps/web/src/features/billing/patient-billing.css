@@ -42,9 +42,10 @@
   gap: 16px;
   padding: 14px 18px;
   margin-bottom: 20px;
-  background: #fff;
+  background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
 }
 
 .hqh-patient-billing .pb-profile-field {
@@ -144,10 +145,18 @@
   display: flex;
   flex-direction: column;
   gap: 4px;
-  padding: 14px 18px;
-  background: #fff;
+  padding: 16px 18px;
+  background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-bottom: 3px solid var(--tone-primary);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-card);
+}
+.hqh-patient-billing .pb-stat:nth-child(2) {
+  border-bottom-color: var(--tone-success);
+}
+.hqh-patient-billing .pb-stat:nth-child(3) {
+  border-bottom-color: var(--tone-warning);
 }
 
 .hqh-patient-billing .pb-stat-label {
@@ -207,9 +216,10 @@
 }
 
 .hqh-patient-billing .pb-card {
-  background: #fff;
+  background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
   overflow: hidden;
   min-width: 0;
 }
@@ -623,11 +633,12 @@
 
 /* Guest / Auth Prompt Card */
 .hqh-patient-billing .pb-gate-card {
-  max-width: 520px;
+  max-width: 540px;
   padding: 28px;
-  background: #fff;
+  background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
 }
 
 .hqh-patient-billing .pb-gate-card h1 {

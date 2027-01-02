@@ -56,13 +56,18 @@
 .rx-scope-tabs {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 6px;
-  margin-bottom: 10px;
+  gap: 5px;
+  padding: 4px;
+  margin-bottom: 12px;
+  background: #f1f6fb;
+  border: 1px solid var(--line);
+  border-radius: 11px;
 }
 .rx-scope-tabs .button {
   min-height: 36px;
   padding: 6px 10px;
   font-size: 13px;
+  border-radius: 8px;
 }
 .rx-queue-filters {
   display: grid;
@@ -101,10 +106,19 @@
   gap: 5px;
   text-decoration: none;
   border-color: var(--line);
+  border-radius: 12px;
+  transition:
+    border-color 0.16s ease,
+    background 0.16s ease;
+}
+.dispensing-workspace .prescription-option:hover {
+  border-color: #b7d2e6;
+  background: #f8fbfe;
 }
 .dispensing-workspace .prescription-option[aria-current] {
   border-color: var(--primary);
-  box-shadow: inset 3px 0 var(--primary);
+  background: #f4fafe;
+  box-shadow: inset 4px 0 var(--primary);
 }
 .dispensing-workspace .prescription-option small {
   margin: 0;

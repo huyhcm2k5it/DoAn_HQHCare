@@ -22,12 +22,12 @@
   position: absolute;
   right: 0;
   top: calc(100% + 8px);
-  width: 220px;
+  width: 228px;
   padding: 8px;
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 12px;
-  box-shadow: 0 12px 32px rgb(20 45 77 / 12%);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-popover);
   z-index: 30;
 }
 .identity-account-dropdown :is(a, button) {
@@ -67,6 +67,7 @@
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 20px;
+  box-shadow: var(--shadow-card);
 }
 .password-card h1 {
   margin: 16px 0 10px;
@@ -105,9 +106,17 @@
   min-height: 44px;
   padding: 10px 12px;
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: var(--radius-control);
   color: var(--navy);
   background: var(--surface);
+  transition:
+    border-color 0.16s ease,
+    box-shadow 0.16s ease;
+}
+.password-card input:not([type='checkbox']):focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(0, 102, 153, 0.14);
 }
 .password-card .password-visibility {
   display: flex;
@@ -124,12 +133,15 @@
   width: 100%;
   min-height: 44px;
   border: 0;
-  border-radius: 8px;
+  border-radius: var(--radius-control);
   color: var(--surface);
   background: var(--primary);
   padding: 12px;
   cursor: pointer;
   font-weight: 600;
+  transition:
+    background 0.16s ease,
+    transform 0.16s var(--ease-ui);
 }
 .password-card button:hover {
   background: var(--primary-hover);

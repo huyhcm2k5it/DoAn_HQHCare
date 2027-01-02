@@ -6,23 +6,32 @@
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  padding: 12px;
+  padding: 8px;
   margin-bottom: 24px;
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-card);
 }
 .admin-navigation a {
-  padding: 12px 16px;
-  border-radius: 8px;
+  padding: 10px 16px;
+  border-radius: 9px;
   color: var(--muted);
   font-weight: 600;
   text-decoration: none;
-  font-size: 14px;
+  font-size: 13.5px;
+  transition:
+    background 0.16s ease,
+    color 0.16s ease;
+}
+.admin-navigation a:hover {
+  background: #f1f6fb;
+  color: var(--navy);
 }
 .admin-navigation a.is-active {
   color: var(--primary);
   background: var(--primary-light);
+  box-shadow: inset 0 -2px 0 var(--primary);
 }
 .admin-workspace .page-content {
   max-width: none;
@@ -63,13 +72,15 @@
   overflow: auto;
   overscroll-behavior: contain;
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: var(--radius-card);
   background: var(--surface);
+  box-shadow: var(--shadow-card);
 }
 .admin-table-wrap table {
   border-collapse: collapse;
   width: 100%;
-  font-size: 14px;
+  font-size: 13.5px;
+  font-variant-numeric: tabular-nums;
 }
 .admin-table-wrap .button {
   white-space: nowrap;
@@ -77,15 +88,18 @@
 .admin-table-wrap th,
 .admin-table-wrap td {
   text-align: left;
-  padding: 16px;
-  border-bottom: 1px solid var(--line);
+  padding: 14px 16px;
+  border-bottom: 1px solid #ebf1f6;
   vertical-align: top;
 }
 .admin-table-wrap thead {
   position: sticky;
   top: 0;
   z-index: 1;
-  background: var(--soft);
+  background: #f5f9fc;
+}
+.admin-table-wrap tbody tr:hover {
+  background: #f8fbfe;
 }
 .admin-capabilities {
   display: flex;
@@ -177,10 +191,21 @@ small.admin-id {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
 }
+.admin-revenue-cards > article {
+  border-bottom: 3px solid var(--tone-primary);
+  border-radius: var(--radius-panel);
+}
+.admin-revenue-cards > article:nth-child(2) {
+  border-bottom-color: var(--tone-success);
+}
+.admin-revenue-cards > article:nth-child(3) {
+  border-bottom-color: var(--tone-warning);
+}
 .admin-revenue-cards strong {
   display: block;
   font-size: clamp(22px, 2.4vw, 32px);
-  color: var(--primary);
+  color: var(--navy);
+  font-variant-numeric: tabular-nums;
   margin-top: 12px;
   overflow-wrap: anywhere;
 }

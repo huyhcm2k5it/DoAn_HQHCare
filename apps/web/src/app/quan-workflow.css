@@ -660,21 +660,33 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 12px 16px;
+  padding: 10px 16px;
   border: 1px solid var(--line);
-  font-size: 13px;
+  border-radius: var(--radius-control);
+  font-size: 13.5px;
   font-weight: 600;
   line-height: 18px;
   cursor: pointer;
   text-decoration: none;
   width: fit-content;
+  transition:
+    background 0.16s ease,
+    border-color 0.16s ease,
+    color 0.16s ease,
+    transform 0.16s var(--ease-ui),
+    box-shadow 0.16s ease;
 }
 .quan-workflow .button-primary {
   border-color: var(--primary);
 }
 .quan-workflow .button-secondary {
-  background: white;
+  background: var(--surface);
   color: var(--primary);
+}
+.quan-workflow .button-secondary:hover:not(:disabled) {
+  background: var(--primary-light);
+  border-color: #a8cfe3;
+  color: var(--primary-hover);
 }
 .quan-workflow button:disabled {
   opacity: 0.55;
@@ -702,6 +714,8 @@
   align-items: end;
   padding: 20px;
   margin-bottom: 20px;
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
 }
 .quan-workflow .search-panel label {
   flex: 1;
@@ -749,21 +763,33 @@
 .quan-record-tabs {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 24px;
-  padding: 0 16px;
-  background: white;
+  gap: 6px;
+  padding: 6px;
+  background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-card);
 }
 
 .quan-record-tabs a {
-  padding: 12px 4px;
-  border-bottom: 2px solid transparent;
+  padding: 10px 16px;
+  border-radius: 9px;
+  color: var(--muted);
+  font-weight: 600;
+  border-bottom: 0;
+  transition:
+    background 0.16s ease,
+    color 0.16s ease;
+}
+
+.quan-record-tabs a:hover {
+  background: #f1f6fb;
+  color: var(--navy);
 }
 
 .quan-record-tabs [aria-current='page'] {
   color: var(--primary);
-  border-bottom-color: var(--primary);
+  background: var(--primary-light);
   font-weight: 700;
 }
 

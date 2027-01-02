@@ -22,11 +22,12 @@
   }
 }
 
-/* Cột trái: Gia đình của bạn (332px wide in Figma 1:3441) */
+/* Cột trái: Gia đình của bạn */
 .family-panel {
   background: #ffffff;
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
   padding: 20px 16px;
   display: flex;
   flex-direction: column;
@@ -52,7 +53,7 @@
   margin-bottom: 16px;
 }
 
-/* Profile Card in List: 300px width, 104px height, rounded 9px in Figma 1:3444 */
+/* Profile Card in List */
 .family-card {
   display: flex;
   flex-direction: column;
@@ -62,21 +63,22 @@
   text-align: left;
   padding: 14px 16px;
   border: 1px solid var(--line);
-  border-radius: 9px;
+  border-radius: 12px;
   background: #ffffff;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: all 0.16s ease;
   box-sizing: border-box;
 }
 
 .family-card:hover {
   border-color: #b0c9db;
-  background: #fbfdff;
+  background: #f9fcff;
 }
 
 .family-card.is-selected {
-  border: 1px solid transparent;
-  background: var(--primary-light); /* #eaf4fa */
+  border: 1px solid #9ccce6;
+  background: var(--primary-light);
+  box-shadow: inset 4px 0 var(--primary);
 }
 
 .family-card-name {
@@ -140,11 +142,12 @@
   padding: 0 4px;
 }
 
-/* Cột phải: Chi tiết hồ sơ / Thông tin cá nhân (784px wide in Figma 1:3459) */
+/* Cột phải: Chi tiết hồ sơ / Thông tin cá nhân */
 .profile-detail-panel {
   background: #ffffff;
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
   padding: 24px;
 }
 

@@ -44,3 +44,7 @@ hợp; không suy ra từ queue count hoặc tỷ lệ hoàn tất lịch khám.
 
 Hồi quy tại `tests/hung-overview.test.tsx`, `tests/quan-contract-regression.test.tsx`
 và `tests/hung-admin.test.tsx`. Kiểm thử dùng mock; nghiệm thu online là bước riêng.
+
+Giao diện 4 thẻ KPI tổng quan và dải 5 lối tắt quản trị nhanh trên `/staff/summary`
+được đồng bộ theo bộ token màu ngữ nghĩa (`app.css`) và bố cục thẻ viền đáy 3px,
+tôn trọng `prefers-reduced-motion` và giữ nguyên logic đọc `AP-019` / `BI-010`.

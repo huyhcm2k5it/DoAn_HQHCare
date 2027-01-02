@@ -1,10 +1,10 @@
 .huy-workspace {
-  --huy-ink: #142d4d;
-  --huy-muted: #586f91;
-  --huy-primary: #006699;
-  --huy-line: #dfe7ef;
-  --huy-soft: #f6f8fb;
-  --huy-selected: #eef7fc;
+  --huy-ink: var(--navy);
+  --huy-muted: var(--muted);
+  --huy-primary: var(--primary);
+  --huy-line: var(--line);
+  --huy-soft: var(--soft);
+  --huy-selected: var(--primary-light);
   color: var(--huy-ink);
   font-size: 14px;
   line-height: 1.55;
@@ -55,13 +55,25 @@
 .huy-dialog textarea {
   font: inherit;
   color: var(--huy-ink, #142d4d);
-  background: #fff;
-  border: 1px solid var(--huy-line, #dce5f0);
-  border-radius: 8px;
-  padding: 11px 12px;
-  min-height: 44px;
+  background: var(--surface);
+  border: 1px solid var(--huy-line, #dfe8f1);
+  border-radius: var(--radius-control);
+  padding: 10px 12px;
+  min-height: 42px;
   width: 100%;
   min-width: 0;
+  transition:
+    border-color 0.16s ease,
+    box-shadow 0.16s ease;
+}
+.huy-workspace input:focus,
+.huy-workspace textarea:focus,
+.huy-workspace select:focus,
+.huy-dialog input:focus,
+.huy-dialog textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(0, 102, 153, 0.14);
 }
 .huy-workspace input::placeholder,
 .huy-workspace textarea::placeholder {
@@ -107,43 +119,48 @@
   margin: 0;
 }
 .huy-paper {
-  background: #fff;
+  background: var(--surface);
   border: 1px solid var(--huy-line);
-  border-radius: 14px;
+  border-radius: var(--radius-card);
   padding: 22px;
   min-width: 0;
-  box-shadow: 0 2px 12px #18394a05;
+  box-shadow: var(--shadow-card);
 }
 .huy-button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-height: 44px;
-  padding: 11px 16px;
-  background: #006699;
-  border: 1px solid #006699;
-  border-radius: 8px;
-  color: #fff;
-  font-size: 13px;
-  font-weight: 650;
+  min-height: 42px;
+  padding: 10px 16px;
+  background: var(--primary);
+  border: 1px solid var(--primary);
+  border-radius: var(--radius-control);
+  color: #ffffff;
+  font-size: 13.5px;
+  font-weight: 600;
   text-decoration: none;
   transition:
-    background 0.15s,
-    border-color 0.15s;
+    background 0.16s ease,
+    border-color 0.16s ease,
+    transform 0.16s var(--ease-ui),
+    box-shadow 0.16s ease;
 }
 .huy-button:hover:not(:disabled) {
-  background: #005580;
-  border-color: #005580;
+  background: var(--primary-hover);
+  border-color: var(--primary-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 102, 153, 0.2);
 }
 .huy-button.secondary {
-  background: #fff;
-  color: #006699;
-  border-color: #dce5f0;
+  background: var(--surface);
+  color: var(--primary);
+  border-color: var(--line);
 }
 .huy-button.secondary:hover:not(:disabled) {
-  background: #eaf4fa;
-  border-color: #97bfda;
+  background: var(--primary-light);
+  border-color: #a8cfe3;
+  box-shadow: none;
 }
 .huy-button.teal {
   background: #087f73;
@@ -380,22 +397,23 @@
   text-align: left;
   min-height: 86px;
   border: 1px solid var(--huy-line);
-  border-radius: 10px;
+  border-radius: 12px;
   padding: 14px;
-  background: #fff;
+  background: var(--surface);
   color: var(--huy-ink);
   transition:
-    background 150ms,
-    border-color 150ms;
+    background 0.16s ease,
+    border-color 0.16s ease,
+    box-shadow 0.16s ease;
 }
 .huy-queue-list > li > button:hover {
-  border-color: #8fb4cb;
-  background: #f4f9fc;
+  border-color: #9cc4db;
+  background: #f6fbff;
 }
 .huy-queue-list > li > button.selected {
   background: var(--huy-selected);
-  border-color: #a4cadf;
-  box-shadow: inset 3px 0 0 var(--huy-primary);
+  border-color: #94c5e0;
+  box-shadow: inset 4px 0 0 var(--huy-primary);
 }
 .huy-queue-list strong {
   font-size: 14px;
@@ -482,21 +500,21 @@
   text-align: left;
 }
 .huy-table th {
-  background: #f1f5f9;
-  color: #536c8f;
+  background: #f5f9fc;
+  color: #4b637d;
   font-size: 12px;
   font-weight: 600;
-  padding: 12px;
+  padding: 12px 14px;
   border-bottom: 1px solid var(--huy-line);
 }
 .huy-table td {
-  padding: 14px 12px;
-  border-bottom: 1px solid var(--huy-line);
+  padding: 13px 14px;
+  border-bottom: 1px solid #ebf1f6;
   vertical-align: top;
   overflow-wrap: anywhere;
 }
-.huy-table tr:nth-child(even) td {
-  background: #fbfcfe;
+.huy-table tbody tr:hover td {
+  background: #f8fbfe;
 }
 .huy-table td strong {
   font-size: 13px;
@@ -522,23 +540,24 @@
   font-weight: 700;
 }
 .huy-dialog {
-  --huy-ink: #142d4d;
-  --huy-muted: #586f91;
-  border: 1px solid #dce5f0;
-  border-radius: 14px;
+  --huy-ink: var(--navy);
+  --huy-muted: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 18px;
   padding: 24px;
   width: 520px;
   max-width: calc(100vw - 32px);
   max-height: calc(100dvh - 48px);
   overflow: auto;
-  color: #142d4d;
-  background: #fff;
-  box-shadow: 0 24px 80px #142d4d26;
+  color: var(--navy);
+  background: var(--surface);
+  box-shadow: var(--shadow-dialog);
   font-family: inherit;
   font-size: 14px;
 }
 .huy-dialog::backdrop {
-  background: #0b213b66;
+  background: rgba(11, 33, 59, 0.45);
+  backdrop-filter: blur(2px);
 }
 .huy-dialog-heading {
   display: flex;
@@ -738,22 +757,31 @@
 .huy-record-tabs {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-bottom: 1.25rem;
-  padding: 0.5rem;
-  border: 1px solid var(--border, #dbe5ef);
-  border-radius: 12px;
-  background: #fff;
+  gap: 6px;
+  margin-bottom: 20px;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-panel);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
 }
 .huy-record-tabs a {
-  padding: 0.85rem 1.25rem;
-  color: var(--muted, #526a85);
+  padding: 10px 16px;
+  color: var(--muted);
   text-decoration: none;
-  border-radius: 8px;
+  border-radius: 9px;
+  font-weight: 600;
+  transition:
+    background 0.16s ease,
+    color 0.16s ease;
+}
+.huy-record-tabs a:hover {
+  background: #f1f6fb;
+  color: var(--navy);
 }
 .huy-record-tabs a[aria-current='page'] {
-  color: var(--primary, #006e9d);
-  background: var(--huy-selected);
+  color: var(--primary);
+  background: var(--primary-light);
   font-weight: 700;
 }
 .huy-record-context {

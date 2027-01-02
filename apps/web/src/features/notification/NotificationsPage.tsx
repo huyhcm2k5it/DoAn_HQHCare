@@ -19,11 +19,16 @@ export function NotificationsPage({
   if (!session)
     return (
       <section className="page-content hqh-notifications">
-        <h1>Thông báo</h1>
-        <p>Đăng nhập để xem thông báo dành cho tài khoản của bạn.</p>
-        <Link className="hn-button" to="/login">
-          Đăng nhập
-        </Link>
+        <div className="hn-empty shell-guard-card">
+          <span className="state-icon" aria-hidden="true">
+            <Bell size={22} />
+          </span>
+          <h1>Thông báo</h1>
+          <p>Đăng nhập để xem thông báo dành cho tài khoản của bạn.</p>
+          <Link className="hn-button" to="/login">
+            Đăng nhập
+          </Link>
+        </div>
       </section>
     );
   return (

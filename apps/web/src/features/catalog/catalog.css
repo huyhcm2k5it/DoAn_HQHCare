@@ -1,12 +1,12 @@
 .umc-catalog {
-  --catalog-blue: #075d93;
-  --catalog-teal: #00857c;
-  --catalog-ink: #17394a;
+  --catalog-blue: var(--primary);
+  --catalog-teal: var(--teal-accent);
+  --catalog-ink: var(--navy);
   color: var(--catalog-ink);
-  font-family: Inter, 'Segoe UI', sans-serif;
+  font-family: inherit;
   max-width: 1280px;
   margin: auto;
-  padding: 28px;
+  padding: 0;
   line-height: 1.6;
 }
 .umc-catalog * {
@@ -40,57 +40,80 @@
 }
 .umc-catalog input,
 .umc-catalog select {
-  border: 1px solid #b8cdd6;
-  border-radius: 9px;
-  padding: 11px 12px;
-  background: white;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  padding: 10px 12px;
+  min-height: 42px;
+  background: var(--surface);
   color: var(--catalog-ink);
   font: inherit;
   max-width: 100%;
+  transition:
+    border-color 0.16s ease,
+    box-shadow 0.16s ease;
+}
+.umc-catalog input:focus,
+.umc-catalog select:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(0, 102, 153, 0.14);
 }
 .umc-catalog button {
-  border: 1px solid #c5dce3;
-  border-radius: 9px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  min-height: 42px;
   padding: 10px 16px;
-  background: #fff;
-  color: var(--catalog-blue);
+  background: var(--surface);
+  color: var(--primary);
   font: inherit;
-  font-size: 14px;
-  font-weight: 650;
+  font-size: 13.5px;
+  font-weight: 600;
   cursor: pointer;
+  transition:
+    background 0.16s ease,
+    border-color 0.16s ease,
+    transform 0.16s var(--ease-ui);
 }
-.umc-catalog button:hover {
-  background: #eaf5f8;
+.umc-catalog button:hover:not(:disabled) {
+  background: var(--primary-light);
+  border-color: #a8cfe3;
 }
 .umc-catalog button:disabled {
   opacity: 0.5;
-  cursor: default;
+  cursor: not-allowed;
 }
 .umc-catalog :focus-visible {
-  outline: 3px solid #00a68c;
-  outline-offset: 3px;
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
 }
 .catalog-price-form button[type='submit'] {
-  background: var(--catalog-blue);
-  color: white;
-  border-color: var(--catalog-blue);
+  background: var(--primary);
+  color: #ffffff;
+  border-color: var(--primary);
+}
+.catalog-price-form button[type='submit']:hover:not(:disabled) {
+  background: var(--primary-hover);
+  border-color: var(--primary-hover);
 }
 .catalog-note {
-  color: #597381;
+  color: var(--muted);
   font-size: 13px;
 }
 .umc-catalog [role='alert'] {
-  background: #fff3ef;
-  color: #913a25;
-  border-left: 4px solid #d77959;
-  border-radius: 8px;
-  padding: 16px;
+  background: var(--danger-light);
+  color: #991b1b;
+  border: 1px solid #fecaca;
+  border-left: 4px solid var(--danger);
+  border-radius: 12px;
+  padding: 14px 16px;
 }
 .catalog-price-form {
-  margin-top: 32px;
-  border: 1px solid #badbd9;
-  background: #f1faf7;
-  border-radius: 18px;
+  margin-top: 20px;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--tone-primary);
+  background: var(--surface);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
   padding: 24px;
 }
 .catalog-price-form p {
@@ -154,42 +177,46 @@
 }
 
 .catalog-prices-page {
-  padding: 24px 0;
+  padding: 0;
 }
 .catalog-price-heading {
-  background: white;
-  border: 1px solid #dfe7ef;
-  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
   padding: 24px 28px;
-  box-shadow: 0 2px 6px #142d4d04;
+  box-shadow: var(--shadow-card);
 }
 .catalog-price-heading h1 {
-  font-size: 28px;
-  margin-bottom: 10px;
+  font-size: 26px;
+  margin-bottom: 8px;
 }
 .catalog-price-heading > p:last-child {
   margin-bottom: 0;
 }
 .umc-catalog.catalog-prices-page .catalog-price-history {
   padding: 24px 28px;
-  background: white;
-  border: 1px solid #dfe7ef;
-  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
   margin-top: 20px;
 }
 .catalog-prices-page .catalog-note {
-  color: #586f80;
-  font-size: 14px;
+  color: var(--muted);
+  font-size: 13.5px;
 }
 .umc-catalog .catalog-table-scroll {
-  border: 1px solid #e1e9ef;
-  border-radius: 9px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
 }
 .umc-catalog .catalog-table-scroll th {
-  background: #f2f6fa;
+  background: #f5f9fc;
   font-size: 12px;
-  color: #455d75;
+  color: #4b637d;
   white-space: nowrap;
+}
+.umc-catalog .catalog-table-scroll tbody tr:hover {
+  background: #f8fbfe;
 }
 .umc-catalog .catalog-table-scroll td {
   font-size: 13px;
@@ -242,24 +269,25 @@
   background: #dceff4;
 }
 .catalog-price-status {
-  display: inline-block;
-  padding: 4px 8px;
-  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
   white-space: nowrap;
   font-size: 12px;
-  font-weight: 650;
+  font-weight: 600;
 }
 .catalog-price-status.active {
-  background: #e5f5ef;
-  color: #126349;
+  background: var(--tone-success-bg);
+  color: #067359;
 }
 .catalog-price-status.scheduled {
-  background: #eaf2fc;
-  color: #20578b;
+  background: var(--tone-blue-bg);
+  color: #1d4ed8;
 }
 .catalog-price-status.expired {
-  background: #edf0f4;
-  color: #526277;
+  background: #f1f5f9;
+  color: #475569;
 }
 @media (max-width: 700px) {
   .catalog-price-heading {

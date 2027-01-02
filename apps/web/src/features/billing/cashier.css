@@ -54,9 +54,10 @@
 }
 .hqh-cashier .hc-card,
 .hqh-cashier .hc-toolbar {
-  background: #fff;
+  background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
 }
 .hqh-cashier .hc-toolbar {
   display: flex;
@@ -67,23 +68,32 @@
   margin-bottom: 20px;
 }
 .hqh-cashier .hc-tabs {
-  display: flex;
-  gap: 12px;
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 11px;
+  background: #eff4f9;
   flex-shrink: 0;
 }
 .hqh-cashier .hc-tabs button {
-  min-height: 44px;
-  padding: 10px 14px;
+  min-height: 40px;
+  padding: 8px 14px;
   border: 0;
-  border-radius: 6px;
+  border-radius: 8px;
   color: var(--muted);
   background: transparent;
   font-size: 13px;
+  font-weight: 600;
   cursor: pointer;
+  transition:
+    background 0.16s ease,
+    color 0.16s ease,
+    box-shadow 0.16s ease;
 }
 .hqh-cashier .hc-tabs button[aria-selected='true'] {
   color: var(--primary);
-  background: var(--primary-light);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
   font-weight: 600;
 }
 .hqh-cashier .hc-search {
@@ -94,14 +104,23 @@
 }
 .hqh-cashier input,
 .hqh-cashier select {
-  min-height: 44px;
+  min-height: 42px;
   border: 1px solid var(--line);
-  border-radius: 6px;
-  background: #fff;
+  border-radius: var(--radius-control);
+  background: var(--surface);
   padding: 10px 12px;
   color: var(--navy);
   min-width: 0;
   font-size: 13px;
+  transition:
+    border-color 0.16s ease,
+    box-shadow 0.16s ease;
+}
+.hqh-cashier input:focus,
+.hqh-cashier select:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(0, 102, 153, 0.14);
 }
 .hqh-cashier input::placeholder {
   color: var(--muted);
@@ -117,36 +136,50 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-height: 44px;
+  min-height: 42px;
   border: 0;
-  border-radius: 6px;
+  border-radius: var(--radius-control);
   background: var(--primary);
-  color: white;
-  padding: 12px 18px;
+  color: #ffffff;
+  padding: 10px 18px;
   font-weight: 600;
   font-size: 13px;
   cursor: pointer;
-  line-height: 1.5;
+  line-height: 1.45;
+  transition:
+    background 0.16s ease,
+    transform 0.16s var(--ease-ui),
+    box-shadow 0.16s ease;
 }
 .hqh-cashier .hc-button:hover:not(:disabled) {
   background: var(--primary-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 102, 153, 0.2);
 }
 .hqh-cashier .hc-button:disabled {
-  color: #142d4d;
-  background: #b9d2de;
-  cursor: default;
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
 }
 .hqh-cashier .hc-icon-button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 44px;
-  height: 44px;
-  background: #fff;
+  min-width: 42px;
+  height: 42px;
+  background: var(--surface);
   color: var(--primary);
   border: 1px solid var(--line);
-  border-radius: 6px;
+  border-radius: var(--radius-control);
   cursor: pointer;
+  transition:
+    background 0.16s ease,
+    border-color 0.16s ease;
+}
+.hqh-cashier .hc-icon-button:hover:not(:disabled) {
+  background: var(--primary-light);
+  border-color: #a8cfe3;
 }
 .hqh-cashier .hc-card {
   padding: 24px;
@@ -190,14 +223,17 @@
   text-align: left;
 }
 .hqh-cashier .hc-table th {
-  color: var(--muted);
-  background: #f1f5f9;
-  font-weight: 500;
+  color: #4b637d;
+  background: #f5f9fc;
+  font-weight: 600;
 }
 .hqh-cashier .hc-table :is(th, td) {
-  padding: 12px;
-  border-bottom: 1px solid var(--line);
+  padding: 12px 14px;
+  border-bottom: 1px solid #ebf1f6;
   vertical-align: middle;
+}
+.hqh-cashier .hc-table tbody tr:hover {
+  background: #f8fbfe;
 }
 .hqh-cashier .hc-table td {
   overflow-wrap: anywhere;
@@ -211,7 +247,7 @@
   margin-top: 4px;
 }
 .hqh-cashier .hc-table tr.is-selected {
-  background: #f1f9fc;
+  background: #edf7fd;
 }
 .hqh-cashier .hc-numeric {
   text-align: right;
@@ -220,10 +256,12 @@
 }
 .hqh-cashier .hc-badge {
   display: inline-flex;
-  padding: 5px 8px;
-  border-radius: 5px;
-  font-size: 11px;
-  line-height: 1.6;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.4;
 }
 .hqh-cashier .hc-pagination {
   display: flex;

@@ -1,3 +1,14 @@
+import {
+  BarChart3,
+  CalendarCheck2,
+  CalendarClock,
+  CalendarDays,
+  CalendarX2,
+  CheckCircle2,
+  FileSearch,
+  ShieldCheck,
+  Tag,
+} from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import type { GatewayTransport } from '../../../app/runtime';
@@ -183,19 +194,92 @@ export function AdminSummary({
               <ErrorPanel error={revenueError} onRetry={retry} />
             )}
             <div className="overview-cards">
-              {[
-                ['Lịch được đặt', selected?.booked],
-                ['Đã check-in', selected?.checkedIn],
-                ['Khám hoàn tất', selected?.completed],
-                ['Lịch đã hủy', selected?.cancelled],
-              ].map(([label, value]) => (
-                <article className="state-card" key={label}>
+              {(
+                [
+                  ['Lịch được đặt', selected?.booked, CalendarDays, 'primary'],
+                  ['Đã check-in', selected?.checkedIn, CalendarCheck2, 'blue'],
+                  [
+                    'Khám hoàn tất',
+                    selected?.completed,
+                    CheckCircle2,
+                    'success',
+                  ],
+                  ['Lịch đã hủy', selected?.cancelled, CalendarX2, 'danger'],
+                ] as const
+              ).map(([label, value, Icon, accent]) => (
+                <article
+                  className="state-card overview-kpi"
+                  data-accent={accent}
+                  key={label}
+                >
+                  <span className="overview-kpi-icon" aria-hidden="true">
+                    <Icon size={18} />
+                  </span>
                   <span>{label}</span>
                   <strong>{value ?? '—'}</strong>
                   <small>Nguồn: Appointment · AP-019</small>
                 </article>
               ))}
             </div>
+            <nav
+              className="overview-shortcuts"
+              aria-label="Lối tắt quản trị nhanh"
+            >
+              {(
+                [
+                  [
+                    '/staff/prices',
+                    'Phiên bản giá',
+                    'Quản lý bảng giá theo hiệu lực',
+                    Tag,
+                    'primary',
+                  ],
+                  [
+                    '/staff/schedules',
+                    'Quản trị ca khám',
+                    'Tạo và điều chỉnh lịch ca',
+                    CalendarClock,
+                    'blue',
+                  ],
+                  [
+                    '/staff/permissions',
+                    'Nhân viên & quyền',
+                    'Cấp hoặc thu hồi capability',
+                    ShieldCheck,
+                    'indigo',
+                  ],
+                  [
+                    '/staff/audit',
+                    'Nhật ký kiểm toán',
+                    'Tra cứu lịch sử thao tác',
+                    FileSearch,
+                    'teal',
+                  ],
+                  [
+                    '/staff/reports?' + new URLSearchParams({ date }),
+                    'Báo cáo viện phí',
+                    'Thu – hoàn theo mốc asOf',
+                    BarChart3,
+                    'warning',
+                  ],
+                ] as const
+              ).map(([to, title, desc, Icon, accent]) => (
+                <Link
+                  key={to}
+                  to={to}
+                  className="overview-shortcut-card"
+                  data-accent={accent}
+                >
+                  <span className="overview-shortcut-icon" aria-hidden="true">
+                    <Icon size={18} />
+                  </span>
+                  <div>
+                    <strong>{title}</strong>
+                    <span>{desc}</span>
+                  </div>
+                </Link>
+              ))}
+            </nav>
             <div className="overview-panels">
               <section className="state-card">
                 <h2>Lượt khám hoàn tất trong tuần</h2>

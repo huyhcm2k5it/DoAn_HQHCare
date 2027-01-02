@@ -25,9 +25,10 @@
   min-width: 0;
 }
 .med-panel {
-  border: 1px solid #dfe8f1;
-  border-radius: 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
   background: #fff;
+  box-shadow: var(--shadow-card);
   padding: 24px;
 }
 .med-panel-heading {
@@ -187,9 +188,10 @@
 .med-empty-state {
   padding: 48px 30px 44px;
   min-height: 450px;
-  border: 1px solid #dfe8f1;
-  background: #fff;
-  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
   display: flex;
   flex-direction: column;
   align-items: center;

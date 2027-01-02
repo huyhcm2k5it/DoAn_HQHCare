@@ -1,11 +1,11 @@
 .br-dashboard {
-  --br-hero-deep: #123852;
-  --br-hero-mid: #075b80;
-  --br-hero-light: #117e99;
+  --br-hero-deep: #003f61;
+  --br-hero-mid: var(--hero-start);
+  --br-hero-light: var(--hero-end);
   --br-on-hero: #fff;
   --br-muted-hero: #cae3ed;
   --br-mint: #8ae0cd;
-  --br-shadow: 0 12px 36px rgb(20 45 77 / 6%);
+  --br-shadow: var(--shadow-card);
   position: relative;
 }
 .br-dashboard .page-heading {
@@ -28,8 +28,8 @@
   margin-bottom: 24px;
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 18px;
-  box-shadow: 0 4px 20px rgb(20 45 77 / 3%);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
 }
 .br-dashboard .br-date-group,
 .br-dashboard .br-tools {
@@ -340,7 +340,8 @@
   padding: 20px 24px;
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 18px;
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
 }
 .br-dashboard .br-sources-title {
   display: flex;

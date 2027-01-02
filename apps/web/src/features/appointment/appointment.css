@@ -11,11 +11,12 @@
   margin: 0 auto;
 }
 
-/* 1. Thanh tiến trình 4 bước (Stepper - Figma 1:3544) */
+/* 1. Thanh tiến trình 4 bước */
 .booking-stepper {
   background: #ffffff;
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
   height: 64px;
   display: flex;
   align-items: center;
@@ -108,11 +109,12 @@
   gap: 16px;
 }
 
-/* Thanh lọc bác sĩ (Figma 1:3549) */
+/* Thanh lọc bác sĩ */
 .doctor-filter-toolbar {
   background: #ffffff;
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
   padding: 14px 16px;
   display: flex;
   gap: 14px;
@@ -162,26 +164,31 @@
 .doctor-booking-card {
   background: #ffffff;
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-bottom: 3px solid var(--line);
+  border-radius: 14px;
+  box-shadow: var(--shadow-card);
   padding: 16px 20px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: all 0.2s var(--ease-ui);
   min-height: 137px;
   box-sizing: border-box;
 }
 
 .doctor-booking-card:hover {
   border-color: #b0c9db;
-  box-shadow: 0 4px 16px rgba(0, 102, 153, 0.06);
+  border-bottom-color: var(--tone-primary);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card-hover);
 }
 
 .doctor-booking-card.is-selected {
   border-color: var(--primary);
-  background: #fafcfe;
-  box-shadow: 0 4px 18px rgba(0, 102, 153, 0.1);
+  border-bottom-color: var(--tone-primary);
+  background: #f5fbff;
+  box-shadow: 0 4px 18px rgba(0, 102, 153, 0.12);
 }
 
 .doctor-card-left {
@@ -292,11 +299,12 @@
   background: var(--primary-light);
 }
 
-/* CỘT PHẢI: Ngày & giờ khám (Figma 1:3586) */
+/* CỘT PHẢI: Ngày & giờ khám */
 .booking-datetime-panel {
   background: #ffffff;
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
   padding: 24px 20px;
   display: flex;
   flex-direction: column;
@@ -608,9 +616,9 @@
 .review-card {
   background: #ffffff;
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: var(--radius-card);
   padding: 24px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+  box-shadow: var(--shadow-card);
 }
 
 .review-card-header {

@@ -4,15 +4,19 @@
 .workspace-switcher :is(button, a) {
   display: flex;
   align-items: center;
-  gap: 9px;
-  border-radius: 9px;
+  gap: 8px;
+  border-radius: var(--radius-control);
   font: inherit;
   font-size: 13px;
   font-weight: 600;
   white-space: nowrap;
+  transition:
+    background 0.16s ease,
+    border-color 0.16s ease,
+    color 0.16s ease;
 }
 .workspace-switcher button {
-  min-height: 40px;
+  min-height: 38px;
   padding: 0 12px;
   color: var(--primary);
   background: var(--surface);
@@ -24,12 +28,12 @@
   z-index: 31;
   top: calc(100% + 10px);
   right: 0;
-  width: min(270px, calc(100vw - 32px));
+  width: min(276px, calc(100vw - 32px));
   padding: 8px;
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: var(--radius-panel);
   background: var(--surface);
-  box-shadow: 0 12px 32px rgb(20 45 77 / 14%);
+  box-shadow: var(--shadow-popover);
   max-height: 65dvh;
   overflow: auto;
 }

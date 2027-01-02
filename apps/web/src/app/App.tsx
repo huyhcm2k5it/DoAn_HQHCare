@@ -28,6 +28,9 @@ import {
   FlaskConical,
   Receipt,
   LayoutDashboard,
+  ShieldAlert,
+  FileQuestion,
+  AlertTriangle,
 } from 'lucide-react';
 import {
   createPatientApi,
@@ -240,6 +243,13 @@ function AppLayoutContent({
       ? '?' + new URLSearchParams({ visitId: doctorVisitId }).toString()
       : '';
   const workspaceLabel: Record<string, string> = {
+    '/': 'Trang chủ bệnh nhân',
+    '/patient/home': 'Trang chủ bệnh nhân',
+    '/patient/appointments/new': 'Đặt lịch khám',
+    '/patient/appointments/review': 'Xác nhận & thanh toán',
+    '/patient/appointments': 'Lịch khám của tôi',
+    '/patient/profiles': 'Hồ sơ sức khỏe',
+    '/patient/medications': 'Trạng thái cấp thuốc',
     '/notifications': 'Thông báo',
     '/doctor/clinical': 'Bác sĩ / Bàn khám',
     '/doctor/treatment': 'Bác sĩ / Chỉ định & kê đơn',
@@ -302,11 +312,11 @@ function AppLayoutContent({
     <div
       className={
         'app-shell' +
-        (session?.actorType === 'PATIENT'
+        (!session || session.actorType === 'PATIENT'
           ? ' patient-shell'
-          : session?.actorType === 'DOCTOR'
+          : session.actorType === 'DOCTOR'
             ? ' doctor-shell'
-            : session?.actorType === 'STAFF' && !adminWorkspace
+            : session.actorType === 'STAFF' && !adminWorkspace
               ? ' staff-shell'
               : '') +
         (adminWorkspace ? ' admin-shell' : '') +
@@ -665,10 +675,13 @@ function AppLayoutContent({
 
         <main className="app-content">
           {actorType === 'DOCTOR' && userId && unmappedDoctor === userId && (
-            <div role="alert" className="state-card">
-              Tài khoản chưa liên kết với hồ sơ bác sĩ trong danh mục. Vui lòng
-              liên hệ quản trị viên để xác minh khoa và liên kết hồ sơ trước khi
-              nhận lượt khám hoặc kê đơn.
+            <div role="alert" className="shell-warning-banner">
+              <AlertTriangle size={20} aria-hidden="true" />
+              <span>
+                Tài khoản chưa liên kết với hồ sơ bác sĩ trong danh mục. Vui
+                lòng liên hệ quản trị viên để xác minh khoa và liên kết hồ sơ
+                trước khi nhận lượt khám hoặc kê đơn.
+              </span>
             </div>
           )}
           <div
@@ -721,13 +734,21 @@ function ProfileEditRoute({ api }: { api: PatientApi }) {
   if (error)
     return (
       <section className="page-content">
-        <p role="alert">Không tải được hồ sơ.</p>
+        <div className="state-card state-error shell-guard-card" role="alert">
+          <span className="state-icon" aria-hidden="true">
+            <ShieldAlert size={20} />
+          </span>
+          <p>Không tải được hồ sơ.</p>
+        </div>
       </section>
     );
   if (!profile)
     return (
       <section className="page-content">
-        <p role="status">Đang tải hồ sơ…</p>
+        <p className="state-loading" role="status">
+          <span className="state-spinner" aria-hidden="true" />
+          Đang tải hồ sơ…
+        </p>
       </section>
     );
   return <ProfileForm api={api} initial={profile} />;
@@ -739,7 +760,10 @@ function PharmacyAccess({ session }: { session?: WebRuntime['session'] }) {
     !session.capabilities.includes('PHARMACY')
   )
     return (
-      <section className="state-card state-error" role="alert">
+      <section className="state-card state-error shell-guard-card" role="alert">
+        <span className="state-icon" aria-hidden="true">
+          <ShieldAlert size={20} />
+        </span>
         <h1>Không đủ quyền</h1>
         <p>Tài khoản chưa được cấp quyền dược.</p>
       </section>
@@ -763,7 +787,13 @@ function AdminAccess({ session }: { session?: WebRuntime['session'] }) {
     !session.capabilities.includes('ADMIN')
   ) {
     return (
-      <section className="page-content" role="alert">
+      <section
+        className="page-content state-card state-error shell-guard-card"
+        role="alert"
+      >
+        <span className="state-icon" aria-hidden="true">
+          <ShieldAlert size={20} />
+        </span>
         <h1>Không đủ quyền</h1>
         <p>Cần tài khoản nhân viên có quyền ADMIN để mở trang quản trị.</p>
       </section>
@@ -921,12 +951,26 @@ function AppRoutes({
             session?.actorType === 'PATIENT' ? (
               <BillingReturnPage api={appointmentApi} billingApi={billingApi} />
             ) : (
-              <section className="page-content" role="alert">
+              <section
+                className="page-content state-card state-error shell-guard-card"
+                role="alert"
+              >
+                <span className="state-icon" aria-hidden="true">
+                  <ShieldAlert size={20} />
+                </span>
                 <h1>Không đúng vai trò</h1>
                 <p>
                   Trang xác nhận thanh toán trực tuyến chỉ dành cho tài khoản
                   bệnh nhân.
                 </p>
+                <div className="shell-guard-actions">
+                  <Link
+                    to={homeForSession(session)}
+                    className="button button-secondary"
+                  >
+                    Về trang chính
+                  </Link>
+                </div>
               </section>
             )
           }
@@ -952,8 +996,15 @@ function AppRoutes({
                 catalog={catalogApi}
               />
             ) : (
-              <section className="page-content" role="alert">
-                Cần quyền tiếp đón để mở bàn tiếp nhận.
+              <section
+                className="page-content state-card state-error shell-guard-card"
+                role="alert"
+              >
+                <span className="state-icon" aria-hidden="true">
+                  <ShieldAlert size={20} />
+                </span>
+                <h1>Không đủ quyền</h1>
+                <p>Cần quyền tiếp đón để mở bàn tiếp nhận.</p>
               </section>
             )
           }
@@ -1068,8 +1119,20 @@ function AppRoutes({
                 clinicalApi={clinicalApi}
               />
             ) : (
-              <section role="alert">
-                Vui lòng đăng nhập bằng tài khoản bệnh nhân.
+              <section
+                className="page-content state-card shell-guard-card"
+                role="alert"
+              >
+                <span className="state-icon" aria-hidden="true">
+                  <ShieldAlert size={20} />
+                </span>
+                <h1>Cần đăng nhập bệnh nhân</h1>
+                <p>Vui lòng đăng nhập bằng tài khoản bệnh nhân.</p>
+                <div className="shell-guard-actions">
+                  <Link to="/login" className="button button-primary">
+                    Đăng nhập
+                  </Link>
+                </div>
               </section>
             )
           }
@@ -1189,28 +1252,50 @@ function AppRoutes({
         <Route
           path="/staff/no-access"
           element={
-            <section className="page-content" role="alert">
+            <section
+              className="page-content state-card state-error shell-guard-card"
+              role="alert"
+            >
+              <span className="state-icon" aria-hidden="true">
+                <ShieldAlert size={20} />
+              </span>
               <h1>Tài khoản chưa được cấp quyền chức năng</h1>
               <p>
                 Tài khoản nhân viên của bạn hiện chưa có quyền truy cập phân hệ
                 nào. Vui lòng liên hệ quản trị viên để được phân quyền.
               </p>
-              <button
-                type="button"
-                className="btn-secondary"
-                onClick={() => void logoutUser()}
-              >
-                Đăng xuất
-              </button>
+              <div className="shell-guard-actions">
+                <button
+                  type="button"
+                  className="btn-secondary"
+                  onClick={() => void logoutUser()}
+                >
+                  Đăng xuất
+                </button>
+              </div>
             </section>
           }
         />
         <Route
           path="*"
           element={
-            <section className="page-content">
+            <section className="page-content state-card shell-guard-card">
+              <span className="state-icon" aria-hidden="true">
+                <FileQuestion size={20} />
+              </span>
               <h1>Không tìm thấy trang</h1>
-              <Link to={homeForSession(session)}>Về trang chính</Link>
+              <p>
+                Đường dẫn bạn truy cập không tồn tại hoặc đã được thay đổi trong
+                hệ thống.
+              </p>
+              <div className="shell-guard-actions">
+                <Link
+                  to={homeForSession(session)}
+                  className="button button-primary"
+                >
+                  Về trang chính
+                </Link>
+              </div>
             </section>
           }
         />

@@ -1,21 +1,35 @@
 .reception-design .quan-tabs {
-  gap: 8px;
+  gap: 6px;
   margin-bottom: 18px;
+  padding: 5px;
+  width: fit-content;
+  max-width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: var(--shadow-card);
 }
 .reception-design .quan-tabs button {
   display: inline-flex;
   align-items: center;
   gap: 7px;
   font-size: 13px;
+  font-weight: 600;
   border-radius: 9px;
+  min-height: 38px;
+  padding: 7px 14px;
+  transition:
+    background 0.16s ease,
+    color 0.16s ease;
 }
 .reception-design .quan-tabs button:not([aria-current]) {
   border-color: transparent;
   background: transparent;
-  color: #405975;
+  color: #465d75;
 }
 .reception-design .quan-tabs button:not([aria-current]):hover {
-  background: #e7f2fa;
+  background: #edf5fb;
+  color: var(--navy);
 }
 
 /* KPI summary cards */
@@ -28,12 +42,12 @@
 .kpi-card {
   background: #fff;
   border: 1px solid #d7e5ef;
-  border-left: 4px solid #006699;
-  border-radius: 12px;
+  border-bottom: 3px solid var(--tone-primary);
+  border-radius: 14px;
   padding: 14px 16px;
   display: grid;
   gap: 6px;
-  box-shadow: 0 2px 8px #164a700d;
+  box-shadow: var(--shadow-card);
 }
 .kpi-card span {
   font-size: 13px;
@@ -43,16 +57,17 @@
 .kpi-card strong {
   font-size: 26px;
   line-height: 1.1;
-  color: #0e3450;
+  color: var(--navy);
+  font-variant-numeric: tabular-nums;
 }
 .kpi-card[data-tone='warning'] {
-  border-left-color: #d97706;
+  border-bottom-color: var(--tone-warning);
 }
 .kpi-card[data-tone='success'] {
-  border-left-color: #059669;
+  border-bottom-color: var(--tone-success);
 }
 .kpi-card[data-tone='danger'] {
-  border-left-color: #dc2626;
+  border-bottom-color: var(--tone-danger);
 }
 
 /* Vietnamese colored status badges */
@@ -217,10 +232,10 @@
 .checkin-dialog {
   width: min(960px, 100%);
   background: #f8fbfd;
-  border: 1px solid #cfe0ec;
-  border-radius: 16px;
-  padding: 20px;
-  box-shadow: 0 20px 48px rgba(11, 42, 69, 0.25);
+  border: 1px solid #d5e3ef;
+  border-radius: 18px;
+  padding: 22px;
+  box-shadow: 0 22px 52px rgba(11, 42, 69, 0.24);
 }
 .checkin-dialog-header {
   display: flex;

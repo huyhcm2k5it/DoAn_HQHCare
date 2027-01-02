@@ -3,17 +3,128 @@
   flex-wrap: wrap;
   align-items: end;
   gap: 12px;
-  margin: 24px 0;
+  margin: 20px 0;
+  padding: 16px 20px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
 }
 .hqh-overview .overview-cards {
-  margin: 24px 0;
+  margin: 24px 0 18px;
 }
-.hqh-overview .overview-cards article {
-  border-top: 3px solid var(--primary);
+.hqh-overview .overview-kpi {
+  --card-accent: var(--tone-primary);
+  --card-accent-bg: var(--tone-primary-bg);
+  position: relative;
+  border-top: 1px solid var(--line);
+  border-bottom: 3px solid var(--card-accent);
+  border-radius: 14px;
+  box-shadow: var(--shadow-card);
+  padding-right: 56px;
+}
+.hqh-overview .overview-kpi[data-accent='primary'] {
+  --card-accent: var(--tone-primary);
+  --card-accent-bg: var(--tone-primary-bg);
+}
+.hqh-overview .overview-kpi[data-accent='blue'] {
+  --card-accent: var(--tone-blue);
+  --card-accent-bg: var(--tone-blue-bg);
+}
+.hqh-overview .overview-kpi[data-accent='success'] {
+  --card-accent: var(--tone-success);
+  --card-accent-bg: var(--tone-success-bg);
+}
+.hqh-overview .overview-kpi[data-accent='danger'] {
+  --card-accent: var(--tone-danger);
+  --card-accent-bg: var(--tone-danger-bg);
+}
+.hqh-overview .overview-kpi-icon {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+}
+.hqh-overview .overview-kpi-icon,
+.hqh-overview .overview-shortcut-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--card-accent-bg);
+  color: var(--card-accent);
+  flex-shrink: 0;
 }
 .hqh-overview .overview-cards strong {
   color: var(--navy);
 }
+
+/* Bento shortcuts strip for Admin */
+.hqh-overview .overview-shortcuts {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 22px;
+}
+.hqh-overview .overview-shortcut-card {
+  --card-accent: var(--tone-primary);
+  --card-accent-bg: var(--tone-primary-bg);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 68px;
+  padding: 12px 14px;
+  border: 1px solid #dce6f0;
+  border-bottom: 3px solid var(--card-accent);
+  border-radius: 14px;
+  background: #ffffff;
+  color: var(--navy);
+  text-decoration: none;
+  box-shadow: var(--shadow-card);
+  transition:
+    transform 0.18s var(--ease-ui),
+    box-shadow 0.18s var(--ease-ui);
+}
+.hqh-overview .overview-shortcut-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card-hover);
+}
+.hqh-overview .overview-shortcut-card[data-accent='primary'] {
+  --card-accent: var(--tone-primary);
+  --card-accent-bg: var(--tone-primary-bg);
+}
+.hqh-overview .overview-shortcut-card[data-accent='blue'] {
+  --card-accent: var(--tone-blue);
+  --card-accent-bg: var(--tone-blue-bg);
+}
+.hqh-overview .overview-shortcut-card[data-accent='indigo'] {
+  --card-accent: var(--tone-indigo);
+  --card-accent-bg: var(--tone-indigo-bg);
+}
+.hqh-overview .overview-shortcut-card[data-accent='teal'] {
+  --card-accent: var(--tone-teal);
+  --card-accent-bg: var(--tone-teal-bg);
+}
+.hqh-overview .overview-shortcut-card[data-accent='warning'] {
+  --card-accent: var(--tone-warning);
+  --card-accent-bg: var(--tone-warning-bg);
+}
+.hqh-overview .overview-shortcut-card strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1.3;
+}
+.hqh-overview .overview-shortcut-card span {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 2px;
+  line-height: 1.35;
+}
+
 .hqh-overview .overview-chart > div {
   min-width: 0;
 }
@@ -31,4 +142,20 @@
 }
 .hqh-overview .pharmacy-table-wrap {
   overflow-x: auto;
+}
+
+@media (max-width: 1100px) {
+  .hqh-overview .overview-shortcuts {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 700px) {
+  .hqh-overview .overview-shortcuts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 460px) {
+  .hqh-overview .overview-shortcuts {
+    grid-template-columns: 1fr;
+  }
 }
