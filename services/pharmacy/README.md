@@ -19,6 +19,9 @@ The internal endpoint is not exposed by Gateway and does not add a public API.
 
 - PH-001..008: stock/receipts, FINAL prescription queue/detail, atomic full-prescription hold,
   release/expiry/rehold, local settlement reconcile and single dispense.
+- PH-003 (`GET /api/v1/pharmacy/prescriptions/queue`) enriches each row with `latestHoldState`,
+  `holdExpiresAt` and `dispensedAt` from `medication_holds`/`dispenses`, and supports optional
+  `scope=pending|dispensed` (default `pending`) plus `holdState` filtering.
 - Separate patient owner status DTO, staff PHARMACY guard, current Identity/Patient projections,
   bearer verification and Identity authorization lease PH002..PH008.
 - One stable hold per prescription/revision; attemptNo/history separates retries.

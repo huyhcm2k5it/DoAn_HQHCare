@@ -2,6 +2,7 @@ const {
   createAppointment,
   getAppointment,
   listPatientAppointments,
+  listReceptionAppointments,
   rescheduleAppointment,
   cancelAppointment,
 } = require('../services/appointments.service.js');
@@ -24,6 +25,25 @@ async function checkPatientAccess(dependencies, req, patientId, action) {
 }
 function createAppointmentsController(dependencies) {
   return {
+    async list(req, res, next) {
+      try {
+        const data = await listReceptionAppointments({
+          connection: dependencies.connection,
+          authContext: req.authContext,
+          date: req.query.date,
+          doctorId: req.query.doctorId,
+          state: req.query.state,
+          page: req.query.page,
+          limit: req.query.limit,
+          now: dependencies.now?.() || new Date(),
+        });
+        res
+          .status(200)
+          .json({ data, meta: { correlationId: req.correlationId } });
+      } catch (error) {
+        next(error);
+      }
+    },
     async create(req, res, next) {
       try {
         const { patientId, holdId } = req.body || {};

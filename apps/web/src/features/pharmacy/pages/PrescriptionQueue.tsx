@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Link,
   useNavigate,
@@ -6,10 +6,13 @@ import {
   useSearchParams,
 } from 'react-router-dom';
 import type {
+  HoldState,
   PharmacyApi,
   Prescription,
   PrescriptionDetail as Detail,
+  QueueScope,
 } from '../types';
+import { statusLabel, statusTone } from '../status';
 import { ErrorPanel } from '../../../shared/ui/ErrorPanel';
 import { Loading } from '../../../shared/ui/Loading';
 import { EmptyState } from '../../../shared/ui/EmptyState';
@@ -21,6 +24,20 @@ import '../pharmacy.css';
 import '../queue-workspace.css';
 
 const pageSize = 20;
+const holdFilterOptions: Array<[HoldState | '', string]> = [
+  ['', 'Tất cả trạng thái'],
+  ['COMMITTED', 'Sẵn sàng cấp phát'],
+  ['NOT_HELD', 'Chưa giữ thuốc'],
+  ['HELD', 'Đang giữ thuốc'],
+  ['SETTLEMENT_LOCKED', 'Đang xác nhận thanh toán'],
+  ['EXPIRED', 'Đã hết hạn giữ'],
+  ['RELEASED', 'Đã nhả thuốc'],
+];
+
+function formatOrder(page: number, index: number) {
+  return String((page - 1) * pageSize + index + 1).padStart(3, '0');
+}
+
 export function PrescriptionQueue({
   api,
   patientApi,
@@ -38,14 +55,30 @@ export function PrescriptionQueue({
   const [params, setParams] = useSearchParams();
   const rawPage = Number(params.get('queuePage'));
   const page = Number.isSafeInteger(rawPage) && rawPage > 0 ? rawPage : 1;
+  const scope: QueueScope =
+    params.get('scope') === 'dispensed' ? 'dispensed' : 'pending';
+  const rawHoldState = params.get('holdState') ?? '';
+  const holdState = (
+    scope === 'pending' &&
+    holdFilterOptions.some(([code]) => code === rawHoldState)
+      ? rawHoldState
+      : ''
+  ) as HoldState | '';
+
   const [lookup, setLookup] = useState('');
   const [lookupError, setLookupError] = useState('');
+  const [quickFilter, setQuickFilter] = useState('');
   const [selectedDetail, setSelectedDetail] = useState<Detail>();
   const [generation, setGeneration] = useState(0);
+  const [silentTick, setSilentTick] = useState(0);
   const [items, setItems] = useState<Prescription[]>();
   const [total, setTotal] = useState(0);
+  const [updatedAt, setUpdatedAt] = useState<Date>();
   const [error, setError] = useState<unknown>();
   const completedId = useRef('');
+  const queryKey = `${scope}:${holdState}:${page}:${generation}`;
+  const lastKey = useRef(queryKey);
+
   const onChanged = useCallback((data: Detail) => {
     setSelectedDetail(data);
     if (
@@ -54,13 +87,30 @@ export function PrescriptionQueue({
     ) {
       completedId.current = data.prescriptionId;
       setGeneration((x) => x + 1);
+    } else if (data.latestHoldState) {
+      setItems((prev) =>
+        prev?.map((item) =>
+          (item.prescriptionId ?? item.id) === data.prescriptionId
+            ? { ...item, latestHoldState: data.latestHoldState }
+            : item,
+        ),
+      );
     }
   }, []);
+
   useEffect(() => {
     const controller = new AbortController();
-    setItems(undefined);
-    setError(undefined);
-    api.queue(page, controller.signal).then(
+    const isHardReload = lastKey.current !== queryKey;
+    lastKey.current = queryKey;
+    if (isHardReload || !items) {
+      setItems(undefined);
+      setError(undefined);
+    }
+    const call =
+      scope === 'pending' && !holdState
+        ? api.queue(page, controller.signal)
+        : api.queue(page, controller.signal, { scope, holdState });
+    call.then(
       (result) => {
         if (!controller.signal.aborted) {
           const last = Math.max(1, Math.ceil(result.total / pageSize));
@@ -77,27 +127,80 @@ export function PrescriptionQueue({
           }
           setItems(result.items);
           setTotal(result.total);
+          setUpdatedAt(new Date());
+          setError(undefined);
         }
       },
       (caught) => {
-        if (!controller.signal.aborted) setError(caught);
+        if (!controller.signal.aborted && (isHardReload || !items))
+          setError(caught);
       },
     );
     return () => controller.abort();
-  }, [api, page, generation, setParams]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [api, page, scope, holdState, generation, silentTick, setParams]);
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      if (document.visibilityState === 'visible') setSilentTick((x) => x + 1);
+    }, 15000);
+    return () => window.clearInterval(timer);
+  }, []);
+
   const visibleDetail =
     selectedDetail?.prescriptionId === prescriptionId
       ? selectedDetail
       : undefined;
   const { list, patients } = useQueuePatients(items, patientApi);
-  function changePage(nextPage: number) {
+
+  const displayedItems = useMemo(() => {
+    if (!items) return undefined;
+    const needle = quickFilter.trim().toLowerCase();
+    if (!needle) return items;
+    return items.filter((rx) => {
+      const id = (rx.prescriptionId ?? rx.id).toLowerCase();
+      const short = id.slice(0, 8);
+      const patient = patients.get(rx.patientId);
+      const fullName = patient?.fullName?.toLowerCase() ?? '';
+      return (
+        id.includes(needle) ||
+        short.includes(needle.replace(/^#/, '')) ||
+        fullName.includes(needle)
+      );
+    });
+  }, [items, patients, quickFilter]);
+
+  function updateQueueParams(changes: Record<string, string | null>) {
     setParams((current) => {
       const next = new URLSearchParams(current);
-      next.set('queuePage', String(nextPage));
+      Object.entries(changes).forEach(([k, v]) =>
+        v ? next.set(k, v) : next.delete(k),
+      );
       return next;
     });
   }
-  const queueQuery = page > 1 ? '?queuePage=' + page : '';
+
+  function changePage(nextPage: number) {
+    updateQueueParams({ queuePage: String(nextPage) });
+  }
+
+  const queueQuery = useMemo(() => {
+    const next = new URLSearchParams();
+    if (page > 1) next.set('queuePage', String(page));
+    if (scope === 'dispensed') next.set('scope', 'dispensed');
+    if (holdState) next.set('holdState', holdState);
+    const s = next.toString();
+    return s ? '?' + s : '';
+  }, [page, scope, holdState]);
+
+  const emptyMessage = quickFilter.trim()
+    ? 'Không có toa khớp từ khóa lọc trên trang này'
+    : scope === 'dispensed'
+      ? 'Chưa có toa đã cấp phát'
+      : holdState
+        ? 'Không có toa nào ở trạng thái đã chọn'
+        : 'Không có toa chờ cấp';
+
   return (
     <section
       className={
@@ -159,8 +262,8 @@ export function PrescriptionQueue({
           Mở toa
         </button>
         <p id="rx-lookup-hint" className="field-hint">
-          Tra cứu cả toa đang chờ và toa đã cấp. Hàng chờ bên dưới chỉ gồm toa
-          chưa cấp.
+          Tra cứu cả toa đang chờ và toa đã cấp theo mã đầy đủ. Có thể chuyển
+          nhanh giữa danh sách chờ cấp và đã cấp bên dưới.
         </p>
         {lookupError && <p role="alert">{lookupError}</p>}
       </form>
@@ -171,10 +274,25 @@ export function PrescriptionQueue({
         >
           <div className="rx-queue-heading">
             <div>
-              <h2>Toa chờ cấp</h2>
+              <h2>
+                {scope === 'dispensed' ? 'Toa đã cấp phát' : 'Toa chờ cấp'}
+              </h2>
               <p className="field-hint">
                 {items
-                  ? `${total} toa · Toa ký trước ở trên`
+                  ? `${total} toa · ${
+                      scope === 'dispensed'
+                        ? 'Cấp gần nhất ở trên'
+                        : 'Toa ký trước ở trên'
+                    }${
+                      updatedAt
+                        ? ' · ' +
+                          updatedAt.toLocaleTimeString('vi-VN', {
+                            hour: '2-digit',
+                            minute: '2-digit',
+                            second: '2-digit',
+                          })
+                        : ''
+                    }`
                   : 'Đang cập nhật hàng chờ'}
               </p>
             </div>
@@ -186,6 +304,88 @@ export function PrescriptionQueue({
               Làm mới
             </button>
           </div>
+
+          <div
+            className="rx-scope-tabs"
+            role="tablist"
+            aria-label="Phạm vi danh sách toa"
+          >
+            <button
+              type="button"
+              role="tab"
+              aria-selected={scope === 'pending'}
+              className={
+                'button ' +
+                (scope === 'pending' ? 'button-primary' : 'button-secondary')
+              }
+              onClick={() => {
+                if (scope === 'pending') return;
+                setQuickFilter('');
+                updateQueueParams({
+                  scope: null,
+                  holdState: null,
+                  queuePage: '1',
+                });
+              }}
+            >
+              Chờ cấp phát
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={scope === 'dispensed'}
+              className={
+                'button ' +
+                (scope === 'dispensed' ? 'button-primary' : 'button-secondary')
+              }
+              onClick={() => {
+                if (scope === 'dispensed') return;
+                setQuickFilter('');
+                updateQueueParams({
+                  scope: 'dispensed',
+                  holdState: null,
+                  queuePage: '1',
+                });
+              }}
+            >
+              Đã cấp phát
+            </button>
+          </div>
+
+          <div className="rx-queue-filters">
+            {scope === 'pending' && (
+              <label htmlFor="rx-hold-filter">
+                Trạng thái giữ thuốc
+                <select
+                  id="rx-hold-filter"
+                  value={holdState}
+                  onChange={(e) =>
+                    updateQueueParams({
+                      holdState: e.target.value || null,
+                      queuePage: '1',
+                    })
+                  }
+                >
+                  {holdFilterOptions.map(([value, label]) => (
+                    <option key={value || 'ALL'} value={value}>
+                      {label}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            )}
+            <label htmlFor="rx-quick-filter">
+              Lọc nhanh trên trang
+              <input
+                id="rx-quick-filter"
+                type="search"
+                value={quickFilter}
+                onChange={(e) => setQuickFilter(e.target.value)}
+                placeholder="Tên người bệnh hoặc 8 ký tự mã toa"
+              />
+            </label>
+          </div>
+
           <div
             ref={list}
             className="rx-queue-list"
@@ -198,14 +398,15 @@ export function PrescriptionQueue({
                 error={error}
                 onRetry={() => setGeneration((x) => x + 1)}
               />
-            ) : !items ? (
+            ) : !displayedItems ? (
               <Loading label="Đang tải hàng chờ" />
-            ) : !items.length ? (
-              <EmptyState title="Không có toa chờ cấp" />
+            ) : !displayedItems.length ? (
+              <EmptyState title={emptyMessage} />
             ) : (
-              items.map((rx) => {
+              displayedItems.map((rx, index) => {
                 const id = rx.prescriptionId ?? rx.id;
                 const patient = patients.get(rx.patientId);
+                const state = rx.latestHoldState;
                 return (
                   <Link
                     key={id}
@@ -219,9 +420,22 @@ export function PrescriptionQueue({
                       '#prescription-detail'
                     }
                   >
-                    <small title={id}>
-                      Toa #{id.slice(0, 8).toUpperCase()}
-                    </small>
+                    <div className="rx-option-head">
+                      <span className="rx-order-badge">
+                        {formatOrder(page, index)}
+                      </span>
+                      <small title={id}>
+                        Toa #{id.slice(0, 8).toUpperCase()}
+                      </small>
+                      {state && (
+                        <span
+                          className="status-pill rx-option-status"
+                          data-tone={statusTone(state)}
+                        >
+                          {statusLabel[state]}
+                        </span>
+                      )}
+                    </div>
                     <strong>
                       {patient?.fullName ??
                         'Hồ sơ #' + rx.patientId.slice(0, 8).toUpperCase()}
@@ -239,6 +453,15 @@ export function PrescriptionQueue({
                     <span>
                       {rx.itemsSnapshot.length} loại thuốc · Phiên bản{' '}
                       {rx.revision}
+                      {rx.dispensedAt
+                        ? ' · Cấp ' +
+                          new Date(rx.dispensedAt).toLocaleString('vi-VN', {
+                            hour: '2-digit',
+                            minute: '2-digit',
+                            day: '2-digit',
+                            month: '2-digit',
+                          })
+                        : ''}
                     </span>
                   </Link>
                 );

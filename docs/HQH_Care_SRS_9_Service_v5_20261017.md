@@ -376,7 +376,7 @@ Kiểm kê 86 operation HTTP giữ ID từ bản 3.0: 83 endpoint client/tác v�
 
 ## Catalog gồm 6 API gốc
 
-Bản kiểm kê ngày 20/12/2026 giữ 86 API gốc và bổ sung CA-007 (lịch sử giá), CA-008 (hồ sơ bác sĩ hiện tại) cùng AP-020 (danh sách ca). Tổng hiện hành là 89 thao tác HTTP, gồm 86 qua Gateway và 3 adapter phục hồi. Tên các tệp CSV giữ nguyên để tương thích công cụ kiểm tra.
+Bản kiểm kê ngày 02/01/2027 giữ 86 API gốc và bổ sung CA-007 (lịch sử giá), CA-008 (hồ sơ bác sĩ hiện tại), AP-020 (danh sách ca) cùng AP-021 (danh sách lịch hẹn theo ngày cho bàn tiếp đón). Tổng hiện hành là 90 thao tác HTTP, gồm 87 qua Gateway và 3 adapter phục hồi. Tên các tệp CSV giữ nguyên để tương thích công cụ kiểm tra.
 
 | **ID** | **Method** | **Route** | **Mục đích và quyền** |
 | --- | --- | --- | --- |
@@ -387,7 +387,7 @@ Bản kiểm kê ngày 20/12/2026 giữ 86 API gốc và bổ sung CA-007 (lịc
 | CA-005 | GET | /api/v1/catalog/medicines | Danh mục thuốc để kê toa; không trả tồn · DOCTOR/STAFF[PHARMACY]/STAFF[ADMIN] |
 | CA-006 | GET | /api/v1/catalog/lab-tests | Danh mục test, đơn vị, khoảng tham chiếu, giá version · DOCTOR/STAFF[LAB\_TECH]/STAFF[LAB\_REVIEW]/STAFF[ADMIN] |
 
-## Appointment gồm 16 API
+## Appointment gồm 17 API
 
 | **ID** | **Method** | **Route** | **Mục đích và quyền** |
 | --- | --- | --- | --- |
@@ -407,6 +407,7 @@ Bản kiểm kê ngày 20/12/2026 giữ 86 API gốc và bổ sung CA-007 (lịc
 | AP-018 | POST | /api/v1/queues/{ticketId}/no-show | Vắng mặt FIRST trước visit → NO\_SHOW; RETURN chỉ đánh dấu vé vắng, giữ visit chờ · STAFF[RECEPTION] |
 | AP-019 | GET | /api/v1/admin/appointments/summary | Summary đặt/hủy/COMPLETED kèm asOf và syncStatus theo ngày Việt Nam · STAFF[ADMIN] |
 | AP-020 | GET | /api/v1/schedules | STAFF[ADMIN] còn quyền đọc ca. Lọc startAt theo ngày Việt Nam từ from đến trước to, sắp tăng theo startAt rồi id. Trang page từ 1, limit từ 1 đến 100, mặc định 50. Trả items, total, page, limit. |
+| AP-021 | GET | /api/v1/appointments | STAFF[RECEPTION] còn quyền đọc danh sách lịch hẹn theo ngày Việt Nam (`date`, mặc định hôm nay), lọc tùy chọn `doctorId` và `state`, sắp tăng theo `startAt` rồi `id`, phân trang `page`/`limit` (mặc định 20), kèm `summary` đếm trạng thái trong ngày (trước lọc `state`). Không chứa PII người bệnh; client đối chiếu hồ sơ qua PT-004. |
 
 Quy ước triển khai AP-019 bổ sung ngày 27/11/2026: Word SRS yêu cầu `syncStatus` nhưng chưa định nghĩa enum. API dùng `DEGRADED` khi có dead letter `QUARANTINED` của Appointment; `PENDING` khi có retry `PENDING` của Appointment hoặc outbox chưa publish; còn lại `UNKNOWN` vì chưa có watermark đầu cuối. Ưu tiên `DEGRADED > PENDING > UNKNOWN`. Đây là trạng thái chung của service, không khẳng định riêng khoảng ngày đã đồng bộ đầy đủ. `asOf` là lúc bắt đầu đọc báo cáo cục bộ, không chứng minh event đã tới đủ. Không thêm field lưu trữ nghiệp vụ hoặc tự trả `SYNCED` khi không có bằng chứng.
 

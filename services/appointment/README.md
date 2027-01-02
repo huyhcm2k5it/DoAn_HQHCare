@@ -11,6 +11,8 @@ Owner: Quân. Runtime: Node.js 24, Express 5, Mongoose 9 and JavaScript CommonJS
 - Redis connects in the background with a 30-second connection deadline and retry delay. Cache operations still fall back to Mongo after 100 ms. Rapid socket retries cannot cancel pending DNS lookups and can exhaust the shared DNS worker pool, blocking otherwise healthy Mongo connections.
 - AP-008/AP-009 transactional holds with 10-minute expiry, patient overlap protection, idempotency and single-release capacity CAS.
 - AP-010/AP-011/AP-012 booking, detail and patient-list APIs. AP-010 returns `202 PENDING_PAYMENT` and writes `RequestCharge` to outbox in the same transaction; booking fails closed when the Catalog price snapshot is missing or stale.
+- AP-020 (`GET /api/v1/schedules`) lists admin schedules in a Vietnam date window (`STAFF[ADMIN]`).
+- AP-021 (`GET /api/v1/appointments`) lists daily appointments for the reception desk (`STAFF[RECEPTION]`, default today UTC+07) with optional `doctorId`/`state` filters, room enrichment, pagination and daily `summary` counters (`total`, `waitingArrival`, `checkedIn`, `noShow`, `byState`) computed prior to the `state` filter; no patient PII is stored or returned by Appointment.
 - Fail-closed auth dependency injection plus local access projections for Identity/Patient policy versions.
 - Outbox publisher, Billing event consumer and settlement fence checks. Runtime AMQP wiring remains a handoff dependency.
 

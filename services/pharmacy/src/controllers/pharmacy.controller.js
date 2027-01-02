@@ -74,7 +74,16 @@ function createPharmacyController({ connection, now = () => new Date() }) {
         201,
       ),
     queue: async (req, res) =>
-      send(req, res, await listPrescriptions({ connection, ...paged(req) })),
+      send(
+        req,
+        res,
+        await listPrescriptions({
+          connection,
+          ...paged(req),
+          scope: req.query.scope ?? 'pending',
+          holdState: req.query.holdState,
+        }),
+      ),
     detail: async (req, res) =>
       send(
         req,

@@ -1,19 +1,19 @@
 {
-  "version": "v5.2-be-20261220",
+  "version": "v5.2-be-20270102",
   "ownerApproval": "PENDING_REVIEW",
   "approvalNote": "Implementation authorized by user; human producer/consumer review still required before shared merge.",
   "sources": [
     {
       "path": "docs/HQH_Care_API_86_9_Service_v5_2 - 01_HTTP_86.csv",
-      "sha256": "f4e62be5c424dcc8d75f5018dcfd3cbc85eebba0154c2a0d119959f56da3a283"
+      "sha256": "42b2c7f91cc8fe892d456754e875748f8965cd8022ee6fbcf2df203bcaf2bd64"
     },
     {
       "path": "docs/HQH_Care_API_86_9_Service_v5_2 - 02_ThamSo.csv",
-      "sha256": "affae7acffe9e282b1f6cedc2246483aa898c6a35120555a02c265354683dbfe"
+      "sha256": "fe124ac02d9c212db468e96f4ab298921fa00e389346195eff3a71bcca3cbbe9"
     },
     {
       "path": "docs/HQH_Care_API_86_9_Service_v5_2 - 03_PhanHoi.csv",
-      "sha256": "7c3d96d524b9261df0cfbaf2b515295672bc43f5da356dcc71f09d5eeea81594"
+      "sha256": "b7aa1141e67a9d16d57f883617304d2d5b691c692c307c0a20f75a7ad26a2d9f"
     },
     {
       "path": "docs/HQH_Care_API_86_9_Service_v5_2 - 04_Events_18.csv",
@@ -465,6 +465,17 @@
       "method": "GET",
       "path": "/api/v1/schedules",
       "actor": "STAFF[ADMIN]",
+      "success": "200",
+      "errors": "400, 401, 403, 503",
+      "poll": "",
+      "profile": "normal"
+    },
+    {
+      "id": "AP-021",
+      "service": "appointment",
+      "method": "GET",
+      "path": "/api/v1/appointments",
+      "actor": "STAFF[RECEPTION]",
       "success": "200",
       "errors": "400, 401, 403, 503",
       "poll": "",

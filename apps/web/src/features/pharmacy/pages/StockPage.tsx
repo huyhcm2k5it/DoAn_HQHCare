@@ -2,10 +2,12 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import type { CatalogApi, Medicine } from '../../catalog/types';
 import type { PharmacyApi, StockItem } from '../types';
+import { shortCode, stockLabel, stockTone } from '../status';
 import { ErrorPanel } from '../../../shared/ui/ErrorPanel';
 import { Loading } from '../../../shared/ui/Loading';
 import { EmptyState } from '../../../shared/ui/EmptyState';
 import '../pharmacy.css';
+
 export function StockPage({
   api,
   adjust = false,
@@ -27,10 +29,14 @@ export function StockPage({
   const [medicineId, setMedicineId] = useState(''),
     [quantity, setQuantity] = useState('1'),
     [batchRef, setBatchRef] = useState('');
+  const [inlineTarget, setInlineTarget] = useState<StockItem>();
   const [busy, setBusy] = useState(false);
   const [medicines, setMedicines] = useState<Medicine[]>();
   const chosenMedicine = items?.find((item) => item.medicineId === medicineId);
-  const canReceive = medicines?.some((item) => item.id === medicineId);
+  const canReceive = adjust
+    ? Boolean(medicines?.some((item) => item.id === medicineId))
+    : Boolean(inlineTarget && inlineTarget.medicineId === medicineId);
+
   useEffect(() => {
     if (!adjust || !catalog) return;
     const controller = new AbortController();
@@ -47,6 +53,7 @@ export function StockPage({
     );
     return () => controller.abort();
   }, [adjust, catalog, filter]);
+
   const intention = useRef<{ body: string; key: string } | undefined>(
     undefined,
   );
@@ -67,6 +74,7 @@ export function StockPage({
     );
     return () => controller.abort();
   }, [api, page, filter, version]);
+
   async function receive(event: React.FormEvent) {
     event.preventDefault();
     if (busy || !canReceive) return;
@@ -84,7 +92,13 @@ export function StockPage({
     try {
       const result = await api.receiveStock(input, intention.current!.key);
       intention.current = undefined;
-      setNotice('Đã ghi nhận phiếu nhập ' + result.stockReceiptId);
+      setNotice('Đã ghi nhận phiếu nhập ' + shortCode(result.stockReceiptId));
+      if (!adjust) {
+        setInlineTarget(undefined);
+        setMedicineId('');
+        setQuantity('1');
+        setBatchRef('');
+      }
       setVersion((value) => value + 1);
     } catch (caught) {
       setFormError(caught);
@@ -92,6 +106,18 @@ export function StockPage({
       setBusy(false);
     }
   }
+
+  function openInlineReceipt(item: StockItem) {
+    setInlineTarget(item);
+    setMedicineId(item.medicineId);
+    setQuantity('10');
+    setBatchRef('');
+    setFormError(undefined);
+    setNotice('');
+  }
+
+  const totalPages = Math.max(1, Math.ceil(total / 20));
+
   return (
     <section className="page-content pharmacy quan-workflow">
       <header className="page-heading">
@@ -118,6 +144,7 @@ export function StockPage({
           e.preventDefault();
           setPage(1);
           setMedicineId('');
+          setInlineTarget(undefined);
           setFilter(query);
         }}
       >
@@ -141,6 +168,77 @@ export function StockPage({
       )}
       {!adjust && (
         <>
+          {inlineTarget && (
+            <section
+              className="state-card inline-receipt-panel"
+              aria-label="Nhập nhanh tồn kho"
+            >
+              <div className="inline-receipt-header">
+                <div>
+                  <h2>
+                    Nhập nhanh ·{' '}
+                    {inlineTarget.name || inlineTarget.medicineCode}
+                  </h2>
+                  <p className="field-hint">
+                    Mã {inlineTarget.medicineCode || inlineTarget.medicineId} ·
+                    Khả dụng hiện tại: {inlineTarget.available}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  className="button button-secondary"
+                  disabled={busy}
+                  onClick={() => {
+                    setInlineTarget(undefined);
+                    setMedicineId('');
+                    setFormError(undefined);
+                  }}
+                >
+                  Đóng
+                </button>
+              </div>
+              <form
+                className="search-panel"
+                onSubmit={receive}
+                aria-busy={busy}
+              >
+                <label>
+                  Số lượng nhập
+                  <input
+                    required
+                    type="number"
+                    min="1"
+                    max="2147483647"
+                    step="1"
+                    value={quantity}
+                    disabled={busy}
+                    onChange={(e) => setQuantity(e.target.value)}
+                  />
+                </label>
+                <label>
+                  Mã lô tham chiếu
+                  <input
+                    value={batchRef}
+                    maxLength={200}
+                    disabled={busy}
+                    onChange={(e) => setBatchRef(e.target.value)}
+                  />
+                </label>
+                <button
+                  className="button button-primary"
+                  disabled={busy || !canReceive}
+                >
+                  {busy ? 'Đang ghi nhận…' : 'Nhập tồn'}
+                </button>
+              </form>
+              {formError != null && <ErrorPanel error={formError} />}
+            </section>
+          )}
+          {notice && (
+            <p className="state-card" role="status">
+              {notice}
+            </p>
+          )}
           {error ? (
             <ErrorPanel
               error={error}
@@ -153,25 +251,54 @@ export function StockPage({
           ) : (
             <div className="pharmacy-table-wrap">
               <table>
-                <caption>Tồn kho và lượng đang giữ</caption>
+                <caption>
+                  Tồn kho và lượng đang giữ ({total} loại thuốc)
+                </caption>
                 <thead>
                   <tr>
                     <th scope="col">Thuốc</th>
                     <th scope="col">Tồn tổng</th>
                     <th scope="col">Đang giữ</th>
                     <th scope="col">Khả dụng</th>
+                    <th scope="col">Trạng thái</th>
+                    <th scope="col">Thao tác</th>
                   </tr>
                 </thead>
                 <tbody>
                   {items.map((item) => (
-                    <tr key={item.medicineId}>
+                    <tr
+                      key={item.medicineId}
+                      className={
+                        item.available <= 0 ? 'is-shortage' : undefined
+                      }
+                    >
                       <th scope="row">
                         {item.name || item.medicineCode || item.medicineId}
                         <small>{item.medicineCode}</small>
                       </th>
                       <td>{item.onHand}</td>
                       <td>{item.reserved}</td>
-                      <td>{item.available}</td>
+                      <td>
+                        <strong>{item.available}</strong>
+                      </td>
+                      <td>
+                        <span
+                          className="status-pill"
+                          data-tone={stockTone(item.available)}
+                        >
+                          {stockLabel(item.available)}
+                        </span>
+                      </td>
+                      <td>
+                        <button
+                          type="button"
+                          className="button button-secondary"
+                          disabled={busy}
+                          onClick={() => openInlineReceipt(item)}
+                        >
+                          Nhập thêm
+                        </button>
+                      </td>
                     </tr>
                   ))}
                 </tbody>
@@ -186,7 +313,9 @@ export function StockPage({
             >
               Trước
             </button>
-            <span>Trang {page}</span>
+            <span>
+              Trang {page} / {totalPages}
+            </span>
             <button
               className="button button-secondary"
               disabled={page * 20 >= total}

@@ -6,9 +6,23 @@
 
 ## Tiếp nhận
 
+Màn `/staff/reception` (`ReceptionQueue`) được tổ chức gọn thành **3 tab chính** và vẫn giữ tương thích các đường dẫn cũ:
+
+- **Bàn tiếp đón (`tab=r01`, tự tương thích `tab=r03`):**
+  - Tự động tải danh sách lịch hẹn trong ngày qua **AP-021 (`GET /api/v1/appointments`)** kèm 4 thẻ thống kê (`Tổng lịch`, `Chờ đến`, `Đã tiếp nhận`, `Vắng mặt`) và bộ lọc `Ngày khám` (mặc định hôm nay UTC+07), `Bác sĩ`, `Trạng thái`.
+  - Giữ ranh giới dữ liệu Microservices: Appointment không lưu PII; giao diện giải tên/SĐT bệnh nhân theo `patientId` của trang hiện tại qua **PT-004 (`patientApi.getById`)** và cache cục bộ để tránh gọi trùng.
+  - Vẫn hỗ trợ tra cứu nhanh theo tên, SĐT (`PT-002`) hoặc mã lịch UUID (`AP-011`).
+  - Hiển thị badge màu tiếng Việt cho trạng thái thanh toán và lịch hẹn; phân biệt rõ nút `Check-in` (đủ điều kiện `CONFIRMED` + `PAID` + đúng ngày hẹn), `Đã nhận` và `Chi tiết`. Bấm thao tác mở hộp thoại đối chiếu & check-in ngay tại màn hình, giữ nguyên checklist 3 điều kiện, xử lý `409 VERSION_CONFLICT` và `Idempotency-Key`.
+- **Đặt lịch hộ (`tab=r02`):** giữ nguyên luồng chọn hồ sơ và chuyển sang `AvailableSlots` (tương thích `returnTo=/staff/reception?tab=r02`).
+- **Quản lý hàng chờ (`tab=r05`, tự tương thích `tab=r04`):** gộp theo dõi hàng chờ và điều phối vào cùng 1 màn 2 cột (`ReceptionWaitingQueue`), hiển thị số thứ tự chờ (`001`, `002`…) đi kèm mã phiếu `#8-ký-tự`, badge màu tiếng Việt, nhãn `Quay lại` cho vé `RETURN`, tên người khám, thanh đếm trạng thái trên trang và thao tác `Gọi số tiếp` / `Đánh dấu vắng` (có bước xác nhận).
+
 Tiếp nhận xử lý `409 QUEUE_EMPTY` khi gọi số như trạng thái không có lượt chờ,
 hiển thị thông báo tiếng Việt và tải lại hàng chờ. Lần gọi mới dùng khóa mới;
 mất phản hồi giữ nguyên khóa để thử lại an toàn. Các lỗi khác vẫn hiển thị lỗi.
+
+Hồi quy tiếp nhận: `tests/reception-desk.test.tsx`, `tests/reception-queue.test.tsx`,
+`tests/demo-flow-fixes.test.tsx`, `tests/quan-flow-fixes.test.tsx`,
+`tests/quan-four-fixes.test.tsx`, `tests/quan-six-fixes.test.tsx`.
 
 ## Tổng quan quản trị
 

@@ -343,6 +343,16 @@ static_resources:
                 route:
                   cluster: appointment_service
                   timeout: 15s
+              - name: AP-021
+                match:
+                  path: /api/v1/appointments
+                  headers:
+                  - name: :method
+                    string_match:
+                      exact: GET
+                route:
+                  cluster: appointment_service
+                  timeout: 15s
               - name: AP-010
                 match:
                   path: /api/v1/appointments

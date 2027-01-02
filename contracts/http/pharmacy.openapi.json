@@ -345,6 +345,38 @@
             }
           },
           {
+            "in": "query",
+            "name": "scope",
+            "required": false,
+            "description": "Phạm vi danh sách toa: pending (chưa cấp, mặc định) hoặc dispensed (đã cấp phát).",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "pending",
+                "dispensed"
+              ],
+              "default": "pending"
+            }
+          },
+          {
+            "in": "query",
+            "name": "holdState",
+            "required": false,
+            "description": "Lọc theo trạng thái giữ/cấp phát mới nhất của toa.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "NOT_HELD",
+                "HELD",
+                "SETTLEMENT_LOCKED",
+                "COMMITTED",
+                "RELEASED",
+                "EXPIRED",
+                "DISPENSED"
+              ]
+            }
+          },
+          {
             "in": "header",
             "name": "X-Authorization-Lease",
             "required": true,
@@ -1423,6 +1455,32 @@
           },
           "state": {
             "const": "FINAL"
+          },
+          "latestHoldState": {
+            "type": "string",
+            "enum": [
+              "NOT_HELD",
+              "HELD",
+              "SETTLEMENT_LOCKED",
+              "COMMITTED",
+              "RELEASED",
+              "EXPIRED",
+              "DISPENSED"
+            ]
+          },
+          "holdExpiresAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "dispensedAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
           },
           "itemsSnapshot": {
             "type": "array",

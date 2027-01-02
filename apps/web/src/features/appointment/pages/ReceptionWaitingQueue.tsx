@@ -1,11 +1,12 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import type { AppointmentApi, AppointmentSummary, QueueTicket } from '../types';
 import type { CatalogApi } from '../../catalog/types';
-import type { PatientApi } from '../../patient/types';
+import type { PatientApi, PatientProfile } from '../../patient/types';
+import { getFullPatientProfile } from '../../patient/api';
 import { useAppointmentCatalog } from '../useAppointmentCatalog';
 import { AppointmentIdentity } from '../AppointmentIdentity';
-import { formatAppointmentTime } from '../display';
+import { formatAppointmentTime, queueTone } from '../display';
 import { ErrorPanel } from '../../../shared/ui/ErrorPanel';
 import { Loading } from '../../../shared/ui/Loading';
 import { EmptyState } from '../../../shared/ui/EmptyState';
@@ -22,16 +23,21 @@ const stateLabels: Record<string, string> = {
   NO_SHOW: 'Vắng mặt',
   CANCELLED: 'Đã hủy',
 };
+
+function formatQueueOrder(page: number, index: number) {
+  return String((page - 1) * pageSize + index + 1).padStart(3, '0');
+}
+
 export function ReceptionWaitingQueue({
   api,
   catalog,
   patientApi,
-  dispatch,
+  dispatch = true,
 }: {
   api: AppointmentApi;
   catalog?: CatalogApi;
   patientApi?: PatientApi;
-  dispatch: boolean;
+  dispatch?: boolean;
 }) {
   const [params, setParams] = useSearchParams();
   const doctorId = params.get('doctorId') ?? '';
@@ -59,6 +65,10 @@ export function ReceptionWaitingQueue({
   }>();
   const [confirmAbsent, setConfirmAbsent] = useState<QueueTicket>();
   const [handoff, setHandoff] = useState('');
+  const [patientNames, setPatientNames] = useState<
+    Record<string, PatientProfile>
+  >({});
+  const fetchedPatientsRef = useRef<Set<string>>(new Set());
   const lock = useRef(false);
   const callIntent = useRef<{ signature: string; key: string } | undefined>(
     undefined,
@@ -68,6 +78,7 @@ export function ReceptionWaitingQueue({
   );
   const key = [doctorId, ticketType, page].join(':');
   const current = data?.key === key ? data : undefined;
+
   function filter(values: Record<string, string>) {
     if (lock.current) return;
     setSelected(undefined);
@@ -83,6 +94,7 @@ export function ReceptionWaitingQueue({
       return next;
     });
   }
+
   function changePage(value: number) {
     setParams((previous) => {
       const next = new URLSearchParams(previous);
@@ -90,6 +102,7 @@ export function ReceptionWaitingQueue({
       return next;
     });
   }
+
   useEffect(() => {
     const c = new AbortController();
     setLoading(true);
@@ -130,6 +143,47 @@ export function ReceptionWaitingQueue({
       });
     return () => c.abort();
   }, [api, doctorId, ticketType, page, key, revision, setParams]);
+
+  // Resolve patient names for visible queue tickets (cached locally)
+  const queuePatientIds = useMemo(() => {
+    const ids = new Set<string>();
+    for (const item of current?.items ?? []) {
+      if (item.patientId && !fetchedPatientsRef.current.has(item.patientId))
+        ids.add(item.patientId);
+    }
+    return [...ids];
+  }, [current]);
+
+  useEffect(() => {
+    if (!patientApi || !queuePatientIds.length) return;
+    const controller = new AbortController();
+    queuePatientIds.forEach((id) => fetchedPatientsRef.current.add(id));
+    Promise.allSettled(
+      queuePatientIds.map(async (id) => {
+        const profile = await getFullPatientProfile(
+          patientApi,
+          id,
+          controller.signal,
+        );
+        return [id, profile] as const;
+      }),
+    ).then((results) => {
+      if (controller.signal.aborted) {
+        queuePatientIds.forEach((id) => fetchedPatientsRef.current.delete(id));
+        return;
+      }
+      const next: Record<string, PatientProfile> = {};
+      results.forEach((outcome, index) => {
+        const id = queuePatientIds[index];
+        if (outcome.status === 'fulfilled') next[id] = outcome.value[1];
+        else fetchedPatientsRef.current.delete(id);
+      });
+      if (Object.keys(next).length)
+        setPatientNames((prev) => ({ ...prev, ...next }));
+    });
+    return () => controller.abort();
+  }, [patientApi, queuePatientIds]);
+
   useEffect(() => {
     const timer = window.setInterval(() => {
       if (
@@ -141,6 +195,7 @@ export function ReceptionWaitingQueue({
     }, 15000);
     return () => window.clearInterval(timer);
   }, [confirmAbsent]);
+
   const selectedId = selected?.appointmentId;
   useEffect(() => {
     if (!selectedId) return;
@@ -157,10 +212,25 @@ export function ReceptionWaitingQueue({
     );
     return () => c.abort();
   }, [api, selectedId, revision]);
+
   const active = current?.items.find((x) => x.ticketId === selected?.ticketId);
   const activeAppointment =
     appointment?.id === selectedId ? appointment : undefined;
   const chosenDoctor = labels.doctors.find((x) => x.id === doctorId);
+
+  const pageCounts = useMemo(() => {
+    let waiting = 0;
+    let called = 0;
+    let inService = 0;
+    for (const item of current?.items ?? []) {
+      if (item.state === 'WAITING') waiting += 1;
+      else if (item.state === 'CALLED') called += 1;
+      else if (['CLAIMED', 'IN_SERVICE', 'IN_PROGRESS'].includes(item.state))
+        inService += 1;
+    }
+    return { waiting, called, inService };
+  }, [current]);
+
   async function callNext() {
     if (
       lock.current ||
@@ -206,6 +276,7 @@ export function ReceptionWaitingQueue({
       setBusy(false);
     }
   }
+
   async function markAbsent() {
     if (!confirmAbsent || lock.current || !api.noShow || loading || error)
       return;
@@ -254,18 +325,18 @@ export function ReceptionWaitingQueue({
       setBusy(false);
     }
   }
+
   return (
     <section
       className="reception-queue-workspace"
-      aria-label={dispatch ? 'Điều phối lượt khám' : 'Hàng chờ phòng khám'}
+      aria-label="Quản lý hàng chờ"
     >
       <header className="page-heading">
         <div>
-          <h2>{dispatch ? 'Điều phối lượt khám' : 'Hàng chờ phòng khám'}</h2>
+          <h2>Quản lý hàng chờ</h2>
           <p>
-            {dispatch
-              ? 'Chọn bác sĩ phụ trách trước khi gọi lượt khám tiếp theo.'
-              : 'Theo dõi các lượt đang chờ, đã gọi và đang khám trong ngày.'}
+            Theo dõi thứ tự chờ, gọi số tiếp theo và ghi nhận vắng mặt ngay trên
+            một màn hình.
           </p>
         </div>
         <button
@@ -276,6 +347,7 @@ export function ReceptionWaitingQueue({
           Làm mới hàng chờ
         </button>
       </header>
+
       <div className="state-card queue-filters">
         <label htmlFor="queue-doctor">
           Bác sĩ phụ trách
@@ -312,7 +384,7 @@ export function ReceptionWaitingQueue({
             <option value="RETURN">Quay lại sau xét nghiệm</option>
           </select>
         </label>
-        {dispatch ? (
+        {dispatch && (
           <button
             className="button button-primary"
             disabled={
@@ -327,33 +399,40 @@ export function ReceptionWaitingQueue({
           >
             {busy ? 'Đang xử lý…' : 'Gọi số tiếp'}
           </button>
-        ) : (
-          <button
-            className="button button-secondary"
-            onClick={() =>
-              setParams((previous) => {
-                const next = new URLSearchParams(previous);
-                next.set('tab', 'r05');
-                return next;
-              })
-            }
-          >
-            Chuyển sang điều phối
-          </button>
         )}
       </div>
+
       {dispatch && !doctorId && (
         <p className="field-hint">
           Chọn bác sĩ để gọi lượt của đúng phòng khám.
         </p>
       )}
       {labels.error != null && <ErrorPanel error={labels.error} />}
-      <p className="field-hint" role="status">
-        {current
-          ? `${current.total} lượt · Cập nhật ${current.at.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit', second: '2-digit' })}`
-          : 'Đang tải hàng chờ'}{' '}
-        · Tự cập nhật mỗi 15 giây khi mở màn hình này.
-      </p>
+      <div className="queue-status-strip">
+        <p className="field-hint" role="status">
+          {current
+            ? `${current.total} lượt · Cập nhật ${current.at.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit', second: '2-digit' })}`
+            : 'Đang tải hàng chờ'}{' '}
+          · Tự cập nhật mỗi 15 giây khi mở màn hình này.
+        </p>
+        {current && current.items.length > 0 && (
+          <div
+            className="queue-counters"
+            aria-label="Phân bổ trên trang hiện tại"
+          >
+            <span className="status-pill" data-tone="warning">
+              Đang chờ: {pageCounts.waiting}
+            </span>
+            <span className="status-pill" data-tone="success">
+              Đã gọi: {pageCounts.called}
+            </span>
+            <span className="status-pill" data-tone="info">
+              Đang khám: {pageCounts.inService}
+            </span>
+          </div>
+        )}
+      </div>
+
       {error != null && (
         <ErrorPanel error={error} onRetry={() => setRevision((x) => x + 1)} />
       )}
@@ -363,6 +442,7 @@ export function ReceptionWaitingQueue({
           {notice}
         </p>
       )}
+
       <div className="queue-columns">
         <section className="state-card queue-list-panel">
           <h3>
@@ -380,39 +460,58 @@ export function ReceptionWaitingQueue({
             {!current && loading ? (
               <Loading label="Đang tải hàng chờ" />
             ) : current?.items.length ? (
-              current.items.map((ticket) => (
-                <button
-                  key={ticket.ticketId}
-                  className={
-                    'queue-ticket-option' +
-                    (selected?.ticketId === ticket.ticketId
-                      ? ' is-selected'
-                      : '')
-                  }
-                  aria-pressed={selected?.ticketId === ticket.ticketId}
-                  onClick={() => {
-                    setSelected(ticket);
-                    setConfirmAbsent(undefined);
-                    setActionError(undefined);
-                    setHandoff('');
-                  }}
-                >
-                  <strong>
-                    Phiếu #{ticket.ticketId.slice(0, 8).toUpperCase()}
-                  </strong>
-                  <span>
-                    {stateLabels[ticket.state] ?? 'Chưa xác nhận trạng thái'}
-                  </span>
-                  <span>
-                    {labels.doctors.find((x) => x.id === ticket.doctorId)
-                      ?.displayName ?? 'Chưa có tên bác sĩ'}
-                  </span>
-                  <small>
-                    Lịch #{ticket.appointmentId.slice(0, 8).toUpperCase()} ·{' '}
-                    {ticket.room ? 'Phòng ' + ticket.room : 'Chưa có phòng'}
-                  </small>
-                </button>
-              ))
+              current.items.map((ticket, index) => {
+                const person = ticket.patientId
+                  ? patientNames[ticket.patientId]
+                  : undefined;
+                const order = formatQueueOrder(page, index);
+                return (
+                  <button
+                    key={ticket.ticketId}
+                    className={
+                      'queue-ticket-option' +
+                      (selected?.ticketId === ticket.ticketId
+                        ? ' is-selected'
+                        : '')
+                    }
+                    aria-pressed={selected?.ticketId === ticket.ticketId}
+                    onClick={() => {
+                      setSelected(ticket);
+                      setConfirmAbsent(undefined);
+                      setActionError(undefined);
+                      setHandoff('');
+                    }}
+                  >
+                    <div className="queue-ticket-head">
+                      <span className="queue-order-badge">{order}</span>
+                      <strong>
+                        {person?.fullName
+                          ? `${person.fullName} · Phiếu #${ticket.ticketId.slice(0, 8).toUpperCase()}`
+                          : `Phiếu #${ticket.ticketId.slice(0, 8).toUpperCase()}`}
+                      </strong>
+                    </div>
+                    <div className="queue-ticket-badges">
+                      <span
+                        className="status-pill"
+                        data-tone={queueTone(ticket.state)}
+                      >
+                        {stateLabels[ticket.state] ??
+                          'Chưa xác nhận trạng thái'}
+                      </span>
+                      {ticket.ticketType === 'RETURN' && (
+                        <span className="status-pill" data-tone="info">
+                          Quay lại
+                        </span>
+                      )}
+                    </div>
+                    <small>
+                      {labels.doctors.find((x) => x.id === ticket.doctorId)
+                        ?.displayName ?? 'Chưa có tên bác sĩ'}{' '}
+                      · {ticket.room ? 'Phòng ' + ticket.room : 'Chưa có phòng'}
+                    </small>
+                  </button>
+                );
+              })
             ) : (
               !error && <EmptyState title="Hàng chờ đang trống" />
             )}
@@ -456,6 +555,7 @@ export function ReceptionWaitingQueue({
             </div>
           </nav>
         </section>
+
         <section
           className="queue-selected"
           aria-label="Lượt khám đang đối chiếu"
@@ -463,16 +563,21 @@ export function ReceptionWaitingQueue({
           {!selected ? (
             <EmptyState
               title="Chọn một lượt để đối chiếu"
-              description="Kiểm tra họ tên, ngày sinh và phòng khám trước khi điều phối người bệnh."
+              description="Kiểm tra họ tên, ngày sinh và phòng khám trước khi gọi số hoặc đánh dấu vắng mặt."
             />
           ) : (
             <>
               <div className="state-card">
-                <h3>Phiếu #{selected.ticketId.slice(0, 8).toUpperCase()}</h3>
-                <p>
-                  {stateLabels[active?.state ?? selected.state] ??
-                    'Chưa xác nhận trạng thái'}
-                </p>
+                <div className="queue-selected-header">
+                  <h3>Phiếu #{selected.ticketId.slice(0, 8).toUpperCase()}</h3>
+                  <span
+                    className="status-pill"
+                    data-tone={queueTone(active?.state ?? selected.state)}
+                  >
+                    {stateLabels[active?.state ?? selected.state] ??
+                      'Chưa xác nhận trạng thái'}
+                  </span>
+                </div>
                 {activeAppointment?.error ? (
                   <ErrorPanel
                     error={activeAppointment.error}

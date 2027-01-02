@@ -529,3 +529,39 @@ it.each([
     else expect(api.checkIn).not.toHaveBeenCalled();
   },
 );
+
+it('looks up directly on Check-in and clears the issued ticket before serving another patient', async () => {
+  const id = '11111111-1111-4111-8111-111111111111';
+  const api = queueApi({
+    getAppointment: vi.fn().mockResolvedValue({
+      appointmentId: id,
+      state: 'CONFIRMED',
+      chargeStatus: 'PAID',
+      appointment: {
+        version: 1,
+        patientId: 'other',
+        startAt: new Date().toISOString(),
+      },
+    }),
+    checkIn: vi.fn().mockResolvedValue(ticket()),
+  });
+  render(
+    <MemoryRouter initialEntries={['/staff/reception?tab=r03']}>
+      <ReceptionQueue api={api} patientApi={patients()} />
+    </MemoryRouter>,
+  );
+  fireEvent.change(screen.getByRole('textbox'), { target: { value: id } });
+  fireEvent.click(screen.getByRole('button', { name: 'Tra cứu' }));
+  fireEvent.click(
+    await screen.findByRole('button', { name: 'Xác nhận check-in' }),
+  );
+  fireEvent.click(
+    await screen.findByRole('button', { name: 'Tiếp nhận người tiếp theo' }),
+  );
+  expect(screen.queryByText('Đã check-in thành công.')).toBeNull();
+  expect(
+    screen.queryByRole('button', { name: 'Xác nhận check-in' }),
+  ).toBeNull();
+  expect(screen.getByRole('textbox')).toHaveProperty('value', '');
+  expect(api.checkIn).toHaveBeenCalledTimes(1);
+});

@@ -329,6 +329,124 @@ async function listPatientAppointments({
   return { items: await withRooms(connection, items), total };
 }
 
+const RECEPTION_STATES = new Set([
+  'PENDING_PAYMENT',
+  'SETTLEMENT_LOCKED',
+  'CONFIRMED',
+  'CHECKED_IN',
+  'IN_SERVICE',
+  'COMPLETED',
+  'CANCELLED',
+  'EXPIRED',
+  'NO_SHOW',
+]);
+
+function vietnamDateString(value) {
+  const date = value instanceof Date ? value : new Date(value);
+  if (!Number.isFinite(date.getTime())) return null;
+  return new Date(date.getTime() + 7 * 60 * 60 * 1000)
+    .toISOString()
+    .slice(0, 10);
+}
+
+function parseReceptionDate(value, now) {
+  const target =
+    value !== undefined && value !== '' ? value : vietnamDateString(now);
+  if (
+    typeof target !== 'string' ||
+    !/^\d{4}-\d{2}-\d{2}$/.test(target) ||
+    target.startsWith('0000')
+  )
+    throw new ApiError(400, 'VALIDATION_ERROR', 'date must be YYYY-MM-DD.');
+  const utc = new Date(target + 'T00:00:00Z');
+  if (!Number.isFinite(+utc) || utc.toISOString().slice(0, 10) !== target)
+    throw new ApiError(
+      400,
+      'VALIDATION_ERROR',
+      'date must be a valid calendar day.',
+    );
+  const nextDay = new Date(utc.getTime() + 86400000).toISOString().slice(0, 10);
+  return {
+    date: target,
+    range: businessDateRange({ from: target, to: nextDay, required: true }),
+  };
+}
+
+async function listReceptionAppointments({
+  connection,
+  authContext,
+  date,
+  doctorId,
+  state,
+  page = 1,
+  limit = 20,
+  now = new Date(),
+}) {
+  if (
+    authContext?.actorType !== 'STAFF' ||
+    !Array.isArray(authContext.capabilities) ||
+    !authContext.capabilities.includes('RECEPTION')
+  )
+    throw new ApiError(403, 'FORBIDDEN', 'RECEPTION capability is required.');
+  const parsedPage = Number(page);
+  const parsedLimit = Number(limit);
+  if (
+    !Number.isInteger(parsedPage) ||
+    parsedPage < 1 ||
+    !Number.isInteger(parsedLimit) ||
+    parsedLimit < 1 ||
+    parsedLimit > 100
+  )
+    throw new ApiError(400, 'VALIDATION_ERROR', 'page/limit invalid.');
+  if (doctorId !== undefined && doctorId !== '')
+    assertUuid(doctorId, 'doctorId');
+  if (state !== undefined && state !== '' && !RECEPTION_STATES.has(state))
+    throw new ApiError(400, 'VALIDATION_ERROR', 'state is invalid.');
+  const { date: targetDate, range } = parseReceptionDate(date, now);
+  const baseQuery = {
+    startAt: range,
+    ...(doctorId ? { doctorId } : {}),
+  };
+  const Appointment = getAppointmentRepository(connection);
+  const allRows = await Appointment.find(baseQuery)
+    .select('-_id')
+    .sort({ startAt: 1, id: 1 })
+    .lean();
+  const byState = {};
+  const summary = {
+    total: allRows.length,
+    waitingArrival: 0,
+    checkedIn: 0,
+    noShow: 0,
+    byState,
+  };
+  for (const row of allRows) {
+    byState[row.state] = (byState[row.state] || 0) + 1;
+    if (
+      ['PENDING_PAYMENT', 'SETTLEMENT_LOCKED', 'CONFIRMED'].includes(row.state)
+    )
+      summary.waitingArrival += 1;
+    else if (['CHECKED_IN', 'IN_SERVICE', 'COMPLETED'].includes(row.state))
+      summary.checkedIn += 1;
+    else if (row.state === 'NO_SHOW') summary.noShow += 1;
+  }
+  const filtered = state
+    ? allRows.filter((row) => row.state === state)
+    : allRows;
+  const pageItems = filtered.slice(
+    (parsedPage - 1) * parsedLimit,
+    parsedPage * parsedLimit,
+  );
+  return {
+    items: await withRooms(connection, pageItems),
+    total: filtered.length,
+    page: parsedPage,
+    limit: parsedLimit,
+    date: targetDate,
+    summary,
+  };
+}
+
 function assertExpectedVersion(value) {
   const version = Number(value);
   if (!Number.isInteger(version) || version < 1)
@@ -836,6 +954,7 @@ module.exports = {
   createAppointment,
   getAppointment,
   listPatientAppointments,
+  listReceptionAppointments,
   rescheduleAppointment,
   cancelAppointment,
 };

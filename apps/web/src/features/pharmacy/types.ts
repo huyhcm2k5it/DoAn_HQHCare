@@ -6,6 +6,7 @@ export type HoldState =
   | 'DISPENSED'
   | 'RELEASED'
   | 'EXPIRED';
+export type QueueScope = 'pending' | 'dispensed';
 export type StockItem = {
   medicineId: string;
   medicineCode?: string;
@@ -20,6 +21,9 @@ export type Prescription = {
   prescriptionId?: string;
   revision: number;
   patientId: string;
+  latestHoldState?: HoldState;
+  holdExpiresAt?: string | null;
+  dispensedAt?: string | null;
   itemsSnapshot: {
     medicineCode: string;
     nameSnapshot?: string;
@@ -73,6 +77,7 @@ export type PharmacyApi = {
   queue: (
     page?: number,
     signal?: AbortSignal,
+    options?: { scope?: QueueScope; holdState?: HoldState | '' },
   ) => Promise<{ items: Prescription[]; total: number }>;
   detail: (
     prescriptionId: string,

@@ -126,7 +126,7 @@ it('defaults to the Vietnamese business day, paginates all histories and preserv
   fireEvent.click(screen.getByRole('button', { name: 'Trang sau' }));
   await screen.findByText('apt-21');
   expect(screen.getByText('Trang 2 / 2')).toBeTruthy();
-  fireEvent.click(screen.getByRole('button', { name: 'Tiếp nhận →' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Đã nhận' }));
   await screen.findByText('Chỉ tiếp nhận lịch đã xác nhận và chưa check-in.');
   expect(screen.getByText('Trang 2 / 2')).toBeTruthy();
   expect(screen.getByRole('button', { name: 'Trang sau' })).toHaveProperty(

@@ -1,0 +1,383 @@
+.reception-design .quan-tabs {
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.reception-design .quan-tabs button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  border-radius: 9px;
+}
+.reception-design .quan-tabs button:not([aria-current]) {
+  border-color: transparent;
+  background: transparent;
+  color: #405975;
+}
+.reception-design .quan-tabs button:not([aria-current]):hover {
+  background: #e7f2fa;
+}
+
+/* KPI summary cards */
+.reception-kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.kpi-card {
+  background: #fff;
+  border: 1px solid #d7e5ef;
+  border-left: 4px solid #006699;
+  border-radius: 12px;
+  padding: 14px 16px;
+  display: grid;
+  gap: 6px;
+  box-shadow: 0 2px 8px #164a700d;
+}
+.kpi-card span {
+  font-size: 13px;
+  color: #48647d;
+  font-weight: 500;
+}
+.kpi-card strong {
+  font-size: 26px;
+  line-height: 1.1;
+  color: #0e3450;
+}
+.kpi-card[data-tone='warning'] {
+  border-left-color: #d97706;
+}
+.kpi-card[data-tone='success'] {
+  border-left-color: #059669;
+}
+.kpi-card[data-tone='danger'] {
+  border-left-color: #dc2626;
+}
+
+/* Vietnamese colored status badges */
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+  background: #eef3f7;
+  color: #355068;
+}
+.status-pill::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  flex: none;
+}
+.status-pill[data-tone='success'] {
+  background: #e6f7ef;
+  color: #067359;
+}
+.status-pill[data-tone='warning'] {
+  background: #fef3e2;
+  color: #a8560a;
+}
+.status-pill[data-tone='danger'] {
+  background: #fdecec;
+  color: #b42318;
+}
+.status-pill[data-tone='info'] {
+  background: #e8f3fc;
+  color: #006699;
+}
+
+/* Search bar & patient picker */
+.reception-design .desk-search {
+  gap: 12px;
+  box-shadow: 0 3px 12px #164a7010;
+}
+.desk-search h2 {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: 17px;
+}
+.reception-design .desk-search label {
+  display: grid;
+  gap: 6px;
+  min-width: min(100%, 290px);
+  flex: 1;
+}
+.desk-search input {
+  width: 100%;
+  min-height: 44px;
+}
+.reception-design .desk-results {
+  max-height: 300px;
+  overflow: auto;
+  gap: 6px;
+}
+.desk-results .quan-actions {
+  padding: 10px 16px;
+}
+.desk-results .quan-actions[aria-current='true'] {
+  background: #eef8ff;
+  border-color: #76b9dc;
+}
+.desk-results button {
+  margin-left: auto;
+}
+
+/* Daily & patient tables */
+.reception-design .reception-table {
+  margin-top: 16px;
+}
+.table-header-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.table-header-row h2 {
+  margin: 0;
+  font-size: 18px;
+}
+.table-header-row .field-hint {
+  margin: 4px 0 0;
+}
+.inline-controls {
+  border: none;
+  padding: 0;
+  margin: 0;
+  align-items: center;
+  gap: 10px;
+}
+.count-chip {
+  font-size: 13px;
+  font-weight: 600;
+  color: #005983;
+  background: #eef8ff;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+.daily-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px;
+}
+.daily-filters label {
+  display: grid;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #415c75;
+}
+.daily-filters input[type='date'],
+.daily-filters select {
+  min-height: 38px;
+  padding: 6px 10px;
+  border: 1px solid #c7d8e5;
+  border-radius: 8px;
+  background: #fff;
+  font-size: 13px;
+}
+.daily-filters button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 38px;
+}
+.reception-design th,
+.reception-design td {
+  font-size: 13px;
+  vertical-align: middle;
+}
+.reception-design .time-cell {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  color: #005983;
+}
+
+/* Check-in dialog overlay */
+.checkin-dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(14, 42, 66, 0.45);
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  overflow: auto;
+}
+.checkin-dialog {
+  width: min(960px, 100%);
+  background: #f8fbfd;
+  border: 1px solid #cfe0ec;
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 20px 48px rgba(11, 42, 69, 0.25);
+}
+.checkin-dialog-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.checkin-dialog-header h2 {
+  margin: 0;
+  font-size: 19px;
+  color: #0e3450;
+}
+.dialog-close-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.desk-person {
+  border-bottom: 1px solid #dbe7ee;
+  padding-bottom: 14px;
+}
+.desk-person h3 {
+  font-size: 19px;
+  margin: 0;
+  color: #005983;
+}
+.desk-person p,
+.checkin-ticket p {
+  margin: 6px 0 0;
+  color: #455f78;
+  font-size: 14px;
+}
+.desk-ids {
+  font-size: 13px;
+  color: #49637b;
+  overflow-wrap: anywhere;
+  margin: 16px 0;
+}
+.desk-ids summary {
+  cursor: pointer;
+  color: #006699;
+}
+.reception-design .reception-checkin .checkin-ticket {
+  background: #f0f8fd;
+  color: #006699;
+}
+.checkin-ticket ul {
+  padding: 0;
+  margin: 12px 0;
+  list-style: none;
+}
+.checkin-ticket li {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 0;
+  color: #284965;
+  font-size: 14px;
+  border-bottom: 1px solid #d6e6f0;
+}
+.checkin-ticket li b {
+  color: #975311;
+}
+.checkin-ticket li[data-ok='true'] b {
+  color: #067359;
+}
+.reception-design .reception-checkin .field-hint {
+  font-size: 14px;
+  color: #884919;
+}
+
+/* Unified Queue Management */
+.queue-status-strip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin: 8px 0 12px;
+}
+.queue-status-strip .field-hint {
+  margin: 0;
+}
+.queue-counters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.queue-ticket-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.queue-order-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  padding: 2px 7px;
+  border-radius: 7px;
+  background: #e6f2fa;
+  color: #005983;
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.queue-ticket-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 4px 0;
+}
+.queue-selected-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.queue-selected-header h3 {
+  margin: 0;
+}
+.reception-design .queue-ticket-option small {
+  font-size: 13px;
+}
+
+@media (max-width: 820px) {
+  .reception-kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .reception-design .quan-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+  }
+  .reception-design .quan-tabs button {
+    flex: none;
+  }
+  .reception-design .desk-search label {
+    flex-basis: 100%;
+  }
+  .reception-design .desk-search button {
+    flex: 1;
+  }
+  .reception-design .desk-results .quan-actions {
+    display: grid;
+    gap: 6px;
+  }
+  .desk-results button {
+    margin-left: 0;
+  }
+  .checkin-dialog-backdrop {
+    padding: 10px;
+  }
+  .checkin-dialog {
+    padding: 14px;
+  }
+}
