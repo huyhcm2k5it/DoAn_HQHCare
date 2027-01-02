@@ -1,19 +1,20 @@
 .quan-workflow {
-  --quan-primary: #006699;
-  --quan-mint: #eaf4fa;
-  --quan-border: #e2e8f0;
+  --quan-primary: var(--primary);
+  --quan-mint: var(--primary-light);
+  --quan-border: var(--line);
 }
 .quan-workflow h1,
 .quan-workflow h2 {
   font-family: inherit;
 }
 .quan-workflow .button-primary {
-  background: var(--quan-primary);
-  border-color: var(--quan-primary);
-  color: white;
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #ffffff;
 }
 .quan-workflow .button-primary:hover:not(:disabled) {
-  background: #005580;
+  background: var(--primary-hover);
+  border-color: var(--primary-hover);
 }
 .quan-workflow .state-card,
 .quan-workflow .slot-card,
@@ -122,7 +123,7 @@
 }
 
 .quan-workflow {
-  --quan-primary: #006699;
+  --quan-primary: var(--primary);
 }
 .quan-workflow h1 {
   font-size: 26px;
@@ -433,7 +434,7 @@
   gap: 24px;
 }
 .patient-home-design .home-hero-banner {
-  background: #eaf4fa;
+  background: var(--primary-light);
   border-radius: 12px;
   padding: 32px;
 }
@@ -452,7 +453,7 @@
   margin: 24px 0;
 }
 .patient-home-design .upcoming-date {
-  background: #eaf4fa;
+  background: var(--primary-light);
   color: var(--primary);
   padding: 16px;
   border-radius: 8px;
@@ -515,13 +516,6 @@
 .reception-design > .page-heading {
   margin-bottom: 24px;
 }
-.reception-design .quan-tabs {
-  padding: 0 0 16px;
-  border-bottom: 1px solid var(--line);
-}
-.reception-design .quan-tabs button {
-  font-size: 12px;
-}
 .reception-design h1:not(.page-heading h1) {
   font-size: 18px;
 }
@@ -562,7 +556,7 @@
   padding: 20px;
 }
 .reception-checkin .checkin-ticket {
-  background: #eaf4fa;
+  background: var(--primary-light);
 }
 .checkin-ticket h3 {
   font-size: 12px;

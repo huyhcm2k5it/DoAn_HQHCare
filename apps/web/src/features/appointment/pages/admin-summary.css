@@ -10,6 +10,21 @@
   border-radius: var(--radius-card);
   box-shadow: var(--shadow-card);
 }
+.hqh-overview .overview-toolbar .field-hint {
+  margin-left: auto;
+  align-self: center;
+  font-size: 12px;
+}
+.hqh-overview .overview-refresh-btn {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #ffffff;
+}
+.hqh-overview .overview-refresh-btn:hover:not(:disabled) {
+  background: var(--primary-hover);
+  border-color: var(--primary-hover);
+  color: #ffffff;
+}
 .hqh-overview .overview-cards {
   margin: 24px 0 18px;
 }
@@ -73,21 +88,22 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  min-height: 68px;
+  min-height: 66px;
   padding: 12px 14px;
-  border: 1px solid #dce6f0;
-  border-bottom: 3px solid var(--card-accent);
-  border-radius: 14px;
-  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-panel);
+  background: var(--surface);
   color: var(--navy);
   text-decoration: none;
   box-shadow: var(--shadow-card);
   transition:
     transform 0.18s var(--ease-ui),
+    border-color 0.18s ease,
     box-shadow 0.18s var(--ease-ui);
 }
 .hqh-overview .overview-shortcut-card:hover {
   transform: translateY(-2px);
+  border-color: var(--brand-200);
   box-shadow: var(--shadow-card-hover);
 }
 .hqh-overview .overview-shortcut-card[data-accent='primary'] {
@@ -117,7 +133,7 @@
   color: var(--navy);
   line-height: 1.3;
 }
-.hqh-overview .overview-shortcut-card span {
+.hqh-overview .overview-shortcut-card > div > span {
   display: block;
   font-size: 11px;
   color: var(--muted);
@@ -125,20 +141,136 @@
   line-height: 1.35;
 }
 
+.hqh-overview .overview-chart {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 12px;
+  align-items: end;
+  padding: 16px 8px 8px;
+  margin: 8px 0 14px;
+  border-bottom: 1px solid var(--line);
+}
 .hqh-overview .overview-chart > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
   min-width: 0;
+}
+.hqh-overview .overview-bar-value {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-secondary);
+  font-variant-numeric: tabular-nums;
+}
+.hqh-overview .overview-chart > div.is-selected-day .overview-bar-value,
+.hqh-overview .overview-chart > div.is-selected-day time {
+  color: var(--primary);
+  font-weight: 700;
+}
+.hqh-overview .overview-bar-track {
+  position: relative;
+  width: 100%;
+  height: 144px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0 4px;
+}
+.hqh-overview .overview-bar {
+  display: block;
+  width: min(38px, 76%);
+  border-radius: 8px 8px 3px 3px;
+  background: var(--brand-200);
+  transition:
+    height 0.25s var(--ease-ui),
+    background 0.18s ease;
+}
+.hqh-overview .overview-bar.is-zero {
+  background: #e2ece9;
+  border-radius: 4px;
+}
+.hqh-overview .overview-bar.is-selected {
+  background: var(--primary);
+  box-shadow: 0 4px 12px rgba(13, 138, 123, 0.24);
+}
+.hqh-overview .overview-meter-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 .hqh-overview .overview-chart time {
   font-size: 12px;
   color: var(--muted);
+  font-variant-numeric: tabular-nums;
 }
 .hqh-overview .overview-missing {
+  width: min(38px, 76%);
   height: 24px;
   border-radius: 6px;
-  border: 1px dashed var(--line);
+  border: 1px dashed var(--border-strong);
 }
-.hqh-overview .state-card > a {
+
+/* Daily Revenue Metric Tiles */
+.hqh-overview .overview-revenue-card .page-heading {
+  margin-bottom: 16px;
+}
+.hqh-overview .overview-revenue-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 0 0 18px;
+}
+.hqh-overview .overview-revenue-tile {
+  padding: 16px 18px;
+  border-radius: var(--radius-panel);
+  border: 1px solid var(--line);
+  background: var(--bg-page);
+}
+.hqh-overview .overview-revenue-tile.is-received {
+  background: var(--brand-50);
+  border-color: var(--brand-100);
+}
+.hqh-overview .overview-revenue-tile.is-refunded {
+  background: var(--warning-bg);
+  border-color: #fde68a;
+}
+.hqh-overview .overview-revenue-tile dt {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+.hqh-overview .overview-revenue-tile dd {
+  margin: 0;
+  font-size: clamp(20px, 2vw, 24px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--navy);
+}
+.hqh-overview .overview-revenue-tile.is-received dd {
   color: var(--primary);
+}
+.hqh-overview .overview-revenue-tile.is-refunded dd {
+  color: var(--warning-text);
+}
+.hqh-overview .overview-inline-link,
+.hqh-overview .state-card > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--primary);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.hqh-overview .overview-inline-link:hover,
+.hqh-overview .state-card > a:hover {
+  text-decoration: underline;
 }
 .hqh-overview .pharmacy-table-wrap {
   overflow-x: auto;

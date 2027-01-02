@@ -1,74 +1,13 @@
+@import '../shared/ui/tokens.css';
+@import '../shared/ui/primitives.css';
+
 :root {
-  font-family:
-    'Inter',
-    -apple-system,
-    BlinkMacSystemFont,
-    'Segoe UI',
-    Roboto,
-    Oxygen,
-    Ubuntu,
-    Cantarell,
-    sans-serif;
-  color: #142d4d;
-  background: #f8fafc;
+  font-family: var(--font-sans);
+  color: var(--navy);
+  background: var(--bg-page);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   font-weight: 400;
-
-  /* Design Tokens */
-  --primary: #006699;
-  --primary-hover: #00527a;
-  --primary-light: #e8f4fb;
-  --navy: #142d4d;
-  --ink: #142d4d;
-  --muted: #5a6f86;
-  --text-muted: #5a6f86;
-  --line: #dfe8f1;
-  --border: #dfe8f1;
-  --soft: #f5f9fc;
-  --bg-page: #f3f7fb;
-  --surface: #ffffff;
-  --teal: #087f73;
-  --alert: #087f73;
-  --teal-accent: #087f73;
-  --teal-light: #e7f6f1;
-  --danger: #b42335;
-  --danger-light: #fef2f2;
-  --warning-bg: #fff7e6;
-  --warning-text: #8a5700;
-
-  /* UI/UX Pro Max Semantic Palette & Elevation Tokens */
-  --hero-start: #00547d;
-  --hero-end: #0891b2;
-  --radius-control: 10px;
-  --radius-panel: 14px;
-  --radius-card: 16px;
-  --radius-pill: 999px;
-  --shadow-sm: 0 1px 3px rgba(15, 39, 68, 0.05);
-  --shadow-card: 0 3px 12px rgba(15, 39, 68, 0.055);
-  --shadow-card-hover: 0 12px 26px rgba(15, 39, 68, 0.11);
-  --shadow-popover: 0 14px 36px rgba(15, 39, 68, 0.14);
-  --shadow-dialog: 0 24px 60px rgba(11, 33, 59, 0.24);
-  --ease-ui: cubic-bezier(0.16, 1, 0.3, 1);
-
-  --tone-primary: #0284c7;
-  --tone-primary-bg: #e0f2fe;
-  --tone-blue: #2563eb;
-  --tone-blue-bg: #eff6ff;
-  --tone-indigo: #4f46e5;
-  --tone-indigo-bg: #eef2ff;
-  --tone-success: #059669;
-  --tone-success-bg: #ecfdf5;
-  --tone-teal: #0d9488;
-  --tone-teal-bg: #f0fdfa;
-  --tone-warning: #d97706;
-  --tone-warning-bg: #fffbeb;
-  --tone-pink: #db2777;
-  --tone-pink-bg: #fdf2f8;
-  --tone-amber: #ca8a04;
-  --tone-amber-bg: #fefce8;
-  --tone-danger: #dc2626;
-  --tone-danger-bg: #fef2f2;
 }
 
 * {
@@ -323,6 +262,21 @@ a {
   text-decoration: none;
 }
 
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--primary);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.text-link:hover {
+  color: var(--primary-hover);
+  text-decoration: underline;
+}
+
 /* App Layout - Exact Figma Frame 02 Structure */
 .app-shell {
   min-height: 100vh;
@@ -330,18 +284,18 @@ a {
   background: var(--bg-page);
 }
 
-/* Sidebar: 240px width, sticky, white background, right border */
+/* Sidebar: 236px clean white SaaS sidebar with solid emerald-teal active pill */
 .app-sidebar {
-  width: 240px;
-  min-width: 240px;
+  width: 236px;
+  min-width: 236px;
   height: 100vh;
   position: sticky;
   top: 0;
-  background: #ffffff;
+  background: var(--surface);
   border-right: 1px solid var(--line);
   display: flex;
   flex-direction: column;
-  padding: 24px 16px 20px;
+  padding: 20px 14px 18px;
   overflow-y: auto;
   z-index: 20;
 }
@@ -351,34 +305,35 @@ a {
   align-items: center;
   gap: 10px;
   padding: 0 8px;
-  margin-bottom: 24px;
+  margin-bottom: 22px;
 }
 
 .brand-logo-icon {
-  width: 32px;
-  height: 32px;
+  width: 34px;
+  height: 34px;
   background: var(--primary);
-  border-radius: 9px;
+  border-radius: 10px;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(13, 138, 123, 0.24);
 }
 
 .brand-title {
-  font-size: 21px;
-  font-weight: 700;
-  color: var(--primary);
-  letter-spacing: -0.02em;
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--navy);
+  letter-spacing: -0.025em;
 }
 
 .sidebar-caption {
-  font-size: 10px;
-  font-weight: 600;
+  font-size: 10.5px;
+  font-weight: 700;
   color: var(--muted);
-  letter-spacing: 0.05em;
-  padding: 0 8px;
-  margin: 0 0 12px;
+  letter-spacing: 0.06em;
+  padding: 0 10px;
+  margin: 0 0 10px;
   text-transform: uppercase;
 }
 
@@ -392,43 +347,48 @@ a {
 .sidebar-nav-item {
   display: flex;
   align-items: center;
-  gap: 14px;
-  padding: 11px 14px;
-  border-radius: 8px;
-  font-size: 13px;
+  gap: 11px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 13.5px;
   font-weight: 500;
-  color: var(--muted);
-  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: transform, background, color;
+  color: var(--ink-secondary);
+  transition:
+    background 0.16s ease,
+    color 0.16s ease,
+    box-shadow 0.16s ease;
 }
 
 .sidebar-nav-item:hover {
-  background: #f1f5f9;
+  background: var(--soft);
   color: var(--navy);
-  transform: translateX(4px);
 }
 
 .sidebar-nav-item.is-active {
-  background: var(--primary-light);
-  color: var(--primary);
+  background: var(--primary);
+  color: #ffffff;
   font-weight: 600;
-  transform: translateX(4px);
-  box-shadow: 0 2px 8px rgba(0, 102, 153, 0.08);
+  box-shadow: 0 2px 8px rgba(13, 138, 123, 0.24);
+}
+
+.sidebar-nav-item.is-active img.sidebar-nav-icon {
+  filter: brightness(0) invert(1);
 }
 
 .sidebar-nav-icon {
-  width: 20px;
-  height: 20px;
+  width: 18px;
+  height: 18px;
   flex-shrink: 0;
 }
 
-/* Support Box from Figma Frame 02 */
+/* Support Box */
 .sidebar-support-card {
-  background: #f1f8fc;
+  background: var(--brand-50);
+  border: 1px solid var(--brand-100);
   border-radius: 12px;
-  padding: 14px 16px;
-  margin-top: 24px;
-  margin-bottom: 16px;
+  padding: 14px 14px;
+  margin-top: 20px;
+  margin-bottom: 12px;
 }
 
 .support-title {
@@ -481,15 +441,15 @@ a {
   min-width: 0;
 }
 
-/* Header: 72px height, white, border-bottom */
+/* Header: 64px clean minimal bar */
 .app-header {
-  height: 72px;
-  background: #ffffff;
+  height: 64px;
+  background: var(--surface);
   border-bottom: 1px solid var(--line);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 32px;
+  padding: 0 28px;
   position: sticky;
   top: 0;
   z-index: 10;
@@ -564,9 +524,10 @@ a {
 /* Content Area */
 .app-content {
   flex: 1;
-  padding: 24px 32px 32px;
-  max-width: 1200px;
+  padding: 24px 28px 36px;
+  max-width: 1360px;
   width: 100%;
+  margin: 0 auto;
 }
 
 /* Page Glide & Fade Animation between Tabs */
@@ -638,6 +599,143 @@ a {
   background: var(--bg-page);
   font-size: 12px;
   color: var(--muted);
+}
+
+.app-footer.patient-footer {
+  display: block;
+  padding: 0;
+  margin-top: 24px;
+  background: #ffffff;
+  border-top: 1px solid #d9eae5;
+}
+
+.patient-footer-inner {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 40px 32px 24px;
+}
+
+.patient-footer-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--line);
+}
+
+.patient-footer-brand {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+}
+
+.patient-footer-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.patient-footer-brand p {
+  margin: 0;
+  max-width: 38ch;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.patient-footer-hotline {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  width: fit-content;
+  padding: 7px 13px;
+  border-radius: var(--radius-pill);
+  background: var(--brand-50);
+  border: 1px solid var(--brand-100);
+  color: var(--primary);
+  font-size: 12.5px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.patient-footer-hotline:hover {
+  background: var(--brand-100);
+}
+
+.patient-footer-col {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.patient-footer-col h3 {
+  margin: 0 0 4px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.patient-footer-col a {
+  font-size: 13px;
+  color: var(--muted);
+  text-decoration: none;
+  width: fit-content;
+  transition: color 0.15s ease;
+}
+
+.patient-footer-col a:hover {
+  color: var(--primary);
+}
+
+.patient-footer-col p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.patient-footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 18px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.patient-footer-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.patient-footer-badges span {
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-page);
+  border: 1px solid var(--line);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+@media (max-width: 960px) {
+  .patient-footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .patient-footer-inner {
+    padding: 28px 18px 20px;
+  }
+  .patient-footer-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
 }
 
 /* Responsive Narrow-Screen Layout (down to 375px) */

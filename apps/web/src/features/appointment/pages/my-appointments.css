@@ -1,0 +1,491 @@
+/* My Appointments — Emerald-Teal Modern Minimalism + Digital Ticket */
+
+.my-appointments-page .ma-header-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.my-appointments-page .ma-count-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--brand-50);
+  border: 1px solid var(--brand-100);
+  color: var(--primary);
+  font-size: 12.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Filter Bar + Quick Status Chips */
+.my-appointments-page .ma-filter-card {
+  display: grid;
+  gap: 14px;
+  padding: 18px 20px;
+  margin-bottom: 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+
+.my-appointments-page .ma-filter-controls {
+  display: grid;
+  grid-template-columns: minmax(220px, 1.2fr) minmax(200px, 1fr) auto;
+  gap: 14px;
+  align-items: end;
+}
+
+.my-appointments-page .ma-quick-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.my-appointments-page .ma-chip {
+  padding: 6px 13px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--line);
+  background: var(--bg-page);
+  color: var(--ink-secondary);
+  font-size: 12.5px;
+  font-weight: 600;
+  transition:
+    background 0.16s ease,
+    border-color 0.16s ease,
+    color 0.16s ease;
+}
+
+.my-appointments-page .ma-chip:hover {
+  border-color: var(--brand-200);
+  background: var(--brand-50);
+  color: var(--primary);
+}
+
+.my-appointments-page .ma-chip.is-active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #ffffff;
+}
+
+/* Master-Detail Layout */
+.my-appointments-page .ma-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.38fr) minmax(330px, 0.92fr);
+  gap: 20px;
+  align-items: start;
+}
+
+/* Appointment Cards List (no nested outer card wrapper) */
+.my-appointments-page .ma-list {
+  display: grid;
+  gap: 14px;
+}
+
+.my-appointments-page .appointment-card.ma-card {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  gap: 18px;
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+  transition:
+    transform 0.18s var(--ease-ui),
+    border-color 0.18s ease,
+    box-shadow 0.18s var(--ease-ui),
+    background 0.18s ease;
+}
+
+.my-appointments-page .appointment-card.ma-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--brand-200);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.my-appointments-page .appointment-card.ma-card[aria-current='true'] {
+  border-color: var(--primary);
+  background: linear-gradient(90deg, rgba(232, 247, 244, 0.65) 0%, #ffffff 42%);
+  box-shadow:
+    inset 4px 0 0 var(--primary),
+    var(--shadow-card-hover);
+}
+
+/* Left Calendar Date Tile */
+.my-appointments-page .ma-date-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 8px;
+  border-radius: 14px;
+  background: var(--bg-page);
+  border: 1px solid var(--line);
+  text-align: center;
+  align-self: stretch;
+}
+
+.my-appointments-page
+  .appointment-card.ma-card[aria-current='true']
+  .ma-date-tile {
+  background: #ffffff;
+  border-color: var(--brand-200);
+}
+
+.my-appointments-page .ma-date-weekday {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--primary);
+  text-transform: capitalize;
+}
+
+.my-appointments-page .ma-date-day {
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.08;
+  color: var(--navy);
+  font-variant-numeric: tabular-nums;
+  margin: 2px 0;
+}
+
+.my-appointments-page .ma-date-month {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.my-appointments-page .ma-date-clock {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 8px;
+  padding: 3px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--brand-50);
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Card Main Body */
+.my-appointments-page .ma-card-body {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+
+.my-appointments-page .ma-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.my-appointments-page .ma-code-badge {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  margin: 0;
+}
+
+/* Semantic Status Pills */
+.my-appointments-page .status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 700;
+  border: 1px solid transparent;
+}
+
+.my-appointments-page .status-pill::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.my-appointments-page .status-pill[data-tone='success'] {
+  background: var(--success-bg);
+  color: var(--success-text);
+  border-color: #bbf7d0;
+}
+
+.my-appointments-page .status-pill[data-tone='warning'] {
+  background: var(--warning-bg);
+  color: var(--warning-text);
+  border-color: #fde68a;
+}
+
+.my-appointments-page .status-pill[data-tone='info'] {
+  background: #e0f2fe;
+  color: #0369a1;
+  border-color: #bae6fd;
+}
+
+.my-appointments-page .status-pill[data-tone='danger'] {
+  background: var(--danger-bg);
+  color: var(--danger-text);
+  border-color: #fecaca;
+}
+
+.my-appointments-page .status-pill[data-tone='neutral'] {
+  background: #f1f5f9;
+  color: #475569;
+  border-color: #e2e8f0;
+}
+
+.my-appointments-page .ma-card-title {
+  margin: 0;
+  font-size: 16.5px;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  color: var(--navy);
+  line-height: 1.3;
+}
+
+.my-appointments-page .ma-card-service {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--ink-secondary);
+}
+
+.my-appointments-page .ma-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.my-appointments-page .ma-card-meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin: 0;
+}
+
+.my-appointments-page .ma-card-meta-item svg {
+  color: var(--primary);
+  flex-shrink: 0;
+}
+
+.my-appointments-page .ma-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding-top: 10px;
+  border-top: 1px solid #eef4f2;
+}
+
+.my-appointments-page .ma-card-actions .button {
+  min-height: 36px;
+  padding: 7px 14px;
+  font-size: 13px;
+}
+
+/* Right Digital Ticket Panel */
+.my-appointments-page .ma-ticket {
+  position: sticky;
+  top: 20px;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid #cde5df;
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  box-shadow: 0 12px 28px -16px rgba(15, 23, 42, 0.16);
+}
+
+.my-appointments-page .ma-ticket-head {
+  padding: 20px 22px 18px;
+  background: linear-gradient(135deg, #f0faf7 0%, #ffffff 100%);
+  border-bottom: 1.5px dashed #cbe2dc;
+}
+
+.my-appointments-page .ma-ticket-head-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.my-appointments-page .ma-ticket-head h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--navy);
+}
+
+.my-appointments-page .ma-ticket .appointment-code {
+  margin: 0;
+  gap: 8px;
+}
+
+.my-appointments-page .ma-ticket .ticket-code {
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  color: var(--primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.my-appointments-page .ma-ticket .appointment-code .button {
+  min-height: 32px;
+  padding: 5px 11px;
+  font-size: 12px;
+}
+
+.my-appointments-page .ma-ticket-body {
+  padding: 20px 22px 22px;
+  display: grid;
+  gap: 16px;
+}
+
+.my-appointments-page .ma-ticket-patient {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.my-appointments-page .ma-ticket-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--brand-50);
+  color: var(--primary);
+  flex-shrink: 0;
+}
+
+.my-appointments-page .ma-ticket-patient h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--navy);
+}
+
+.my-appointments-page .ma-ticket-patient p {
+  margin: 2px 0 0;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.my-appointments-page .ma-ticket-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 14px;
+  border-radius: 12px;
+  background: var(--bg-page);
+  border: 1px solid var(--line);
+}
+
+.my-appointments-page .ma-ticket-grid > div {
+  min-width: 0;
+}
+
+.my-appointments-page .ma-ticket-grid dt {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  margin-bottom: 3px;
+}
+
+.my-appointments-page .ma-ticket-grid dd {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--navy);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.my-appointments-page .ma-ticket-grid .ma-ticket-span-2 {
+  grid-column: 1 / -1;
+}
+
+.my-appointments-page .ma-ticket-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--brand-50);
+  border: 1px solid var(--brand-100);
+  color: #065f46;
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.my-appointments-page .ma-ticket-notice svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--primary);
+}
+
+.my-appointments-page .ma-ticket-cta {
+  width: 100%;
+  justify-content: center;
+}
+
+/* Responsive */
+@media (max-width: 1020px) {
+  .my-appointments-page .ma-layout {
+    grid-template-columns: 1fr;
+  }
+  .my-appointments-page .ma-ticket {
+    position: static;
+  }
+}
+
+@media (max-width: 720px) {
+  .my-appointments-page .ma-filter-controls {
+    grid-template-columns: 1fr;
+  }
+  .my-appointments-page .appointment-card.ma-card {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .my-appointments-page .ma-date-tile {
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 10px 14px;
+  }
+  .my-appointments-page .ma-date-day {
+    font-size: 20px;
+  }
+  .my-appointments-page .ma-date-clock {
+    margin-top: 0;
+  }
+  .my-appointments-page .ma-ticket-grid {
+    grid-template-columns: 1fr;
+  }
+}

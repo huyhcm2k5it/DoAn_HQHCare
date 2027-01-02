@@ -24,6 +24,7 @@ import '../pharmacy.css';
 import '../queue-workspace.css';
 
 const pageSize = 20;
+const LAST_RX_KEY = 'hqh_pharmacy_last_rx:';
 const holdFilterOptions: Array<[HoldState | '', string]> = [
   ['', 'Tất cả trạng thái'],
   ['COMMITTED', 'Sẵn sàng cấp phát'],
@@ -41,9 +42,11 @@ function formatOrder(page: number, index: number) {
 export function PrescriptionQueue({
   api,
   patientApi,
+  viewerId,
 }: {
   api: PharmacyApi;
   patientApi?: PatientApi;
+  viewerId?: string;
 }) {
   const { prescriptionId } = useParams();
   const detailPanel = useRef<HTMLDivElement>(null);
@@ -65,6 +68,12 @@ export function PrescriptionQueue({
       : ''
   ) as HoldState | '';
 
+  const [recentSelection, setRecentSelection] = useState<{
+    viewerId: string;
+    id: string;
+    search: string;
+  }>();
+  const selectionKey = viewerId ? LAST_RX_KEY + viewerId : undefined;
   const [lookup, setLookup] = useState('');
   const [lookupError, setLookupError] = useState('');
   const [quickFilter, setQuickFilter] = useState('');
@@ -79,24 +88,63 @@ export function PrescriptionQueue({
   const queryKey = `${scope}:${holdState}:${page}:${generation}`;
   const lastKey = useRef(queryKey);
 
-  const onChanged = useCallback((data: Detail) => {
-    setSelectedDetail(data);
-    if (
-      data.latestHoldState === 'DISPENSED' &&
-      completedId.current !== data.prescriptionId
-    ) {
-      completedId.current = data.prescriptionId;
-      setGeneration((x) => x + 1);
-    } else if (data.latestHoldState) {
-      setItems((prev) =>
-        prev?.map((item) =>
-          (item.prescriptionId ?? item.id) === data.prescriptionId
-            ? { ...item, latestHoldState: data.latestHoldState }
-            : item,
-        ),
-      );
+  const onChanged = useCallback(
+    (data: Detail) => {
+      setSelectedDetail(data);
+      if (
+        data.latestHoldState === 'DISPENSED' &&
+        completedId.current !== data.prescriptionId
+      ) {
+        completedId.current = data.prescriptionId;
+        try {
+          if (selectionKey) window.sessionStorage.removeItem(selectionKey);
+          setRecentSelection(undefined);
+        } catch {
+          // Ignore storage restrictions.
+        }
+        setGeneration((x) => x + 1);
+      } else if (data.latestHoldState) {
+        setItems((prev) =>
+          prev?.map((item) =>
+            (item.prescriptionId ?? item.id) === data.prescriptionId
+              ? { ...item, latestHoldState: data.latestHoldState }
+              : item,
+          ),
+        );
+      }
+    },
+    [selectionKey],
+  );
+
+  // Restore only after an explicit click, scoped to the currently signed-in user.
+  useEffect(() => {
+    setRecentSelection(undefined);
+    if (!selectionKey || !viewerId) return;
+    try {
+      if (prescriptionId) {
+        window.sessionStorage.setItem(
+          selectionKey,
+          JSON.stringify({ id: prescriptionId, search: params.toString() }),
+        );
+      } else {
+        const raw = window.sessionStorage.getItem(selectionKey);
+        if (!raw) return;
+        const saved = JSON.parse(raw) as { id?: unknown; search?: unknown };
+        if (
+          typeof saved.id === 'string' &&
+          /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(saved.id)
+        ) {
+          setRecentSelection({
+            viewerId,
+            id: saved.id,
+            search: typeof saved.search === 'string' ? saved.search : '',
+          });
+        }
+      }
+    } catch {
+      // Browsing and manual lookup remain available when storage is restricted.
     }
-  }, []);
+  }, [prescriptionId, params, selectionKey, viewerId]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -221,6 +269,21 @@ export function PrescriptionQueue({
           Kho thuốc
         </Link>
       </header>
+      {!prescriptionId &&
+        recentSelection?.viewerId === viewerId &&
+        recentSelection && (
+          <p className="field-hint">
+            <Link
+              to={
+                '/staff/pharmacy/prescriptions/' +
+                encodeURIComponent(recentSelection.id) +
+                (recentSelection.search ? '?' + recentSelection.search : '')
+              }
+            >
+              Mở lại toa vừa xem
+            </Link>
+          </p>
+        )}
       <form
         className="rx-lookup state-card"
         onSubmit={(e) => {

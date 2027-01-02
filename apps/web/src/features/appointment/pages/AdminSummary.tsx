@@ -169,6 +169,7 @@ export function AdminSummary({
           </button>
           <button
             type="button"
+            className="overview-refresh-btn"
             disabled={!validDate || loading}
             onClick={retry}
           >
@@ -293,31 +294,62 @@ export function AdminSummary({
                   </p>
                 )}
                 <div className="overview-chart">
-                  {week?.map((x) => (
-                    <div key={x.day}>
-                      <strong>{x.data?.completed ?? '—'}</strong>
-                      {x.data ? (
-                        <meter
-                          min={0}
-                          max={max}
-                          value={x.data.completed}
-                          aria-label={`Lượt khám hoàn tất ngày ${x.day}`}
-                          title={`Đọc lúc ${formatAppointmentTime(x.data.asOf)}`}
-                        />
-                      ) : (
-                        <span
-                          className="overview-missing"
-                          aria-label={`${x.error ? 'Chưa tải được' : 'Đang tải'} ngày ${x.day}`}
-                        />
-                      )}
-                      <time dateTime={x.day}>
-                        {new Intl.DateTimeFormat('vi-VN', {
-                          day: '2-digit',
-                          month: '2-digit',
-                        }).format(new Date(x.day + 'T12:00:00Z'))}
-                      </time>
-                    </div>
-                  ))}
+                  {week?.map((x) => {
+                    const count = x.data?.completed;
+                    const pct =
+                      count != null ? Math.round((count / max) * 100) : 0;
+                    const isSelected = x.day === date;
+                    return (
+                      <div
+                        key={x.day}
+                        className={isSelected ? 'is-selected-day' : undefined}
+                      >
+                        <strong className="overview-bar-value">
+                          {count ?? '—'}
+                        </strong>
+                        {x.data ? (
+                          <div
+                            className="overview-bar-track"
+                            title={`Đọc lúc ${formatAppointmentTime(x.data.asOf)}`}
+                          >
+                            <span
+                              className={
+                                'overview-bar' +
+                                (isSelected ? ' is-selected' : '') +
+                                (count === 0 ? ' is-zero' : '')
+                              }
+                              style={{
+                                height:
+                                  count === 0 ? '6px' : `${Math.max(10, pct)}%`,
+                              }}
+                              aria-hidden="true"
+                            />
+                            <meter
+                              className="overview-meter-sr"
+                              min={0}
+                              max={max}
+                              value={x.data.completed}
+                              aria-label={`Lượt khám hoàn tất ngày ${x.day}`}
+                              title={`Đọc lúc ${formatAppointmentTime(x.data.asOf)}`}
+                            />
+                          </div>
+                        ) : (
+                          <div className="overview-bar-track">
+                            <span
+                              className="overview-missing"
+                              aria-label={`${x.error ? 'Chưa tải được' : 'Đang tải'} ngày ${x.day}`}
+                            />
+                          </div>
+                        )}
+                        <time dateTime={x.day}>
+                          {new Intl.DateTimeFormat('vi-VN', {
+                            day: '2-digit',
+                            month: '2-digit',
+                          }).format(new Date(x.day + 'T12:00:00Z'))}
+                        </time>
+                      </div>
+                    );
+                  })}
                 </div>
                 {week?.some((x) => x.error) && (
                   <button type="button" disabled={loading} onClick={retry}>
@@ -337,20 +369,25 @@ export function AdminSummary({
                   </p>
                 )}
               </section>
-              <section className="state-card">
+              <section className="state-card overview-revenue-card">
                 <div className="page-heading">
                   <h2>Viện phí trong ngày</h2>
-                  <Link to="/staff/admin/reports">Xem báo cáo theo kỳ →</Link>
+                  <Link
+                    to="/staff/admin/reports"
+                    className="overview-inline-link"
+                  >
+                    Xem báo cáo theo kỳ →
+                  </Link>
                 </div>
                 {!revenue && !revenueError && (
                   <Loading label="Đang tải viện phí trong ngày" />
                 )}
-                <dl className="detail-grid">
-                  <div>
+                <dl className="detail-grid overview-revenue-grid">
+                  <div className="overview-revenue-tile is-received">
                     <dt>Đã thu</dt>
                     <dd>{revenue ? money(revenue.receivedVnd) : '—'}</dd>
                   </div>
-                  <div>
+                  <div className="overview-revenue-tile is-refunded">
                     <dt>Đã hoàn</dt>
                     <dd>{revenue ? money(revenue.refundedVnd) : '—'}</dd>
                   </div>
@@ -359,7 +396,10 @@ export function AdminSummary({
                   Nguồn: Billing · BI-010
                   {revenue ? ' · ' + formatAppointmentTime(revenue.asOf) : ''}
                 </p>
-                <Link to={'/staff/reports?' + new URLSearchParams({ date })}>
+                <Link
+                  to={'/staff/reports?' + new URLSearchParams({ date })}
+                  className="overview-inline-link"
+                >
                   Xem báo cáo trong ngày →
                 </Link>
                 <p className="field-hint">

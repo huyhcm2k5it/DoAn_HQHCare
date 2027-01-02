@@ -109,7 +109,7 @@ export function AvailableSlots({
     );
     setHoldError(undefined);
   }
-  const suggestedDoctor = ai && selectedSlotId ? doctorId : '';
+  const suggestedDoctor = doctorId;
   useEffect(() => {
     const c = new AbortController();
     async function doctorList() {
@@ -374,7 +374,9 @@ export function AvailableSlots({
                             departmentId: x.departmentId,
                             step: '2',
                           },
-                          ['doctorId', 'slotId'],
+                          doctor?.departmentId === x.departmentId
+                            ? ['slotId']
+                            : ['doctorId', 'slotId'],
                         )
                       }
                     >

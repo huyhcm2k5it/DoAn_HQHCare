@@ -73,7 +73,7 @@
 .huy-dialog textarea:focus {
   outline: none;
   border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(0, 102, 153, 0.14);
+  box-shadow: var(--ring);
 }
 .huy-workspace input::placeholder,
 .huy-workspace textarea::placeholder {
@@ -92,8 +92,8 @@
 }
 .huy-workspace :is(button, a, input, select, textarea):focus-visible,
 .huy-dialog :is(button, input, textarea):focus-visible {
-  outline: 3px solid #0383bd;
-  outline-offset: 3px;
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
 }
 .huy-workspace button,
 .huy-dialog button {
@@ -150,7 +150,7 @@
   background: var(--primary-hover);
   border-color: var(--primary-hover);
   transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(0, 102, 153, 0.2);
+  box-shadow: 0 4px 12px rgba(13, 138, 123, 0.22);
 }
 .huy-button.secondary {
   background: var(--surface);
@@ -159,22 +159,22 @@
 }
 .huy-button.secondary:hover:not(:disabled) {
   background: var(--primary-light);
-  border-color: #a8cfe3;
+  border-color: var(--brand-200);
   box-shadow: none;
 }
 .huy-button.teal {
-  background: #087f73;
-  border-color: #087f73;
+  background: var(--primary);
+  border-color: var(--primary);
 }
 .huy-button.teal:hover:not(:disabled) {
-  background: #06685f;
-  border-color: #06685f;
+  background: var(--primary-hover);
+  border-color: var(--primary-hover);
 }
 .huy-link {
   background: none;
   border: 0;
   padding: 8px 0;
-  color: #006699;
+  color: var(--primary);
   font-weight: 600;
   text-align: left;
   min-height: 32px;
@@ -272,23 +272,23 @@
   white-space: normal;
 }
 .huy-badge.info {
-  color: #006699;
-  background: #eaf4fa;
+  color: var(--brand-800);
+  background: var(--primary-light);
 }
 .huy-badge.success {
-  color: #087f73;
-  background: #e7f6f1;
+  color: #047857;
+  background: var(--tone-success-bg);
 }
 .huy-badge.warning {
-  color: #8a5700;
-  background: #fff7e6;
+  color: #b45309;
+  background: var(--tone-warning-bg);
 }
 .huy-badge.danger {
-  color: #b42335;
-  background: #fdeef1;
+  color: #b91c1c;
+  background: var(--tone-danger-bg);
 }
 .huy-muted {
-  color: var(--huy-muted, #586f91);
+  color: var(--huy-muted);
   font-size: 13px;
 }
 .huy-notice {
@@ -296,10 +296,11 @@
   align-items: flex-start;
   gap: 9px;
   padding: 12px 14px;
-  border-radius: 8px;
+  border-radius: 10px;
   margin: 0 0 16px;
-  color: #006699;
-  background: #edf6fc;
+  color: var(--brand-800);
+  background: var(--primary-light);
+  border: 1px solid var(--brand-200);
   font-size: 13px;
 }
 .huy-notice > svg {
@@ -462,14 +463,14 @@
 }
 .huy-pagination button {
   border: 1px solid var(--huy-line);
-  background: #fff;
-  color: #006699;
-  border-radius: 6px;
+  background: var(--surface);
+  color: var(--primary);
+  border-radius: var(--radius-sm);
   min-height: 36px;
   padding: 6px 10px;
 }
 .huy-pagination button:hover:not(:disabled) {
-  background: #eaf4fa;
+  background: var(--primary-light);
 }
 .huy-search-field {
   position: relative;

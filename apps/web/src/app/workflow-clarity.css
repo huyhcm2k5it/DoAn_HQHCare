@@ -129,32 +129,38 @@
   font-size: 12px;
 }
 @media (max-width: 1080px) {
-  :is(.patient-shell, .staff-shell) .app-sidebar {
-    min-height: 68px;
+  .patient-shell .app-sidebar {
+    min-height: 64px;
   }
-  :is(.patient-shell, .staff-shell) .app-sidebar::before {
+  .patient-shell .app-sidebar::before {
     display: none;
   }
-  :is(.patient-shell, .staff-shell) .app-sidebar .sidebar-nav {
+  .patient-shell .app-sidebar .sidebar-nav {
     display: none;
-    padding: 74px 16px 12px;
+    padding: 68px 16px 12px;
   }
-  :is(.patient-shell, .staff-shell).mobile-menu-open .app-sidebar .sidebar-nav {
+  .patient-shell.mobile-menu-open .app-sidebar .sidebar-nav {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 6px;
   }
-  :is(.patient-shell, .staff-shell) .app-sidebar .sidebar-nav-item {
+  .patient-shell .app-sidebar .sidebar-nav-item {
     white-space: normal;
-    padding: 11px 12px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border-bottom: 0;
     min-width: 0;
   }
-  :is(.patient-shell, .staff-shell) .mobile-menu-toggle {
+  .patient-shell .app-sidebar .sidebar-nav-item.is-active {
+    background: var(--primary-light);
+    color: var(--primary);
+  }
+  .patient-shell .mobile-menu-toggle {
     display: flex;
     align-items: center;
     gap: 6px;
     position: absolute;
-    top: 16px;
+    top: 14px;
     right: 124px;
     border: 1px solid var(--line);
     border-radius: 10px;
@@ -167,20 +173,23 @@
     font-weight: 600;
     cursor: pointer;
   }
-  :is(.patient-shell, .staff-shell) .brand-section {
+  .patient-shell:not(:has(.sidebar-logout-btn)) .mobile-menu-toggle {
+    right: 20px;
+  }
+  .patient-shell .brand-section {
     left: 20px;
   }
-  :is(.patient-shell, .staff-shell) .sidebar-logout-btn {
-    top: 16px;
+  .patient-shell .sidebar-logout-btn {
+    top: 14px;
     right: 16px;
     min-height: 36px;
     padding: 6px 12px;
     font-size: 12.5px;
   }
-  :is(.patient-shell, .staff-shell) .app-header {
-    height: 52px;
+  .patient-shell .app-header {
+    height: 50px;
   }
-  :is(.patient-shell, .staff-shell) .app-content {
+  .patient-shell .app-content {
     padding-top: 20px;
   }
 }

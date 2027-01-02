@@ -33,7 +33,7 @@
   width: 46px;
   height: 46px;
   border-radius: 12px;
-  background: #eaf4fa;
+  background: var(--primary-light);
   color: var(--primary);
 }
 .reschedule-section-heading h2 {
@@ -169,7 +169,7 @@
   margin: 0;
 }
 .reschedule-selection.has-selection {
-  background: #eaf5fb;
+  background: var(--primary-light);
   color: var(--primary);
 }
 .reschedule-selection strong {

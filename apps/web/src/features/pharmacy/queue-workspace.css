@@ -36,10 +36,10 @@
 }
 .rx-queue-heading {
   display: flex;
-  gap: 8px;
+  gap: 10px;
   justify-content: space-between;
-  align-items: start;
-  padding-bottom: 10px;
+  align-items: center;
+  padding-bottom: 12px;
 }
 .rx-queue-heading h2 {
   margin: 0;
@@ -48,26 +48,39 @@
 .rx-queue-heading p {
   margin-bottom: 0;
 }
-.rx-queue-heading .button {
-  padding: 8px;
-  font-size: 12px;
-  min-height: 36px;
+.pharmacy .rx-queue-heading .button {
+  padding: 6px 12px;
+  font-size: 12.5px;
+  min-height: 34px;
+  flex-shrink: 0;
 }
 .rx-scope-tabs {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 5px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
   padding: 4px;
   margin-bottom: 12px;
-  background: #f1f6fb;
+  background: var(--soft);
   border: 1px solid var(--line);
   border-radius: 11px;
 }
-.rx-scope-tabs .button {
+.pharmacy .rx-scope-tabs .button {
+  width: 100%;
   min-height: 36px;
   padding: 6px 10px;
   font-size: 13px;
   border-radius: 8px;
+}
+.pharmacy .rx-scope-tabs .button-secondary {
+  background: transparent;
+  border-color: transparent;
+  color: var(--ink-secondary);
+  box-shadow: none;
+}
+.pharmacy .rx-scope-tabs .button-secondary:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.75);
+  border-color: transparent;
+  color: var(--navy);
 }
 .rx-queue-filters {
   display: grid;
@@ -112,12 +125,12 @@
     background 0.16s ease;
 }
 .dispensing-workspace .prescription-option:hover {
-  border-color: #b7d2e6;
-  background: #f8fbfe;
+  border-color: var(--brand-200);
+  background: var(--bg-page);
 }
 .dispensing-workspace .prescription-option[aria-current] {
   border-color: var(--primary);
-  background: #f4fafe;
+  background: var(--brand-50);
   box-shadow: inset 4px 0 var(--primary);
 }
 .dispensing-workspace .prescription-option small {
@@ -136,8 +149,8 @@
   min-width: 32px;
   padding: 2px 6px;
   border-radius: 6px;
-  background: #e6f2fa;
-  color: #005983;
+  background: var(--primary-light);
+  color: var(--brand-800);
   font-size: 11px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;

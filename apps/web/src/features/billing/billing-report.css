@@ -1,10 +1,10 @@
 .br-dashboard {
-  --br-hero-deep: #003f61;
+  --br-hero-deep: #09453e;
   --br-hero-mid: var(--hero-start);
   --br-hero-light: var(--hero-end);
   --br-on-hero: #fff;
-  --br-muted-hero: #cae3ed;
-  --br-mint: #8ae0cd;
+  --br-muted-hero: #d1fae5;
+  --br-mint: #6ee7b7;
   --br-shadow: var(--shadow-card);
   position: relative;
 }

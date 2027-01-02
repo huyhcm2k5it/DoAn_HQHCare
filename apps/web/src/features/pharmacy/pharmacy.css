@@ -21,7 +21,7 @@
 }
 .pharmacy-id-details summary {
   cursor: pointer;
-  color: #006699;
+  color: var(--primary);
   font-weight: 600;
 }
 .pharmacy .status-pill {
@@ -109,8 +109,8 @@
   line-height: 1.7;
 }
 .inline-receipt-panel {
-  border-left: 4px solid #006699;
-  background: #f5fafe;
+  border-left: 4px solid var(--primary);
+  background: var(--brand-50);
 }
 .inline-receipt-header {
   display: flex;

@@ -261,9 +261,9 @@
   color: #fff;
 }
 .umc-catalog .catalog-price-heading > button[aria-expanded='true'] {
-  background: #eaf5f8;
-  color: #075d93;
-  border-color: #99bfce;
+  background: var(--primary-light);
+  color: var(--primary);
+  border-color: var(--brand-200);
 }
 .umc-catalog .catalog-price-heading > button[aria-expanded='true']:hover {
   background: #dceff4;

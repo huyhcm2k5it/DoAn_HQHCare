@@ -254,42 +254,23 @@
   font-size: 12px;
 }
 
-/* Desktop layout from Figma frames 183:4434, 183:4565 and 183:4696. */
+/* Admin workspace uses the unified left SaaS sidebar + clean top bar */
 .admin-shell {
-  display: block;
+  display: flex;
 }
 .admin-shell .app-main-container {
   min-height: 100vh;
 }
 .admin-shell .app-header {
-  position: static;
-  height: 68px;
-  padding: 0 32px;
-  gap: 24px;
-  border-bottom: 1px solid #eef3f8;
-}
-.admin-shell .brand-section {
-  margin: 0;
-  padding: 0;
-  flex-shrink: 0;
-}
-.admin-shell .brand-title {
-  font-size: 21px;
-}
-.admin-shell .brand-section small {
-  display: block;
-  color: var(--muted);
-  font-size: 9px;
-  margin-top: 2px;
-}
-.admin-shell .header-tagline {
-  flex: 1;
-  margin-left: 32px;
+  height: 64px;
+  padding: 0 28px;
+  gap: 20px;
+  border-bottom: 1px solid var(--line);
 }
 .admin-shell .app-content {
-  max-width: 1320px;
+  max-width: 1360px;
   margin: 0 auto;
-  padding: 24px 32px 40px;
+  padding: 24px 28px 40px;
 }
 .admin-shell .app-footer {
   border-top: 1px solid var(--line);
@@ -324,7 +305,7 @@
 .ha-navigation a {
   padding: 9px 16px;
   border-radius: 10px;
-  color: #465d75;
+  color: var(--ink-secondary);
   font-size: 13px;
   font-weight: 500;
   white-space: nowrap;
@@ -333,13 +314,13 @@
     color 0.16s ease;
 }
 .ha-navigation a[aria-current='page'] {
-  background: var(--primary-light);
-  color: var(--primary);
+  background: var(--primary);
+  color: #ffffff;
   font-weight: 600;
-  box-shadow: inset 0 -2px 0 var(--primary);
+  box-shadow: 0 2px 8px rgba(13, 138, 123, 0.24);
 }
-.ha-navigation a:hover {
-  background: #f1f6fb;
+.ha-navigation a:hover:not([aria-current='page']) {
+  background: var(--soft);
   color: var(--navy);
 }
 .admin-shell :is(a, button):focus-visible {

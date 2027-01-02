@@ -1,12 +1,12 @@
 .reception-design .quan-tabs {
   gap: 6px;
   margin-bottom: 18px;
-  padding: 5px;
+  padding: 6px;
   width: fit-content;
   max-width: 100%;
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: 13px;
   box-shadow: var(--shadow-card);
 }
 .reception-design .quan-tabs button {
@@ -25,11 +25,16 @@
 .reception-design .quan-tabs button:not([aria-current]) {
   border-color: transparent;
   background: transparent;
-  color: #465d75;
+  color: var(--ink-secondary);
 }
 .reception-design .quan-tabs button:not([aria-current]):hover {
-  background: #edf5fb;
+  background: var(--soft);
   color: var(--navy);
+}
+.reception-design .quan-tabs button[aria-current] {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #ffffff;
 }
 
 /* KPI summary cards */
@@ -105,8 +110,8 @@
   color: #b42318;
 }
 .status-pill[data-tone='info'] {
-  background: #e8f3fc;
-  color: #006699;
+  background: var(--primary-light);
+  color: var(--brand-800);
 }
 
 /* Search bar & patient picker */
@@ -138,8 +143,8 @@
   padding: 10px 16px;
 }
 .desk-results .quan-actions[aria-current='true'] {
-  background: #eef8ff;
-  border-color: #76b9dc;
+  background: var(--primary-light);
+  border-color: var(--brand-200);
 }
 .desk-results button {
   margin-left: auto;
@@ -174,8 +179,8 @@
 .count-chip {
   font-size: 13px;
   font-weight: 600;
-  color: #005983;
-  background: #eef8ff;
+  color: var(--brand-800);
+  background: var(--primary-light);
   padding: 4px 10px;
   border-radius: 999px;
 }
@@ -215,7 +220,7 @@
 .reception-design .time-cell {
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
-  color: #005983;
+  color: var(--primary);
 }
 
 /* Check-in dialog overlay */
@@ -261,7 +266,7 @@
 .desk-person h3 {
   font-size: 19px;
   margin: 0;
-  color: #005983;
+  color: var(--primary);
 }
 .desk-person p,
 .checkin-ticket p {
@@ -277,11 +282,11 @@
 }
 .desk-ids summary {
   cursor: pointer;
-  color: #006699;
+  color: var(--primary);
 }
 .reception-design .reception-checkin .checkin-ticket {
-  background: #f0f8fd;
-  color: #006699;
+  background: var(--brand-50);
+  color: var(--brand-800);
 }
 .checkin-ticket ul {
   padding: 0;
@@ -337,8 +342,8 @@
   min-width: 36px;
   padding: 2px 7px;
   border-radius: 7px;
-  background: #e6f2fa;
-  color: #005983;
+  background: var(--primary-light);
+  color: var(--brand-800);
   font-size: 12px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;

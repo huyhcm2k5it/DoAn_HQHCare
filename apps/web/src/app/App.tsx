@@ -31,6 +31,11 @@ import {
   ShieldAlert,
   FileQuestion,
   AlertTriangle,
+  Tag,
+  ShieldCheck,
+  FileSearch,
+  BarChart3,
+  PhoneCall,
 } from 'lucide-react';
 import {
   createPatientApi,
@@ -108,7 +113,6 @@ import { createIdentityAdminApi } from '../features/identity/adminApi';
 import { StaffPermissionsPage } from '../features/identity/StaffPermissionsPage';
 import { AuditPage } from '../features/identity/AuditPage';
 import { BillingReportPage } from '../features/billing/BillingReportPage';
-import { AdminNav } from '../shared/ui/AdminPage';
 import './workflow-clarity.css';
 
 const noAdapter = async (): Promise<Response> => {
@@ -202,6 +206,10 @@ function AppLayoutContent({
     userId: string;
     name: string;
   }>();
+  const [patientDisplayName, setPatientDisplayName] = useState<{
+    userId: string;
+    name: string;
+  }>();
   useEffect(() => {
     setDoctorProfile(undefined);
     setUnmappedDoctor(undefined);
@@ -229,14 +237,55 @@ function AppLayoutContent({
       });
     return () => controller.abort();
   }, [userId, actorType, transport]);
+  useEffect(() => {
+    setPatientDisplayName(undefined);
+    if (!userId || actorType !== 'PATIENT') return;
+    const controller = new AbortController();
+    transport('/api/v1/patients?page=1&limit=20', {
+      signal: controller.signal,
+      cache: 'no-store',
+    })
+      .then(async (response) => {
+        if (!response.ok) return;
+        const body = await response.json();
+        const items: Array<{
+          fullName?: unknown;
+          relation?: unknown;
+          active?: unknown;
+        }> = Array.isArray(body?.data?.items)
+          ? body.data.items
+          : Array.isArray(body?.items)
+            ? body.items
+            : [];
+        const active = items.filter((item) => item.active !== false);
+        const primary =
+          active.find((item) => item.relation === 'SELF') ?? active[0];
+        const name = primary?.fullName;
+        if (
+          !controller.signal.aborted &&
+          typeof name === 'string' &&
+          name.trim()
+        ) {
+          setPatientDisplayName({ userId, name: name.trim() });
+        }
+      })
+      .catch(() => {
+        // Fallback cleanly to account identifier when patient profile is unavailable.
+      });
+    return () => controller.abort();
+  }, [userId, actorType, transport]);
   const accountName =
     actorType === 'DOCTOR'
       ? doctorProfile && doctorProfile.userId === userId
         ? doctorProfile.name
         : 'Bác sĩ'
-      : userId
-        ? `Người dùng #${userId.slice(-6)}`
-        : 'Chưa đăng nhập';
+      : actorType === 'PATIENT' &&
+          patientDisplayName &&
+          patientDisplayName.userId === userId
+        ? patientDisplayName.name
+        : userId
+          ? `Người dùng #${userId.slice(-6)}`
+          : 'Chưa đăng nhập';
   const doctorVisitId = new URLSearchParams(search).get('visitId');
   const doctorVisitQuery =
     pathname.startsWith('/doctor/') && doctorVisitId
@@ -304,9 +353,23 @@ function AppLayoutContent({
   const sidebarCategory =
     session?.actorType === 'DOCTOR'
       ? 'CỔNG BÁC SĨ'
-      : session?.actorType === 'STAFF'
-        ? 'CỔNG NHÂN VIÊN'
-        : 'CỔNG BỆNH NHÂN';
+      : adminWorkspace
+        ? 'QUẢN TRỊ HỆ THỐNG'
+        : session?.actorType === 'STAFF'
+          ? 'CỔNG NHÂN VIÊN'
+          : 'CỔNG BỆNH NHÂN';
+
+  const hasOperationalCapability =
+    session?.actorType === 'STAFF' &&
+    session.capabilities.some((c) =>
+      ['RECEPTION', 'CASHIER', 'PHARMACY', 'LAB_TECH', 'LAB_REVIEW'].includes(
+        c,
+      ),
+    );
+  const showAdminSidebar =
+    session?.actorType === 'STAFF' &&
+    session.capabilities.includes('ADMIN') &&
+    (adminWorkspace || !hasOperationalCapability);
 
   return (
     <div
@@ -323,337 +386,263 @@ function AppLayoutContent({
         (mobileMenuOpen ? ' mobile-menu-open' : '')
       }
     >
-      {!adminWorkspace && (
-        <aside className="app-sidebar" aria-label="Điều hướng">
-          <Link className="brand-section" to={homeForSession(session)}>
-            <div className="brand-logo-icon" aria-hidden="true">
-              <MedicalCross />
-            </div>
-            <span className="brand-title">HQH CARE</span>
-          </Link>
+      <aside className="app-sidebar" aria-label="Điều hướng">
+        <Link className="brand-section" to={homeForSession(session)}>
+          <div className="brand-logo-icon" aria-hidden="true">
+            <MedicalCross />
+          </div>
+          <span className="brand-title">HQH CARE</span>
+        </Link>
 
-          <button
-            type="button"
-            className="mobile-menu-toggle"
-            aria-expanded={mobileMenuOpen}
-            aria-controls="main-navigation"
-            onClick={() => setMobileMenuOpen((x) => !x)}
-          >
-            <Menu size={18} aria-hidden="true" />
-            <span>{mobileMenuOpen ? 'Đóng' : 'Menu'}</span>
-          </button>
-          <p className="sidebar-caption">{sidebarCategory}</p>
+        <button
+          type="button"
+          className="mobile-menu-toggle"
+          aria-expanded={mobileMenuOpen}
+          aria-controls="main-navigation"
+          onClick={() => setMobileMenuOpen((x) => !x)}
+        >
+          <Menu size={18} aria-hidden="true" />
+          <span>{mobileMenuOpen ? 'Đóng' : 'Menu'}</span>
+        </button>
+        <p className="sidebar-caption">{sidebarCategory}</p>
 
-          <nav
-            id="main-navigation"
-            className="sidebar-nav"
-            aria-label="Điều hướng chính"
-            onKeyDown={(e) => {
-              if (e.key === 'Escape') setMobileMenuOpen(false);
-            }}
-          >
-            {(!session || session.actorType === 'PATIENT') && (
-              <>
-                <Link
-                  to="/patient/home"
-                  className={`sidebar-nav-item ${isHomeActive ? 'is-active' : ''}`}
-                >
-                  <img
-                    src="/images/hqh/imgHouse.svg"
-                    className="sidebar-nav-icon"
-                    width="20"
-                    height="20"
-                    alt=""
-                  />
-                  <span>Trang chủ</span>
-                </Link>
-                <Link
-                  to="/patient/appointments/new"
-                  className={`sidebar-nav-item ${isBookingActive ? 'is-active' : ''}`}
-                >
-                  <img
-                    src="/images/hqh/imgCalendarPlus.svg"
-                    className="sidebar-nav-icon"
-                    width="20"
-                    height="20"
-                    alt=""
-                  />
-                  <span>Đặt lịch khám</span>
-                </Link>
-                <Link
-                  to="/patient/appointments"
-                  className={`sidebar-nav-item ${isMyAppointmentsActive ? 'is-active' : ''}`}
-                >
-                  <img
-                    src="/images/hqh/imgCalendarDays.svg"
-                    className="sidebar-nav-icon"
-                    width="20"
-                    height="20"
-                    alt=""
-                  />
-                  <span>Lịch khám của tôi</span>
-                </Link>
-                <Link
-                  to="/patient/profiles"
-                  className={`sidebar-nav-item ${isProfileActive ? 'is-active' : ''}`}
-                >
-                  <img
-                    src="/images/hqh/imgContactRound.svg"
-                    className="sidebar-nav-icon"
-                    width="20"
-                    height="20"
-                    alt=""
-                  />
-                  <span>Hồ sơ của tôi</span>
-                </Link>
-                <Link
-                  to="/patient/lab-results"
-                  className={`sidebar-nav-item ${isLabResultsActive ? 'is-active' : ''}`}
-                >
-                  <img
-                    src="/images/hqh/imgFileHeart.svg"
-                    className="sidebar-nav-icon"
-                    width="20"
-                    height="20"
-                    alt=""
-                  />
-                  <span>Kết quả xét nghiệm</span>
-                </Link>
-                <Link
-                  to="/patient/medical-records"
-                  className={`sidebar-nav-item ${isPrescriptionActive ? 'is-active' : ''}`}
-                >
-                  <img
-                    src="/images/hqh/imgPill.svg"
-                    className="sidebar-nav-icon"
-                    width="20"
-                    height="20"
-                    alt=""
-                  />
-                  <span>Đơn thuốc</span>
-                </Link>
-                <Link
-                  to="/patient/medications"
-                  className={`sidebar-nav-item ${pathname.startsWith('/patient/medications') ? 'is-active' : ''}`}
-                >
-                  <img
-                    src="/images/hqh/imgPill.svg"
-                    className="sidebar-nav-icon"
-                    width="20"
-                    height="20"
-                    alt=""
-                  />
-                  <span>Trạng thái cấp thuốc</span>
-                </Link>
-                <Link
-                  to="/patient/billing"
-                  className={`sidebar-nav-item ${pathname.startsWith('/patient/billing') ? 'is-active' : ''}`}
-                >
-                  <img
-                    src="/images/hqh/imgFileHeart.svg"
-                    className="sidebar-nav-icon"
-                    width="20"
-                    height="20"
-                    alt=""
-                  />
-                  <span>Viện phí &amp; biên nhận</span>
-                </Link>
-              </>
-            )}
+        <nav
+          id="main-navigation"
+          className="sidebar-nav"
+          aria-label={adminWorkspace ? 'Quản trị' : 'Điều hướng chính'}
+          onKeyDown={(e) => {
+            if (e.key === 'Escape') setMobileMenuOpen(false);
+          }}
+        >
+          {(!session || session.actorType === 'PATIENT') && (
+            <>
+              <Link
+                to="/patient/home"
+                className={`sidebar-nav-item ${isHomeActive ? 'is-active' : ''}`}
+              >
+                <House className="sidebar-nav-icon" aria-hidden="true" />
+                <span>Trang chủ</span>
+              </Link>
+              <Link
+                to="/patient/appointments/new"
+                className={`sidebar-nav-item ${isBookingActive ? 'is-active' : ''}`}
+              >
+                <CalendarPlus className="sidebar-nav-icon" aria-hidden="true" />
+                <span>Đặt lịch khám</span>
+              </Link>
+              <Link
+                to="/patient/appointments"
+                className={`sidebar-nav-item ${isMyAppointmentsActive ? 'is-active' : ''}`}
+              >
+                <CalendarDays className="sidebar-nav-icon" aria-hidden="true" />
+                <span>Lịch khám của tôi</span>
+              </Link>
+              <Link
+                to="/patient/profiles"
+                className={`sidebar-nav-item ${isProfileActive ? 'is-active' : ''}`}
+              >
+                <ContactRound className="sidebar-nav-icon" aria-hidden="true" />
+                <span>Hồ sơ của tôi</span>
+              </Link>
+              <Link
+                to="/patient/lab-results"
+                className={`sidebar-nav-item ${isLabResultsActive ? 'is-active' : ''}`}
+              >
+                <FlaskConical className="sidebar-nav-icon" aria-hidden="true" />
+                <span>Kết quả xét nghiệm</span>
+              </Link>
+              <Link
+                to="/patient/medical-records"
+                className={`sidebar-nav-item ${isPrescriptionActive ? 'is-active' : ''}`}
+              >
+                <FileHeart className="sidebar-nav-icon" aria-hidden="true" />
+                <span>Đơn thuốc</span>
+              </Link>
+              <Link
+                to="/patient/medications"
+                className={`sidebar-nav-item ${pathname.startsWith('/patient/medications') ? 'is-active' : ''}`}
+              >
+                <Pill className="sidebar-nav-icon" aria-hidden="true" />
+                <span>Trạng thái cấp thuốc</span>
+              </Link>
+              <Link
+                to="/patient/billing"
+                className={`sidebar-nav-item ${pathname.startsWith('/patient/billing') ? 'is-active' : ''}`}
+              >
+                <Receipt className="sidebar-nav-icon" aria-hidden="true" />
+                <span>Viện phí &amp; biên nhận</span>
+              </Link>
+            </>
+          )}
 
-            {session?.actorType === 'DOCTOR' && (
+          {session?.actorType === 'DOCTOR' && (
+            <NavLink
+              to={'/doctor/clinical' + doctorVisitQuery}
+              className={({ isActive }) =>
+                `sidebar-nav-item ${isActive ? 'is-active' : ''}`
+              }
+            >
+              <Stethoscope className="sidebar-nav-icon" />
+              <span>Bàn khám bác sĩ</span>
+            </NavLink>
+          )}
+
+          {session?.actorType === 'DOCTOR' && (
+            <NavLink
+              to={'/doctor/treatment' + doctorVisitQuery}
+              className={({ isActive }) =>
+                `sidebar-nav-item ${isActive ? 'is-active' : ''}`
+              }
+            >
+              <ClipboardList className="sidebar-nav-icon" aria-hidden="true" />
+              <span>Chỉ định & kê đơn</span>
+            </NavLink>
+          )}
+          {session?.actorType === 'STAFF' && showAdminSidebar && (
+            <>
               <NavLink
-                to={'/doctor/clinical' + doctorVisitQuery}
+                to="/staff/summary"
                 className={({ isActive }) =>
                   `sidebar-nav-item ${isActive ? 'is-active' : ''}`
                 }
               >
-                <Stethoscope className="sidebar-nav-icon" />
-                <span>Bàn khám bác sĩ</span>
-              </NavLink>
-            )}
-
-            {session?.actorType === 'DOCTOR' && (
-              <NavLink
-                to={'/doctor/treatment' + doctorVisitQuery}
-                className={({ isActive }) =>
-                  `sidebar-nav-item ${isActive ? 'is-active' : ''}`
-                }
-              >
-                <ClipboardList
+                <LayoutDashboard
                   className="sidebar-nav-icon"
                   aria-hidden="true"
                 />
-                <span>Chỉ định & kê đơn</span>
+                <span>Tổng quan</span>
               </NavLink>
-            )}
-            {session?.actorType === 'STAFF' && (
-              <>
-                {session.capabilities.includes('RECEPTION') && (
-                  <NavLink
-                    to="/staff/reception"
-                    className={({ isActive }) =>
-                      `sidebar-nav-item ${isActive ? 'is-active' : ''}`
-                    }
-                  >
-                    <img
-                      src="/images/hqh/imgContactRound.svg"
-                      className="sidebar-nav-icon"
-                      width="20"
-                      height="20"
-                      alt=""
-                    />
-                    <span>Quầy tiếp nhận</span>
-                  </NavLink>
-                )}
-                {session.capabilities.includes('CASHIER') && (
-                  <NavLink
-                    to="/staff/cashier"
-                    className={({ isActive }) =>
-                      `sidebar-nav-item ${isActive ? 'is-active' : ''}`
-                    }
-                  >
-                    <Receipt className="sidebar-nav-icon" />
-                    <span>Thu ngân & viện phí</span>
-                  </NavLink>
-                )}
-                {session.capabilities.includes('PHARMACY') && (
-                  <NavLink
-                    to="/staff/pharmacy"
-                    className={({ isActive }) =>
-                      `sidebar-nav-item ${isActive ? 'is-active' : ''}`
-                    }
-                  >
-                    <img
-                      src="/images/hqh/imgPill.svg"
-                      className="sidebar-nav-icon"
-                      width="20"
-                      height="20"
-                      alt=""
-                    />
-                    <span>Quầy dược</span>
-                  </NavLink>
-                )}
-                {session.capabilities.some(
-                  (c) => c === 'LAB_TECH' || c === 'LAB_REVIEW',
-                ) && (
-                  <NavLink
-                    to="/staff/diagnostic"
-                    className={({ isActive }) =>
-                      `sidebar-nav-item ${isActive ? 'is-active' : ''}`
-                    }
-                  >
-                    <FlaskConical className="sidebar-nav-icon" />
-                    <span>Phòng xét nghiệm</span>
-                  </NavLink>
-                )}
-                {session.capabilities.includes('ADMIN') && (
-                  <>
-                    <NavLink
-                      to="/staff/schedules"
-                      className={({ isActive }) =>
-                        `sidebar-nav-item ${isActive ? 'is-active' : ''}`
-                      }
-                    >
-                      <CalendarClock className="sidebar-nav-icon" />
-                      <span>Quản trị ca khám</span>
-                    </NavLink>
-                    <NavLink
-                      to="/staff/prices"
-                      className={({ isActive }) =>
-                        `sidebar-nav-item ${isActive ? 'is-active' : ''}`
-                      }
-                    >
-                      <LayoutDashboard className="sidebar-nav-icon" />
-                      <span>Phiên bản giá</span>
-                    </NavLink>
-                    <NavLink
-                      to="/staff/summary"
-                      className={({ isActive }) =>
-                        `sidebar-nav-item ${isActive ? 'is-active' : ''}`
-                      }
-                    >
-                      <LayoutDashboard className="sidebar-nav-icon" />
-                      <span>Tổng hợp vận hành</span>
-                    </NavLink>
-                    {[
-                      ['/staff/permissions', 'Nhân viên và phân quyền'],
-                      ['/staff/audit', 'Nhật ký kiểm toán'],
-                      ['/staff/reports', 'Báo cáo theo asOf'],
-                    ].map(([to, label]) => (
-                      <NavLink
-                        key={to}
-                        to={to}
-                        className={({ isActive }) =>
-                          `sidebar-nav-item ${isActive ? 'is-active' : ''}`
-                        }
-                      >
-                        <LayoutDashboard
-                          className="sidebar-nav-icon"
-                          aria-hidden="true"
-                        />
-                        <span>{label}</span>
-                      </NavLink>
-                    ))}
-                  </>
-                )}
-              </>
-            )}
-          </nav>
-
-          <div className="sidebar-support-card">
-            <p className="support-title">Luôn sẵn sàng hỗ trợ</p>
-            <p className="support-hotline">1900 7178</p>
-            <a
-              href="#"
-              className="support-link"
-              onClick={(e) => e.preventDefault()}
-            >
-              Hướng dẫn sử dụng →
-            </a>
-          </div>
-
-          {session ? (
-            <button
-              type="button"
-              onClick={() => logoutUser()}
-              className="sidebar-logout-btn"
-            >
-              Đăng xuất
-            </button>
-          ) : (
-            <Link
-              to="/login"
-              className="sidebar-logout-btn"
-              style={{ color: 'var(--primary)' }}
-            >
-              Đăng nhập
-            </Link>
+              <NavLink
+                to="/staff/prices"
+                className={({ isActive }) =>
+                  `sidebar-nav-item ${isActive ? 'is-active' : ''}`
+                }
+              >
+                <Tag className="sidebar-nav-icon" aria-hidden="true" />
+                <span>Phiên bản giá</span>
+              </NavLink>
+              <NavLink
+                to="/staff/schedules"
+                className={({ isActive }) =>
+                  `sidebar-nav-item ${isActive ? 'is-active' : ''}`
+                }
+              >
+                <CalendarClock
+                  className="sidebar-nav-icon"
+                  aria-hidden="true"
+                />
+                <span>Lịch ca</span>
+              </NavLink>
+              <NavLink
+                to="/staff/permissions"
+                className={({ isActive }) =>
+                  `sidebar-nav-item ${isActive ? 'is-active' : ''}`
+                }
+              >
+                <ShieldCheck className="sidebar-nav-icon" aria-hidden="true" />
+                <span>Phân quyền</span>
+              </NavLink>
+              <NavLink
+                to="/staff/audit"
+                className={({ isActive }) =>
+                  `sidebar-nav-item ${isActive ? 'is-active' : ''}`
+                }
+              >
+                <FileSearch className="sidebar-nav-icon" aria-hidden="true" />
+                <span>Nhật ký</span>
+              </NavLink>
+              <NavLink
+                to="/staff/reports"
+                className={({ isActive }) =>
+                  `sidebar-nav-item ${isActive ? 'is-active' : ''}`
+                }
+              >
+                <BarChart3 className="sidebar-nav-icon" aria-hidden="true" />
+                <span>Báo cáo</span>
+              </NavLink>
+            </>
           )}
-        </aside>
-      )}
+          {session?.actorType === 'STAFF' && !showAdminSidebar && (
+            <>
+              {session.capabilities.includes('RECEPTION') && (
+                <NavLink
+                  to="/staff/reception"
+                  className={({ isActive }) =>
+                    `sidebar-nav-item ${isActive ? 'is-active' : ''}`
+                  }
+                >
+                  <ContactRound
+                    className="sidebar-nav-icon"
+                    aria-hidden="true"
+                  />
+                  <span>Quầy tiếp nhận</span>
+                </NavLink>
+              )}
+              {session.capabilities.includes('CASHIER') && (
+                <NavLink
+                  to="/staff/cashier"
+                  className={({ isActive }) =>
+                    `sidebar-nav-item ${isActive ? 'is-active' : ''}`
+                  }
+                >
+                  <Receipt className="sidebar-nav-icon" />
+                  <span>Thu ngân & viện phí</span>
+                </NavLink>
+              )}
+              {session.capabilities.includes('PHARMACY') && (
+                <NavLink
+                  to="/staff/pharmacy"
+                  className={({ isActive }) =>
+                    `sidebar-nav-item ${isActive ? 'is-active' : ''}`
+                  }
+                >
+                  <Pill className="sidebar-nav-icon" aria-hidden="true" />
+                  <span>Quầy dược</span>
+                </NavLink>
+              )}
+              {session.capabilities.some(
+                (c) => c === 'LAB_TECH' || c === 'LAB_REVIEW',
+              ) && (
+                <NavLink
+                  to="/staff/diagnostic"
+                  className={({ isActive }) =>
+                    `sidebar-nav-item ${isActive ? 'is-active' : ''}`
+                  }
+                >
+                  <FlaskConical className="sidebar-nav-icon" />
+                  <span>Phòng xét nghiệm</span>
+                </NavLink>
+              )}
+            </>
+          )}
+        </nav>
+
+        <div className="sidebar-support-card">
+          <p className="support-title">Luôn sẵn sàng hỗ trợ</p>
+          <p className="support-hotline">1900 7178</p>
+          <a
+            href="#"
+            className="support-link"
+            onClick={(e) => e.preventDefault()}
+          >
+            Hướng dẫn sử dụng →
+          </a>
+        </div>
+
+        {!session && (
+          <Link to="/login" className="sidebar-logout-btn">
+            Đăng nhập
+          </Link>
+        )}
+      </aside>
 
       <div className="app-main-container">
         <header className="app-header">
-          {adminWorkspace && (
-            <Link
-              className="brand-section"
-              to="/staff/summary"
-              aria-label="HQH Care · Tổng quan"
-            >
-              <span className="brand-logo-icon" aria-hidden="true">
-                <MedicalCross />
-              </span>
-              <span>
-                <span className="brand-title">HQH CARE</span>
-                <small>QUẢN TRỊ</small>
-              </span>
-            </Link>
-          )}
           <span className="header-tagline" aria-label="Vị trí hiện tại">
-            {adminWorkspace
-              ? 'HQH Care / Vận hành ngoại trú'
-              : (workspaceLabel[pathname] ?? 'Không gian sức khỏe của bạn')}
+            {workspaceLabel[pathname] ??
+              (adminWorkspace
+                ? 'HQH Care / Quản trị hệ thống'
+                : 'Không gian sức khỏe của bạn')}
           </span>
           <div className="header-right">
             <span className="header-date">{formatCurrentDateVi()}</span>
@@ -671,7 +660,6 @@ function AppLayoutContent({
             />
           </div>
         </header>
-        {adminWorkspace && <AdminNav />}
 
         <main className="app-content">
           {actorType === 'DOCTOR' && userId && unmappedDoctor === userId && (
@@ -700,12 +688,75 @@ function AppLayoutContent({
             if (target) navigateToBooking(target.url, { state: target.state });
           }}
         />
-        <footer className="app-footer">
-          <span>HQH Care © 2026 · Bảo mật thông tin người bệnh</span>
-          {adminWorkspace && (
-            <a className="ha-support" href="tel:19007178">
-              Trợ giúp · <strong>1900 7178</strong>
-            </a>
+        <footer
+          className={
+            'app-footer' +
+            (!session || session.actorType === 'PATIENT'
+              ? ' patient-footer'
+              : '')
+          }
+        >
+          {!session || session.actorType === 'PATIENT' ? (
+            <div className="patient-footer-inner">
+              <div className="patient-footer-grid">
+                <div className="patient-footer-brand">
+                  <Link className="patient-footer-logo" to="/patient/home">
+                    <span className="brand-logo-icon" aria-hidden="true">
+                      <MedicalCross />
+                    </span>
+                    <span className="brand-title">HQH CARE</span>
+                  </Link>
+                  <p>
+                    Nền tảng chăm sóc sức khỏe ngoại trú tích hợp đặt lịch khám,
+                    hồ sơ bệnh án điện tử, xét nghiệm và cấp phát thuốc đồng bộ.
+                  </p>
+                  <a className="patient-footer-hotline" href="tel:19007178">
+                    <PhoneCall size={14} aria-hidden="true" />
+                    <span>Tổng đài hỗ trợ: 1900 7178</span>
+                  </a>
+                </div>
+
+                <div className="patient-footer-col">
+                  <h3>Dịch vụ bệnh nhân</h3>
+                  <Link to="/patient/appointments/new">Đặt lịch khám</Link>
+                  <Link to="/patient/appointments">Lịch khám của tôi</Link>
+                  <Link to="/patient/profiles">Hồ sơ sức khỏe</Link>
+                  <Link to="/patient/lab-results">Kết quả xét nghiệm</Link>
+                </div>
+
+                <div className="patient-footer-col">
+                  <h3>Điều trị &amp; viện phí</h3>
+                  <Link to="/patient/medical-records">Đơn thuốc đã ký</Link>
+                  <Link to="/patient/medications">Trạng thái cấp thuốc</Link>
+                  <Link to="/patient/billing">Viện phí &amp; biên nhận</Link>
+                  <Link to="/notifications">Thông báo</Link>
+                </div>
+
+                <div className="patient-footer-col">
+                  <h3>Giờ tiếp nhận khám</h3>
+                  <p>Thứ 2 – Thứ 7 · 07:00 – 17:00</p>
+                  <p>Trợ lý AI gợi ý chuyên khoa 24/7</p>
+                  <p>Đồng bộ Web &amp; ứng dụng Android</p>
+                </div>
+              </div>
+
+              <div className="patient-footer-bottom">
+                <span>HQH Care © 2026 · Bảo mật thông tin người bệnh</span>
+                <div className="patient-footer-badges">
+                  <span>Chuẩn bảo mật dữ liệu y tế</span>
+                  <span>Cập nhật thời gian thực</span>
+                </div>
+              </div>
+            </div>
+          ) : (
+            <>
+              <span>HQH Care © 2026 · Bảo mật thông tin người bệnh</span>
+              {adminWorkspace && (
+                <a className="ha-support" href="tel:19007178">
+                  Trợ giúp · <strong>1900 7178</strong>
+                </a>
+              )}
+            </>
           )}
         </footer>
       </div>
@@ -886,6 +937,7 @@ function AppRoutes({
                 session?.actorType === 'PATIENT' ? patientApi : undefined
               }
               appointmentApi={appointmentApi}
+              catalogApi={catalogApi}
             />
           }
         />
@@ -1082,7 +1134,11 @@ function AppRoutes({
           <Route
             path="/staff/pharmacy"
             element={
-              <PrescriptionQueue api={pharmacyApi} patientApi={patientApi} />
+              <PrescriptionQueue
+                api={pharmacyApi}
+                patientApi={patientApi}
+                viewerId={session?.userId}
+              />
             }
           />
           <Route
@@ -1098,13 +1154,21 @@ function AppRoutes({
           <Route
             path="/staff/pharmacy/prescriptions"
             element={
-              <PrescriptionQueue api={pharmacyApi} patientApi={patientApi} />
+              <PrescriptionQueue
+                api={pharmacyApi}
+                patientApi={patientApi}
+                viewerId={session?.userId}
+              />
             }
           />
           <Route
             path="/staff/pharmacy/prescriptions/:prescriptionId"
             element={
-              <PrescriptionQueue api={pharmacyApi} patientApi={patientApi} />
+              <PrescriptionQueue
+                api={pharmacyApi}
+                patientApi={patientApi}
+                viewerId={session?.userId}
+              />
             }
           />
         </Route>

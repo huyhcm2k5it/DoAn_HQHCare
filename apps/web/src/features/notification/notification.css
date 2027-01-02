@@ -9,17 +9,19 @@
 }
 .hn-bell-count {
   position: absolute;
-  top: 1px;
-  right: 0;
-  min-width: 17px;
-  height: 17px;
-  padding: 0 4px;
-  border-radius: 12px;
+  top: 4px;
+  right: 2px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
   background: var(--primary);
-  color: #fff;
+  color: #ffffff;
   font-size: 10px;
-  line-height: 17px;
+  font-weight: 700;
+  line-height: 18px;
   text-align: center;
+  box-shadow: 0 0 0 2px var(--surface);
 }
 .hn-bell:focus-visible {
   outline: 2px solid var(--primary);
@@ -125,17 +127,17 @@
   transition: background 0.15s ease;
 }
 .hqh-notifications .hn-item:hover {
-  background: #f9fcff;
+  background: var(--bg-page);
 }
 .hqh-notifications .hn-item.is-unread {
-  background: #f5fbff;
-  box-shadow: inset 4px 0 var(--tone-primary);
+  background: var(--brand-50);
+  box-shadow: inset 4px 0 var(--primary);
 }
 .hqh-notifications .hn-item:last-child {
   border-bottom: 0;
 }
 .hqh-notifications .hn-item.is-selected {
-  background: #eef7fd;
+  background: var(--primary-light);
   box-shadow: inset 4px 0 var(--primary);
 }
 .hqh-notifications .hn-item-top {
@@ -265,7 +267,7 @@
   content: '';
   height: 10px;
   border-radius: 6px;
-  background: linear-gradient(90deg, #eaf1f8 25%, #f5f9fc 50%, #eaf1f8 75%);
+  background: linear-gradient(90deg, #e9f0ee 25%, #f5f9f8 50%, #e9f0ee 75%);
   background-size: 200% 100%;
   animation: hn-shimmer 1.6s ease-in-out infinite;
 }

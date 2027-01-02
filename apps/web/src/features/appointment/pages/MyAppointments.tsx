@@ -1,6 +1,18 @@
+import {
+  CalendarClock,
+  Check,
+  Clock,
+  Copy,
+  Info,
+  MapPin,
+  Ticket,
+  UserRound,
+} from 'lucide-react';
 import type { PatientApi, PatientProfile } from '../../patient/types';
 import {
   appointmentLabels,
+  appointmentTone,
+  formatAppointmentClock,
   formatAppointmentTime,
   shortAppointmentId,
 } from '../display';
@@ -12,9 +24,44 @@ import { EmptyState } from '../../../shared/ui/EmptyState';
 import { ErrorPanel } from '../../../shared/ui/ErrorPanel';
 import type { CatalogApi } from '../../catalog/types';
 import { useAppointmentCatalog } from '../useAppointmentCatalog';
+import './my-appointments.css';
+
+const quickFilterStates = [
+  ['all', 'Tất cả'],
+  ['PENDING_PAYMENT', 'Chờ thanh toán'],
+  ['CONFIRMED', 'Đã xác nhận'],
+  ['CHECKED_IN', 'Đã check-in'],
+  ['COMPLETED', 'Đã hoàn tất'],
+  ['CANCELLED', 'Đã hủy'],
+] as const;
+
 function hasTicket(state: string) {
   return state === 'CONFIRMED' || state === 'CHECKED_IN';
 }
+
+function parseSlotDate(value: unknown) {
+  if (typeof value !== 'string') return null;
+  const date = new Date(value);
+  if (!Number.isFinite(date.getTime())) return null;
+  return {
+    weekday: new Intl.DateTimeFormat('vi-VN', {
+      weekday: 'short',
+      timeZone: 'Asia/Ho_Chi_Minh',
+    }).format(date),
+    day: new Intl.DateTimeFormat('vi-VN', {
+      day: '2-digit',
+      timeZone: 'Asia/Ho_Chi_Minh',
+    }).format(date),
+    month:
+      'Thg ' +
+      new Intl.DateTimeFormat('vi-VN', {
+        month: '2-digit',
+        timeZone: 'Asia/Ho_Chi_Minh',
+      }).format(date),
+    clock: formatAppointmentClock(value),
+  };
+}
+
 function AppointmentCode({ id }: { id: string }) {
   const [status, setStatus] = useState<'copied' | 'manual'>();
   return (
@@ -32,7 +79,12 @@ function AppointmentCode({ id }: { id: string }) {
           }
         }}
       >
-        {status === 'copied' ? 'Đã sao chép' : 'Sao chép mã lịch'}
+        {status === 'copied' ? (
+          <Check size={13} aria-hidden="true" />
+        ) : (
+          <Copy size={13} aria-hidden="true" />
+        )}
+        <span>{status === 'copied' ? 'Đã sao chép' : 'Sao chép mã lịch'}</span>
       </button>
       {shortAppointmentId(id) !== id && (
         <details open={status === 'manual'}>
@@ -43,6 +95,7 @@ function AppointmentCode({ id }: { id: string }) {
     </div>
   );
 }
+
 export function MyAppointments({
   api,
   patientApi,
@@ -176,7 +229,7 @@ export function MyAppointments({
     }
   }
   return (
-    <section className="page-content quan-workflow">
+    <section className="page-content quan-workflow my-appointments-page">
       <div className="page-heading">
         <div>
           <p className="eyebrow">LỊCH CỦA TÔI</p>
@@ -187,40 +240,48 @@ export function MyAppointments({
           Đặt lịch khám mới
         </Link>
       </div>
-      <nav
-        className="quan-record-tabs"
-        aria-label="Lịch khám và hồ sơ sức khỏe"
-      >
-        <Link aria-current="page" to="/patient/appointments">
-          Lịch hẹn của tôi
-        </Link>
-        <Link
-          to={
-            selected
-              ? '/patient/appointments/' +
-                encodeURIComponent(selected.appointmentId) +
-                '?tab=lab&returnTo=' +
-                encodeURIComponent(returnTo)
-              : '/patient/lab-results?' +
-                new URLSearchParams({ patientId, returnTo })
-          }
+      <div className="ma-header-meta">
+        <nav
+          className="quan-record-tabs"
+          aria-label="Lịch khám và hồ sơ sức khỏe"
         >
-          Kết quả xét nghiệm
-        </Link>
-        <Link
-          to={
-            selected
-              ? '/patient/appointments/' +
-                encodeURIComponent(selected.appointmentId) +
-                '?tab=prescription&returnTo=' +
-                encodeURIComponent(returnTo)
-              : '/patient/medical-records?' +
-                new URLSearchParams({ patientId, returnTo })
-          }
-        >
-          Đơn thuốc
-        </Link>
-      </nav>
+          <Link aria-current="page" to="/patient/appointments">
+            Lịch hẹn của tôi
+          </Link>
+          <Link
+            to={
+              selected
+                ? '/patient/appointments/' +
+                  encodeURIComponent(selected.appointmentId) +
+                  '?tab=lab&returnTo=' +
+                  encodeURIComponent(returnTo)
+                : '/patient/lab-results?' +
+                  new URLSearchParams({ patientId, returnTo })
+            }
+          >
+            Kết quả xét nghiệm
+          </Link>
+          <Link
+            to={
+              selected
+                ? '/patient/appointments/' +
+                  encodeURIComponent(selected.appointmentId) +
+                  '?tab=prescription&returnTo=' +
+                  encodeURIComponent(returnTo)
+                : '/patient/medical-records?' +
+                  new URLSearchParams({ patientId, returnTo })
+            }
+          >
+            Đơn thuốc
+          </Link>
+        </nav>
+        {!loading && visible && (
+          <span className="ma-count-pill">
+            <CalendarClock size={14} aria-hidden="true" />
+            <span>{total || visible.length} lịch hẹn</span>
+          </span>
+        )}
+      </div>
       {profileError != null && <ErrorPanel error={profileError} />}
       {labels.error != null && (
         <p role="status" className="field-hint">
@@ -229,47 +290,70 @@ export function MyAppointments({
         </p>
       )}
       {patientApi ? (
-        <div className="search-panel">
-          <label>
-            Người khám
-            <select
-              value={patientId}
-              onChange={(event) => {
-                setItems(undefined);
-                setPage(1);
-                setPatientId(event.target.value);
-              }}
-            >
-              <option value="">
-                {profiles ? 'Chọn hồ sơ' : 'Đang tải hồ sơ…'}
-              </option>
-              {profiles?.map((profile) => (
-                <option key={profile.id} value={profile.id}>
-                  {profile.fullName}
+        <div className="ma-filter-card">
+          <div className="ma-filter-controls">
+            <label>
+              Người khám
+              <select
+                value={patientId}
+                onChange={(event) => {
+                  setItems(undefined);
+                  setPage(1);
+                  setPatientId(event.target.value);
+                }}
+              >
+                <option value="">
+                  {profiles ? 'Chọn hồ sơ' : 'Đang tải hồ sơ…'}
                 </option>
-              ))}
-            </select>
-          </label>
-          <label>
-            Trạng thái
-            <select
-              value={filter}
-              onChange={(event) => {
-                setPage(1);
-                setFilter(event.target.value);
-              }}
-            >
-              <option value="all">Tất cả</option>
-              {Object.entries(appointmentLabels).map(([state, label]) => (
-                <option key={state} value={state}>
-                  {label}
-                </option>
-              ))}
-            </select>
-          </label>
-          {profiles?.length === 0 && (
-            <Link to="/patient/profiles/new">Tạo hồ sơ người khám</Link>
-          )}
+                {profiles?.map((profile) => (
+                  <option key={profile.id} value={profile.id}>
+                    {profile.fullName}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label>
+              Trạng thái
+              <select
+                value={filter}
+                onChange={(event) => {
+                  setPage(1);
+                  setFilter(event.target.value);
+                }}
+              >
+                <option value="all">Tất cả</option>
+                {Object.entries(appointmentLabels).map(([state, label]) => (
+                  <option key={state} value={state}>
+                    {label}
+                  </option>
+                ))}
+              </select>
+            </label>
+            {profiles?.length === 0 && (
+              <Link
+                to="/patient/profiles/new"
+                className="button button-secondary"
+              >
+                Tạo hồ sơ người khám
+              </Link>
+            )}
+          </div>
+          <div className="ma-quick-chips" role="group" aria-label="Lọc nhanh">
+            {quickFilterStates.map(([state, label]) => (
+              <button
+                key={state}
+                type="button"
+                className={`ma-chip ${filter === state ? 'is-active' : ''}`}
+                aria-pressed={filter === state}
+                onClick={() => {
+                  setPage(1);
+                  setFilter(state);
+                }}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
         </div>
       ) : (
         <form className="search-panel" onSubmit={load}>
@@ -303,110 +387,197 @@ export function MyAppointments({
         />
       )}
       {!loading && (visible?.length ?? 0) > 0 && (
-        <div className="appointments-layout">
-          <div className="state-card appointments-list">
-            {visible?.map((item) => (
-              <article
-                className="appointment-card"
-                key={item.appointmentId}
-                aria-current={
-                  selected?.appointmentId === item.appointmentId || undefined
-                }
-              >
-                <div className="profile-card-copy">
-                  <p className="status-pill">
-                    {appointmentLabels[item.state] ?? item.state}
-                  </p>
-                  <p className="field-hint">
-                    Mã lịch: {shortAppointmentId(item.appointmentId)}
-                  </p>
-                  <h2>{describe(item).doctor}</h2>
-                  <p>
-                    {[describe(item).department, describe(item).service]
-                      .filter(Boolean)
-                      .join(' · ')}
-                  </p>
-                  <p>Người khám: {patientName}</p>
-                  <p>
-                    Phòng khám: {describe(item).room ?? 'Chưa được cung cấp'}
-                  </p>
-                  <p>{formatAppointmentTime(item.appointment?.startAt)}</p>
-                </div>
-                <div className="appointment-card-actions">
-                  <Link
-                    className="button button-primary"
-                    to={`/patient/appointments/${encodeURIComponent(item.appointmentId)}${detailQuery}`}
-                  >
-                    Xem chi tiết
-                  </Link>
-                  <button
-                    type="button"
-                    className="button button-secondary"
-                    aria-pressed={
-                      selected?.appointmentId === item.appointmentId
-                    }
-                    aria-controls="selected-appointment"
-                    onClick={() => {
-                      setSelectedId(item.appointmentId);
-                      ticket.current?.focus({ preventScroll: true });
-                      ticket.current?.scrollIntoView?.({ block: 'nearest' });
-                    }}
-                  >
-                    {hasTicket(item.state) ? 'Xem vé khám' : 'Xem tóm tắt'}
-                  </button>
-                </div>
-              </article>
-            ))}
+        <div className="appointments-layout ma-layout">
+          <div className="appointments-list ma-list">
+            {visible?.map((item) => {
+              const info = describe(item);
+              const slotDate = parseSlotDate(item.appointment?.startAt);
+              const tone = appointmentTone(item.state);
+              const isSelected = selected?.appointmentId === item.appointmentId;
+              return (
+                <article
+                  className="appointment-card ma-card"
+                  key={item.appointmentId}
+                  aria-current={isSelected || undefined}
+                >
+                  <div className="ma-date-tile" aria-hidden="true">
+                    {slotDate ? (
+                      <>
+                        <span className="ma-date-weekday">
+                          {slotDate.weekday}
+                        </span>
+                        <strong className="ma-date-day">{slotDate.day}</strong>
+                        <span className="ma-date-month">{slotDate.month}</span>
+                        <span className="ma-date-clock">
+                          <Clock size={11} />
+                          {slotDate.clock}
+                        </span>
+                      </>
+                    ) : (
+                      <CalendarClock size={22} />
+                    )}
+                  </div>
+
+                  <div className="profile-card-copy ma-card-body">
+                    <div className="ma-card-top">
+                      <p className="status-pill" data-tone={tone}>
+                        {appointmentLabels[item.state] ?? item.state}
+                      </p>
+                      <p className="field-hint ma-code-badge">
+                        Mã lịch: {shortAppointmentId(item.appointmentId)}
+                      </p>
+                    </div>
+
+                    <h2 className="ma-card-title">{info.doctor}</h2>
+                    <p className="ma-card-service">
+                      {[info.department, info.service]
+                        .filter(Boolean)
+                        .join(' · ')}
+                    </p>
+
+                    <div className="ma-card-meta">
+                      <p className="ma-card-meta-item">
+                        <UserRound size={14} aria-hidden="true" />
+                        <span>Người khám: {patientName}</span>
+                      </p>
+                      <p className="ma-card-meta-item">
+                        <MapPin size={14} aria-hidden="true" />
+                        <span>
+                          Phòng khám: {info.room ?? 'Chưa được cung cấp'}
+                        </span>
+                      </p>
+                      <p className="ma-card-meta-item">
+                        <Clock size={14} aria-hidden="true" />
+                        <span>
+                          {formatAppointmentTime(item.appointment?.startAt)}
+                        </span>
+                      </p>
+                    </div>
+
+                    <div className="appointment-card-actions ma-card-actions">
+                      <Link
+                        className="button button-primary"
+                        to={`/patient/appointments/${encodeURIComponent(item.appointmentId)}${detailQuery}`}
+                      >
+                        Xem chi tiết
+                      </Link>
+                      <button
+                        type="button"
+                        className="button button-secondary"
+                        aria-pressed={isSelected}
+                        aria-controls="selected-appointment"
+                        onClick={() => {
+                          setSelectedId(item.appointmentId);
+                          ticket.current?.focus({ preventScroll: true });
+                          ticket.current?.scrollIntoView?.({
+                            block: 'nearest',
+                          });
+                        }}
+                      >
+                        <Ticket size={14} aria-hidden="true" />
+                        <span>
+                          {hasTicket(item.state)
+                            ? 'Xem vé khám'
+                            : 'Xem tóm tắt'}
+                        </span>
+                      </button>
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
           </div>
+
           <aside
-            className="state-card appointment-ticket"
+            className="state-card appointment-ticket ma-ticket"
             ref={ticket}
             id="selected-appointment"
             tabIndex={-1}
             aria-labelledby="ticket-heading"
           >
-            <h2 id="ticket-heading">
-              {selected && hasTicket(selected.state)
-                ? 'Vé khám điện tử'
-                : 'Tóm tắt lịch khám'}
-            </h2>
             {selected && (
               <>
-                <span className="status-pill">
-                  {appointmentLabels[selected.state] ?? selected.state}
-                </span>
-                <AppointmentCode
-                  key={selected.appointmentId}
-                  id={selected.appointmentId}
-                />
-                <h3>{patientName}</h3>
-                <p>{describe(selected).doctor}</p>
-                <p>{describe(selected).service}</p>
-                <p>
-                  Phòng khám: {describe(selected).room ?? 'Chưa được cung cấp'}
-                </p>
-                <p>{formatAppointmentTime(selected.appointment?.startAt)}</p>
-                <p>
-                  Hồ sơ:{' '}
-                  {shortAppointmentId(
-                    String(selected.appointment?.patientId ?? patientId),
+                <div className="ma-ticket-head">
+                  <div className="ma-ticket-head-row">
+                    <h2 id="ticket-heading">
+                      {hasTicket(selected.state)
+                        ? 'Vé khám điện tử'
+                        : 'Tóm tắt lịch khám'}
+                    </h2>
+                    <span
+                      className="status-pill"
+                      data-tone={appointmentTone(selected.state)}
+                    >
+                      {appointmentLabels[selected.state] ?? selected.state}
+                    </span>
+                  </div>
+                  <AppointmentCode
+                    key={selected.appointmentId}
+                    id={selected.appointmentId}
+                  />
+                </div>
+
+                <div className="ma-ticket-body">
+                  <div className="ma-ticket-patient">
+                    <span className="ma-ticket-avatar" aria-hidden="true">
+                      <UserRound size={19} />
+                    </span>
+                    <div>
+                      <h3>{patientName}</h3>
+                      <p>
+                        Hồ sơ:{' '}
+                        {shortAppointmentId(
+                          String(selected.appointment?.patientId ?? patientId),
+                        )}
+                      </p>
+                    </div>
+                  </div>
+
+                  <dl className="ma-ticket-grid">
+                    <div>
+                      <dt>Bác sĩ</dt>
+                      <dd>{describe(selected).doctor}</dd>
+                    </div>
+                    <div>
+                      <dt>Phòng khám</dt>
+                      <dd>
+                        Phòng khám:{' '}
+                        {describe(selected).room ?? 'Chưa được cung cấp'}
+                      </dd>
+                    </div>
+                    <div className="ma-ticket-span-2">
+                      <dt>Dịch vụ khám</dt>
+                      <dd>{describe(selected).service}</dd>
+                    </div>
+                    <div className="ma-ticket-span-2">
+                      <dt>Thời gian hẹn</dt>
+                      <dd>
+                        {formatAppointmentTime(selected.appointment?.startAt)}
+                      </dd>
+                    </div>
+                  </dl>
+
+                  {selected.state === 'CONFIRMED' && (
+                    <p className="ma-ticket-notice">
+                      <Info size={15} aria-hidden="true" />
+                      <span>
+                        Đến quầy lễ tân trước giờ hẹn để check-in và cấp số
+                        khám.
+                      </span>
+                    </p>
                   )}
-                </p>
-                {selected.state === 'CONFIRMED' && (
-                  <p>
-                    Đến quầy lễ tân trước giờ hẹn để check-in và cấp số khám.
-                  </p>
-                )}
-                <Link
-                  className="button button-secondary"
-                  to={
-                    '/patient/appointments/' +
-                    encodeURIComponent(selected.appointmentId) +
-                    detailQuery
-                  }
-                >
-                  Mở chi tiết lịch khám
-                </Link>
+
+                  <Link
+                    className="button button-secondary ma-ticket-cta"
+                    to={
+                      '/patient/appointments/' +
+                      encodeURIComponent(selected.appointmentId) +
+                      detailQuery
+                    }
+                  >
+                    Mở chi tiết lịch khám
+                  </Link>
+                </div>
               </>
             )}
           </aside>

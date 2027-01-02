@@ -126,6 +126,19 @@ export function clearAuthSession() {
   currentAccessToken = null;
   currentRefreshToken = null;
   currentSession = undefined;
+  try {
+    const storage = window.sessionStorage;
+    for (let index = storage.length - 1; index >= 0; index--) {
+      const key = storage.key(index);
+      if (
+        key === 'hqh_pharmacy_last_rx' ||
+        key?.startsWith('hqh_pharmacy_last_rx:')
+      )
+        storage.removeItem(key);
+    }
+  } catch {
+    // Session revocation must still complete if browser storage is unavailable.
+  }
   syncStorage(false);
 }
 
